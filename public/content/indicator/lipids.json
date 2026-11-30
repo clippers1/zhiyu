@@ -274,11 +274,11 @@
         "kind": "ai-generated",
         "name": "AI 生成插图",
         "model": "gpt-image-2.6",
-        "assetSha256": "19bf574fe3221e4eb85d35c24c92ce9adcef69ac2aff7bc89fcf71a8fda3d239"
+        "assetSha256": "113e1d650d016fb5c01116c5113348f9b19eff7f1662c717c5a777533280e764"
       },
       "src": "/media/fig-lipids-carriers.webp",
       "width": 960,
-      "height": 540,
+      "height": 640,
       "legend": [
         {
           "title": "载脂蛋白运输车",

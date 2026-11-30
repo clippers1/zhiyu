@@ -256,7 +256,7 @@
         "kind": "ai-generated",
         "name": "AI 生成插图",
         "model": "gpt-image-2.6",
-        "assetSha256": "ed5219b61f284653b88391a14b545c5eebac846208956c15968b61c54e3f320d"
+        "assetSha256": "38f9df72c83feb1e7793b4408ae7d44e6066f74e7afa025f2542d685873f9562"
       },
       "src": "/media/fig-stool-fobt.webp",
       "width": 960,

@@ -8,13 +8,13 @@
       "src": "/media/fig-bone-density.webp",
       "model": "gpt-image-2.6",
       "width": 960,
-      "height": 492,
-      "bytes": 30784,
-      "sha256": "d62e3e35450f2ef6aca7ce4fd88d03f8fa0b7039ee40facfa1cfca58bf0aa89a",
-      "rawSha256": "236f6c0c93b0a6b4548ed0bda1b3661ff8d2f5dd5198085687cd901a515e6c76",
+      "height": 640,
+      "bytes": 74360,
+      "sha256": "31bd7b35fc00754943d72ccce7dc9b9c3596128fa6a5897bdf77c13d380f5a0e",
+      "rawSha256": "3e186c5db53beb706b2e2a7f766a995ff01882ea870f35072685ae66006edbcc",
       "background": "opaque",
-      "prompt": "Minimalist 3D medical-tech concept illustration of bone mineral density DXA scan: a sculpted translucent matte-ivory bone cross-section revealing delicate geometric trabecular honeycomb lattice transitioning gracefully from dense fine lattice on the left to more open airy lattice on the right, gently illuminated by two thin parallel glowing medical-teal low-energy light scanning beams from above. Zero text, zero numbers, clean studio lighting on #F6F8FA surface.",
-      "generatedAt": "2026-11-25T02:29:58.539Z"
+      "prompt": "Contemporary scientific editorial ink-and-wash medical illustration of bone mineral density DXA assessment in a balanced 3:2 plate: a refined horizontal anatomical cross-section of spongy trabecular bone drawn in exquisite fine graphite pen and airy warm sand-oat watercolor wash, transitioning organically from a dense finely woven honeycomb trabecular network on the left to a noticeably sparser open-lattice network on the right, gently crossed from above by two whisper-thin parallel slate-teal low-energy scanning beams. Generous warm cotton paper margin, zero text, zero numbers.",
+      "generatedAt": "2026-11-30T14:19:34.318Z"
     },
     "fig-breast-ultrasound": {
       "id": "fig-breast-ultrasound",
@@ -22,13 +22,13 @@
       "src": "/media/fig-breast-ultrasound.webp",
       "model": "gpt-image-2.6",
       "width": 960,
-      "height": 540,
-      "bytes": 20034,
-      "sha256": "61b6fd5608a34d974fa940dd37acc78567830dc68b4651c6665cb98e5e7bf6b9",
-      "rawSha256": "70fd5898209e40906a98098f1c7f4d40b4c142bb44fdb0d4c8b0e3f16d2e5afa",
+      "height": 640,
+      "bytes": 65936,
+      "sha256": "879dc9117e70647e3749ed1bbd5c236bce657b78231aca172d8d9652606730a5",
+      "rawSha256": "f8aeebf42a2c82a7234f155e55176c5c29139a0e5a876fb5b69aa0b788e1dbc5",
       "background": "opaque",
-      "prompt": "Minimalist 3D medical-tech abstract concept illustration of high-frequency soft-tissue ultrasound screening (BI-RADS structured assessment): smooth layered translucent frosted-ivory and pale-mint architectural glass domes arranged horizontally, enclosing one calm translucent pearl-white fluid sphere and one small frosted-coral oval lens inside, softly scanned from above by crisp concentric medical-teal sound wave arcs from a sleek minimalist white ultrasound transducer. Pure abstract geometric medical aesthetic, zero text, zero numbers, on #F6F8FA surface.",
-      "generatedAt": "2026-11-25T02:29:29.979Z"
+      "prompt": "Contemporary scientific editorial ink-and-wash medical illustration of high-frequency soft-tissue ultrasound screening (structured BI-RADS concept) in a balanced 3:2 plate: serene abstract cross-sectional soft-tissue layers drawn in ultra-fine graphite pen and airy translucent warm parchment and mist-lavender washes, enclosing one smooth pale clear circular fluid sac (simple cyst concept) on the left and one small neat horizontal muted dusty-rose oval nodule (well-circumscribed benign fibroadenoma concept) on the right, scanned gently from above by a minimalist hairline linear transducer emitting crisp parallel sound-wave lines. Pure dignified clinical abstraction, generous warm cotton paper margin, zero text, zero numbers.",
+      "generatedAt": "2026-11-30T14:18:40.661Z"
     },
     "fig-carotid-ultrasound": {
       "id": "fig-carotid-ultrasound",
@@ -36,13 +36,13 @@
       "src": "/media/fig-carotid-ultrasound.webp",
       "model": "gpt-image-2.6",
       "width": 960,
-      "height": 540,
-      "bytes": 17074,
-      "sha256": "f117284f14026d7fcddbb02cd58350c1aa4e22b361d6fb0872b82696704b0a47",
-      "rawSha256": "556bc9fc67f96a7f5b4d516e6ea2cced7bdb27f78b5f476cbc371519f73863f6",
+      "height": 640,
+      "bytes": 62988,
+      "sha256": "a81d1df8df6344df7842a0aa69de53373cad1ace13bf813708ffce3a3de97b99",
+      "rawSha256": "cbc86ca69f8a21fa7e07911601d7189619bee27b57f3f95033ed7a91eaa13657",
       "background": "opaque",
-      "prompt": "Minimalist 3D medical-tech concept illustration of carotid artery Doppler ultrasound: a smooth horizontal translucent frosted-glass cylindrical blood vessel cut cleanly in cross-section, carrying gentle glowing coral-tinted flow spheres inside, with a subtle smooth pale-amber crescent thickening along one inner wall, illuminated from above by delicate concentric frosted-teal ultrasound wave arcs emitted by a sleek minimalist matte-white probe. Zero text, zero numbers, airy composition on #F6F8FA surface.",
-      "generatedAt": "2026-11-25T02:28:53.620Z"
+      "prompt": "Contemporary scientific editorial ink-and-wash medical illustration of carotid artery Doppler ultrasound in a balanced 3:2 plate: a longitudinal anatomical cross-section of a smooth horizontal carotid artery sketched in fine graphite pen with delicate three-layer vessel walls and flowing translucent blush-rose blood cells inside, showing a subtle smooth muted ochre-terracotta crescent intimal thickening along the lower inner wall, scanned gently from above by a minimalist hairline transducer emitting three thin concentric sound-wave arcs. Generous warm cotton paper margin, zero text, zero numbers.",
+      "generatedAt": "2026-11-30T14:17:29.050Z"
     },
     "fig-cbc-components": {
       "id": "fig-cbc-components",
@@ -50,13 +50,13 @@
       "src": "/media/fig-cbc-components.webp",
       "model": "gpt-image-2.6",
       "width": 960,
-      "height": 960,
-      "bytes": 66350,
-      "sha256": "7ab9ebbe8f04ad2728e44f3c5153ae99daa03e973b5ba1198532826ad54f4c8d",
-      "rawSha256": "545ddb95cc69e41854eae905c2022f8ee8d3256030492c6b970f135c96962ebb",
+      "height": 640,
+      "bytes": 66786,
+      "sha256": "801373edf073fff9f678c5b74a13559614d4bbaca7e2a19028d6f8184946e5d3",
+      "rawSha256": "806b627a3e263f04f27d75b5349f44787e10fe853830ba5e1a19f7906b4225b7",
       "background": "opaque",
-      "prompt": "Minimalist 3D medical-tech concept illustration of the three main blood cell families floating gracefully inside a clean crystal-clear circular cross-section: smooth matte coral biconcave red blood cells, luminous pearly-white spherical white blood cells with delicate teal core glow, and tiny faceted pale-amber platelets clustering softly near a tiny curved vessel edge. Clean centered composition on #F6F8FA surface.",
-      "generatedAt": "2026-11-24T10:55:04.822Z"
+      "prompt": "Contemporary scientific editorial ink-and-wash medical illustration of the three blood cell families inside a circular microscopy field in a balanced 3:2 plate: an airy hairline circular viewing frame enclosing finely stippled biconcave red blood cells washed in pale blush-rose and restrained terracotta, two larger softly lobed pearly-gray white blood cells with delicate graphite nuclei, and a small neat cluster of tiny delicate stellate platelets resting near the gentle curved vessel edge. Generous warm cotton paper margin, zero text, zero numbers.",
+      "generatedAt": "2026-11-30T14:05:50.040Z"
     },
     "fig-cervical-screening": {
       "id": "fig-cervical-screening",
@@ -64,13 +64,13 @@
       "src": "/media/fig-cervical-screening.webp",
       "model": "gpt-image-2.6",
       "width": 960,
-      "height": 540,
-      "bytes": 28154,
-      "sha256": "e4562f16378ec2c1f8bca7f91530f5d0f57d9e25554e5e3a1b49e50c5a960622",
-      "rawSha256": "916ebd0d28c6108d91975952304cf42ae5d18c7fed0c9235e4f348feef8ea117",
+      "height": 640,
+      "bytes": 39248,
+      "sha256": "652d2b8e922551d9574c434a8133a8a3a5bd785b6fb4ce6604bed2610e7a3003",
+      "rawSha256": "3b60f5a3cada1f66171829b81fb7a851dabc32cddc2472234b77ca0f05732a81",
       "background": "opaque",
-      "prompt": "Minimalist 3D medical-tech editorial illustration of dual-track cervical screening (cell morphology plus molecular viral test): on the left a crystal-clear frosted-glass microscope lens hovering over neatly arranged smooth pearly-white and mint-teal circular cell discs, and on the right a sleek translucent glass molecular helix prism with softly glowing pale-amber signal nodes gently swept by a calm protective teal ring. Pure abstract laboratory precision, zero text, zero numbers, on #F6F8FA surface.",
-      "generatedAt": "2026-11-26T06:33:11.452Z"
+      "prompt": "Contemporary scientific editorial ink-and-wash medical illustration of dual-track cervical screening (cytology cell morphology plus molecular HPV testing) in a balanced 3:2 plate: on the left a hairline circular microscope viewing field displaying neatly spaced smooth polygonal epithelial cells in pale parchment and mist-lavender wash with calm stippled nuclei, paired on the right with a delicate fine-pen molecular double-helix strand accented by tiny muted dusty-rose signaling points framed inside a quiet protective verification ring. Pure laboratory precision, generous warm cotton paper margin, zero text, zero letters.",
+      "generatedAt": "2026-11-30T14:21:13.200Z"
     },
     "fig-ecg-rhythm": {
       "id": "fig-ecg-rhythm",
@@ -78,13 +78,13 @@
       "src": "/media/fig-ecg-rhythm.webp",
       "model": "gpt-image-2.6",
       "width": 960,
-      "height": 480,
-      "bytes": 13946,
-      "sha256": "0d9360a75c8d6fdcfef6752d3364bc712b3fc059f3098900a52f6769ee8a277c",
-      "rawSha256": "3fd5210195bff31c92b0ea2024a1fe061c423f08d6f7df47d84046b5cbc1247a",
+      "height": 640,
+      "bytes": 43456,
+      "sha256": "e3d999a384e9277ffa39a3ed67c53307d52cdf2a71bec78e8b23bd3e88d12020",
+      "rawSha256": "495f393e1708f9a444c15e466817dcdfdfd129be27c75f98f2d00a7d452bbea2",
       "background": "opaque",
-      "prompt": "Minimalist 3D medical-tech concept illustration of cardiac electrical rhythm: a sleek floating translucent teal-glass three-dimensional heartbeat waveform ribbon flowing gracefully from left to right above a clean matte white plane, beginning from a glowing soft-teal pacemaker orb on the left with regular smooth peaks and one subtly elevated warm-coral early beat highlight, representing sinus rhythm and occasional premature beat. Zero grid numbers, zero text, clean studio lighting on #F6F8FA surface.",
-      "generatedAt": "2026-11-24T13:49:16.051Z"
+      "prompt": "Contemporary scientific editorial ink-and-wash medical illustration of cardiac electrical rhythm in a balanced 3:2 plate: an ultra-fine graphite pen-and-stipple anatomical heart with delicate translucent blush-rose watercolor wash centered in the upper half, gently linked downward to a crisp fine graphite ink heartbeat waveform trace gliding across faint archival ruled horizontal lines below, with calm graphite peaks and a single restrained mineral terracotta-ink premature beat peak. Generous airy cotton paper margin, zero grid numbers, zero letters.",
+      "generatedAt": "2026-11-30T13:52:19.969Z"
     },
     "fig-fasting-test": {
       "id": "fig-fasting-test",
@@ -92,13 +92,13 @@
       "src": "/media/fig-fasting-test.webp",
       "model": "gpt-image-2.6",
       "width": 960,
-      "height": 540,
-      "bytes": 23418,
-      "sha256": "73222be1812a0bd5348729e9def49819fab447e05f39685808c2ddd71bb3773f",
-      "rawSha256": "10ffdebdb3df87ecec279c1f6ff8c57081b724a32b6bb78b0b873f2eef95a363",
+      "height": 640,
+      "bytes": 59254,
+      "sha256": "724461d2ba3a5718bbf7ee68291a29f7189b30746d2175298767c8f535371407",
+      "rawSha256": "13e78e14493cda1470f4433eb1cecba61c20060ff65eb0fda1c7114afd40d4f9",
       "background": "opaque",
-      "prompt": "Minimalist 3D medical-tech editorial still life for fasting blood test preparation: an elegant frosted-glass hourglass with soft glowing teal sand particles on the left, a pure crystal-clear glass of clean plain water in the center, and a sleek sealed blank medical sample vial with a matte teal cap on the right, arranged neatly on a serene ultra-light cool-gray studio surface (#F6F8FA). Zero text, zero labels.",
-      "generatedAt": "2026-11-24T13:49:48.996Z"
+      "prompt": "Contemporary scientific editorial ink-and-wash editorial still life for fasting blood test preparation arranged neatly across a balanced 3:2 plate: on the left a graceful fine-pen vintage laboratory hourglass with pale warm-ochre sand grains, in the center a clean delicate sketched glass of pure water washed in ultra-light misty blue, and on the right a slender sealed blank blood collection vial with a muted slate-blue stopper. Quiet balanced apothecary composition on warm cotton paper, zero text, zero labels, zero digits.",
+      "generatedAt": "2026-11-30T14:15:41.174Z"
     },
     "fig-fatty-liver": {
       "id": "fig-fatty-liver",
@@ -107,12 +107,12 @@
       "model": "gpt-image-2.6",
       "width": 960,
       "height": 640,
-      "bytes": 28654,
-      "sha256": "2d2d65f2a615569238028a46af7e163a0fbf9759043d2d25e79c3c2c63c9b47f",
-      "rawSha256": "f03449f860aabd758f465dc50f7ee22753531eadae95e18b2a38ee806f13279c",
+      "bytes": 79594,
+      "sha256": "5028a394aab5015949448868b1ce22a849e5ba46bfea018fa6935a5249f38c60",
+      "rawSha256": "028ba66a3a49416938d13bdcdec0df351e918aa28ba45cc04edf9f659b62c71d",
       "background": "opaque",
-      "prompt": "Minimalist 3D medical-tech concept illustration of hepatic steatosis (fatty liver): a sleek translucent frosted-glass stylized liver silhouette showing a calm contrast between clean hexagonal mint-teal liver cells on one side and gentle clusters of smooth translucent golden-amber lipid droplets accumulating inside cells on the other side, illuminated by a soft curved ultrasound light arc from above. Clean centered composition on #F6F8FA surface.",
-      "generatedAt": "2026-11-24T13:48:19.255Z"
+      "prompt": "Contemporary scientific editorial ink-and-wash medical illustration of hepatic steatosis (fatty liver) in a balanced 3:2 plate: a refined fine-pen anatomical liver silhouette washed in pale warm parchment with a soft split magnification contrast inside—neat clear hexagonal hepatic cells on the left transitioning smoothly into cells holding delicate clusters of muted oat-ochre and amber lipid droplets on the right, gently framed above by three whisper-thin curved ultrasound arcs. Generous warm cotton paper margin, zero text, zero letters.",
+      "generatedAt": "2026-11-30T14:13:55.272Z"
     },
     "fig-gallbladder": {
       "id": "fig-gallbladder",
@@ -121,12 +121,12 @@
       "model": "gpt-image-2.6",
       "width": 960,
       "height": 640,
-      "bytes": 19656,
-      "sha256": "f9b73c84d8bee93d58950d88da33119454bb6dc9f4da9a55cafdba4bffd2aa02",
-      "rawSha256": "e817210607b82e601b22e747f68176e375163cccf4bf01abe78da1a848a24afd",
+      "bytes": 61116,
+      "sha256": "e94bb5570c58685ada6b0894de727ffc8c8a591a2301d802c9baa7e2d9de6419",
+      "rawSha256": "3c3340418451a46c6441452fa3c6ace71b3b53e766461fed4ec45e077dc8799e",
       "background": "opaque",
-      "prompt": "Minimalist 3D medical-tech concept illustration of gallbladder ultrasound assessment: a graceful translucent frosted mint-teal pear-shaped gallbladder nestled softly beneath a subtle stylized frosted-glass liver curve, showing one tiny smooth pearly-coral droplet resting on the inner wall (polyp concept) and two small smooth translucent golden-amber pebbles resting calmly at the base (gallstone concept), gently scanned by fine teal ultrasound wave arcs. Zero text, zero numbers, clean centered composition on #F6F8FA surface.",
-      "generatedAt": "2026-11-25T02:29:29.274Z"
+      "prompt": "Contemporary scientific editorial ink-and-wash medical illustration of gallbladder ultrasound assessment in a balanced 3:2 plate: a delicate fine-pen pear-shaped gallbladder in translucent sage-celadon wash nestled gently beneath the curved lower edge of a softly sketched liver contour, cleanly distinguishing one tiny smooth pale-clay droplet attached to the upper inner wall (polyp concept) and two small rounded stippled warm-ochre pebbles resting at the dependent base (gallstone concept), gently scanned by three whisper-thin arched ultrasound wave lines. Generous warm cotton paper margin, zero text, zero letters.",
+      "generatedAt": "2026-11-30T14:18:04.856Z"
     },
     "fig-gi-endoscopy": {
       "id": "fig-gi-endoscopy",
@@ -134,13 +134,13 @@
       "src": "/media/fig-gi-endoscopy.webp",
       "model": "gpt-image-2.6",
       "width": 960,
-      "height": 540,
-      "bytes": 18030,
-      "sha256": "917d0ec0a09cccacffa6af8ea6c1c898c23b6f032cf770740bcf1c39ccefe9b6",
-      "rawSha256": "40720d1c76346162b36d25f814d011ffac3012b743b69a7eb7227010ce8fdacc",
+      "height": 640,
+      "bytes": 63700,
+      "sha256": "aec9649fa1d9407226ba6cd3dadadea0f161277edcabcc51531da6e97747d790",
+      "rawSha256": "c0cd1fedf5bf5d515832b53f749e9e322110880fb1bb2b0089c144b4ebb57f45",
       "background": "opaque",
-      "prompt": "Minimalist 3D medical-tech concept illustration of digestive endoscopy examination: a graceful sleek matte-white and brushed-silver miniature optical tube curving gently inside a serene translucent frosted-glass abstract tunnel contour, casting a soft luminous medical-teal inspection light cone onto a smooth glass inner surface where one tiny polished pearly-coral dome rests softly for close-up inspection. Completely clean abstract geometric medical aesthetic, zero text, zero numbers, zero gory tissue, on #F6F8FA surface.",
-      "generatedAt": "2026-11-26T06:33:43.597Z"
+      "prompt": "Contemporary scientific editorial ink-and-wash medical illustration of gastrointestinal endoscopy in a balanced 3:2 plate: a slender fine-line flexible optical endoscope curving smoothly inside a calm abstract cross-sectional digestive tract contour washed in pale parchment and translucent sage-celadon, casting a gentle airy fan of illuminated light rays onto the smooth inner mucosal lining where one tiny rounded muted warm-clay polyp dome rests calmly for close inspection. Clean dignified medical illustration, generous warm cotton paper margin, zero text, zero numbers, zero gory tissue.",
+      "generatedAt": "2026-11-30T14:20:59.060Z"
     },
     "fig-glucose-flow": {
       "id": "fig-glucose-flow",
@@ -148,13 +148,13 @@
       "src": "/media/fig-glucose-flow.webp",
       "model": "gpt-image-2.6",
       "width": 960,
-      "height": 540,
-      "bytes": 26490,
-      "sha256": "8dddfde449708f3602aa4f4b71c04f9d1f4eee526efa9a58e1c3cca7477a0383",
-      "rawSha256": "735266c248247bf96b3ee00a8c3d6d88f15f2b748c57cd0279db320f72ad3ba0",
+      "height": 640,
+      "bytes": 83936,
+      "sha256": "e41665fc26ca4889b8ab90b49896ad37bca6f121c9ccccf34f0f413d78562d2e",
+      "rawSha256": "d8f8f2ada66c099a826d48a0a2f20a4a405a52c395700fbe84e66a31dedb655f",
       "background": "opaque",
-      "prompt": "Minimalist 3D medical-tech concept illustration of blood glucose energy transport: glowing warm amber-coral translucent glucose spheres gently flowing through a sleek frosted-glass vessel toward a smooth translucent cellular gate unlocked by a delicate teal key-like insulin signal, with a calm layered teal-tinted storage chamber (metaphor for liver glycogen reserve) beside it. Balanced centered composition on pure light cool-gray (#F6F8FA) studio surface.",
-      "generatedAt": "2026-11-24T10:48:42.443Z"
+      "prompt": "Contemporary scientific editorial ink-and-wash medical illustration of blood glucose energy transport in a balanced 3:2 plate: fine graphite pen-and-stipple cross-section of a delicate curved capillary vessel carrying tiny muted mineral ochre-amber glucose droplets toward a softly drawn cell membrane gate opened by a slender slate-teal key-shaped insulin signal, with a calm layered parchment-and-ochre glycogen reserve compartment sketched gently beside it. Generous warm cotton paper margin, zero text, zero letters.",
+      "generatedAt": "2026-11-30T14:04:06.054Z"
     },
     "fig-glucose-windows": {
       "id": "fig-glucose-windows",
@@ -162,13 +162,13 @@
       "src": "/media/fig-glucose-windows.webp",
       "model": "gpt-image-2.6",
       "width": 960,
-      "height": 410,
-      "bytes": 12908,
-      "sha256": "3248ec9153a6e82392aa78204808efc80591211a9d53ee08587fd2a177a2a30e",
-      "rawSha256": "9f7f33d4fb2da500f4dfc2b1f03926785d561d4448a03a62cfed2555e90ce7d9",
+      "height": 640,
+      "bytes": 21324,
+      "sha256": "522b7419a001199b70e7bffde9e1f5cd7c9eb4d77b16d76ee700829de8376c2d",
+      "rawSha256": "6bff773b50f740eff29c8f0583e1dbcab6b441144868323675b1acee22cde8bf",
       "background": "opaque",
-      "prompt": "Minimalist 3D medical-tech concept illustration showing three different observation time windows: on the left a single frozen translucent droplet inside a clean glass ring (momentary fasting snapshot), in the center a gentle curved glass wave track with two glowing beads (post-meal response curve), and on the right a sleek horizontal frosted-glass capsule filled with softly glowing coral-tinted smooth red blood cell discs representing a multi-month average. Clean arranged trio on #F6F8FA surface.",
-      "generatedAt": "2026-11-24T10:54:31.811Z"
+      "prompt": "Contemporary scientific editorial ink-and-wash medical illustration showing three glycemic observation time windows arranged cleanly from left to right in a balanced 3:2 plate: on the left a single poised delicate translucent droplet framed inside a hairline circular ring (momentary fasting snapshot), in the center a refined gentle rising-and-falling graphite curve trace with two small ochre ink points (post-meal response curve), and on the right a slender horizontal stippled vessel segment containing gently washed blush-ochre red blood cell discs (multi-month HbA1c average). Generous calm warm cotton paper margin, zero text, zero numbers.",
+      "generatedAt": "2026-11-30T14:04:35.449Z"
     },
     "fig-gynecologic-ultrasound": {
       "id": "fig-gynecologic-ultrasound",
@@ -177,12 +177,12 @@
       "model": "gpt-image-2.6",
       "width": 960,
       "height": 640,
-      "bytes": 25002,
-      "sha256": "db4dea8bb2f75e22566f6f4e5ff6d60437944ea2c670a3c92583ed327098e666",
-      "rawSha256": "abcfc7ad0a40e535ab13e3b2c7ef3b78e5f0b91c806af30056d2ee2b800c483a",
+      "bytes": 33654,
+      "sha256": "984e08a559aceb59efeeeb0187eecff1b2bd022ea10e2fd740b34e526db6c584",
+      "rawSha256": "b0a190065bd583370d404779891b4d0deb89f8df7b7aec27576fbf176e09c180",
       "background": "opaque",
-      "prompt": "Minimalist 3D medical-tech abstract concept illustration of pelvic soft-tissue ultrasound screening: smooth layered translucent frosted-ivory and pale-mint architectural glass forms gently scanned from above by crisp concentric medical-teal sound wave arcs emitted by a sleek minimalist white probe, cleanly differentiating one crystal-clear pearly fluid bubble (simple cyst concept) and one smooth matte pale-coral rounded oval stone (fibroid concept). Pure calm geometric abstraction, zero text, zero numbers, on #F6F8FA surface.",
-      "generatedAt": "2026-11-26T06:33:55.005Z"
+      "prompt": "Contemporary scientific editorial ink-and-wash medical illustration of pelvic ultrasound assessment in a balanced 3:2 plate: delicate ultra-fine graphite pen linework and airy watercolor wash of a stylized pear-shaped uterus in pale warm parchment wash and two flanking ovaries in faint mist-lavender wash, gently scanned from above by a minimalist hairline transducer sketch emitting three whisper-thin arched sound-wave lines, showing one delicate pale luminous fluid circle inside the left ovary (simple ovarian cyst concept) and one small muted dusty-rose watercolor oval nestled within the right uterine muscle wall (uterine fibroid concept). Generous calm warm cotton paper margin.",
+      "generatedAt": "2026-11-30T13:53:26.126Z"
     },
     "fig-h-pylori": {
       "id": "fig-h-pylori",
@@ -191,12 +191,12 @@
       "model": "gpt-image-2.6",
       "width": 960,
       "height": 640,
-      "bytes": 24644,
-      "sha256": "a0e9d351bc6850ed63ce1e3653923f0732273b8a195b399265d4f3e8312fbb4b",
-      "rawSha256": "521e758a4498193b0f45bb614054ad264cbd3c03bd553af7e52440cb80b0205c",
+      "bytes": 65136,
+      "sha256": "168674a28210b53045bb54be83e133477a2e9c3f158d385e4fbd8392609a512a",
+      "rawSha256": "2ef1d0b26344ac7cd6a79a4438fbadcd455832a23df5ad781ee6c9be54d24bca",
       "background": "opaque",
-      "prompt": "Minimalist 3D medical-tech concept illustration of a non-invasive stomach urea breath test for H. pylori: a serene translucent frosted-glass stylized stomach silhouette on the left gently releasing soft glowing mint-teal micro-bubbles upward through a smooth glass curve into a clean sleek frosted white breath collection pouch on the right. Purely abstract calm geometry, zero text, zero numbers, clean studio lighting on #F6F8FA surface.",
-      "generatedAt": "2026-11-25T02:29:00.293Z"
+      "prompt": "Contemporary scientific editorial ink-and-wash medical illustration of a non-invasive urea breath test for H. pylori in a balanced 3:2 plate: an anatomical fine-pen stylized stomach contour on the left washed in translucent warm parchment and pale sage-celadon, releasing a graceful rising stream of delicate stippled micro-bubbles along a curved hairline flow path into a clean simple sketched breath collection pouch on the right. Purely calm scientific clarity, generous warm cotton paper margin, zero text, zero numbers.",
+      "generatedAt": "2026-11-30T14:16:51.181Z"
     },
     "fig-hepatitis-b": {
       "id": "fig-hepatitis-b",
@@ -204,13 +204,13 @@
       "src": "/media/fig-hepatitis-b.webp",
       "model": "gpt-image-2.6",
       "width": 960,
-      "height": 540,
-      "bytes": 22662,
-      "sha256": "3b647c2508a63fe186068a672ebc68a5dfa8d3c534486f1bf0cf5f7a2ac75695",
-      "rawSha256": "55d08bc2a3eb954176510f045cf5547e3e1854ff7401afceccf02bfe6a84199d",
+      "height": 640,
+      "bytes": 51378,
+      "sha256": "801eb1fd31be08b482f7c73d5264718932a466c041feaa69068888381e88f0a7",
+      "rawSha256": "e6b77d54fdaaff43a7970df4268c64f6c6b7aa44c12e2154f22e46219d7fdbe8",
       "background": "opaque",
-      "prompt": "Minimalist 3D medical-tech concept illustration of a five-marker hepatitis B blood serology panel: five sleek translucent frosted-glass assay rings arranged cleanly in a calm horizontal arc above a smooth stylized frosted-teal glass liver contour, showing luminous mint-teal protective shield orbs (antibody immunity concept) cleanly contrasted with tiny faceted warm-amber signal beads (antigen marker concept). Pure abstract diagnostic clarity, zero text, zero numbers, on #F6F8FA surface.",
-      "generatedAt": "2026-11-26T06:33:23.300Z"
+      "prompt": "Contemporary scientific editorial ink-and-wash medical illustration of a five-marker hepatitis B serology panel in a balanced 3:2 plate: five delicate hairline circular assay wells arranged cleanly in a calm horizontal arc above a softly stippled liver contour in translucent sage-celadon watercolor wash, contrasting graceful Y-shaped pine-slate protective antibody motifs inside some wells with tiny muted warm-clay geometric viral surface-marker dots inside others. Pure scientific clarity, generous warm cotton paper margin, zero text, zero letters.",
+      "generatedAt": "2026-11-30T14:20:44.302Z"
     },
     "fig-imaging-guide": {
       "id": "fig-imaging-guide",
@@ -219,12 +219,12 @@
       "model": "gpt-image-2.6",
       "width": 960,
       "height": 640,
-      "bytes": 45660,
-      "sha256": "def5aaad72d0bcc0902be6a6101271de32f394eec112d708a5785d6418a00ded",
-      "rawSha256": "ada25228fa57f7b83a306e498f277b77916587a427931565c4500afad14325c1",
+      "bytes": 71692,
+      "sha256": "330da572b43b4b5b85b3c48d7d67dd41e441346f31e0c604bb3d8192538364c9",
+      "rawSha256": "88fde90a67dadcaba89ce98e8189c68e7f2a6a492a9c532ee425fbfad7fb457e",
       "background": "opaque",
-      "prompt": "Minimalist 3D medical-tech editorial illustration comparing four complementary medical imaging modalities around one serene translucent glass sphere in the center: delicate curved teal sound-wave arcs (ultrasound), a sleek thin rotating frosted-glass ring gantry (CT), softly glowing nested concentric pearl-teal magnetic field rings (MRI), and crisp fine parallel silver-white light rays (X-ray). Harmonious balanced museum-grade 3D medical sculpture, zero text, zero letters, on #F6F8FA surface.",
-      "generatedAt": "2026-11-25T02:30:25.652Z"
+      "prompt": "Contemporary scientific editorial ink-and-wash editorial illustration comparing four complementary medical imaging modalities symmetrically around one calm central stippled anatomical sphere in a balanced 3:2 plate: four graceful minimalist scientific vignettes in each quadrant—curved concentric sound-wave arcs (ultrasound), a thin ringed cross-sectional scanning gantry (CT), nested harmonic magnetic field ellipses (MRI), and crisp fine parallel projection rays (X-ray)—unified in fine graphite pen, translucent Prussian-slate wash, and subtle raw-ochre focal points. Generous warm cotton paper margin, zero text, zero letters.",
+      "generatedAt": "2026-11-30T14:20:16.680Z"
     },
     "fig-kidney-filter": {
       "id": "fig-kidney-filter",
@@ -233,12 +233,12 @@
       "model": "gpt-image-2.6",
       "width": 960,
       "height": 640,
-      "bytes": 31694,
-      "sha256": "716c9d1470ef21bd8bfed7966d2a7961db09c801d7f4b8214280597aa358df2e",
-      "rawSha256": "37a79d5db5cbcfa9e20b530147db04d74f06a566cdd580525faf32de95aa5f7f",
+      "bytes": 81968,
+      "sha256": "91b3221c0cd9c5ad9eef174706c63f8411a21b12e1a7b04db958919466058395",
+      "rawSha256": "4115b94310795ec2961a4876f15bffddc34e5ac8ab7f522ceb1881aa42ee0128",
       "background": "opaque",
-      "prompt": "Minimalist 3D medical-tech concept illustration of kidney filtration: a delicate precision frosted-glass micro-mesh funnel suspended in calm space, where larger polished white-and-teal spheres smoothly bounce back into a clean return loop while tiny pale-amber waste droplets pass gently downward through the fine sieve. Clean centered composition on #F6F8FA surface.",
-      "generatedAt": "2026-11-24T10:55:45.077Z"
+      "prompt": "Contemporary scientific editorial ink-and-wash medical illustration of kidney glomerular filtration in a balanced 3:2 plate: an exquisite fine graphite pen-and-stipple botanical-style diagram of a delicate capillary tuft nestled inside a smooth curved Bowman capsule funnel washed in airy Prussian-slate watercolor, showing larger pale-slate spheres staying cleanly inside the returning capillary loop while tiny muted raw-ochre filtrate droplets pass gently downward through the fine sieve mesh into a slender winding tubule. Generous calm warm cotton paper margin, zero text, zero labels.",
+      "generatedAt": "2026-11-30T14:07:03.433Z"
     },
     "fig-lab-range": {
       "id": "fig-lab-range",
@@ -246,13 +246,13 @@
       "src": "/media/fig-lab-range.webp",
       "model": "gpt-image-2.6",
       "width": 960,
-      "height": 492,
-      "bytes": 15528,
-      "sha256": "5ffc1981466e85fde32adbba53e681f6182f3a50bacdae5332adff9755c3f906",
-      "rawSha256": "b37e564b51425892446d1deda89dbee5cd9ccc80bf88d7407dd0f82cc73a5c8e",
+      "height": 640,
+      "bytes": 20828,
+      "sha256": "5d94d0902a03b171c1e91324e188af2829a17d5f68f31a571a7cd5bd46a8de73",
+      "rawSha256": "c3184b11b2c0cbc8225ada331cbef1b38fea594cac942f758c4563bff3724ea1",
       "background": "opaque",
-      "prompt": "Minimalist 3D medical-tech editorial illustration explaining why two hospitals can have slightly different reference intervals: two sleek translucent glass calibration prisms side by side, each displaying a smooth bell-shaped teal light curve with subtly shifted frosted glass bracket markers, with a single glowing coral bead floating peacefully between them. Clean calm composition on #F6F8FA surface.",
-      "generatedAt": "2026-11-24T11:32:19.417Z"
+      "prompt": "Contemporary scientific editorial ink-and-wash editorial illustration explaining subtle laboratory reference-interval differences in a balanced 3:2 plate: two delicate overlapping bell-shaped statistical distribution curves drawn in ultra-fine graphite pen and translucent Prussian-slate watercolor wash side by side over a single horizontal baseline, each marked with subtle thin vertical bracket ticks slightly offset from one another, with one tiny muted raw-ochre dot poised peacefully in the shared overlapping region. Generous warm cotton paper margin, zero text, zero numbers, zero letters.",
+      "generatedAt": "2026-11-30T14:08:38.307Z"
     },
     "fig-lipids-carriers": {
       "id": "fig-lipids-carriers",
@@ -260,13 +260,13 @@
       "src": "/media/fig-lipids-carriers.webp",
       "model": "gpt-image-2.6",
       "width": 960,
-      "height": 540,
-      "bytes": 29684,
-      "sha256": "19bf574fe3221e4eb85d35c24c92ce9adcef69ac2aff7bc89fcf71a8fda3d239",
-      "rawSha256": "2b5afc3e64f545ef21364088090bd8c52d613c00a21f912522a6d7a7f071ae92",
+      "height": 640,
+      "bytes": 62198,
+      "sha256": "113e1d650d016fb5c01116c5113348f9b19eff7f1662c717c5a777533280e764",
+      "rawSha256": "f64724504369caa303d3a328730c240742181722b2df76c90beb0b6a873df1a2",
       "background": "opaque",
-      "prompt": "Minimalist 3D medical-tech concept illustration of blood lipid transport carriers: sleek spherical frosted-glass lipoprotein capsules gliding along a smooth translucent vessel lane—larger warm-amber spheres moving outward delivering energy droplets, and compact polished teal spheres smoothly clearing and returning droplets back toward a calm central hub. Clean centered composition on #F6F8FA surface.",
-      "generatedAt": "2026-11-24T10:55:00.013Z"
+      "prompt": "Contemporary scientific editorial ink-and-wash medical illustration of blood lipoprotein transport in a balanced 3:2 plate: a refined horizontal vessel lane drawn in delicate graphite stippling showing two distinct spherical lipoprotein carrier families—larger oat-ochre watercolor spheres carrying muted amber droplets gliding outward toward the vessel wall, contrasted cleanly with compact slate-teal washed spheres gently returning droplets back toward a calm sketched liver silhouette on the far side. Generous airy warm cotton paper margin, zero text, zero letters.",
+      "generatedAt": "2026-11-30T14:05:11.210Z"
     },
     "fig-liver-tests": {
       "id": "fig-liver-tests",
@@ -275,12 +275,12 @@
       "model": "gpt-image-2.6",
       "width": 960,
       "height": 640,
-      "bytes": 51500,
-      "sha256": "01c900083eb4a75b9d2e421ec7f67d1c5c56f3172d00fb6be170418f8bbf31b5",
-      "rawSha256": "e6fbca3dbbfbb16c8dcc69e4649b9df56023e66e49aa51492a230034acdade9a",
+      "bytes": 69726,
+      "sha256": "e30fe246690c2261d15ee6057d0a922cae4abeb9ac5209afc8d99aa2befbeaf1",
+      "rawSha256": "427ba72229704dd31bac9aac8d31526d26eefd5cdaba75486e077c4dc6dd519f",
       "background": "opaque",
-      "prompt": "Minimalist 3D medical-tech concept illustration of liver functions as a serene modular glass laboratory: a smooth stylized teal-and-frosted-white geometric liver silhouette divided into three calm working zones—tiny glowing enzyme sparks inside intact hexagonal cells, a smooth golden-amber bile flow channel, and neatly stacked translucent protein cubes moving into circulation. Clean centered composition on #F6F8FA surface.",
-      "generatedAt": "2026-11-24T10:55:38.676Z"
+      "prompt": "Contemporary scientific editorial ink-and-wash medical illustration of liver functions in a balanced 3:2 plate: a refined anatomical fine-pen liver silhouette in translucent sage-celadon and warm parchment wash softly revealing three harmonious micro-zones—a delicate hexagonal hepatocyte cell cluster with tiny warm clay enzyme dots, a graceful branching pine-slate bile duct channel leading toward a small tucked gallbladder, and neat tiny stippled protein granules entering a slender central vein. Generous warm cotton paper margin, zero text, zero letters.",
+      "generatedAt": "2026-11-30T14:06:24.931Z"
     },
     "fig-lung-nodule": {
       "id": "fig-lung-nodule",
@@ -289,12 +289,12 @@
       "model": "gpt-image-2.6",
       "width": 960,
       "height": 640,
-      "bytes": 20450,
-      "sha256": "bb177a3d6a1efb39ee36d46f2f714e49d8fff4685dbdc64ff033210c037456b9",
-      "rawSha256": "e8e9fafa743c2013b144dc2362fb2edb82b27baec544fe2382af2dd7e29cde87",
+      "bytes": 68864,
+      "sha256": "194b19123bcc986ec9aa785a157183f9dc14f07932e7f54182fbcd284ed8bd33",
+      "rawSha256": "22feb946f4f168645ad58606662eb0bbcd25a78d560f8488b283bd33623a32f8",
       "background": "opaque",
-      "prompt": "Minimalist 3D medical-tech concept illustration of a pulmonary nodule seen on chest CT follow-up: a sleek translucent frosted mint-teal glass lung lobe with fine delicate airway branches and one tiny softly glowing coral-tinted micro-sphere resting calmly inside, surrounded by two thin floating concentric frosted-glass CT scan rings representing quiet periodic observation. Clean centered composition on #F6F8FA surface.",
-      "generatedAt": "2026-11-24T13:48:46.009Z"
+      "prompt": "Contemporary scientific editorial ink-and-wash medical illustration of a lung lobe observed on follow-up CT screening in a balanced 3:2 plate: exquisite ultra-fine charcoal pen linework and light stippling of one stylized lung lobe and delicate branching bronchial tree over a breathable translucent misty slate-blue watercolor wash, containing a single tiny muted raw-ochre pigment nodule dot framed by two hairline dotted observation rings. Generous calm warm cotton paper margin.",
+      "generatedAt": "2026-11-30T13:51:48.024Z"
     },
     "fig-pre-test-factors": {
       "id": "fig-pre-test-factors",
@@ -303,12 +303,12 @@
       "model": "gpt-image-2.6",
       "width": 960,
       "height": 640,
-      "bytes": 21590,
-      "sha256": "b598b901934da44cc03582e0c9b60961b41396533f98eb659868d0d541718d24",
-      "rawSha256": "fa33fe91aa10edcb0e858d1235ae3e52b829d9e30ad63957be79294d346d3d27",
+      "bytes": 38906,
+      "sha256": "a4276326ab42a3158442fe733d10889ecc9089d312f1804d37efc73f1139c309",
+      "rawSha256": "a71609b6debf583f071111289ff369e727034ba09de19ddcb33ca3bc346b0da4",
       "background": "opaque",
-      "prompt": "Minimalist 3D medical-tech editorial illustration of everyday factors that temporarily shift lab results: a serene translucent blank sample vial in the center gently orbited by four minimalist frosted-glass and matte-ceramic symbolic icons—a soft pale crescent moon (late night), a sleek teal motion wave ring (vigorous exercise), a tiny warm coral thermometer-like droplet (mild cold), and a clean miniature glass silhouette (evening meal/drink). Balanced airy composition on #F6F8FA surface.",
-      "generatedAt": "2026-11-24T13:49:45.395Z"
+      "prompt": "Contemporary scientific editorial ink-and-wash editorial illustration of everyday pre-test factors that temporarily shift lab values in a balanced 3:2 plate: a clean delicate sketched laboratory vial in the center gently encircled by a whisper-thin dotted orbital ring carrying four refined miniature botanical-style graphite-and-wash vignettes—a slender crescent moon (late night), a calm running-stride ripple (vigorous exercise), a small classic thermometer silhouette with a tiny ochre dot (mild cold), and a quiet stemmed glass (evening meal). Generous warm cotton paper margin, zero text, zero numbers.",
+      "generatedAt": "2026-11-30T14:16:18.005Z"
     },
     "fig-pressure-flow": {
       "id": "fig-pressure-flow",
@@ -316,13 +316,13 @@
       "src": "/media/fig-pressure-flow.webp",
       "model": "gpt-image-2.6",
       "width": 960,
-      "height": 480,
-      "bytes": 21786,
-      "sha256": "75132b26740e0a49e9134dbe7d6453a865c6af1d7d5763d03a2b32b45d4daf0f",
-      "rawSha256": "7e9788963f064d56faaa88045d4893f3e56a7993a26281a4253b1addc53e3be6",
+      "height": 640,
+      "bytes": 57320,
+      "sha256": "adf4ba7924d36aa3b673d392930669e529a33fd12d0d21e7efe5ef53f9db557e",
+      "rawSha256": "43eb94fc82344e297ce9eb1fc4c26c580e5f6e57b432922fa49bcaaded2c446a",
       "background": "opaque",
-      "prompt": "Minimalist 3D medical-tech concept illustration of blood pressure dynamics: a smooth translucent elastic glass-and-silicone vessel tube gently expanding with a soft coral pulse wave on one side and smoothly relaxing into a calmer teal state on the other, with subtle concentric pressure rings around the vessel wall showing systolic push and diastolic rest. Clean centered composition on #F6F8FA surface.",
-      "generatedAt": "2026-11-24T10:54:34.124Z"
+      "prompt": "Contemporary scientific editorial ink-and-wash medical illustration of arterial blood pressure dynamics in a balanced 3:2 plate: an anatomical fine-line elastic artery sketched horizontally across the center, smoothly expanding in a gentle systolic wave washed in pale blush-rose and muted sienna-terracotta on the left with whisper-fine outward radial pressure ripples, and relaxing smoothly into a calmer resting diastolic contour in pale graphite stipple on the right. Generous calm warm cotton paper margin, zero text, zero arrows with labels.",
+      "generatedAt": "2026-11-30T14:08:03.175Z"
     },
     "fig-prostate-check": {
       "id": "fig-prostate-check",
@@ -331,12 +331,12 @@
       "model": "gpt-image-2.6",
       "width": 960,
       "height": 640,
-      "bytes": 26212,
-      "sha256": "2e01a4e42480b91907b796cb0cfe44b6102bfed0d52bc9e535de238202fa462e",
-      "rawSha256": "4129715af9d4feb5a679e8c6fca0136bd8587fbc0ab360a867f1412ef59d21dd",
+      "bytes": 70992,
+      "sha256": "77d5058fb2c598495bf38a7b18d062f30239cd3bf442734039a86bf5d53ee015",
+      "rawSha256": "1ea4d4f332e826117200c88ceeab7577fd25034d7467f52728600d7c715640c2",
       "background": "opaque",
-      "prompt": "Minimalist 3D medical-tech concept illustration of complementary prostate ultrasound and PSA blood marker assessment: on the left a smooth translucent frosted-teal symmetric geometric rounded shell scanned gently by delicate concentric white-and-teal sound wave arcs, paired on the right with a sleek crystal-clear vertical glass laboratory vial holding softly suspended glowing pale-amber protein micro-spheres encircled by calm teal rings. Pure abstract precision medicine aesthetic, zero text, zero numbers, on #F6F8FA surface.",
-      "generatedAt": "2026-11-26T06:33:54.855Z"
+      "prompt": "Contemporary scientific editorial ink-and-wash medical illustration of complementary prostate ultrasound and PSA blood marker screening in a balanced 3:2 plate: on the left a clean symmetrical anatomical fine-pen cross-section of the walnut-shaped prostate nestled softly beneath the bladder base in translucent misty Prussian-slate wash scanned by three whisper-thin arched ultrasound wave lines, paired on the right with a slender vertical sketched laboratory blood vial holding delicate suspended muted raw-ochre protein micro-dots. Pure calm clinical dignity, generous warm cotton paper margin, zero text, zero letters.",
+      "generatedAt": "2026-11-30T14:21:24.574Z"
     },
     "fig-report-guide": {
       "id": "fig-report-guide",
@@ -345,12 +345,12 @@
       "model": "gpt-image-2.6",
       "width": 960,
       "height": 640,
-      "bytes": 30764,
-      "sha256": "1f9efc02099c509ca31182394f87cea75cf29814eb5b601e8a2f691ad525d0c7",
-      "rawSha256": "ee5252678747cb900fddfcf5877bad443e17ed19833cb893ed06a8882532a1b2",
+      "bytes": 47860,
+      "sha256": "1b1d7dd15b853c2d8ede3ef5c9ddd4051cdf589fbf90b3bcd59c366899263d86",
+      "rawSha256": "6254488453140f753c3b4a009587af4c0bf497fb92db07c1a37d0b80cb9ddc9c",
       "background": "opaque",
-      "prompt": "Minimalist 3D medical-tech editorial still life of an abstract lab report sheet resting on a crisp ultra-light cool-gray desk: a sleek floating translucent glass card showing four neat blank geometric column bars in soft slate, teal, and pale mint (pure abstract horizontal blocks with zero text and zero numbers), examined from the side by a refined frosted-glass magnifying lens with a teal ring. Calm, clean, modern studio lighting.",
-      "generatedAt": "2026-11-24T10:49:15.351Z"
+      "prompt": "Contemporary scientific editorial ink-and-wash editorial still life of reading a medical checkup report in a balanced 3:2 plate: an angled clean archival sheet of paper sketched in fine graphite linework displaying four neat abstract horizontal block rows washed in soft mist-gray and translucent Prussian-slate (pure blank geometric bars with zero letters and zero digits), with one delicate muted raw-ochre dot highlighted gently beneath a refined hairline brass-and-graphite magnifying glass resting diagonally across the page. Generous warm cotton paper margin, zero text, zero numbers.",
+      "generatedAt": "2026-11-30T14:10:13.176Z"
     },
     "fig-report-history": {
       "id": "fig-report-history",
@@ -358,13 +358,13 @@
       "src": "/media/fig-report-history.webp",
       "model": "gpt-image-2.6",
       "width": 960,
-      "height": 540,
-      "bytes": 152478,
-      "sha256": "5090dfa9e879fc7037b26ec1682ad5f87cb96b7b0d915e033ee5f9322b5b430e",
-      "rawSha256": "359571c6b18c6a5781155cbee9efb90347e99d32a442ef7c65c4896763496fc0",
+      "height": 640,
+      "bytes": 37104,
+      "sha256": "21950767ccb099e91a27f96c465bb189c6c0b1cd595ec980e223a429d6383899",
+      "rawSha256": "54a75d5ed11af5a5e2d7882d948bc3aacd12b7f4559d98d2401dd49199384d7f",
       "background": "opaque",
-      "prompt": "Minimalist 3D medical-tech editorial illustration of comparing annual checkup reports over time: three sleek blank translucent frosted-glass vertical cards arranged cleanly from left to right in gentle perspective depth, connected by a continuous smooth glowing medical-teal glass trend ribbon passing through three calm pearlescent nodes across the cards, symbolizing personal longitudinal baseline rather than a single isolated snapshot. Zero text, zero numbers, clean studio lighting on #F6F8FA surface.",
-      "generatedAt": "2026-11-25T02:31:11.201Z"
+      "prompt": "Contemporary scientific editorial ink-and-wash editorial illustration of comparing annual checkup reports longitudinally over time in a balanced 3:2 plate: three clean blank archival report pages drawn in fine graphite pen arranged side by side from left to right with faint abstract horizontal layout bars (zero text, zero numbers), bridged seamlessly by a continuous graceful translucent Prussian-slate watercolor trend curve passing through three poised muted raw-ochre data dots across the pages. Generous warm cotton paper margin, zero text, zero digits.",
+      "generatedAt": "2026-11-30T14:20:28.124Z"
     },
     "fig-stairs-heart": {
       "id": "fig-stairs-heart",
@@ -372,13 +372,13 @@
       "src": "/media/fig-stairs-heart.webp",
       "model": "gpt-image-2.6",
       "width": 960,
-      "height": 540,
-      "bytes": 37708,
-      "sha256": "cc7f44faf255abe933704a554b7262cbda91284739b7edad479fda86934770f7",
-      "rawSha256": "3d8b005779ca428017d01b71169419afb0a96723fa89e7a0180ad0c511ee8f1c",
+      "height": 640,
+      "bytes": 48564,
+      "sha256": "b5a486eb14a0ee8cee75cbd419a5f6111c2999d93686f1cb0a88c42c3ca9174f",
+      "rawSha256": "475bc2bb3d0c3441010372a467e730aa32fb1e54ee5dbb8005e1f0a6764e841c",
       "background": "opaque",
-      "prompt": "Minimalist 3D medical-tech editorial illustration explaining why climbing stairs speeds up the heartbeat: an elegant ascending sculptural staircase of clean matte white and frosted-glass steps rising diagonally, accompanied by a smooth floating coral-and-teal rhythmic pulse ribbon that gently tightens and brightens upward alongside tiny translucent oxygen spheres. Clean airy composition on #F6F8FA surface.",
-      "generatedAt": "2026-11-24T11:32:49.331Z"
+      "prompt": "Contemporary scientific editorial ink-and-wash editorial illustration explaining why climbing stairs speeds up the heartbeat in a balanced 3:2 plate: a refined minimalist architectural staircase drawn in fine graphite pen ascending gently from bottom-left to upper-right, accompanied above by a continuous hairline heartbeat wave line that transitions smoothly from calm widely spaced graphite peaks at the base to closer energetic muted sienna-terracotta peaks near the top alongside a subtle stippled heart silhouette. Generous warm cotton paper margin, zero text, zero numbers.",
+      "generatedAt": "2026-11-30T14:09:41.165Z"
     },
     "fig-stool-fobt": {
       "id": "fig-stool-fobt",
@@ -387,12 +387,12 @@
       "model": "gpt-image-2.6",
       "width": 960,
       "height": 640,
-      "bytes": 26444,
-      "sha256": "ed5219b61f284653b88391a14b545c5eebac846208956c15968b61c54e3f320d",
-      "rawSha256": "8486820d35b0772cb6aabbf763b2342133592055ff4ee4094f2226f231c25715",
+      "bytes": 55420,
+      "sha256": "38f9df72c83feb1e7793b4408ae7d44e6066f74e7afa025f2542d685873f9562",
+      "rawSha256": "13ac7c7a3f309a7f7a7884f300edae1828d915f5c223e194661a665bf76a2323",
       "background": "opaque",
-      "prompt": "Minimalist 3D medical-tech editorial illustration of fecal occult blood laboratory screening (FOBT/FIT): a sleek matte-white and crystal-clear diagnostic screening cassette resting diagonally on a clean #F6F8FA plane, observed through a hovering circular frosted-teal optical magnifying lens revealing tiny softly glowing coral micro-droplet signals inside a transparent micro-channel. Completely clean abstract laboratory aesthetic, zero text, zero numbers, zero unpleasant imagery.",
-      "generatedAt": "2026-11-25T02:29:52.966Z"
+      "prompt": "Contemporary scientific editorial ink-and-wash medical illustration of fecal occult blood immunochemical laboratory screening (FOBT/FIT) in a balanced 3:2 plate: a refined angled laboratory lateral-flow test cassette drawn in crisp fine graphite pen and pale chalk-sage wash, observed closely through a clean hairline circular optical magnifying lens revealing tiny muted warm-clay micro-droplet signals migrating calmly along a delicate micro-channel. Completely clean abstract laboratory elegance, generous warm cotton paper margin, zero text, zero letters, zero unpleasant imagery.",
+      "generatedAt": "2026-11-30T14:19:17.892Z"
     },
     "fig-thyroid-axis": {
       "id": "fig-thyroid-axis",
@@ -401,12 +401,12 @@
       "model": "gpt-image-2.6",
       "width": 960,
       "height": 640,
-      "bytes": 15896,
-      "sha256": "0909c70b6dc2ec3217eed9b794259a053fd086e1c8f411377ae5548a63455278",
-      "rawSha256": "156605ff5268f3609ce4a9f653f4c55dae5422fd77ff46c4fc6f2b4fbe6e2e56",
+      "bytes": 30164,
+      "sha256": "82ebb74a6989b26c8432f581c4695b6702a2e852c1719c9ae732ec2a137f9357",
+      "rawSha256": "019ebe93cb5c18a09ffe97b7c550b3cfd088ab25e0fe2ce64331e9854d71e82e",
       "background": "opaque",
-      "prompt": "Minimalist 3D medical-tech concept illustration of the thyroid regulatory feedback loop: a glowing cool-teal frosted glass orb at the top sending a sleek curved light-arc signal down to a stylized minimalist butterfly-shaped translucent glass thyroid sculpture in the middle, which emits gentle warm-amber energy ripples outward and sends a soft dotted feedback arc gracefully back to the top orb. Clean centered composition on #F6F8FA surface.",
-      "generatedAt": "2026-11-24T11:31:41.615Z"
+      "prompt": "Contemporary scientific editorial ink-and-wash medical illustration of the hypothalamic-pituitary-thyroid feedback axis in a balanced 3:2 plate: a small delicate stippled pituitary gland sketched at the top in soft mist-lavender wash sending a graceful fine graphite dashed signaling arc down to a classic anatomical butterfly-shaped thyroid gland in warm parchment and muted dusty-rose wash below, with a whisper-thin reciprocal feedback arc curving gently back upward to the top. Generous calm warm cotton paper margin, zero text, zero letters.",
+      "generatedAt": "2026-11-30T14:09:07.025Z"
     },
     "fig-thyroid-nodule": {
       "id": "fig-thyroid-nodule",
@@ -415,12 +415,12 @@
       "model": "gpt-image-2.6",
       "width": 960,
       "height": 640,
-      "bytes": 16146,
-      "sha256": "4fa31e64303d6010fda37de1d8814e9d4a44d0bfbf9d8b44e53da948ae1f373d",
-      "rawSha256": "53c850dd6cfe57f1937a2dd4a77c9a349ef79271a9a4998cee679544da6f920a",
+      "bytes": 40610,
+      "sha256": "7c150231435fe566974198a2fccfbe2d9340473dcd61d9b5d47d2b8e43dbfdf4",
+      "rawSha256": "ae26f92656c640c9bbdc7e7e77c6a0c51c21f1f3926528175031ce2525b3f7a0",
       "background": "opaque",
-      "prompt": "Minimalist 3D medical-tech concept illustration of thyroid nodule ultrasound assessment: a graceful translucent frosted-glass butterfly-shaped thyroid sculpture containing one small smooth pearly-coral round nodule inside one lobe, gently scanned by delicate concentric frosted-teal ultrasound wave arcs from a sleek minimalist white probe resting beside it. Calm centered composition on #F6F8FA surface.",
-      "generatedAt": "2026-11-24T13:48:46.307Z"
+      "prompt": "Contemporary scientific editorial ink-and-wash medical illustration of thyroid nodule ultrasound assessment in a balanced 3:2 plate: a graceful fine-graphite butterfly-shaped thyroid gland around a faint tracheal outline in warm parchment and translucent mist-lavender wash, containing one small clearly delineated muted dusty-rose oval nodule inside the right lobe, gently scanned from the side by a minimalist hairline ultrasound probe emitting three whisper-thin concentric sound-wave arcs. Generous warm cotton paper margin, zero text, zero numbers.",
+      "generatedAt": "2026-11-30T14:14:30.940Z"
     },
     "fig-tumor-markers": {
       "id": "fig-tumor-markers",
@@ -428,13 +428,13 @@
       "src": "/media/fig-tumor-markers.webp",
       "model": "gpt-image-2.6",
       "width": 960,
-      "height": 540,
-      "bytes": 24322,
-      "sha256": "244ad4f08a9672b08aa6841d082f322833e2361df565c73319b365edd91ef85e",
-      "rawSha256": "980a025491bdba1b3c1de49001726ba943f551b4e72e7eae817147ef56c40b8b",
+      "height": 640,
+      "bytes": 61226,
+      "sha256": "0790beea54f85bcd5879291e6aa717724e2585f22137cde731cba34bcb820040",
+      "rawSha256": "0b2d2e1be9593342e8fc706d53647217414526a3b84439169ed18cf3eebed710",
       "background": "opaque",
-      "prompt": "Minimalist 3D medical-tech concept illustration of blood tumor markers requiring holistic context: tiny softly glowing amber and teal signal spheres floating inside a crystal-clear cylindrical sample tube in the center, observed together through two flanking translucent frosted-glass lenses and geometric prism layers representing multi-angle verification rather than a single-point conclusion. Clean centered composition on #F6F8FA surface.",
-      "generatedAt": "2026-11-24T13:49:12.895Z"
+      "prompt": "Contemporary scientific editorial ink-and-wash medical illustration of blood tumor markers requiring holistic clinical context in a balanced 3:2 plate: a slender vertical fine-line laboratory sample vial centered in pale misty slate-blue wash holding several tiny suspended muted raw-ochre signal particles, observed symmetrically through two flanking delicate hairline optical lenses and layered observation rings symbolizing multi-dimensional verification rather than a single isolated point. Generous warm cotton paper margin, zero text, zero letters.",
+      "generatedAt": "2026-11-30T14:15:12.087Z"
     },
     "fig-uric-acid-path": {
       "id": "fig-uric-acid-path",
@@ -442,13 +442,13 @@
       "src": "/media/fig-uric-acid-path.webp",
       "model": "gpt-image-2.6",
       "width": 960,
-      "height": 960,
-      "bytes": 37526,
-      "sha256": "1bd62a050bbb1ad0387a1a61cd8f6fda5b2d598c6da13876addd802ee3aa5001",
-      "rawSha256": "521ce28d020a089d7bfdc3beec40178739fb2b68198cf032ab46afcc2808cc54",
+      "height": 640,
+      "bytes": 62956,
+      "sha256": "adba97577a8498d11ca7b438fc1e8762343fe766391222ce960320f4e836dc12",
+      "rawSha256": "25d600b50757787e8735e451321d100f1229714dcc69c7c4ce22bef84d63bc11",
       "background": "opaque",
-      "prompt": "Minimalist 3D medical-tech concept illustration of uric acid balance: a serene translucent balance-vessel sculpture where soft amber particles enter from above into a clear fluid chamber and smoothly exit downward through a clean teal filtration outlet, while a small cluster of delicate geometric translucent crystals sits gently at the bottom edge when fluid becomes saturated. Clean centered composition on #F6F8FA surface.",
-      "generatedAt": "2026-11-24T11:31:57.150Z"
+      "prompt": "Contemporary scientific editorial ink-and-wash medical illustration of uric acid balance in a balanced 3:2 plate: a calm apothecary-style fine-line glass balance vessel sketched in delicate graphite stipple with pale oat-ochre watercolor fluid, where fine stippled droplets enter gently from above and flow smoothly downward through a slate-teal kidney filtration sieve, while a small delicate cluster of needle-like geometric pale amber mineral crystals forms quietly in one lower corner to evoke saturation. Generous warm cotton paper margin, zero text, zero numbers.",
+      "generatedAt": "2026-11-30T14:07:41.045Z"
     },
     "fig-urinalysis-layers": {
       "id": "fig-urinalysis-layers",
@@ -456,13 +456,13 @@
       "src": "/media/fig-urinalysis-layers.webp",
       "model": "gpt-image-2.6",
       "width": 960,
-      "height": 540,
-      "bytes": 23264,
-      "sha256": "ce59c58ce7c3760135322d6fab061e062bac990de338be78b69a719e45ea2a24",
-      "rawSha256": "1206113ba01f7f31a7f954a9566abaaca487334d8cde2f264f9b60532220ae34",
+      "height": 640,
+      "bytes": 34718,
+      "sha256": "8cf2e560bacd63933758c7b0ae7eed209c7651f741c9b8063c736e96d16d411b",
+      "rawSha256": "8c0df75d094934654ad1f537bd699b75329819a8197699262b9e88dc86b0fc35",
       "background": "opaque",
-      "prompt": "Minimalist 3D medical-tech concept illustration of urinalysis three inspection layers: a sleek crystal-clear cylindrical sample vial with pale golden-tinted liquid on the left, a clean white matte reagent strip with three soft pastel color pads (mint, pale amber, soft teal) in the middle, and a circular frosted-glass microscope lens revealing tiny geometric droplets and rings on the right. Clean trio composition on #F6F8FA surface.",
-      "generatedAt": "2026-11-24T11:32:15.211Z"
+      "prompt": "Contemporary scientific editorial ink-and-wash medical illustration of the three urinalysis inspection steps arranged cleanly from left to right in a balanced 3:2 plate: on the left a slender delicate pen-drawn glass specimen vial with very faint pale warm-ochre fluid wash, in the center a vertical thin laboratory test strip showing three quiet pastel mineral reagent squares (pale slate, soft parchment, faint ochre), and on the right a hairline circular microscope field revealing tiny delicate stippled cells and smooth mineral rings. Generous calm warm cotton paper margin, zero text, zero numbers.",
+      "generatedAt": "2026-11-30T14:13:23.707Z"
     },
     "fig-vitamin-d-ferritin": {
       "id": "fig-vitamin-d-ferritin",
@@ -471,12 +471,12 @@
       "model": "gpt-image-2.6",
       "width": 960,
       "height": 640,
-      "bytes": 29566,
-      "sha256": "eb500374d912c1cfeb14f47bb77abff84fd487546bf4b8ff989bf89222cf934f",
-      "rawSha256": "a2a22431b31e0b9d46d40657e75eb5ce768eea5c00adf76ce5d3e183c5140aab",
+      "bytes": 108714,
+      "sha256": "f976e2df4ee3fadb95ef5e6404e83e1e6efeab16065aba213a4c431b39ea2a2e",
+      "rawSha256": "341f5bb90de742125f0614568ce7aac322830127c029f7e6b13a63a615b0c7e6",
       "background": "opaque",
-      "prompt": "Minimalist 3D medical-tech concept illustration of vitamin D and ferritin nutritional reserves side by side: on the left a warm glowing frosted-amber glass sun sphere casting soft golden-mint light rays onto a sculpted matte-ivory geometric honeycomb bone lattice, and on the right a crystal-clear frosted cylindrical reserve vault neatly holding stacked polished coral-amber iron spheres feeding into a slender translucent teal circulation channel. Clean balanced studio composition, zero text, zero numbers, on #F6F8FA surface.",
-      "generatedAt": "2026-11-26T06:34:27.222Z"
+      "prompt": "Contemporary scientific editorial ink-and-wash medical illustration of vitamin D and ferritin nutritional reserves side by side in a balanced 3:2 plate: on the left a delicate fine-pen radiant sun motif in airy oat-ochre wash casting gentle hairline rays onto a finely drawn trabecular bone cross-section, paired on the right with a refined apothecary spherical ferritin storage shell gently releasing tiny muted amber-clay iron beads into a slender slate-teal bloodstream channel. Balanced editorial symmetry, generous warm cotton paper margin, zero text, zero letters.",
+      "generatedAt": "2026-11-30T14:21:53.606Z"
     },
     "fig-white-coat-bp": {
       "id": "fig-white-coat-bp",
@@ -484,13 +484,13 @@
       "src": "/media/fig-white-coat-bp.webp",
       "model": "gpt-image-2.6",
       "width": 960,
-      "height": 540,
-      "bytes": 19754,
-      "sha256": "ab70be01470699cbff8d98f9e06efb377bc5d8d1de49e90766794f04d1b1a249",
-      "rawSha256": "f635e82433769473067f38f81658e293ff9cdd504fe01874f7ca7f7c1a5b68bf",
+      "height": 640,
+      "bytes": 81844,
+      "sha256": "a855ed456bfcd033b7865b91555b120771ee910048f6f66d405465767e6a8cba",
+      "rawSha256": "3282979594b469bceb28840adfe204d7dd953202d2cb9d429577865fdc50604d",
       "background": "opaque",
-      "prompt": "Minimalist 3D medical-tech editorial illustration comparing home resting blood pressure and clinic white-coat elevation: a sleek matte-white minimalist cuff ring resting calmly in the center, flanked on the left by a quiet translucent frosted-mint glass arch with a smooth gentle low teal pulse ribbon (calm home rest), and on the right by a bright frosted-glass prism with a taller warm-amber pulse ripple (temporary clinic tension). Zero text, zero screens, zero digits, balanced airy composition on #F6F8FA surface.",
-      "generatedAt": "2026-11-25T02:30:20.801Z"
+      "prompt": "Contemporary scientific editorial ink-and-wash editorial illustration comparing calm home blood pressure and temporary clinic white-coat elevation in a balanced 3:2 plate: a refined minimalist sketched blood-pressure cuff loop in the center, flanked on the left by a quiet window-frame arch with a low steady graphite pulse wave (calm home rest), and on the right by a tall clinic doorway silhouette with a momentarily taller muted sienna-terracotta pulse ripple (temporary clinic tension). Generous warm cotton paper margin, zero text, zero digits, zero screens.",
+      "generatedAt": "2026-11-30T14:19:58.342Z"
     },
     "organ-heart": {
       "id": "organ-heart",
@@ -498,13 +498,13 @@
       "src": "/media/organ-heart.webp",
       "model": "gpt-image-2.6",
       "width": 720,
-      "height": 788,
-      "bytes": 58378,
-      "sha256": "111c474459b004f2249549d398e111048119169e3bae049fecdecb6cd1a8ba8d",
-      "rawSha256": "7ffbeac0a9026fa5ffcd405101ebf188241826fe599215417c977481813988fc",
+      "height": 870,
+      "bytes": 152346,
+      "sha256": "31b32f2a41bafa4fb9b7aba774b79982a1513ba4f2ad3ce74a642b1cb3058cf0",
+      "rawSha256": "b80a36816a5cea57d3a5ba51d90232c941d050af9e44736ab765378e28136214",
       "background": "transparent",
-      "prompt": "Minimalist 3D anatomical sculpture of a human heart with aorta and major vessels, crafted from smooth matte warm-coral ceramic and softly frosted translucent medical-teal glass chambers, gentle studio lighting, clean silhouette, floating centered on transparent background.",
-      "generatedAt": "2026-11-24T10:50:00.452Z"
+      "prompt": "Contemporary scientific editorial ink-and-wash anatomical illustration of a human heart with aorta and major vessels, drawn with ultra-fine delicate graphite-charcoal pen linework and subtle stippled shading over airy translucent blush-rose and muted mineral terracotta watercolor wash, clean refined silhouette centered cleanly on a transparent background with zero stray background wash.",
+      "generatedAt": "2026-11-30T13:55:42.916Z"
     },
     "organ-kidney": {
       "id": "organ-kidney",
@@ -513,12 +513,12 @@
       "model": "gpt-image-2.6",
       "width": 720,
       "height": 480,
-      "bytes": 44772,
-      "sha256": "bed69c23677239b692b680b9c0ffad855b2d6e1f59a5933a06fb97223266f14b",
-      "rawSha256": "c33fa4e6e240433079d38a8e8fd4e7897d73960772a35f9cec22b799c06d701d",
+      "bytes": 101758,
+      "sha256": "eb29b6281b79afdbb3ce1378acef87dd1525576c5864467e8f58ebd1e395d1b5",
+      "rawSha256": "f2cd943db0790cde91af1e754975641d4ab3550a5a7388ea489bef74ff11d1c7",
       "background": "transparent",
-      "prompt": "Minimalist 3D anatomical sculpture of a pair of symmetrical human kidneys connected by delicate translucent teal and soft-coral vessels, smooth matte ceramic and frosted glass finish, clean balanced silhouette, floating centered on transparent background.",
-      "generatedAt": "2026-11-24T11:34:17.379Z"
+      "prompt": "Contemporary scientific editorial ink-and-wash anatomical illustration of a balanced symmetrical pair of human bean-shaped kidneys connected by fine central renal vessels and slender descending ureters, drawn with ultra-fine graphite-charcoal pen linework and delicate stippling over airy translucent misty slate-blue and pale warm-parchment watercolor washes, clean refined silhouette centered cleanly on a transparent background with zero stray background wash.",
+      "generatedAt": "2026-11-30T14:12:24.047Z"
     },
     "organ-liver": {
       "id": "organ-liver",
@@ -527,12 +527,12 @@
       "model": "gpt-image-2.6",
       "width": 720,
       "height": 480,
-      "bytes": 22192,
-      "sha256": "66e5374d343c801264fc9021c716a732db5be7f32a062e5ff52ee56e6b4f9787",
-      "rawSha256": "fa767ae7fcd61d1c4413eaefc1a60c96eb1d68d509c66388511d0eddcfc86651",
+      "bytes": 75166,
+      "sha256": "6903b13c2e92e1c5cc4f10fbfcfb1f0bbc270178070ed517b94cb609dde997a8",
+      "rawSha256": "6ca65bbe993514e743e03426321494d5c0e5c329b314003b6ef27a9fb80b1f61",
       "background": "transparent",
-      "prompt": "Minimalist 3D anatomical sculpture of a human liver with a tiny smooth jade-teal gallbladder tucked beneath, crafted in soft muted terracotta-coral matte ceramic with gentle frosted glass sheen, clean sculptural silhouette, floating centered on transparent background.",
-      "generatedAt": "2026-11-24T11:33:41.295Z"
+      "prompt": "Contemporary scientific editorial ink-and-wash anatomical illustration of a human liver with a small smooth pear-shaped gallbladder tucked neatly beneath its right lobe, drawn with ultra-fine graphite-charcoal pen linework and delicate stippled contour shading over translucent warm clay-parchment wash for the liver and muted sage-celadon wash for the gallbladder, clean refined silhouette centered cleanly on a transparent background with zero stray background wash.",
+      "generatedAt": "2026-11-30T14:11:30.807Z"
     },
     "organ-lung": {
       "id": "organ-lung",
@@ -540,13 +540,13 @@
       "src": "/media/organ-lung.webp",
       "model": "gpt-image-2.6",
       "width": 720,
-      "height": 621,
-      "bytes": 45278,
-      "sha256": "ab6e2f8134e847e60828337503ef532d9bb19a48f222184288f96aaee22f1706",
-      "rawSha256": "3386d04319c3f76476f61706be423162b5c514305921b346dc473f8577c08dcc",
+      "height": 616,
+      "bytes": 99930,
+      "sha256": "bea6c58120e6ab43b18cd31bfdb5fbf79b30555a4321382fddd329815caea9e1",
+      "rawSha256": "010b1804c00ac1326e22205ed94fbf19086d30ac856ec760c850a93b61d80a18",
       "background": "transparent",
-      "prompt": "Minimalist 3D anatomical sculpture of human lungs and trachea with delicate branching airways visible faintly inside smooth frosted translucent mint-teal and pearly-white glass lobes, airy clean silhouette, floating centered on transparent background.",
-      "generatedAt": "2026-11-24T11:33:24.029Z"
+      "prompt": "Contemporary scientific editorial ink-and-wash anatomical illustration of a symmetrical pair of human lungs and central ringed trachea with delicate branching airways visible faintly inside the lobes, drawn with ultra-fine graphite-charcoal pen linework and subtle stippling over airy translucent misty Prussian-slate watercolor wash, clean refined silhouette centered cleanly on a transparent background with zero stray background wash.",
+      "generatedAt": "2026-11-30T14:10:50.998Z"
     },
     "organ-pancreas": {
       "id": "organ-pancreas",
@@ -554,13 +554,13 @@
       "src": "/media/organ-pancreas.webp",
       "model": "gpt-image-2.6",
       "width": 720,
-      "height": 360,
-      "bytes": 22942,
-      "sha256": "4e9bb1d106d350382525c212b4025bf1c4243dc87cb5bb06eccb29307a84ac63",
-      "rawSha256": "45b4019ab45f8c6a7968f4b38369a00815afb59195f175aeaf00612311995ca1",
+      "height": 324,
+      "bytes": 53890,
+      "sha256": "14b61127e5a3766a5d2fe0af7887b94928e6200937f2a158de67ea5d050f61f6",
+      "rawSha256": "c6d0a99d13792d3cc5650957cc6847e4554e8328179b23b3d383a6a6172991d3",
       "background": "transparent",
-      "prompt": "Minimalist 3D anatomical sculpture of a human pancreas, horizontal elongated organic form crafted in soft warm-amber translucent frosted glass with subtle glowing teal islet accents inside, clean sleek silhouette, floating centered on transparent background.",
-      "generatedAt": "2026-11-24T11:34:12.929Z"
+      "prompt": "Contemporary scientific editorial ink-and-wash anatomical illustration of a human pancreas, horizontal elongated organic lobular form with a delicate branching internal pancreatic duct faintly visible along its spine, drawn with ultra-fine graphite-charcoal pen linework and airy stippled texture over translucent warm oat-ochre watercolor wash with subtle slate-teal accent, clean refined silhouette centered cleanly on a transparent background with zero stray background wash.",
+      "generatedAt": "2026-11-30T14:12:53.310Z"
     },
     "organ-thyroid": {
       "id": "organ-thyroid",
@@ -568,13 +568,13 @@
       "src": "/media/organ-thyroid.webp",
       "model": "gpt-image-2.6",
       "width": 720,
-      "height": 658,
-      "bytes": 37602,
-      "sha256": "a873fca713f2a44874c48702508522393bba4902086ec91bb7b2128ad932794a",
-      "rawSha256": "7729e7d200fa111fcf41c575e77aab81f224192309cf2922938edbae958bae3e",
+      "height": 597,
+      "bytes": 104718,
+      "sha256": "90d59423da9664b739b2ce3c18a7570b7f50f2d7528527f660757f0344185609",
+      "rawSha256": "f849bcc9751449948452bba9c7ceec274e2c6f4ab1ed8302be992f969c61c76d",
       "background": "transparent",
-      "prompt": "Minimalist 3D anatomical sculpture of a human thyroid gland wrapping gently around a short stylized pearly-white trachea segment, butterfly-shaped lobes crafted in smooth translucent warm-coral ceramic and frosted medical-teal glass highlights, clean symmetrical silhouette, floating centered on transparent background.",
-      "generatedAt": "2026-11-24T13:48:19.857Z"
+      "prompt": "Contemporary scientific editorial ink-and-wash anatomical illustration of a symmetrical butterfly-shaped human thyroid gland wrapping gracefully around a short ringed tracheal segment, drawn with ultra-fine graphite-charcoal pen linework and subtle micro-stippling over pale parchment wash for the trachea and translucent mist-lavender and muted dusty-rose watercolor wash for the thyroid lobes, clean refined silhouette centered cleanly on a transparent background with zero stray background wash.",
+      "generatedAt": "2026-11-30T14:18:56.599Z"
     }
   }
 }

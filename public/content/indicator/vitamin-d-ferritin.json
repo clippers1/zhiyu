@@ -248,7 +248,7 @@
   "figures": [
     {
       "key": "vitd-ferritin",
-      "alt": "示意图：左侧温暖琥珀色磨砂太阳球投射柔和光线照亮象牙白多孔骨小梁结构，右侧透明磨砂圆柱储备仓存放珊瑚琥珀色铁球并平稳输送进青绿循环通道，象征维生素 D 助钙骨矿化与铁蛋白储备，不含文字与数字。",
+      "alt": "医学科普插图：左侧柔和阳光照耀多孔骨小梁结构，右侧球形铁蛋白储备壳向血流通道释放淡琥珀色铁微粒，象征维生素 D 助钙骨矿化与铁蛋白储备，不含文字与数字。",
       "caption": "维生素 D 帮助钙吸收守护骨骼，铁蛋白记录身体铁仓库存量，两项都是比常规症状更早发出线索的储备窗口。",
       "simplification": "图为营养储备生理分工的抽象概念示意，不展示代谢生化全路径，也不包含缺乏切点或补充剂量标准。",
       "sourceIds": [
@@ -260,7 +260,7 @@
         "kind": "ai-generated",
         "name": "AI 生成插图",
         "model": "gpt-image-2.6",
-        "assetSha256": "eb500374d912c1cfeb14f47bb77abff84fd487546bf4b8ff989bf89222cf934f"
+        "assetSha256": "f976e2df4ee3fadb95ef5e6404e83e1e6efeab16065aba213a4c431b39ea2a2e"
       },
       "src": "/media/fig-vitamin-d-ferritin.webp",
       "width": 960,

@@ -261,11 +261,11 @@
         "kind": "ai-generated",
         "name": "AI 生成插图",
         "model": "gpt-image-2.6",
-        "assetSha256": "f117284f14026d7fcddbb02cd58350c1aa4e22b361d6fb0872b82696704b0a47"
+        "assetSha256": "a81d1df8df6344df7842a0aa69de53373cad1ace13bf813708ffce3a3de97b99"
       },
       "src": "/media/fig-carotid-ultrasound.webp",
       "width": 960,
-      "height": 540,
+      "height": 640,
       "legend": [
         {
           "title": "无创超声探查",

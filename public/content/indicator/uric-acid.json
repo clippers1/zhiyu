@@ -269,11 +269,11 @@
         "kind": "ai-generated",
         "name": "AI 生成插图",
         "model": "gpt-image-2.6",
-        "assetSha256": "1bd62a050bbb1ad0387a1a61cd8f6fda5b2d598c6da13876addd802ee3aa5001"
+        "assetSha256": "adba97577a8498d11ca7b438fc1e8762343fe766391222ce960320f4e836dc12"
       },
       "src": "/media/fig-uric-acid-path.webp",
       "width": 960,
-      "height": 960,
+      "height": 640,
       "legend": [
         {
           "title": "体内生成与饮食来源",

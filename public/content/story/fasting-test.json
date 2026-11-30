@@ -221,11 +221,11 @@
         "kind": "ai-generated",
         "name": "AI 生成插图",
         "model": "gpt-image-2.6",
-        "assetSha256": "73222be1812a0bd5348729e9def49819fab447e05f39685808c2ddd71bb3773f"
+        "assetSha256": "724461d2ba3a5718bbf7ee68291a29f7189b30746d2175298767c8f535371407"
       },
       "src": "/media/fig-fasting-test.webp",
       "width": 960,
-      "height": 540,
+      "height": 640,
       "legend": [
         {
           "title": "白开水通常允许",

@@ -249,7 +249,7 @@
   "figures": [
     {
       "key": "cervical-screening",
-      "alt": "示意图：左侧磨砂玻璃光学显微镜观察排列均匀的薄荷白圆片细胞，右侧透明玻璃双螺旋分子结构外围环绕柔和青绿色保护光环，象征细胞学 TCT 与病毒 HPV 双轨筛查，不含文字与数字。",
+      "alt": "医学科普插图：左侧圆形显微视野展示排列规整的宫颈上皮细胞，右侧展示分子双螺旋结构，象征细胞学 TCT 与病毒 HPV 双轨筛查，不含文字与数字。",
       "caption": "宫颈筛查由 TCT 观察细胞形态、HPV 检测病毒线索两条轨道共同协作，在极早期发现需要关注的苗头。",
       "simplification": "图为细胞形态观察与分子核酸检测的抽象概念示意，不展示真实解剖图像，也不列具体筛查年龄表或型别处置门槛。",
       "sourceIds": [
@@ -261,11 +261,11 @@
         "kind": "ai-generated",
         "name": "AI 生成插图",
         "model": "gpt-image-2.6",
-        "assetSha256": "e4562f16378ec2c1f8bca7f91530f5d0f57d9e25554e5e3a1b49e50c5a960622"
+        "assetSha256": "652d2b8e922551d9574c434a8133a8a3a5bd785b6fb4ce6604bed2610e7a3003"
       },
       "src": "/media/fig-cervical-screening.webp",
       "width": 960,
-      "height": 540,
+      "height": 640,
       "legend": [
         {
           "title": "TCT 看细胞形态",

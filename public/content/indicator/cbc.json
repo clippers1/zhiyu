@@ -259,11 +259,11 @@
         "kind": "ai-generated",
         "name": "AI 生成插图",
         "model": "gpt-image-2.6",
-        "assetSha256": "7ab9ebbe8f04ad2728e44f3c5153ae99daa03e973b5ba1198532826ad54f4c8d"
+        "assetSha256": "801373edf073fff9f678c5b74a13559614d4bbaca7e2a19028d6f8184946e5d3"
       },
       "src": "/media/fig-cbc-components.webp",
       "width": 960,
-      "height": 960,
+      "height": 640,
       "legend": [
         {
           "title": "红细胞与血红蛋白",

@@ -238,11 +238,11 @@
         "kind": "ai-generated",
         "name": "AI 生成插图",
         "model": "gpt-image-2.6",
-        "assetSha256": "5ffc1981466e85fde32adbba53e681f6182f3a50bacdae5332adff9755c3f906"
+        "assetSha256": "5d94d0902a03b171c1e91324e188af2829a17d5f68f31a571a7cd5bd46a8de73"
       },
       "src": "/media/fig-lab-range.webp",
       "width": 960,
-      "height": 492,
+      "height": 640,
       "legend": [
         {
           "title": "不同参考人群与方法",

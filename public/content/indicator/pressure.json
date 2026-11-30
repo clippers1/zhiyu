@@ -264,11 +264,11 @@
         "kind": "ai-generated",
         "name": "AI 生成插图",
         "model": "gpt-image-2.6",
-        "assetSha256": "75132b26740e0a49e9134dbe7d6453a865c6af1d7d5763d03a2b32b45d4daf0f"
+        "assetSha256": "adf4ba7924d36aa3b673d392930669e529a33fd12d0d21e7efe5ef53f9db557e"
       },
       "src": "/media/fig-pressure-flow.webp",
       "width": 960,
-      "height": 480,
+      "height": 640,
       "legend": [
         {
           "title": "收缩压（高压）",

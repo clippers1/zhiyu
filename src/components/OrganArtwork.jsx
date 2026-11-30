@@ -22,7 +22,7 @@ export default function OrganArtwork({ id }) {
             <img
               className={artwork.className || ""}
               src={artwork.src}
-              alt={`${artwork.name}${artwork.detail}3D 医学概念插图`}
+              alt={`${artwork.name}${artwork.detail}医学科普插图`}
               width={artwork.width}
               height={artwork.height}
               decoding="async"
@@ -44,7 +44,7 @@ export default function OrganArtwork({ id }) {
           zoomed
             ? {
                 src: artwork.src,
-                alt: `${artwork.name}${artwork.detail}3D 医学概念插图`,
+                alt: `${artwork.name}${artwork.detail}医学科普插图`,
                 caption: `${artwork.name}（${artwork.detail}）· 概念示意，非真实解剖比例`,
                 credit: `插图：${ARTWORK_CREDIT}`,
               }

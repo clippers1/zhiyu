@@ -261,11 +261,11 @@
         "kind": "ai-generated",
         "name": "AI 生成插图",
         "model": "gpt-image-2.6",
-        "assetSha256": "8dddfde449708f3602aa4f4b71c04f9d1f4eee526efa9a58e1c3cca7477a0383"
+        "assetSha256": "e41665fc26ca4889b8ab90b49896ad37bca6f121c9ccccf34f0f413d78562d2e"
       },
       "src": "/media/fig-glucose-flow.webp",
       "width": 960,
-      "height": 540,
+      "height": 640,
       "legend": [
         {
           "title": "进入血液",
@@ -294,11 +294,11 @@
         "kind": "ai-generated",
         "name": "AI 生成插图",
         "model": "gpt-image-2.6",
-        "assetSha256": "3248ec9153a6e82392aa78204808efc80591211a9d53ee08587fd2a177a2a30e"
+        "assetSha256": "522b7419a001199b70e7bffde9e1f5cd7c9eb4d77b16d76ee700829de8376c2d"
       },
       "src": "/media/fig-glucose-windows.webp",
       "width": 960,
-      "height": 410,
+      "height": 640,
       "legend": [
         {
           "title": "空腹血糖",

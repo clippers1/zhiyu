@@ -244,7 +244,7 @@
       "src": "/media/fig-thyroid-nodule.webp",
       "width": 960,
       "height": 640,
-      "alt": "3D概念示意图：透明蝴蝶状甲状腺内可见一颗光滑柔和的小圆珠状结节，右侧超声探头发出柔和青绿色声波弧线进行扫查。",
+      "alt": "医学科普插图：蝴蝶状甲状腺环绕气管轮廓，一侧腺叶内有一处边缘清晰的淡玫瑰色椭圆形结节，右侧超声探头发出细线声波弧进行扫查，不含文字与数字。",
       "caption": "颈部超声通过多维形态特征对结节做风险分层，功能状态则需通过抽血甲功另行确认。",
       "simplification": "图为概念示意，未按真实解剖比例绘制，不代表特定分级、良恶性或穿刺指征。",
       "sourceIds": [
@@ -270,7 +270,7 @@
         "kind": "ai-generated",
         "name": "AI 生成插图",
         "model": "gpt-image-2.6",
-        "assetSha256": "4fa31e64303d6010fda37de1d8814e9d4a44d0bfbf9d8b44e53da948ae1f373d"
+        "assetSha256": "7c150231435fe566974198a2fccfbe2d9340473dcd61d9b5d47d2b8e43dbfdf4"
       }
     }
   ],

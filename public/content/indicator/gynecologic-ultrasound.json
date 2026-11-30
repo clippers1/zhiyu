@@ -255,7 +255,7 @@
   "figures": [
     {
       "key": "gyn-ultrasound",
-      "alt": "示意图：极简白色超声探头自上方发出青绿色声波弧线扫查半透明磨砂盆腔抽象轮廓，清晰区分清透水滴状液性囊泡与柔和暖珊瑚色实性椭圆结节，不含文字与数字。",
+      "alt": "医学科普插图：超声探头自上方发出细线声波弧扫查子宫与双侧卵巢轮廓，清晰区分左侧卵巢内的液性囊泡与子宫肌壁内的淡玫瑰色肌瘤概念，不含文字与数字。",
       "caption": "妇科超声用无辐射声波分辨含液囊肿与实性肌瘤，结果解读离不开月经周期背景与动态复查。",
       "simplification": "图为软组织盆腔超声成像原理抽象概念示意，不按真实解剖比例绘制，也不包含任何大小毫米切点或手术标准。",
       "sourceIds": [
@@ -267,7 +267,7 @@
         "kind": "ai-generated",
         "name": "AI 生成插图",
         "model": "gpt-image-2.6",
-        "assetSha256": "db4dea8bb2f75e22566f6f4e5ff6d60437944ea2c670a3c92583ed327098e666"
+        "assetSha256": "984e08a559aceb59efeeeb0187eecff1b2bd022ea10e2fd740b34e526db6c584"
       },
       "src": "/media/fig-gynecologic-ultrasound.webp",
       "width": 960,

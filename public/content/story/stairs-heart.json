@@ -227,11 +227,11 @@
         "kind": "ai-generated",
         "name": "AI 生成插图",
         "model": "gpt-image-2.6",
-        "assetSha256": "cc7f44faf255abe933704a554b7262cbda91284739b7edad479fda86934770f7"
+        "assetSha256": "b5a486eb14a0ee8cee75cbd419a5f6111c2999d93686f1cb0a88c42c3ca9174f"
       },
       "src": "/media/fig-stairs-heart.webp",
       "width": 960,
-      "height": 540,
+      "height": 640,
       "legend": [
         {
           "title": "肌肉需氧增加",

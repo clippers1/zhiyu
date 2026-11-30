@@ -274,7 +274,7 @@
         "kind": "ai-generated",
         "name": "AI 生成插图",
         "model": "gpt-image-2.6",
-        "assetSha256": "716c9d1470ef21bd8bfed7966d2a7961db09c801d7f4b8214280597aa358df2e"
+        "assetSha256": "91b3221c0cd9c5ad9eef174706c63f8411a21b12e1a7b04db958919466058395"
       },
       "src": "/media/fig-kidney-filter.webp",
       "width": 960,

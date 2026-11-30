@@ -216,11 +216,11 @@
         "kind": "ai-generated",
         "name": "AI 生成插图",
         "model": "gpt-image-2.6",
-        "assetSha256": "ab70be01470699cbff8d98f9e06efb377bc5d8d1de49e90766794f04d1b1a249"
+        "assetSha256": "a855ed456bfcd033b7865b91555b120771ee910048f6f66d405465767e6a8cba"
       },
       "src": "/media/fig-white-coat-bp.webp",
       "width": 960,
-      "height": 540,
+      "height": 640,
       "legend": [
         {
           "title": "居家静息基线",

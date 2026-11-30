@@ -256,7 +256,7 @@
         "kind": "ai-generated",
         "name": "AI 生成插图",
         "model": "gpt-image-2.6",
-        "assetSha256": "f9b73c84d8bee93d58950d88da33119454bb6dc9f4da9a55cafdba4bffd2aa02"
+        "assetSha256": "e94bb5570c58685ada6b0894de727ffc8c8a591a2301d802c9baa7e2d9de6419"
       },
       "src": "/media/fig-gallbladder.webp",
       "width": 960,

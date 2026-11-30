@@ -257,7 +257,7 @@
   "figures": [
     {
       "key": "gi-endoscopy",
-      "alt": "示意图：洁白纤细的微型光学软管伸入半透明磨砂玻璃消化道轮廓，投射出柔和青绿色观察光锥照亮管壁上一枚光滑小圆球隆起，纯抽象洁净构图，不含文字与数字。",
+      "alt": "医学科普插图：纤细光学软镜沿消化道轮廓轻柔探入，前方扇形柔和光线照亮黏膜面上一处光滑小隆起，洁净示意胃肠镜直视检查概念，不含文字与数字。",
       "caption": "胃肠镜把微型光学镜头直接送入消化道管腔，既能直视黏膜细节，也能同步取活检或处理小息肉。",
       "simplification": "图为内镜光学观察与黏膜隆起概念的抽象示意，不展示真实解剖结构或具体切除方式与病理分级。",
       "sourceIds": [
@@ -268,11 +268,11 @@
         "kind": "ai-generated",
         "name": "AI 生成插图",
         "model": "gpt-image-2.6",
-        "assetSha256": "917d0ec0a09cccacffa6af8ea6c1c898c23b6f032cf770740bcf1c39ccefe9b6"
+        "assetSha256": "aec9649fa1d9407226ba6cd3dadadea0f161277edcabcc51531da6e97747d790"
       },
       "src": "/media/fig-gi-endoscopy.webp",
       "width": 960,
-      "height": 540,
+      "height": 640,
       "legend": [
         {
           "title": "高清直视黏膜",

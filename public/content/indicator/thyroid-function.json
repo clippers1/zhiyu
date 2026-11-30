@@ -163,7 +163,7 @@
         "kind": "ai-generated",
         "name": "AI 生成插图",
         "model": "gpt-image-2.6",
-        "assetSha256": "0909c70b6dc2ec3217eed9b794259a053fd086e1c8f411377ae5548a63455278"
+        "assetSha256": "82ebb74a6989b26c8432f581c4695b6702a2e852c1719c9ae732ec2a137f9357"
       },
       "src": "/media/fig-thyroid-axis.webp",
       "width": 960,

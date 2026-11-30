@@ -273,7 +273,7 @@
         "kind": "ai-generated",
         "name": "AI 生成插图",
         "model": "gpt-image-2.6",
-        "assetSha256": "01c900083eb4a75b9d2e421ec7f67d1c5c56f3172d00fb6be170418f8bbf31b5"
+        "assetSha256": "e30fe246690c2261d15ee6057d0a922cae4abeb9ac5209afc8d99aa2befbeaf1"
       },
       "src": "/media/fig-liver-tests.webp",
       "width": 960,

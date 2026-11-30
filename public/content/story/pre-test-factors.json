@@ -224,7 +224,7 @@
         "kind": "ai-generated",
         "name": "AI 生成插图",
         "model": "gpt-image-2.6",
-        "assetSha256": "b598b901934da44cc03582e0c9b60961b41396533f98eb659868d0d541718d24"
+        "assetSha256": "a4276326ab42a3158442fe733d10889ecc9089d312f1804d37efc73f1139c309"
       },
       "src": "/media/fig-pre-test-factors.webp",
       "width": 960,

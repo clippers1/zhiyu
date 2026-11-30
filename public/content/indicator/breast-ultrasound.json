@@ -258,11 +258,11 @@
         "kind": "ai-generated",
         "name": "AI 生成插图",
         "model": "gpt-image-2.6",
-        "assetSha256": "61b6fd5608a34d974fa940dd37acc78567830dc68b4651c6665cb98e5e7bf6b9"
+        "assetSha256": "879dc9117e70647e3749ed1bbd5c236bce657b78231aca172d8d9652606730a5"
       },
       "src": "/media/fig-breast-ultrasound.webp",
       "width": 960,
-      "height": 540,
+      "height": 640,
       "legend": [
         {
           "title": "无辐射分层扫查",

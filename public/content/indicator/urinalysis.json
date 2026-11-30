@@ -163,11 +163,11 @@
         "kind": "ai-generated",
         "name": "AI 生成插图",
         "model": "gpt-image-2.6",
-        "assetSha256": "ce59c58ce7c3760135322d6fab061e062bac990de338be78b69a719e45ea2a24"
+        "assetSha256": "8cf2e560bacd63933758c7b0ae7eed209c7651f741c9b8063c736e96d16d411b"
       },
       "src": "/media/fig-urinalysis-layers.webp",
       "width": 960,
-      "height": 540,
+      "height": 640,
       "legend": [
         {
           "title": "外观与比重",

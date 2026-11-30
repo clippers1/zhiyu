@@ -262,7 +262,7 @@
         "kind": "ai-generated",
         "name": "AI 生成插图",
         "model": "gpt-image-2.6",
-        "assetSha256": "a0e9d351bc6850ed63ce1e3653923f0732273b8a195b399265d4f3e8312fbb4b"
+        "assetSha256": "168674a28210b53045bb54be83e133477a2e9c3f158d385e4fbd8392609a512a"
       },
       "src": "/media/fig-h-pylori.webp",
       "width": 960,

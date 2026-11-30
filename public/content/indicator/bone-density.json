@@ -267,11 +267,11 @@
         "kind": "ai-generated",
         "name": "AI 生成插图",
         "model": "gpt-image-2.6",
-        "assetSha256": "d62e3e35450f2ef6aca7ce4fd88d03f8fa0b7039ee40facfa1cfca58bf0aa89a"
+        "assetSha256": "31bd7b35fc00754943d72ccce7dc9b9c3596128fa6a5897bdf77c13d380f5a0e"
       },
       "src": "/media/fig-bone-density.webp",
       "width": 960,
-      "height": 492,
+      "height": 640,
       "legend": [
         {
           "title": "致密骨小梁结构",

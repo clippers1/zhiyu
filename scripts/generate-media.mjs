@@ -69,12 +69,16 @@ async function saveManifest(manifest) {
 
 async function main() {
   await loadEnvFile(path.join(root, ".env"));
-  const spec = JSON.parse(await readFile(promptsPath, "utf8"));
   const args = process.argv.slice(2);
+  const specArg = args.find(arg => arg.startsWith("--spec="));
+  const effectivePromptsPath = specArg ? path.resolve(specArg.slice("--spec=".length)) : promptsPath;
+  const spec = JSON.parse(await readFile(effectivePromptsPath, "utf8"));
   const onlyAnchors = args.includes("--anchors");
   const all = args.includes("--all");
   const force = args.includes("--force");
   const importOnly = args.includes("--import-only");
+  const previewDirArg = args.find(arg => arg.startsWith("--preview-dir="));
+  const previewDir = previewDirArg ? path.resolve(previewDirArg.slice("--preview-dir=".length)) : "";
   const requested = args.filter(arg => !arg.startsWith("--"));
 
   let selected = spec.items;
@@ -95,21 +99,28 @@ async function main() {
   if (!importOnly && !token) throw new Error("IMAGE_SERVICE_TOKEN is required (set in .env or environment).");
 
   const sharp = await loadSharp();
-  await mkdir(rawDir, { recursive: true });
-  await mkdir(path.join(root, "public/media"), { recursive: true });
-  const manifest = await loadManifest();
+  await mkdir(previewDir || rawDir, { recursive: true });
+  if (!previewDir) await mkdir(path.join(root, "public/media"), { recursive: true });
+  const manifest = previewDir ? null : await loadManifest();
 
   const concurrencyArg = args.find(arg => arg.startsWith("--concurrency="));
   const concurrency = Math.max(1, Math.min(3, Number(concurrencyArg?.split("=")[1] || 2)));
   let manifestLock = Promise.resolve();
 
   async function processItem(item) {
-    const rawFile = path.join(rawDir, `${item.id}.png`);
-    const metaFile = path.join(rawDir, `${item.id}.meta.json`);
-    const targetFile = path.join(root, item.target);
-    const fullPrompt = `${item.prompt}\n\nStyle guide: ${item.kind === "organ" ? spec.organStyleBible : spec.styleBible}`;
+    const rawFile = path.join(previewDir || rawDir, `${item.id}.raw.png`);
+    const legacyRawFile = path.join(rawDir, `${item.id}.png`);
+    const effectiveRaw = previewDir ? rawFile : legacyRawFile;
+    const metaFile = path.join(previewDir || rawDir, `${item.id}.meta.json`);
+    const targetFile = previewDir
+      ? path.join(previewDir, `after-${item.id}.webp`)
+      : path.join(root, item.target);
+    const paletteGuide = item.palette && spec.palettes?.[item.palette]
+      ? `\n\nColor palette: ${spec.palettes[item.palette]}`
+      : "";
+    const fullPrompt = `${item.prompt}${paletteGuide}\n\nStyle guide: ${item.kind === "organ" ? spec.organStyleBible : spec.styleBible}`;
 
-    if (!importOnly && (force || !existsSync(rawFile))) {
+    if (!importOnly && (force || previewDir || !existsSync(effectiveRaw))) {
       console.log(`[gen] ${item.id} -> ${endpoint}`);
       const payload = {
         prompt: fullPrompt,
@@ -151,7 +162,7 @@ async function main() {
       const bytes = await fetchImageBytes(first, endpoint, token);
       const rawMeta = await sharp(bytes).metadata();
       const sha256 = createHash("sha256").update(bytes).digest("hex");
-      await writeFile(rawFile, bytes);
+      await writeFile(effectiveRaw, bytes);
       await writeFile(metaFile, `${JSON.stringify({
         id: item.id,
         model: data.model || spec.model,
@@ -168,11 +179,11 @@ async function main() {
         generatedAt: new Date().toISOString(),
       }, null, 2)}\n`);
       console.log(`[raw] ${item.id}: ${rawMeta.width}x${rawMeta.height} (${(bytes.length / 1024).toFixed(1)} KB)`);
-    } else if (!existsSync(rawFile)) {
-      throw new Error(`${item.id}: raw file missing at ${rawFile}`);
+    } else if (!existsSync(effectiveRaw)) {
+      throw new Error(`${item.id}: raw file missing at ${effectiveRaw}`);
     }
 
-    const rawBytes = await readFile(rawFile);
+    const rawBytes = await readFile(effectiveRaw);
     let rawMetaRecord = {};
     if (existsSync(metaFile)) rawMetaRecord = JSON.parse(await readFile(metaFile, "utf8"));
 
@@ -187,25 +198,27 @@ async function main() {
     const webpSha256 = createHash("sha256").update(webpBuffer).digest("hex");
     await writeFile(targetFile, webpBuffer);
 
-    manifestLock = manifestLock.then(async () => {
-      manifest.items[item.id] = {
-        id: item.id,
-        kind: item.kind,
-        src: `/${path.relative(path.join(root, "public"), targetFile).replaceAll(path.sep, "/")}`,
-        model: rawMetaRecord.model || spec.model,
-        width: outMeta.width,
-        height: outMeta.height,
-        bytes: webpBuffer.length,
-        sha256: webpSha256,
-        rawSha256: rawMetaRecord.rawSha256 || createHash("sha256").update(rawBytes).digest("hex"),
-        background: item.background || "opaque",
-        prompt: item.prompt,
-        generatedAt: rawMetaRecord.generatedAt || new Date().toISOString(),
-      };
-      await saveManifest(manifest);
-    });
-    await manifestLock;
-    console.log(`[webp] ${item.id} -> ${item.target} (${outMeta.width}x${outMeta.height}, ${(webpBuffer.length / 1024).toFixed(1)} KB)`);
+    if (manifest) {
+      manifestLock = manifestLock.then(async () => {
+        manifest.items[item.id] = {
+          id: item.id,
+          kind: item.kind,
+          src: `/${path.relative(path.join(root, "public"), targetFile).replaceAll(path.sep, "/")}`,
+          model: rawMetaRecord.model || spec.model,
+          width: outMeta.width,
+          height: outMeta.height,
+          bytes: webpBuffer.length,
+          sha256: webpSha256,
+          rawSha256: rawMetaRecord.rawSha256 || createHash("sha256").update(rawBytes).digest("hex"),
+          background: item.background || "opaque",
+          prompt: item.prompt,
+          generatedAt: rawMetaRecord.generatedAt || new Date().toISOString(),
+        };
+        await saveManifest(manifest);
+      });
+      await manifestLock;
+    }
+    console.log(`[webp] ${item.id} -> ${targetFile} (${outMeta.width}x${outMeta.height}, ${(webpBuffer.length / 1024).toFixed(1)} KB)`);
   }
 
   let cursor = 0;

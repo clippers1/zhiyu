@@ -214,11 +214,11 @@
         "kind": "ai-generated",
         "name": "AI 生成插图",
         "model": "gpt-image-2.6",
-        "assetSha256": "5090dfa9e879fc7037b26ec1682ad5f87cb96b7b0d915e033ee5f9322b5b430e"
+        "assetSha256": "21950767ccb099e91a27f96c465bb189c6c0b1cd595ec980e223a429d6383899"
       },
       "src": "/media/fig-report-history.webp",
       "width": 960,
-      "height": 540,
+      "height": 640,
       "legend": [
         {
           "title": "区分「一贯如此」与「新变化」",
