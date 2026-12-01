@@ -1,5 +1,5 @@
 import React, { useEffect } from "react";
-import { ArrowRight, CheckCircle2, Compass } from "lucide-react";
+import { ArrowRight, BookOpen, Compass } from "lucide-react";
 import { useContent } from "../hooks";
 import { LoadState } from "./ContentUI";
 import { RouteLink } from "./RouteLink";
@@ -49,44 +49,58 @@ function TopicIndex() {
             ))}
           </nav>
 
-          <section className="persona-hubs" id="topic-scenarios" aria-label="五大体检人群专场">
+          <section className="persona-hubs" id="topic-scenarios" aria-label="四大人群体检专场">
             {personas.map(persona => (
               <article className="persona-card" key={persona.id} id={`persona-${persona.id}`}>
-                <div className="persona-card-head">
-                  <span className="bundle-kicker">{persona.badge}</span>
-                  <h2>{persona.title}</h2>
-                  <p className="persona-desc">{persona.desc}</p>
-                </div>
-
-                <div className="persona-calm-box">
-                  <span className="persona-calm-label">阅读这类报告时，常先核对的几件事</span>
-                  <ul>
-                    {persona.calmTips.map(tip => (
-                      <li key={tip}>
-                        <CheckCircle2 size={14} aria-hidden="true" />
-                        <span>{tip}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                {persona.leadStory && (
-                  <RouteLink page="article" id={persona.leadStory.id} className="persona-lead-cta">
-                    <div>
-                      <small>本专场导读长文</small>
-                      <b>{persona.leadStory.title}</b>
+                <RouteLink page="article" id={persona.leadStory.id} className="persona-editorial-hero">
+                  <div className="persona-hero-copy">
+                    <span className="bundle-kicker">{persona.badge}</span>
+                    <h2>{persona.title}</h2>
+                    <p className="persona-desc">{persona.leadStory.questionAnswer || persona.desc}</p>
+                    <span className="persona-hero-cta">
+                      <BookOpen size={14} aria-hidden="true" />
+                      直接读完整指南（含互动图解与问答）
+                      <ArrowRight size={15} aria-hidden="true" />
+                    </span>
+                  </div>
+                  {persona.leadStory.leadFigure?.src && (
+                    <div className="persona-hero-thumb">
+                      <img
+                        src={persona.leadStory.leadFigure.src}
+                        alt={persona.leadStory.leadFigure.alt || persona.shortTitle}
+                        width={320}
+                        height={214}
+                        loading="lazy"
+                        decoding="async"
+                      />
                     </div>
-                    <ArrowRight size={16} aria-hidden="true" />
-                  </RouteLink>
-                )}
+                  )}
+                </RouteLink>
+
+                <ol className="persona-highlights" aria-label={`${persona.shortTitle}阅读框架`}>
+                  {persona.highlights.map((item, idx) => (
+                    <li key={item.label}>
+                      <span className="persona-highlight-num" aria-hidden="true">0{idx + 1}</span>
+                      <div>
+                        <b>{item.label}</b>
+                        <p>{item.detail}</p>
+                      </div>
+                    </li>
+                  ))}
+                </ol>
 
                 <div className="persona-reading-block">
-                  <span className="persona-reading-label">推荐顺手一起读（共 {persona.resolved.length} 篇）</span>
-                  <div className="bundle-links">
-                    {persona.resolved.map(item => (
-                      <RouteLink key={item.id} page="article" id={item.id} className="bundle-pill">
-                        {item.kind === "story" ? `长文 · ${item.title.slice(0, 14)}${item.title.length > 14 ? "…" : ""}` : item.title}
-                        <ArrowRight size={13} aria-hidden="true" />
+                  <span className="persona-reading-label">
+                    本专场高频配套指标（共 {persona.companions.length} 篇，点开看完整项目详解）
+                  </span>
+                  <div className="persona-companion-grid">
+                    {persona.companions.map(item => (
+                      <RouteLink key={item.id} page="article" id={item.id} className="persona-companion-item">
+                        <span className="persona-companion-head">
+                          <b>{item.title}</b>
+                          <ArrowRight size={13} aria-hidden="true" />
+                        </span>
+                        <small>{item.angle}</small>
                       </RouteLink>
                     ))}
                   </div>

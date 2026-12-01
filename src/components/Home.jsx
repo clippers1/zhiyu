@@ -156,30 +156,28 @@ export default function Home({ go, onOpen, onOrgan, onSearch, setTour }) {
                 title="按人群读体检单"
                 action={(
                   <RouteLink page="topics" onNavigate={() => go("topics")}>
-                    全部 {personas.length} 个专场 <ArrowRight size={15} aria-hidden="true" />
+                    全部 {personas.length} 个专场总览 <ArrowRight size={15} aria-hidden="true" />
                   </RouteLink>
                 )}
               />
-              <p className="home-personas-sub">不同年龄和体检场景常见关注点不同，可按场景找到适合先读的一组专题。</p>
+              <p className="home-personas-sub">按年龄和体检场景一步直达完整指南（含互动图解、避坑要点与配套指标）。</p>
               <div className="home-personas-grid">
                 {personas.map((persona) => (
-                  <a
+                  <RouteLink
                     key={persona.id}
-                    href={`/topics#persona-${persona.id}`}
+                    page="article"
+                    id={persona.leadStory.id}
                     className="home-persona-card"
-                    onClick={(event) => {
-                      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-                      event.preventDefault();
-                      go("topics");
-                      window.setTimeout(() => {
-                        document.getElementById(`persona-${persona.id}`)?.scrollIntoView({ behavior: "smooth" });
-                      }, 80);
-                    }}
+                    onNavigate={() => onOpen(persona.leadStory.id)}
                   >
                     <span className="home-persona-badge">{persona.badge}</span>
                     <b>{persona.shortTitle}</b>
-                    <span>{persona.hook}</span>
-                  </a>
+                    <span className="home-persona-hook">{persona.hook}</span>
+                    <span className="home-persona-go">
+                      直接读专场指南 · 配套 {persona.companions.length} 个项目
+                      <ArrowRight size={13} aria-hidden="true" />
+                    </span>
+                  </RouteLink>
                 ))}
               </div>
             </section>
@@ -231,7 +229,7 @@ export default function Home({ go, onOpen, onOrgan, onSearch, setTour }) {
             <div className="home-reading-path">
               <RouteLink page="topics" onNavigate={() => go("topics")}>
                 <span className="path-label">人群体检专场</span>
-                <span className="path-title">按职场、女性、父母长辈、代谢加项或首次体检一次串读</span>
+                <span className="path-title">按职场、女性、父母长辈或代谢加项总览专题与指标路线</span>
                 <ArrowRight size={16} aria-hidden="true" />
               </RouteLink>
             </div>

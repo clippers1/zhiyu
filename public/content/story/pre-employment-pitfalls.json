@@ -14,8 +14,9 @@
     "假异常避坑"
   ],
   "searchAliases": [
+    "职场体检",
+    "公司年检",
     "入职体检",
-    "考公体检",
     "首次体检",
     "体检前注意事项",
     "体检前三天",
@@ -252,7 +253,7 @@
   "reviewStatus": "pending",
   "contentRisk": "foundational",
   "publicationReady": true,
-  "applicability": "面向即将参加入职体检、考公考编体检或年度公司体检，希望避开生活因素造成假性波动的一般成年读者。",
+  "applicability": "面向即将参加公司年度体检或入职体检，希望避开生活因素造成短暂波动的一般成年读者。",
   "limitations": "仅介绍符合医学规范的检前准备原则，不提供任何录用体检合格标准数值或规避真实疾病的非正规操作。",
   "references": [
     {

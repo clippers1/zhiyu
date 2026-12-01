@@ -18,7 +18,8 @@ try {
   await expect(page.locator('.home-stories .index-row')).toHaveCount(11);
   await page.locator('.stories-toggle').click();
   await expect(page.locator('.home-stories .index-row')).toHaveCount(4);
-  await expect(page.locator('#home-personas .home-persona-card')).toHaveCount(5);
+  await expect(page.locator('#home-personas .home-persona-card')).toHaveCount(4);
+  await expect(page.locator('#home-personas .home-persona-card').nth(1)).toHaveAttribute('href', '/article/women-checkup-guide');
   await expect(page.locator('.home-reading-path a')).toHaveCount(1);
   await expect(page.locator('#organ-topics .body-row')).toHaveCount(6);
   await page.locator('.home-search-trigger').focus();

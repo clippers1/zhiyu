@@ -33,6 +33,7 @@ import IndicatorFlowchart from "./IndicatorFlowchart";
 import IndicatorVisualLab, { hasIndicatorVisualLab } from "./IndicatorVisualLab";
 import ConceptSlice3D from "./three/ConceptSlice3D";
 import InlineGlossaryText from "./InlineGlossaryText";
+import { personaByStoryId, resolvePersonas } from "../services/personas";
 import FigureLightbox from "./FigureLightbox";
 import ReportPanelTable from "./ReportPanelTable";
 import VisitPrepNote from "./VisitPrepNote";
@@ -221,6 +222,17 @@ export default function Article({
   } : null;
   const relatedOrgans = relatedState.data?.items || [];
   const relatedIndicators = (relatedIndicatorsState.data?.items || []).filter(item => item.id !== detail?.id);
+  const allPublishedForPersonas = [
+    ...(indicatorCatalog.data?.items || []),
+    ...(isStory ? (catalog.data?.items || []) : []),
+  ];
+  const resolvedPersonas = isStory ? resolvePersonas(allPublishedForPersonas) : [];
+  const activePersonaHub = isStory && personaByStoryId(detail?.id)
+    ? resolvedPersonas.find((p) => p.leadStory?.id === detail?.id) || null
+    : null;
+  const siblingPersonaHubs = activePersonaHub
+    ? resolvedPersonas.filter((p) => p.id !== activePersonaHub.id)
+    : [];
 
   const tocItems = detail ? [
     { href: "#article-overview", label: "它是什么" },
@@ -239,6 +251,9 @@ export default function Article({
     ...(!isStory && detail.chain?.length >= 3 ? [{ href: "#article-flowchart", label: "看单流程图" }] : []),
     ...(questions.length > 0
       ? [{ href: "#article-questions", label: longForm && detail.faq?.length ? "常见问题" : "术语问答" }]
+      : []),
+    ...(activePersonaHub?.companions?.length
+      ? [{ href: "#article-persona-companions", label: "本专场配套项目", highlight: true }]
       : []),
     ...(!longForm && detail.chain?.length > 0 ? [{ href: "#article-process", label: "理解过程" }] : []),
     ...(detail.tip ? [{ href: "#article-reminder", label: "不能说明什么" }] : []),
@@ -433,6 +448,7 @@ export default function Article({
             ))}
             {!isStory && detail.chain?.length >= 3 && <a href="#article-flowchart">看单流程图</a>}
             {questions.length > 0 && <a href="#article-questions">{longForm && detail.faq?.length ? "常见问题" : "术语问答"}</a>}
+            {activePersonaHub?.companions?.length > 0 && <a href="#article-persona-companions">本专场配套项目</a>}
             {!longForm && detail.chain?.length > 0 && <a href="#article-process">理解过程</a>}
             {detail.tip && <a href="#article-reminder">不能说明什么</a>}
             {!isStory && !isOrgan && <a href="#article-visit-prep">复诊实用贴士</a>}
@@ -506,6 +522,57 @@ export default function Article({
                 {index === 0 ? "探索器官" : `了解${organ.title}`} <ArrowUpRight size={14} />
               </RouteLink>)}
             </div>
+            {activePersonaHub && activePersonaHub.companions.length > 0 && (
+              <section
+                className="related-indicators persona-companion-hub"
+                id="article-persona-companions"
+                aria-labelledby="persona-companions-title"
+              >
+                <span className="persona-companion-kicker">{activePersonaHub.badge}</span>
+                <h2 id="persona-companions-title">
+                  <i>专</i>
+                  {activePersonaHub.shortTitle} · 配套对照读（{activePersonaHub.companions.length} 个高频项目）
+                </h2>
+                <p className="related-indicators-note">
+                  读完上面指南后，可以按自己报告单上实际出现的项目直接点进对应专题；每张卡片标出了这类人群读该项时常关注的切入点。
+                </p>
+                <div className="related-indicators-grid">
+                  {activePersonaHub.companions.map((item) => (
+                    <RouteLink
+                      key={item.id}
+                      page="article"
+                      id={item.id}
+                      className="related-indicator-card"
+                      onNavigate={() => onOpen(item.id)}
+                    >
+                      <span className="related-indicator-meta">{item.number ? `${item.number} · ` : ""}{item.title}</span>
+                      <b>{item.question || `认识${item.title}`}</b>
+                      <span className="persona-companion-angle">{item.angle}</span>
+                      <span className="related-indicator-go">查看专题详解 <ArrowRight size={14} aria-hidden="true" /></span>
+                    </RouteLink>
+                  ))}
+                </div>
+                {siblingPersonaHubs.length > 0 && (
+                  <div className="persona-switch-bar" aria-label="切换其他人群体检专场">
+                    <span className="persona-switch-label">其他人群专场：</span>
+                    <div className="persona-switch-links">
+                      {siblingPersonaHubs.map((hub) => (
+                        <RouteLink
+                          key={hub.id}
+                          page="article"
+                          id={hub.leadStory.id}
+                          className="persona-switch-pill"
+                          onNavigate={() => onOpen(hub.leadStory.id)}
+                        >
+                          {hub.shortTitle}
+                          <ArrowRight size={12} aria-hidden="true" />
+                        </RouteLink>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </section>
+            )}
             {relatedIndicators.length > 0 && (
               <section className="related-indicators" aria-labelledby="related-indicators-title">
                 <h2 id="related-indicators-title"><i>联</i>报告单上常一起对照看</h2>
