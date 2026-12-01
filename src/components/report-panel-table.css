@@ -108,6 +108,25 @@
   border-radius: 12px;
   border: 1px solid var(--rule);
   background: var(--card);
+  scroll-margin-top: calc(var(--header-h) + 24px);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.report-panel-card.highlighted {
+  border-color: var(--accent);
+  background: var(--accent-wash);
+  box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.14);
+}
+
+.report-panel-pinned {
+  margin-left: auto;
+  flex-shrink: 0;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 600;
 }
 
 .report-panel-card-head {

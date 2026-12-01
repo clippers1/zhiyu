@@ -15,9 +15,13 @@ export const siteOrigin = () => new URL(process.env.SERVER_URL || 'http://localh
 
 // No HTTP round trip or persistent cache: page HTML, metadata and hydration share
 // this request's published snapshot. Drafts and private source fields never enter it.
-export async function buildPage(pathname: string) {
-  const route = parseRoute(pathname);
-  if (route.page === 'not-found') return null;
+export async function buildPage(pathname: string, options: { query?: string } = {}) {
+  const parsed = parseRoute(pathname);
+  if (parsed.page === 'not-found') return null;
+  const initialQuery = parsed.page === 'indicators' && typeof options.query === 'string'
+    ? options.query.trim().slice(0, 200)
+    : '';
+  const route = parsed.page === 'indicators' ? { ...parsed, query: initialQuery } : parsed;
   const channel = siteChannel();
   if (channel === 'demo' && process.env.ENABLE_DEMO_API !== 'true') return null;
   const preloaded: Record<string, any> = {};
@@ -65,7 +69,13 @@ export async function buildPage(pathname: string) {
       load('list', [{ kind: 'story', limit: 48 }]),
     ]);
   } else if (route.page === 'indicators') {
-    await load('list', [{ kind: 'indicator', query: '', category: '', cursor: '0', limit: 6 }]);
+    await Promise.all([
+      load('list', [{ kind: 'indicator', query: initialQuery, category: '', cursor: '0', limit: 6 }]),
+      load('list', [{ kind: 'indicator', limit: 48 }]),
+      initialQuery ? load('list', [{ kind: 'story', query: initialQuery, limit: 6 }]) : Promise.resolve(),
+    ]);
+  } else if (route.page === 'glossary') {
+    await load('list', [{ kind: 'indicator', limit: 48 }]);
   }
   // Saved IDs only exist in the browser. Never pre-render another reader's collection.
   return { route, detail, preloaded, channel, canonical: `${siteOrigin()}${routePath(route.page, route.id)}`,

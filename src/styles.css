@@ -1020,6 +1020,164 @@ a:hover .lucide-arrow-up-right {
   line-height: 1.7;
   color: var(--ink-3);
 }
+
+/* Unified report-term exact lookup & multi-meaning disambiguation cards */
+.search-term-matches {
+  margin-top: var(--s-4);
+  padding: 14px;
+  border: 1px solid var(--accent-border);
+  border-radius: 14px;
+  background: var(--accent-wash);
+  display: grid;
+  gap: 10px;
+}
+.search-term-matches-head {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--accent-deep);
+}
+.search-ambiguous-card {
+  padding: 13px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--clay-border);
+  background: var(--clay-wash);
+  display: grid;
+  gap: 8px;
+}
+.search-ambiguous-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13.5px;
+  color: var(--clay);
+}
+.search-ambiguous-prompt {
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--ink-2);
+}
+.search-ambiguous-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+  gap: 8px;
+}
+.search-ambiguous-ctx {
+  padding: 11px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--rule);
+  background: var(--card);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.search-ambiguous-badge {
+  align-self: flex-start;
+  padding: 1px 8px;
+  border-radius: var(--r-pill);
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--accent-deep);
+}
+.search-ambiguous-ctx strong {
+  font-size: 14px;
+  color: var(--ink);
+}
+.search-ambiguous-ctx p {
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--ink-2);
+  flex: 1;
+}
+.search-term-list {
+  display: grid;
+  gap: 8px;
+}
+.search-term-card {
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--rule);
+  background: var(--card);
+  display: grid;
+  gap: 6px;
+}
+.search-term-card-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+}
+.search-term-pill {
+  padding: 1px 8px;
+  border-radius: var(--r-pill);
+  font-size: 11px;
+  font-weight: 700;
+  background: var(--accent-wash);
+  border: 1px solid var(--accent-border);
+  color: var(--accent-deep);
+}
+.search-term-pill.kind-finding {
+  background: var(--clay-wash);
+  border-color: var(--clay-border);
+  color: var(--clay);
+}
+.search-term-code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.search-term-reason {
+  margin-left: auto;
+  font-size: 11px;
+  color: var(--ink-3);
+}
+.search-term-card-body b {
+  display: block;
+  font-size: 14.5px;
+  line-height: 1.4;
+  color: var(--ink);
+}
+.search-term-sub {
+  display: block;
+  margin-top: 2px;
+  font-size: 11.5px;
+  color: var(--ink-3);
+  line-height: 1.45;
+}
+.search-term-card-body p {
+  margin-top: 4px;
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--ink-2);
+}
+.search-term-jump {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 34px;
+  padding: 0 11px;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--accent-border);
+  background: var(--accent-wash);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--accent-deep);
+}
+.search-term-jump:hover {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #ffffff;
+}
+.search-term-muted {
+  font-size: 12px;
+  color: var(--ink-3);
+}
 .search-results {
   margin-top: var(--s-3);
   display: grid;

@@ -1,6 +1,12 @@
 // Audience-centered checkup reading hubs (人群体检专场).
-// Pure navigation and curation over already-published content; never introduces
-// diagnostic cutoffs or personal risk scoring.
+// Strictly reading curation and navigation over currently published articles:
+// tells readers what to read first and which questions to pair together,
+// without urgency triage, universal timing promises, or diagnostic cutoffs.
+
+export const PERSONA_CURATION_META = {
+  version: "2026-12-01",
+  scope: "仅作阅读起点编排与常见问题串联，不构成个体检查处方、复查时间指令或紧迫度分级。",
+};
 
 export const AUDIENCE_PERSONAS = [
   {
@@ -8,12 +14,12 @@ export const AUDIENCE_PERSONAS = [
     badge: "25–40 岁 · 公司年检",
     shortTitle: "职场打工人",
     hook: "脂肪肝、ALT/GGT、尿酸、幽门螺杆菌与早搏",
-    title: "职场打工人：公司体检 PDF 一打开五六个箭头，先看哪几项？",
-    desc: "熬夜外卖、久坐少动加上体检前赶项目，让这一代打工人的年度报告高度雷同。先分清哪些是熬夜饮酒推高的一过性波动，哪些是提醒调整生活节奏的早期代谢信号。",
+    title: "职场打工人：公司体检报告出现多项提示，可以从哪几篇读起？",
+    desc: "作息不规律、久坐与检前状态波动，让职场年度体检常集中出现肝功、代谢与心电图等条目。可以按下面顺序，先分清检前常见干扰因素，再结合相关基础专题慢慢核对。",
     calmTips: [
-      "ALT/GGT 或甘油三酯轻度升高，先排查体检前一周有没有熬夜、饮酒或吃重油宵夜",
-      "血小板正常时单独 MPV/PCT 偏低、年轻人随呼吸出现的窦性心律不齐大多不必紧张",
-      "幽门螺杆菌阳性、维 D 偏低和轻度脂肪肝在上班族中极常见，按步复核调习惯即可",
+      "读 ALT/GGT 或甘油三酯前，可先回顾检前作息、饮酒或高脂饮食等常见影响因素",
+      "看血常规与心电图时，留意整体项目组合（如血小板总数与衍生物、症状与原图）而不只盯孤立提示",
+      "遇到幽门螺杆菌、维生素 D 或轻度脂肪肝等常见条目，可结合对应专题了解观察维度与复查注意事项",
     ],
     leadStoryId: "pre-employment-pitfalls",
     items: [
@@ -32,12 +38,12 @@ export const AUDIENCE_PERSONAS = [
     badge: "25–45 岁 · 女性专场",
     shortTitle: "女性体检专场",
     hook: "乳腺/甲状腺结节、囊肿积液、TCT/HPV 与缺铁",
-    title: "女性体检专场：为什么常遇「结节 / 囊肿 / 积液」？复查怎么挑日子？",
-    desc: "高频彩超叠加雌孕激素月度周期，让女性体检特别容易出现一串听起来吓人的良性词。把「经后 3–7 天黄金复查窗」和宫颈/乳腺/甲功/铁蛋白四条线理顺，少走焦虑弯路。",
+    title: "女性体检专场：常遇到「结节 / 囊肿 / 积液」时，怎么串起相关专题？",
+    desc: "超声清晰度提高与生理周期变化，让女性体检常同时涉及乳腺、妇科、宫颈、甲状腺与铁代谢。以下专题帮助你理解这些检查各自观察什么，以及预约复查时通常需要和医生确认哪些时机条件。",
     calmTips: [
-      "育龄期单纯性卵巢小囊肿和少量盆腔积液大多属于生理周期变化，切忌轻信过度理疗",
-      "复查乳腺超声、妇科超声、宫颈 TCT/HPV 与尿常规，优先选在月经完全干净后 3–7 天",
-      "血红蛋白正常也可能已经隐性缺铁，长期疲惫或经量大的女性可配合看血清铁蛋白",
+      "育龄期超声描述的单纯小囊肿或少量盆腔积液常与周期变化有关，具体性质需结合图文报告由医生评估",
+      "安排乳腺超声、妇科超声、宫颈采样或尿常规前，建议提前向检查科室确认如何避开经期及相关准备要求",
+      "关注乏力或贫血线索时，可同时阅读血常规与铁蛋白专题，了解血红蛋白与铁储备的区别",
     ],
     leadStoryId: "women-checkup-guide",
     items: [
@@ -55,12 +61,12 @@ export const AUDIENCE_PERSONAS = [
     badge: "50+ 岁 · 帮父母看单",
     shortTitle: "帮父母看报告",
     hook: "斑块、瓣膜轻度反流、肺结节、骨密度与眼底",
-    title: "帮父母看体检单：20 页中老年报告，怎么分清「先宽心」和「快陪诊」？",
-    desc: "爸妈在微信群甩来厚厚一叠报告，最怕一页页照念吓到老人、又怕漏掉真正该陪去门诊的重点。学会三叠分拣法，并可直接在任意专题生成「发给家人 · 大字一图读懂」转给长辈。",
+    title: "帮父母看体检单：面对几十页中老年报告，如何按主题梳理阅读顺序？",
+    desc: "中老年体检报告项目多、术语杂，直接逐条照念容易引起紧张，也容易遗漏需要重点向医生咨询的线索。以下路线按常见影像描述、心血管代谢组合和门诊准备整理，方便和长辈一起对照阅读。",
     calmTips: [
-      "单纯肾囊肿、前列腺/肺陈旧钙化灶、孤立微量瓣膜反流多为岁数印记，先稳住父母心态",
-      "把血压（配 7 天居家记录）、HbA1c 血糖、LDL-C 血脂、颈动脉斑块与眼底拼在一起管慢病",
-      "陪诊复核肺结节或胃肠镜，务必带齐近 1–3 年旧单、电子薄层云胶片/病理单与药单",
+      "看到单纯囊肿、陈旧钙化灶或孤立轻度反流等描述，先查阅对应专题理解术语含义，再结合总检建议向医生核实",
+      "把血压（配居家测量记录）、血糖、血脂、颈动脉超声与眼底检查放在一起读，更容易看懂慢病随访脉络",
+      "陪长辈去门诊复核影像或慢病项目时，通常建议带上历年旧单、电子薄层影像/原图与正在服用的药物清单",
     ],
     leadStoryId: "parents-report",
     items: [
@@ -80,12 +86,12 @@ export const AUDIENCE_PERSONAS = [
     badge: "35–55 岁 · 代谢与加项",
     shortTitle: "应酬代谢与加项",
     hook: "三高四联、Hcy/hs-CRP、胃肠镜与理性选加项",
-    title: "应酬压力与中年升级套餐：代谢四联怎么串读？体检加项怎么不踩坑？",
-    desc: "血糖、血脂、脂肪肝、尿酸常成组出现，同型半胱氨酸（Hcy）与超敏 CRP 也越来越常进升级包。一边把代谢与血管拼图连起来看，一边用循证尺子理性挑胃肠镜、CT 等真正值钱的加项。",
+    title: "应酬与升级体检套餐：代谢组合怎么串读？加项项目怎么了解适用范围？",
+    desc: "血糖、血脂、脂肪肝与血尿酸常在报告中同时出现，升级套餐中也常增加同型半胱氨酸（Hcy）、超敏 CRP、胃肠镜或肺功能。以下专题分别讲清各项目能看什么、不能替代什么。",
     calmTips: [
-      "抽一管血查全套肿瘤标志物不等于防癌筛查，胃肠镜与适龄低剂量 CT 才是直接观察窗口",
-      "超敏 CRP 突然偏高先排查感冒、牙炎或外伤，平稳期复测再结合血压和 LDL-C 看拼图",
-      "脂肪肝、甘油三酯、空腹血糖与血尿酸共享代谢链条，控腰围与规律运动往往一举多得",
+      "抽血肿瘤标志物与胃肠镜、低剂量胸部 CT 属于不同观察视角，是否需要加项应结合年龄、家族史与医生评估",
+      "阅读超敏 CRP（hs-CRP）时需留意检前有无感冒、感染或外伤等干扰，并结合血压、血脂等背景综合看",
+      "血糖、血脂、脂肪肝与血尿酸在代谢链条上相互关联，串读相关专题有助于理解医生关注的整体方向",
     ],
     leadStoryId: "checkup-addons-guide",
     items: [
@@ -103,13 +109,13 @@ export const AUDIENCE_PERSONAS = [
     id: "first-time",
     badge: "入职 / 考公 · 首次体检",
     shortTitle: "入职与首次体检",
-    hook: "72h 避坑、空腹喝水、白大衣血压与血尿小箭头",
-    title: "入职 / 考公与首次体检：提前 72 小时挡掉绝大多数「无辜假异常」",
-    desc: "人生第一份完整体检或临近入职复检，最冤枉的是明明身体没毛病，却因为前两天撸铁、熬夜、饿出尿酮体或踩点狂奔测血压而喜提复查通知。这份 3 分钟避坑清单专为临检前准备。",
+    hook: "检前干扰、空腹喝水、白大衣血压与血尿基础项",
+    title: "入职 / 考公与首次体检：检前常见干扰因素与血尿基础项阅读指南",
+    desc: "第一次做完整体检或准备入职体检时，运动、熬夜、空腹过久、紧张测血压或留尿方式都可能让个别结果出现一过性波动。以下专题先讲清常见检前注意事项，再带你认识血常规、尿常规和参考区间。",
     calmTips: [
-      "提前 72 小时暂停大重量撸铁与饮酒，能挡掉大量一过性 AST/ALT/肌酐与运动尿蛋白",
-      "规范空腹 8–12 小时清晨可小口喝白开水润喉，切忌一滴水不喝饿超 14 小时惹出尿酮体",
-      "提前 15 分钟到场静坐缓口气再测血压和心电图，留尿时记得接取清洁中段尿",
+      "检前剧烈运动、饮酒或熬夜可能引起部分肝酶、肌酐或尿蛋白短暂波动，具体检前准备以体检机构通知为准",
+      "了解规范空腹要求与适量饮水的区别，避免过度饥饿或脱水对血糖与尿检带来干扰",
+      "测血压和心电图前先静坐片刻平复情绪，留尿时留意采集说明，读单时结合参考区间的来源一起理解",
     ],
     leadStoryId: "pre-employment-pitfalls",
     items: [
@@ -127,4 +133,13 @@ export const AUDIENCE_PERSONAS = [
 
 export function personaById(id) {
   return AUDIENCE_PERSONAS.find((p) => p.id === id) || null;
+}
+
+export function resolvePersonas(publishedItems = []) {
+  const byId = new Map((publishedItems || []).map((item) => [item.id, item]));
+  return AUDIENCE_PERSONAS.map((persona) => ({
+    ...persona,
+    leadStory: persona.leadStoryId ? byId.get(persona.leadStoryId) || null : null,
+    resolved: persona.items.map((id) => byId.get(id)).filter(Boolean),
+  })).filter((persona) => persona.resolved.length >= 2);
 }

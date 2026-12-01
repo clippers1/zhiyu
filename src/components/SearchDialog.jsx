@@ -1,16 +1,34 @@
-import React, { useState } from "react";
+import React, { useMemo, useState } from "react";
 import { ArrowUpRight, Search } from "lucide-react";
 import { useContent } from "../hooks";
 import { LoadState, Pagination } from "./ContentUI";
 import { RouteLink } from "./RouteLink";
 import { useSearchInput } from "../useSearchInput";
 import SearchSuggestions from "./SearchSuggestions";
+import ReportTermMatches from "./ReportTermMatches";
+import { searchReportTerms } from "../services/unified-search";
 
 export default function SearchDialog({ onOpen, onOrgan }) {
   const { query, setQuery, effective, pending, inputProps } = useSearchInput();
   const [cursor, setCursor] = useState("0");
-  const changeQuery = value => { setQuery(value); setCursor("0"); };
+  const changeQuery = (value) => {
+    setQuery(value);
+    setCursor("0");
+  };
   const state = useContent("list", [{ query: effective, cursor, limit: 6 }]);
+  const publishedIndicators = useContent("list", [{ kind: "indicator", limit: 48 }]);
+  const publishedIds = useMemo(() => {
+    if (!publishedIndicators.data?.items) return null;
+    return new Set(publishedIndicators.data.items.map((item) => item.id));
+  }, [publishedIndicators.data]);
+
+  const termMatches = useMemo(() => {
+    if (pending || !effective.trim()) return { ambiguous: [], terms: [] };
+    return searchReportTerms(effective, { publishedIds, limit: 3 });
+  }, [effective, pending, publishedIds]);
+
+  const hasTermMatches = termMatches.ambiguous.length > 0 || termMatches.terms.length > 0;
+
   return (
     <>
       <h2 id="dialog-title">你想弄懂什么？</h2>
@@ -20,7 +38,7 @@ export default function SearchDialog({ onOpen, onOrgan }) {
           {...inputProps}
           value={query}
           onChange={(e) => changeQuery(e.target.value)}
-          placeholder="试试“血糖”“血脂”或“HbA1c”"
+          placeholder="试试“血糖”“MCV”“PCT”或“钙化灶”"
           aria-label="搜索体检项目或器官"
         />
       </div>
@@ -28,37 +46,44 @@ export default function SearchDialog({ onOpen, onOrgan }) {
       {pending ? <p role="status" className="search-hint">输入完成后查找…</p> : <LoadState {...state} />}
       {!pending && state.data && (
         <>
+          {hasTermMatches && <ReportTermMatches matches={termMatches} onOpen={onOpen} />}
           <p className="search-hint">
             {effective.trim()
-              ? `找到 ${state.data.total} 个相关内容`
-              : "从一个项目名或你的问题开始"}
+              ? `找到 ${state.data.total} 个相关专题与器官`
+              : "从一个项目名、英文缩写、结论词或你的问题开始"}
           </p>
           <div className="search-results">
             {state.data.items.map((result) => {
               const page = result.kind === "indicator" ? "article" : result.kind === "story" ? "article" : "organs";
               const type = result.kind === "indicator" ? "项目" : result.kind === "story" ? "长文" : "器官";
               return (
-              <RouteLink page={page} id={result.id}
-                key={`${result.kind}-${result.id}`}
-                onNavigate={() =>
-                  result.kind === "organ" ? onOrgan(result.id) : onOpen(result.id)
-                }
-              >
-                <span>
-                  <span className="search-type">{type}</span>
-                  <b>{result.kind !== "organ" && result.question ? result.question : result.title}</b>
-                  <small>{result.kind !== "organ" ? result.questionAnswer || result.subtitle : result.subtitle}</small>
-                  {result.match && <small className="search-match">匹配：{result.match}</small>}
-                </span>
-                <ArrowUpRight size={18} />
-              </RouteLink>
+                <RouteLink
+                  page={page}
+                  id={result.id}
+                  key={`${result.kind}-${result.id}`}
+                  onNavigate={() => (
+                    result.kind === "organ" ? onOrgan(result.id) : onOpen(result.id)
+                  )}
+                >
+                  <span>
+                    <span className="search-type">{type}</span>
+                    <b>{result.kind !== "organ" && result.question ? result.question : result.title}</b>
+                    <small>{result.kind !== "organ" ? result.questionAnswer || result.subtitle : result.subtitle}</small>
+                    {result.match && <small className="search-match">匹配：{result.match}</small>}
+                  </span>
+                  <ArrowUpRight size={18} />
+                </RouteLink>
               );
             })}
             {state.data.total === 0 && (
               <div className="search-empty">
                 <Search size={26} />
-                <p>没有找到匹配的项目。试试“血糖”“肝功能”或项目缩写，也可以换一种问法。</p>
-                <p>没有搜索结果不代表没有健康风险，本工具不能判断是否需要就医。</p>
+                <p>
+                  {hasTermMatches
+                    ? "上方已列出对应的报告原词速查；站内暂未找到其他匹配的专题页。"
+                    : "站内暂未覆盖该词条。试试“血糖”“肝功能”或常见缩写，也可以换一种问法。"}
+                </p>
+                <p>暂未收录不代表没有健康风险，本工具不能判断是否需要就医。</p>
                 <SearchSuggestions suggestions={state.data.suggestions} onChoose={changeQuery} />
                 <RouteLink page="indicators" className="text-link">浏览已开放的体检项目</RouteLink>
               </div>

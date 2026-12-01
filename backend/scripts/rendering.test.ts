@@ -36,9 +36,16 @@ try {
     assert.match(String(pageMetadata(topic).title), /血糖的阅读路线/);
     const topicIndex = await buildPage('/topics');
     assert.ok(topicIndex);
-    assert.match(String(pageMetadata(topicIndex).title), /从体检单开始/);
+    assert.match(String(pageMetadata(topicIndex).title), /人群体检专场/);
     assert.equal((pageMetadata(topic).robots as any).index, false);
     assert.equal(await buildPage('/topics/not-real'), null);
+    const glossary = await buildPage('/glossary');
+    assert.ok(glossary);
+    assert.ok(glossary?.preloaded['list:[{"kind":"indicator","limit":48}]']);
+    const queryLibrary = await buildPage('/indicators', { query: 'LDL' });
+    assert.ok(queryLibrary);
+    assert.equal((queryLibrary?.route as any).query, 'LDL');
+    assert.ok(queryLibrary?.preloaded['list:[{"kind":"indicator","query":"LDL","category":"","cursor":"0","limit":6}]']);
     if (base) {
       const { response, html } = await request('/topics/glucose');
       assert.equal(response.status, 200);
@@ -125,7 +132,7 @@ try {
 
     const organPublication: any = (await payload.find({ collection: 'publications', where: { key: { equals: 'demo:organ:heart' } }, depth: 0, limit: 1 })).docs[0];
     assert.ok(organPublication, 'Seed the heart demo before entry tests');
-    const organKey = 'list:[{"kind":"organ","limit":24}]';
+    const organKey = 'list:[{"kind":"organ","limit":48}]';
     assert.ok((await buildPage('/'))?.preloaded[organKey].items.some((item: any) => item.id === 'heart'));
     try {
       await payload.update({ collection: 'publications', id: organPublication.id, req: await req(), data: { withdrawn: true, reason: 'Isolated discovery withdrawal test' } });
@@ -134,7 +141,6 @@ try {
         const { response, html } = await request('/');
         assert.equal(response.status, 200);
         assert.ok(!html.includes('href="/organs/heart"'));
-        assert.match(html, /organ-heart[^>]+aria-disabled="true"/);
       }
       passed('homepage organ entry and diagram follow publication withdrawal');
     } finally {

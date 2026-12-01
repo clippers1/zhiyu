@@ -1,7 +1,8 @@
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { ListFilter, Search, X } from "lucide-react";
 import { Citation } from "./ContentUI";
 import InlineGlossaryText from "./InlineGlossaryText";
+import { findMetricIndexForHash, metricAnchorId } from "../services/unified-search";
 import "./report-panel-table.css";
 
 function normalize(text) {
@@ -10,15 +11,35 @@ function normalize(text) {
     .replace(/[\s\-_()（）/·]+/g, "");
 }
 
-export default function ReportPanelTable({ detail, isStory = false, onOpen }) {
+export default function ReportPanelTable({ detail, isStory = false, publishedIds = null, onOpen }) {
   const [filter, setFilter] = useState("");
+  const [highlightedIdx, setHighlightedIdx] = useState(-1);
   const metrics = Array.isArray(detail?.metrics) ? detail.metrics : [];
 
   const [lastId, setLastId] = useState(detail?.id);
   if (detail?.id !== lastId) {
     setLastId(detail?.id);
     setFilter("");
+    setHighlightedIdx(-1);
   }
+
+  useEffect(() => {
+    if (!metrics.length || typeof window === "undefined") return undefined;
+    const focusHashMetric = () => {
+      const idx = findMetricIndexForHash(metrics, window.location.hash);
+      if (idx < 0) return;
+      setFilter("");
+      setHighlightedIdx(idx);
+      const targetId = metricAnchorId(metrics[idx].name, idx);
+      requestAnimationFrame(() => {
+        const el = document.getElementById(targetId);
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+      });
+    };
+    focusHashMetric();
+    window.addEventListener("hashchange", focusHashMetric);
+    return () => window.removeEventListener("hashchange", focusHashMetric);
+  }, [detail?.id, metrics]);
 
   const showSearch = metrics.length >= 6;
   const filtered = useMemo(() => {
@@ -86,29 +107,39 @@ export default function ReportPanelTable({ detail, isStory = false, onOpen }) {
 
       {filtered.length > 0 ? (
         <div className={`report-panel-grid${metrics.length >= 6 ? " dense" : ""}`}>
-          {filtered.map(({ item, idx }) => (
-            <article className="report-panel-card" key={item.name}>
-              <div className="report-panel-card-head">
-                <span className="report-panel-no" aria-hidden="true">
-                  {String(idx + 1).padStart(2, "0")}
-                </span>
-                <h3>{item.name}</h3>
-              </div>
-              <p>
-                <InlineGlossaryText
-                  text={item.text}
-                  seen={new Set()}
-                  currentArticleId={detail.id}
-                  onOpenArticle={onOpen}
-                />
-                <Citation
-                  ids={item.sourceIds}
-                  references={detail.references}
-                  prefix="article-source"
-                />
-              </p>
-            </article>
-          ))}
+          {filtered.map(({ item, idx }) => {
+            const anchorId = metricAnchorId(item.name, idx);
+            const isHighlighted = highlightedIdx === idx;
+            return (
+              <article
+                className={`report-panel-card${isHighlighted ? " highlighted" : ""}`}
+                id={anchorId}
+                key={item.name}
+              >
+                <div className="report-panel-card-head">
+                  <span className="report-panel-no" aria-hidden="true">
+                    {String(idx + 1).padStart(2, "0")}
+                  </span>
+                  <h3>{item.name}</h3>
+                  {isHighlighted && <span className="report-panel-pinned">已定位</span>}
+                </div>
+                <p>
+                  <InlineGlossaryText
+                    text={item.text}
+                    seen={new Set()}
+                    currentArticleId={detail.id}
+                    publishedIds={publishedIds}
+                    onOpenArticle={onOpen}
+                  />
+                  <Citation
+                    ids={item.sourceIds}
+                    references={detail.references}
+                    prefix="article-source"
+                  />
+                </p>
+              </article>
+            );
+          })}
         </div>
       ) : (
         <div className="report-panel-empty">

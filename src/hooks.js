@@ -43,16 +43,25 @@ export function useContent(method, args) {
   };
 }
 
+function readSearchQuery(page) {
+  if (page !== "indicators" || typeof window === "undefined") return "";
+  const raw = new URLSearchParams(window.location.search).get("q") || "";
+  return raw.trim().slice(0, 200);
+}
+
 function readRoute() {
   const legacyPath = legacyRoutePath(window.location.hash);
   if (legacyPath) {
     window.history.replaceState(window.history.state, "", legacyPath + window.location.search);
   }
-  return parseRoute(window.location.pathname);
+  const parsed = parseRoute(window.location.pathname);
+  return parsed.page === "indicators"
+    ? { ...parsed, query: readSearchQuery(parsed.page) }
+    : parsed;
 }
 export function useRoute(initialRoute, serverRendered = false) {
   const [route, setRoute] = useState(() => initialRoute || (typeof window === "undefined" ? { page: "map", id: "" } : readRoute()));
-  const routeKey = useRef(`${route.page}:${route.id}`);
+  const routeKey = useRef(`${route.page}:${route.id}:${route.query || ""}`);
   useEffect(() => {
     if (serverRendered) {
       const legacyPath = legacyRoutePath(window.location.hash);
@@ -63,12 +72,14 @@ export function useRoute(initialRoute, serverRendered = false) {
     }
     const update = () => {
       const next = readRoute();
-      const key = `${next.page}:${next.id}`;
+      const key = `${next.page}:${next.id}:${next.query || ""}`;
       // Ordinary section anchors are native document navigation, not new pages.
       if (routeKey.current === key) return;
       routeKey.current = key;
       setRoute(next);
-      window.scrollTo({ top: 0, behavior: "instant" });
+      if (!window.location.hash) {
+        window.scrollTo({ top: 0, behavior: "instant" });
+      }
     };
     window.addEventListener("hashchange", update);
     window.addEventListener("popstate", update);
@@ -77,12 +88,17 @@ export function useRoute(initialRoute, serverRendered = false) {
       window.removeEventListener("popstate", update);
     };
   }, [serverRendered]);
-  function navigate(page, id = "") {
+  function navigate(page, id = "", hash = "") {
     const path = routePath(page, id);
-    if (window.location.pathname === path) return;
-    if (serverRendered) { window.location.assign(path); return; }
-    window.history.pushState({ zhiyu: true }, "", path);
+    const cleanHash = hash ? (hash.startsWith("#") ? hash : `#${hash}`) : "";
+    const target = `${path}${cleanHash}`;
+    if (window.location.pathname === path && !window.location.search && window.location.hash === cleanHash) return;
+    if (serverRendered) { window.location.assign(target); return; }
+    window.history.pushState({ zhiyu: true }, "", target);
     window.dispatchEvent(new PopStateEvent("popstate"));
+    if (cleanHash) {
+      window.dispatchEvent(new HashChangeEvent("hashchange"));
+    }
   }
   return {
     route,

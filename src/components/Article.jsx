@@ -146,7 +146,7 @@ function attachFigures(detail) {
 
 const SECTION_NUMBERS = ["一", "二", "三", "四", "五", "六", "七", "八", "九"];
 
-function SectionBody({ section, content, first, onOpen }) {
+function SectionBody({ section, content, first, publishedIds, onOpen }) {
   const seen = new Set();
   return section.paragraphs.map((paragraph, index) => (
     <p key={index} className={first && index === 0 ? "detail-intro" : undefined}>
@@ -154,6 +154,7 @@ function SectionBody({ section, content, first, onOpen }) {
         text={paragraph.text}
         seen={seen}
         currentArticleId={content.id}
+        publishedIds={publishedIds}
         onOpenArticle={onOpen}
       />
       <Citation ids={paragraph.sourceIds} references={content.references} prefix="article-source" />
@@ -161,14 +162,14 @@ function SectionBody({ section, content, first, onOpen }) {
   ));
 }
 
-function LongForm({ detail, figures, onZoom, onOpen }) {
+function LongForm({ detail, figures, publishedIds, onZoom, onOpen }) {
   return detail.sections.map((section, index) => (
     <section className="article-section" key={section.title}>
       <h2 id={index === 0 ? "article-overview" : `article-section-${index + 1}`}>
         <i>{SECTION_NUMBERS[index] || index + 1}</i>
         {section.title}
       </h2>
-      <SectionBody section={section} content={detail} first={index === 0} onOpen={onOpen} />
+      <SectionBody section={section} content={detail} first={index === 0} publishedIds={publishedIds} onOpen={onOpen} />
       {section.figure && figures.byKey.get(section.figure) && (
         <FigureBlock
           figure={figures.byKey.get(section.figure)}
@@ -199,6 +200,9 @@ export default function Article({
   const guide = readingGuide(detail);
   const trust = contentTrust(detail);
   const catalog = useContent("list", [{ kind: isStory ? "story" : "indicator", limit: 48 }]);
+  const publishedIndicatorIds = !isStory && catalog.data?.items
+    ? new Set(catalog.data.items.map((item) => item.id))
+    : null;
   const relatedState = useContent("list", [{ kind: "organ", ids: (detail?.relatedOrgans || []).map((item) => item.id), limit: 48 }]);
   const relatedIndicatorsState = useContent("list", [{ kind: "indicator", ids: detail?.related || [], limit: 48 }]);
   const next = nextIndicator(catalog.data?.items, id, isStory ? "story" : "indicator");
@@ -410,7 +414,7 @@ export default function Article({
           {entryFigure && <FigureBlock key={detail.id} figure={entryFigure} onZoom={setLightboxFigure} />}
           {figures.opening && <FigureBlock key={`${detail.id}-opening`} figure={figures.opening} onZoom={setLightboxFigure} />}
           {longForm && Boolean(detail.metrics?.length) && (
-            <ReportPanelTable detail={detail} isStory={isStory} onOpen={onOpen} />
+            <ReportPanelTable detail={detail} isStory={isStory} publishedIds={publishedIndicatorIds} onOpen={onOpen} />
           )}
           {!isOrgan && <IndicatorVisualLab detail={detail} />}
           {!isStory && <ConceptSlice3D id={id} />}
@@ -436,7 +440,7 @@ export default function Article({
           <div className="detail-body">
             {longForm ? (
               <>
-                <LongForm detail={detail} figures={figures} onZoom={setLightboxFigure} onOpen={onOpen} />
+                <LongForm detail={detail} figures={figures} publishedIds={publishedIndicatorIds} onZoom={setLightboxFigure} onOpen={onOpen} />
                 {!isStory && (
                   <IndicatorFlowchart
                     detail={detail}

@@ -179,7 +179,7 @@ try {
     .click();
   await page.getByRole("textbox").fill("不存在的专题");
   await expect(
-    page.getByText("没有找到匹配的项目。试试“血糖”“肝功能”或项目缩写，也可以换一种问法。"),
+    page.getByText(/站内暂未覆盖该词条/),
   ).toBeVisible();
   await page.keyboard.press("Escape");
 

@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from "react";
 import { ArrowRight, BookMarked, Search, X } from "lucide-react";
+import { useContent } from "../hooks";
 import { BoundaryNote, RunHead } from "./ContentUI";
 import { RouteLink } from "./RouteLink";
 import {
@@ -9,6 +10,7 @@ import {
   GLOSSARY_GROUPS,
   GLOSSARY_ITEMS,
   GLOSSARY_LETTERS,
+  GLOSSARY_META,
 } from "../services/glossary";
 import "./glossary.css";
 
@@ -19,6 +21,12 @@ export default function Glossary({ go, onOpen }) {
   const [query, setQuery] = useState("");
   const [letter, setLetter] = useState("");
   const [group, setGroup] = useState("all");
+  const publishedState = useContent("list", [{ kind: "indicator", limit: 48 }]);
+  const publishedIds = useMemo(() => {
+    if (!publishedState.data?.items) return null;
+    return new Set(publishedState.data.items.map((item) => item.id));
+  }, [publishedState.data]);
+  const isArticleAvailable = (id) => Boolean(id && (!publishedIds || publishedIds.has(id)));
 
   const filteredCodes = useMemo(
     () => filterGlossary({ query, letter, group }),
@@ -179,14 +187,18 @@ export default function Glossary({ go, onOpen }) {
                 </div>
                 <p className="glossary-summary">{item.summary}</p>
                 {item.note && <p className="finding-note">{item.note}</p>}
-                <RouteLink
-                  page="article"
-                  id={item.articleId}
-                  className="text-link glossary-link"
-                  onNavigate={() => onOpen?.(item.articleId)}
-                >
-                  查看对应专题详解 <ArrowRight size={14} aria-hidden="true" />
-                </RouteLink>
+                {isArticleAvailable(item.articleId) ? (
+                  <RouteLink
+                    page="article"
+                    id={item.articleId}
+                    className="text-link glossary-link"
+                    onNavigate={() => onOpen?.(item.articleId)}
+                  >
+                    查看对应专题详解 <ArrowRight size={14} aria-hidden="true" />
+                  </RouteLink>
+                ) : (
+                  <span className="glossary-link-muted">关联专题暂未在当前频道开放</span>
+                )}
               </article>
             ))}
           </div>
@@ -213,14 +225,18 @@ export default function Glossary({ go, onOpen }) {
                   </div>
                 </div>
                 <p className="glossary-summary">{item.summary}</p>
-                <RouteLink
-                  page="article"
-                  id={item.articleId}
-                  className="text-link glossary-link"
-                  onNavigate={() => onOpen?.(item.articleId)}
-                >
-                  查看对应专题详解 <ArrowRight size={14} aria-hidden="true" />
-                </RouteLink>
+                {isArticleAvailable(item.articleId) ? (
+                  <RouteLink
+                    page="article"
+                    id={item.articleId}
+                    className="text-link glossary-link"
+                    onNavigate={() => onOpen?.(item.articleId)}
+                  >
+                    查看对应专题详解 <ArrowRight size={14} aria-hidden="true" />
+                  </RouteLink>
+                ) : (
+                  <span className="glossary-link-muted">关联专题暂未在当前频道开放</span>
+                )}
               </article>
             ))}
           </div>
@@ -243,14 +259,18 @@ export default function Glossary({ go, onOpen }) {
                         </div>
                       </div>
                       <p className="glossary-summary">{item.summary}</p>
-                      <RouteLink
-                        page="article"
-                        id={item.articleId}
-                        className="text-link glossary-link"
-                        onNavigate={() => onOpen?.(item.articleId)}
-                      >
-                        查看对应专题详解 <ArrowRight size={14} aria-hidden="true" />
-                      </RouteLink>
+                      {isArticleAvailable(item.articleId) ? (
+                        <RouteLink
+                          page="article"
+                          id={item.articleId}
+                          className="text-link glossary-link"
+                          onNavigate={() => onOpen?.(item.articleId)}
+                        >
+                          查看对应专题详解 <ArrowRight size={14} aria-hidden="true" />
+                        </RouteLink>
+                      ) : (
+                        <span className="glossary-link-muted">关联专题暂未在当前频道开放</span>
+                      )}
                     </article>
                   ))}
                 </div>
@@ -270,7 +290,7 @@ export default function Glossary({ go, onOpen }) {
       )}
 
       <BoundaryNote trust={null}>
-        本词典仅解释体检报告单常见英文缩写与结论描述的通俗含义和观察方向，不提供参考数值范围、异常判定或诊疗建议；不同医院的措辞写法可能略有差异，请以报告单完整内容和接诊医生意见为准。
+        {GLOSSARY_META.sourceBasis} 不提供参考数值范围、异常判定或诊疗建议；不同医院的措辞写法可能略有差异，请以报告单完整内容和接诊医生意见为准（词典整理日期：{GLOSSARY_META.updatedAt}）。
       </BoundaryNote>
 
       <section className="topic-followup" aria-label="继续阅读">

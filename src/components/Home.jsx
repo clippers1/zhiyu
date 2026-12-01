@@ -11,7 +11,7 @@ import {
 import { RouteLink } from "./RouteLink";
 import { contentTrust } from "../services/content-status";
 import { selectDiscovery } from "../services/discovery";
-import { AUDIENCE_PERSONAS } from "../services/personas";
+import { resolvePersonas } from "../services/personas";
 
 const QUICK_TOPICS = [
   { id: "liver-function", label: "ALT · 肝功" },
@@ -43,6 +43,10 @@ export default function Home({ go, onOpen, onOrgan, onSearch, setTour }) {
   const trust = feature ? contentTrust(feature) : null;
   const availableIds = new Set((state.data?.items || []).map((item) => item.id));
   const quickLinks = QUICK_TOPICS.filter((item) => availableIds.has(item.id));
+  const personas = resolvePersonas([
+    ...(state.data?.items || []),
+    ...(storyState.data?.items || []),
+  ]);
 
   return (
     <div className="home-content">
@@ -145,20 +149,20 @@ export default function Home({ go, onOpen, onOrgan, onSearch, setTour }) {
             <p className="home-empty">目前没有可阅读的问题，可到体检项目目录查看已开放的内容。</p>
           )}
 
-          {guideAvailable && (
+          {personas.length > 0 && (
             <section className="home-personas" id="home-personas" aria-labelledby="home-personas-title">
               <SectionHead
                 id="home-personas-title"
                 title="按人群读体检单"
                 action={(
                   <RouteLink page="topics" onNavigate={() => go("topics")}>
-                    全部 {AUDIENCE_PERSONAS.length} 个专场 <ArrowRight size={15} aria-hidden="true" />
+                    全部 {personas.length} 个专场 <ArrowRight size={15} aria-hidden="true" />
                   </RouteLink>
                 )}
               />
-              <p className="home-personas-sub">不同年龄和体检场景遇到的箭头截然不同，选一个最像你或家人的入口一次读透。</p>
+              <p className="home-personas-sub">不同年龄和体检场景常见关注点不同，可按场景找到适合先读的一组专题。</p>
               <div className="home-personas-grid">
-                {AUDIENCE_PERSONAS.map((persona) => (
+                {personas.map((persona) => (
                   <a
                     key={persona.id}
                     href={`/topics#persona-${persona.id}`}

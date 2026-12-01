@@ -37,5 +37,15 @@ export function useReading() {
     setLarge(next);
     return next;
   }, []);
-  return { large, ready, error, toggleSize };
+  const reset = useCallback(() => {
+    try {
+      localStorage.removeItem(LARGE_KEY);
+      setError(false);
+    } catch {
+      /* ignore */
+    }
+    current.current = false;
+    setLarge(false);
+  }, []);
+  return { large, ready, error, toggleSize, reset };
 }

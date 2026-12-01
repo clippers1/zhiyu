@@ -1,6 +1,6 @@
 import React from "react";
 import { CalendarClock, FileText, Stethoscope } from "lucide-react";
-import { visitPrepFor } from "../services/visit-prep";
+import { visitPrepFor, VISIT_PREP_META } from "../services/visit-prep";
 import "./visit-prep-note.css";
 
 export default function VisitPrepNote({ detail }) {
@@ -15,8 +15,8 @@ export default function VisitPrepNote({ detail }) {
       aria-labelledby="visit-prep-title"
     >
       <div className="visit-prep-head">
-        <span className="visit-prep-kicker">复诊实用贴士 · 针对「{detail.title}」</span>
-        <h2 id="visit-prep-title">如果打算去门诊复核，先看这 3 件事</h2>
+        <span className="visit-prep-kicker">复诊准备参考 · 针对「{detail.title}」</span>
+        <h2 id="visit-prep-title">如果打算去门诊复核，可以先了解这 3 件事</h2>
       </div>
       <dl className="visit-prep-grid">
         <div className="visit-prep-item">
@@ -29,20 +29,20 @@ export default function VisitPrepNote({ detail }) {
         <div className="visit-prep-item">
           <dt>
             <CalendarClock size={15} aria-hidden="true" />
-            复查时机与避开干扰
+            常见干扰与检查准备
           </dt>
           <dd>{prep.timing}</dd>
         </div>
         <div className="visit-prep-item">
           <dt>
             <FileText size={15} aria-hidden="true" />
-            门诊建议随身携带
+            就诊常备历史材料
           </dt>
           <dd>{prep.bring}</dd>
         </div>
       </dl>
       <p className="visit-prep-disclaimer">
-        科室选择与复查时机因个人伴随症状及医院分科略有差异，具体以挂号导诊与接诊医生建议为准。
+        {VISIT_PREP_META.sourceBasis} 科室分科与具体复查安排请以挂号导诊及接诊医生意见为准（整理日期：{VISIT_PREP_META.updatedAt}）。
       </p>
     </section>
   );

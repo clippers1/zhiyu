@@ -4,9 +4,11 @@ import { useReader } from "../reader-context";
 
 // Real links work before hydration, without JavaScript and with open-in-new-tab.
 // Only the offline Vite demo intercepts ordinary clicks for its lightweight router.
-export function RouteLink({ page, id = "", onNavigate, href, children, ...props }) {
+export function RouteLink({ page, id = "", hash = "", onNavigate, href, children, ...props }) {
   const { runtime } = useReader();
-  return <a {...props} href={href || routePath(page, id)} onClick={event => {
+  const cleanHash = hash ? (hash.startsWith("#") ? hash : `#${hash}`) : "";
+  const resolvedHref = href || `${routePath(page, id)}${cleanHash}`;
+  return <a {...props} href={resolvedHref} onClick={event => {
     if (!runtime.serverRendered && onNavigate && event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
       event.preventDefault(); onNavigate();
     }

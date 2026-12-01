@@ -702,9 +702,16 @@
   font-size: 13px;
   font-weight: 600;
 }
-.feedback-toggle:hover {
+.feedback-toggle:hover,
+.feedback-toggle.active {
   border-color: var(--accent);
   color: var(--accent-deep);
+  background: var(--accent-wash);
+}
+.feedback-head-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
 }
 .feedback-form {
   margin-top: 14px;
@@ -787,13 +794,177 @@
   line-height: 1.7;
   color: var(--ink);
 }
-.feedback-receipt code {
+.feedback-receipt code,
+.feedback-pending-code code {
   display: block;
-  margin-top: 6px;
+  flex: 1 1 220px;
   padding: 8px 10px;
   border-radius: 8px;
   background: var(--card);
   border: 1px solid var(--rule);
   font-size: 12px;
   word-break: break-all;
+}
+.feedback-code-row {
+  margin-top: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.feedback-code-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--r-pill);
+  background: var(--card);
+  color: var(--ink-2);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.feedback-code-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent-deep);
+}
+.feedback-code-btn.primary {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #ffffff;
+}
+.feedback-code-btn.primary:hover {
+  background: var(--accent-deep);
+}
+.feedback-receipt-actions {
+  margin-top: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+.feedback-pending-code {
+  padding: 12px;
+  border-radius: var(--r-input);
+  background: var(--clay-wash);
+  border: 1px solid var(--clay-border);
+  font-size: 12.5px;
+  color: var(--ink-2);
+}
+.feedback-lookup {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--rule);
+  display: grid;
+  gap: 12px;
+}
+.feedback-lookup-label {
+  display: block;
+  font-size: 12.5px;
+  color: var(--ink-3);
+  margin-bottom: 6px;
+}
+.feedback-lookup-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.feedback-lookup-row input {
+  flex: 1 1 240px;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--r-input);
+  background: var(--card);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 13px;
+  color: var(--ink);
+}
+.feedback-lookup-row input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-border);
+}
+.feedback-deleted {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent-deep);
+}
+.feedback-status-card {
+  padding: 14px;
+  border-radius: var(--r-input);
+  border: 1px solid var(--accent-border);
+  background: var(--card);
+  display: grid;
+  gap: 10px;
+}
+.feedback-status-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+}
+.feedback-status-head small {
+  font-size: 12px;
+  color: var(--ink-3);
+}
+.feedback-status-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 10px;
+  border-radius: var(--r-pill);
+  font-size: 12px;
+  font-weight: 700;
+  background: var(--accent-wash);
+  border: 1px solid var(--accent-border);
+  color: var(--accent-deep);
+}
+.feedback-status-reply {
+  font-size: 13.5px;
+  line-height: 1.7;
+  color: var(--ink-2);
+}
+.feedback-status-reply b {
+  color: var(--ink);
+}
+.feedback-delete-bar {
+  padding-top: 8px;
+  border-top: 1px solid var(--rule);
+}
+.feedback-delete-confirm {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  color: var(--clay);
+}
+.feedback-delete-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 36px;
+  padding: 0 12px;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--clay-border);
+  background: var(--clay-wash);
+  color: var(--clay);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.feedback-delete-btn.danger {
+  border-color: var(--clay);
+  background: var(--clay);
+  color: #ffffff;
+}
+@media (max-width: 768px) {
+  .feedback-lookup-row input,
+  .feedback-form textarea {
+    font-size: 16px;
+  }
 }

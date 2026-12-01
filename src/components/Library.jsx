@@ -1,17 +1,34 @@
-import React, { useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { ArrowRight, Search } from "lucide-react";
 import { useContent } from "../hooks";
 import { IndexRow, LoadState, Pagination, QuestionRow, RunHead } from "./ContentUI";
 import { RouteLink } from "./RouteLink";
 import { useSearchInput } from "../useSearchInput";
 import SearchSuggestions from "./SearchSuggestions";
+import ReportTermMatches from "./ReportTermMatches";
+import { searchReportTerms } from "../services/unified-search";
 
-// 体检项目：搜索置顶，分类胶囊横向滚动，列表按问题索引组织。
-// 只显示当前已发布内容，项目名/缩写/别名仍可搜索；输入关键词时同步匹配体检准备与日常长文。
-export default function Library({ onOpen }) {
-  const { query, setQuery, effective, pending, inputProps } = useSearchInput();
+// 体检项目：搜索置顶，支持 /indicators?q=... 深链与刷新保留；
+// 输入报告原词时优先给出缩写、结论词、多义词提示与子项目直达，并同步匹配项目专题与日常长文。
+export default function Library({ initialQuery = "", onOpen }) {
+  const { query, setQuery, effective, pending, inputProps } = useSearchInput(initialQuery);
   const [category, setCategory] = useState("");
   const [cursor, setCursor] = useState("0");
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    if (window.location.pathname.replace(/\/$/, "") !== "/indicators") return;
+    const trimmed = effective.trim();
+    const params = new URLSearchParams(window.location.search);
+    const current = (params.get("q") || "").trim();
+    if (current === trimmed) return;
+    if (trimmed) params.set("q", trimmed);
+    else params.delete("q");
+    const nextSearch = params.toString();
+    const nextUrl = `/indicators${nextSearch ? `?${nextSearch}` : ""}${window.location.hash}`;
+    window.history.replaceState(window.history.state, "", nextUrl);
+  }, [effective]);
+
   const state = useContent("list", [
     {
       kind: "indicator",
@@ -21,6 +38,12 @@ export default function Library({ onOpen }) {
       limit: 6,
     },
   ]);
+  const publishedState = useContent("list", [{ kind: "indicator", limit: 48 }]);
+  const publishedIds = useMemo(() => {
+    if (!publishedState.data?.items) return null;
+    return new Set(publishedState.data.items.map((item) => item.id));
+  }, [publishedState.data]);
+
   const crossStorySearch = Boolean(effective.trim() && !category);
   const storyState = useContent("list", [
     crossStorySearch
@@ -29,6 +52,13 @@ export default function Library({ onOpen }) {
   ]);
   const data = pending ? null : state.data;
   const matchedStories = !pending && crossStorySearch ? (storyState.data?.items || []) : [];
+
+  const termMatches = useMemo(() => {
+    if (pending || !effective.trim() || category) return { ambiguous: [], terms: [] };
+    return searchReportTerms(effective, { publishedIds, limit: 4 });
+  }, [effective, pending, category, publishedIds]);
+  const hasTermMatches = termMatches.ambiguous.length > 0 || termMatches.terms.length > 0;
+
   function filter(setter, value) {
     setter(value);
     setCursor("0");
@@ -48,7 +78,7 @@ export default function Library({ onOpen }) {
             id="indicator-search"
             value={query}
             onChange={(e) => filter(setQuery, e.target.value)}
-            placeholder="搜索项目名称、缩写或你的问题"
+            placeholder="搜索项目名称、缩写（如 MCV、PCT）或结论词（如 钙化灶）"
             aria-label="筛选体检项目"
           />
         </label>
@@ -69,7 +99,7 @@ export default function Library({ onOpen }) {
             </button>
           ))}
         </div>
-        <p className="library-help">可用项目名、缩写或日常说法查找；这里不判断个人检查结果。</p>
+        <p className="library-help">可用项目名、英文缩写、报告结论词或日常说法查找；这里不判断个人检查结果。</p>
         <div className="glossary-entry-banner">
           <p>
             <b>报告单上只印了英文字母？</b>如 ALT、eGFR、TSH、HbA1c、TI-RADS、BI-RADS，可用 A–Z 词典 3 秒定位。
@@ -82,6 +112,7 @@ export default function Library({ onOpen }) {
       {pending ? <p className="search-hint" role="status">输入完成后查找…</p> : <LoadState {...state} />}
       {data && (
         <>
+          {hasTermMatches && <ReportTermMatches matches={termMatches} onOpen={onOpen} />}
           <div className="result-count">
             找到 {data.total} 个项目专题
             <span>按问题慢慢了解，不必一次记住</span>
@@ -109,23 +140,32 @@ export default function Library({ onOpen }) {
             </section>
           )}
           {data.total === 0 && matchedStories.length === 0 && (
-            <div className="empty-state">
-              <Search size={28} />
+            <section className="empty-state">
               <h2>没有匹配的项目</h2>
-              <p>换一个说法，例如“血糖”“血脂”或项目缩写；也可以查看全部问题。</p>
-              <SearchSuggestions suggestions={data.suggestions} onChoose={value => filter(setQuery, value)} />
-              {query && category && <button className="clear-category" onClick={() => filter(setCategory, "")}>保留关键词，清除分类限制</button>}
-              <button
-                className="primary-button"
-                onClick={() => {
-                  setQuery("");
-                  setCategory("");
-                  setCursor("0");
-                }}
-              >
-                浏览全部问题
-              </button>
-            </div>
+              <p>
+                {hasTermMatches
+                  ? "上方已列出对应的报告原词释义；当前筛选下暂未匹配到独立项目专题。"
+                  : "站内暂未覆盖该词条，可换一个常用词或检查缩写；没有匹配结果不代表健康状况异常或正常。"}
+              </p>
+              {query && category && (
+                <button className="clear-category" onClick={() => filter(setCategory, "")}>
+                  保留关键词，清除分类限制
+                </button>
+              )}
+              <SearchSuggestions suggestions={data.suggestions} onChoose={(s) => filter(setQuery, s)} />
+              {(query || category) && (
+                <button
+                  className="primary-button"
+                  onClick={() => {
+                    setQuery("");
+                    setCategory("");
+                    setCursor("0");
+                  }}
+                >
+                  查看全部项目
+                </button>
+              )}
+            </section>
           )}
         </>
       )}

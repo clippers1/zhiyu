@@ -28,6 +28,7 @@ export default function ToolsModal({ reading, onClose }) {
         className="tools-row tools-row-action"
         onClick={() => {
           try { localStorage.clear(); } catch { /* ignore */ }
+          reading.reset?.();
           onClose();
         }}
       >

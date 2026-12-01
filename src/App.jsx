@@ -46,7 +46,7 @@ function ReaderApp() {
     setTour(null);
     if (!runtime.serverRendered) document.title = `${route.page === "not-found" ? "页面不存在" : route.page === "topics" ? "人群体检专场" : route.page === "article" ? "体检项目" : route.page === "guide" ? "单子怎么读" : route.page === "glossary" ? "体检缩写与结论词速查" : nav.find((n) => n.id === route.page)?.title || "读体检单"} · 知愈`;
   }, [route.page, route.id, runtime.serverRendered]);
-  const onOpen = (id) => navigate("article", id);
+  const onOpen = (id, hash = "") => navigate("article", id, hash);
   const onOrgan = (id) => navigate("organs", id);
   // The guide is part of reading a report, so it keeps 读体检单 highlighted
   // instead of leaving the navigation with no current item.
@@ -125,7 +125,7 @@ function ReaderApp() {
           />
         )}
         {route.page === "indicators" && (
-          <Library key="library" onOpen={onOpen} />
+          <Library key="library" initialQuery={route.query || ""} onOpen={onOpen} />
         )}
         {route.page === "organs" && (
           <OrganExplorer id={route.id} onSelect={onOrgan} onOpen={onOpen} />
@@ -170,9 +170,9 @@ function ReaderApp() {
       {searchOpen && (
         <Modal className="search-modal" onClose={() => setSearchOpen(false)}>
           <SearchDialog
-            onOpen={(id) => {
+            onOpen={(id, hash = "") => {
               setSearchOpen(false);
-              onOpen(id);
+              onOpen(id, hash);
             }}
             onOrgan={(id) => {
               setSearchOpen(false);

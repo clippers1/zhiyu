@@ -6,7 +6,7 @@ import { RouteLink } from "./RouteLink";
 import { readingRoute } from "../services/topics";
 import { contentTrust } from "../services/content-status";
 import { selectDiscovery } from "../services/discovery";
-import { AUDIENCE_PERSONAS } from "../services/personas";
+import { PERSONA_CURATION_META, resolvePersonas } from "../services/personas";
 
 export function TopicReturn({ id, title }) {
   return <RouteLink className="text-link" page="topics" id={id}>查看{title}阅读路线 <ArrowRight size={15} /></RouteLink>;
@@ -16,16 +16,10 @@ function TopicIndex() {
   const state = useContent("list", [{ kind: "indicator", limit: 48 }]);
   const storyState = useContent("list", [{ kind: "story", limit: 48 }]);
   const { questions } = selectDiscovery(state.data?.items);
-  const byId = new Map([
-    ...(state.data?.items || []).map(item => [item.id, item]),
-    ...(storyState.data?.items || []).map(item => [item.id, item]),
+  const personas = resolvePersonas([
+    ...(state.data?.items || []),
+    ...(storyState.data?.items || []),
   ]);
-
-  const personas = AUDIENCE_PERSONAS.map(persona => ({
-    ...persona,
-    leadStory: persona.leadStoryId ? byId.get(persona.leadStoryId) || null : null,
-    resolved: persona.items.map(id => byId.get(id)).filter(Boolean),
-  })).filter(persona => persona.resolved.length >= 2);
 
   useEffect(() => {
     if (state.data && window.location.hash.startsWith("#persona-")) {
@@ -38,10 +32,10 @@ function TopicIndex() {
     <RouteLink page="map" className="text-link">返回首页</RouteLink>
     <LoadState {...state} />
     {state.data && <>
-      <header className="topic-heading">
+        <header className="topic-heading">
         <span className="overline">AUDIENCE CHECKUP HUBS · 人群体检专场</span>
         <h1>按体检人群与真实场景，把整本单子串起来读。</h1>
-        <p>不同年龄和身份拿到的体检报告重点完全不同。先对号入座找到你的专场，弄清哪些是常见良性/干扰提示、哪些值得优先串读与复核；以下仅作科普阅读编排，不构成个体检查处方。</p>
+        <p>不同年龄和身份拿到的体检报告重点完全不同。可以先选一个贴近的场景，按顺序了解相关指标与阅读注意事项；{PERSONA_CURATION_META.scope}</p>
       </header>
 
       {personas.length > 0 && (
@@ -65,7 +59,7 @@ function TopicIndex() {
                 </div>
 
                 <div className="persona-calm-box">
-                  <span className="persona-calm-label">拿到单子先稳住：这类报告最常见提示</span>
+                  <span className="persona-calm-label">阅读这类报告时，常先核对的几件事</span>
                   <ul>
                     {persona.calmTips.map(tip => (
                       <li key={tip}>

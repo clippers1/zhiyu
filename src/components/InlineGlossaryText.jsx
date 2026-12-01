@@ -4,7 +4,7 @@ import { tokenizeGlossaryText } from "../services/glossary";
 import { RouteLink } from "./RouteLink";
 import "./reading-enhancements.css";
 
-function GlossaryPopoverTerm({ term, item, currentArticleId, onOpenArticle }) {
+function GlossaryPopoverTerm({ term, item, currentArticleId, publishedIds, onOpenArticle }) {
   const [open, setOpen] = useState(false);
   const wrapRef = useRef(null);
 
@@ -28,7 +28,11 @@ function GlossaryPopoverTerm({ term, item, currentArticleId, onOpenArticle }) {
     };
   }, [open]);
 
-  const showArticleLink = item.articleId && item.articleId !== currentArticleId;
+  const showArticleLink = Boolean(
+    item.articleId
+      && item.articleId !== currentArticleId
+      && (!publishedIds || publishedIds.has(item.articleId)),
+  );
 
   return (
     <span className="glossary-inline-wrap" ref={wrapRef}>
@@ -93,6 +97,7 @@ export default function InlineGlossaryText({
   text,
   seen,
   currentArticleId = "",
+  publishedIds = null,
   onOpenArticle,
 }) {
   const parts = tokenizeGlossaryText(text, seen);
@@ -106,6 +111,7 @@ export default function InlineGlossaryText({
         term={part.term}
         item={part.item}
         currentArticleId={currentArticleId}
+        publishedIds={publishedIds}
         onOpenArticle={onOpenArticle}
       />
     );

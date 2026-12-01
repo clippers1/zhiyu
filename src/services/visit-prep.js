@@ -1,6 +1,12 @@
-// Per-indicator tailored follow-up & visit preparation tips.
-// Strictly non-diagnostic: offers common outpatient department orientation,
-// test timing / interference notes, and practical documents to bring.
+// Per-indicator tailored follow-up & visit preparation notes.
+// Strictly non-diagnostic: offers general outpatient department orientation,
+// common pre-test / interference reminders, and practical records to bring.
+// All specifics defer to the examining clinic and attending physician.
+
+export const VISIT_PREP_META = {
+  updatedAt: "2026-12-01",
+  sourceBasis: "结合本篇公开科普来源与常见门诊准备常识整理，不替代个体化复查周期或就医处方。",
+};
 
 export const VISIT_PREP = {
   glucose: {
@@ -90,7 +96,7 @@ export const VISIT_PREP = {
   },
   "breast-ultrasound": {
     dept: "乳腺外科 / 甲乳外科",
-    timing: "育龄女性复查乳腺超声一般建议选在月经干净后 3–7 天（激素波动较小、腺体相对松软），观察结节边界更清晰。",
+    timing: "育龄女性安排乳腺超声复查前，通常可向接诊医生或超声科确认是否避开经前乳房胀痛期，以更清晰观察腺体与结节边界。",
     bring: "历次乳腺超声图文报告及乳腺钼靶（如有）电子影像，清晰对照 BI-RADS 分类变化。",
   },
   "stool-fobt": {
@@ -120,7 +126,7 @@ export const VISIT_PREP = {
   },
   "gynecologic-ultrasound": {
     dept: "妇科",
-    timing: "育龄期女性复查卵巢囊肿或内膜厚度，通常尽量选在月经刚干净后 3–5 天；经腹超声需适度憋尿，经阴道超声需排空膀胱。",
+    timing: "育龄女性复查卵巢囊肿或子宫内膜厚度时，检查时机常与月经周期相关，建议按妇科医生交代预约；经腹或经阴道超声的憋尿/排空要求以检查单为准。",
     bring: "历次妇科超声图文单、近期月经周期起止日期记录，以及有无经量增多或腹痛记录。",
   },
   "prostate-check": {

@@ -243,7 +243,7 @@ export const Releases: CollectionConfig = {
       reviewStatus: reviewer ? 'reviewed' : 'pending', review: reviewer,
       publicationBasis: data.channel === 'demo' ? 'demo' : reviewer ? 'professional-review' : 'source-curated',
       sourceCheck, demo: data.channel === 'demo' };
-    data.summary = { ...s.summary, reviewStatus: reviewer ? 'reviewed' : 'pending',
+    data.summary = { ...s.summary, reviewStatus: reviewer ? 'reviewed' : 'pending', review: reviewer,
       publicationBasis: data.channel === 'demo' ? 'demo' : reviewer ? 'professional-review' : 'source-curated',
       sourceCheck, demo: data.channel === 'demo' };
     data.createdBy = req.user?.id || null;

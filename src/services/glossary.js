@@ -1,6 +1,99 @@
 // 体检单常见英文缩写 A–Z 速查表（参考 MedlinePlus / Testing.com 缩写索引体验）。
 // 仅解释缩写全称与观察方向，严格不包含任何参考数值、诊断阈值或用药建议；
-// 每一条都直达站内已核对来源的对应体检专题页。
+// 关联专题链接在前端/SSR 展示时按当前频道公开目录实时过滤，避免指向已撤回内容。
+
+export const GLOSSARY_META = {
+  version: "2026-12-01",
+  updatedAt: "2026-12-01",
+  sourceBasis: "结合 MedlinePlus、NHLBI、NIDDK 等公开医学科普资料与站内对应专题整理，仅说明术语含义与观察方向。",
+};
+
+// 体检与检验单上常见的多义缩写：同一字母组合在不同检查单中含义完全不同，
+// 搜索时必须提示读者按所属检验单/科室语境区分，不能只按字符串给出唯一含义。
+export const AMBIGUOUS_GLOSSARY_TERMS = [
+  {
+    code: "PCT",
+    aliases: ["pct", "血小板压积", "降钙素原"],
+    prompt: "「PCT」在检验单上有两种常见含义，请先核对所在检查单与单位：",
+    contexts: [
+      {
+        context: "血常规（CBC）",
+        zh: "血小板压积（Plateletcrit）",
+        summary: "描述血小板在全血中所占体积比例的衍生参数，通常与血小板总数（PLT）、MPV 放在一起看。",
+        articleId: "cbc",
+        metricQuery: "MPV",
+      },
+      {
+        context: "感染与炎症检验单",
+        zh: "降钙素原（Procalcitonin）",
+        summary: "用于协助医生评估细菌感染或严重炎症反应的血液标志物；站内暂未设独立专题，请结合血常规、CRP 及接诊医生意见解读。",
+        articleId: "",
+      },
+    ],
+  },
+  {
+    code: "RBC",
+    aliases: ["rbc", "红细胞", "尿红细胞"],
+    prompt: "「RBC」会同时出现在血常规与尿常规中，观察对象不同：",
+    contexts: [
+      {
+        context: "血常规（CBC）",
+        zh: "红细胞计数（Red Blood Cell Count）",
+        summary: "观察血液中携氧红细胞的数量，通常与血红蛋白（HGB）、MCV 等一起看。",
+        articleId: "cbc",
+        metricQuery: "RBC",
+      },
+      {
+        context: "尿常规（尿沉渣显微镜）",
+        zh: "尿红细胞 / 镜下红细胞",
+        summary: "在尿液显微镜检中观察是否存在红细胞，可受经期、运动或泌尿系因素影响，通常结合尿潜血与复查判断。",
+        articleId: "urinalysis",
+        metricQuery: "红细胞",
+      },
+    ],
+  },
+  {
+    code: "WBC",
+    aliases: ["wbc", "白细胞", "尿白细胞"],
+    prompt: "「WBC」既出现在血常规，也出现在尿常规中，请按报告单类型查看：",
+    contexts: [
+      {
+        context: "血常规（CBC）",
+        zh: "白细胞总数（White Blood Cell Count）",
+        summary: "反映血液中免疫防御细胞的总量，常与中性粒细胞、淋巴细胞分类一起看。",
+        articleId: "cbc",
+        metricQuery: "WBC",
+      },
+      {
+        context: "尿常规（试纸/沉渣）",
+        zh: "尿白细胞 / 白细胞酯酶",
+        summary: "提示尿液中是否存在白细胞线索，可能受留尿清洁度或尿路刺激影响。",
+        articleId: "urinalysis",
+        metricQuery: "白细胞",
+      },
+    ],
+  },
+  {
+    code: "PR",
+    aliases: ["pr", "pr间期", "pr interval"],
+    prompt: "「PR」在心电图与病理报告中含义不同，请结合所在检查单区分：",
+    contexts: [
+      {
+        context: "心电图（ECG / EKG）",
+        zh: "PR 间期（PR Interval）",
+        summary: "记录电信号从心房传到心室所需的时间，属于心电图传导节律测量参数之一。",
+        articleId: "ecg",
+        metricQuery: "PR",
+      },
+      {
+        context: "乳腺免疫组化病理报告",
+        zh: "孕激素受体（Progesterone Receptor）",
+        summary: "属于专科病理免疫组化指标，并非普通体检项目；站内暂未覆盖病理分型解读，请以专科医生说明为准。",
+        articleId: "",
+      },
+    ],
+  },
+];
 
 export const GLOSSARY_GROUPS = [
   { id: "all", label: "全部缩写" },
