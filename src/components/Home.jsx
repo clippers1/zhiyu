@@ -11,6 +11,7 @@ import {
 import { RouteLink } from "./RouteLink";
 import { contentTrust } from "../services/content-status";
 import { selectDiscovery } from "../services/discovery";
+import { AUDIENCE_PERSONAS } from "../services/personas";
 
 const QUICK_TOPICS = [
   { id: "liver-function", label: "ALT · 肝功" },
@@ -144,6 +145,42 @@ export default function Home({ go, onOpen, onOrgan, onSearch, setTour }) {
             <p className="home-empty">目前没有可阅读的问题，可到体检项目目录查看已开放的内容。</p>
           )}
 
+          {guideAvailable && (
+            <section className="home-personas" id="home-personas" aria-labelledby="home-personas-title">
+              <SectionHead
+                id="home-personas-title"
+                title="按人群读体检单"
+                action={(
+                  <RouteLink page="topics" onNavigate={() => go("topics")}>
+                    全部 {AUDIENCE_PERSONAS.length} 个专场 <ArrowRight size={15} aria-hidden="true" />
+                  </RouteLink>
+                )}
+              />
+              <p className="home-personas-sub">不同年龄和体检场景遇到的箭头截然不同，选一个最像你或家人的入口一次读透。</p>
+              <div className="home-personas-grid">
+                {AUDIENCE_PERSONAS.map((persona) => (
+                  <a
+                    key={persona.id}
+                    href={`/topics#persona-${persona.id}`}
+                    className="home-persona-card"
+                    onClick={(event) => {
+                      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+                      event.preventDefault();
+                      go("topics");
+                      window.setTimeout(() => {
+                        document.getElementById(`persona-${persona.id}`)?.scrollIntoView({ behavior: "smooth" });
+                      }, 80);
+                    }}
+                  >
+                    <span className="home-persona-badge">{persona.badge}</span>
+                    <b>{persona.shortTitle}</b>
+                    <span>{persona.hook}</span>
+                  </a>
+                ))}
+              </div>
+            </section>
+          )}
+
           <section className="home-index" aria-labelledby="home-index-title">
             <SectionHead
               id="home-index-title"
@@ -189,8 +226,8 @@ export default function Home({ go, onOpen, onOrgan, onSearch, setTour }) {
           {guideAvailable && (
             <div className="home-reading-path">
               <RouteLink page="topics" onNavigate={() => go("topics")}>
-                <span className="path-label">阅读路线</span>
-                <span className="path-title">从一个项目读到相关的身体知识</span>
+                <span className="path-label">人群体检专场</span>
+                <span className="path-title">按职场、女性、父母长辈、代谢加项或首次体检一次串读</span>
                 <ArrowRight size={16} aria-hidden="true" />
               </RouteLink>
             </div>

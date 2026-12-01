@@ -1,0 +1,386 @@
+{
+  "id": "spirometry",
+  "catalogOrder": 31,
+  "title": "肺功能检查",
+  "english": "SPIROMETRY & LUNG FUNCTION",
+  "subtitle": "吹气测出的 FVC、FEV1、FEV1/FVC 比值，和拍胸部 CT 有什么区别？",
+  "question": "体检吹气测肺功能，报告上的 FVC、FEV1 和「轻度通气功能减退」是什么意思？",
+  "questionAnswer": "肺功能检查（肺量计吹气测试）衡量的是肺部「能吸进多少气」和「第一秒能多快吹出来」，专门评估气道通不通畅、肺弹性好不好，与看肺部形态结节的胸部 CT 完全互补。吹气读数高度依赖发力配合度，未吸满气或吹气中途漏气极易造成假性偏低。",
+  "icon": "layers",
+  "color": "blue",
+  "tags": [
+    "肺功能",
+    "FEV1 / FVC",
+    "气道通气"
+  ],
+  "searchAliases": [
+    "肺功能",
+    "肺量计",
+    "吹气检查",
+    "肺活量",
+    "用力肺活量",
+    "FVC",
+    "FEV1",
+    "第一秒用力呼气容积",
+    "一秒率",
+    "FEV1/FVC",
+    "PEF",
+    "呼气峰流速",
+    "小气道功能",
+    "通气功能减退",
+    "阻塞性通气功能障碍",
+    "限制性通气功能障碍",
+    "慢阻肺",
+    "哮喘",
+    "spirometry"
+  ],
+  "number": "31",
+  "format": "article",
+  "featured": false,
+  "desc": "肺功能检查（常规肺通气功能 / 肺量计测试）通过深吸一口气再用力吹出的过程，量化肺容积大小与气道呼气流速，是长期吸烟者、慢性咳嗽人群和中老年体检评估气道健康的重要功能窗口。",
+  "sections": [
+    {
+      "title": "胸部 CT 正常，为什么有时还要吹一次肺功能？",
+      "short": "CT 与肺功能分工",
+      "paragraphs": [
+        {
+          "text": "如果把肺比作一台不停换气的风箱，胸部 CT 相当于给风箱拍高清照片，擅长发现肺里有没有结节、炎症斑片、纤维灶或肺大疱；而肺功能检查则是实际拉动风箱试吹一次，专门测量「风箱能装多少气」以及「出气口有没有变窄堵住」。",
+          "sourceIds": [
+            "lung-tests-nhlbi",
+            "lung-func-medline"
+          ]
+        },
+        {
+          "text": "在慢性阻塞性肺疾病（慢阻肺）或支气管哮喘的早期，气道虽然已经悄悄变窄、呼气阻力增大，但普通胸片甚至胸部 CT 外观可能看起来并无明显大片异常；反过来，肺里长了一颗几毫米的小结节，通常也不会让吹气肺功能变差。两项检查各看一面，不能互相替代。",
+          "sourceIds": [
+            "copd-nhlbi",
+            "asthma-nhlbi"
+          ]
+        },
+        {
+          "text": "对于有长期吸烟史、经常接触粉尘油烟、反复咳嗽咳痰或爬楼比同龄人更容易气短的成年人，把吹气肺功能纳入体检视野，往往能比自我感觉更早发现气道呼气受限的苗头。",
+          "sourceIds": [
+            "copd-nhlbi",
+            "lung-tests-nhlbi"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "FVC、FEV1 与 FEV1/FVC：吹一口气里的三个主角",
+      "short": "三个核心字母",
+      "paragraphs": [
+        {
+          "text": "体检肺功能报告上满屏缩写，其实核心就盯住三个指标：第一是「用力肺活量（FVC）」，意思是拼尽全力深吸到最满后，一口气彻底吹出来的总气量，反映肺部能容纳的总空间大小。",
+          "sourceIds": [
+            "lung-func-medline",
+            "lung-tests-nhlbi"
+          ]
+        },
+        {
+          "text": "第二是「第一秒用力呼气容积（FEV1）」，指的是开始拼命吹气的最初短短 1 秒钟内就冲出来的气量；它特别考验支气管通道够不够宽敞、呼气爆发力顺不顺畅。",
+          "sourceIds": [
+            "lung-func-medline",
+            "copd-nhlbi"
+          ]
+        },
+        {
+          "text": "第三是两者相除得到的「一秒率（FEV1/FVC）」，衡量第一秒吹出去的气占总气量的比例。医生把这三项和同龄、同身高、同性别人群的预计值一对照，就能分清问题更偏向「通道变窄吹得慢」（阻塞倾向），还是「肺本身撑不开总量小」（限制倾向）。",
+          "sourceIds": [
+            "lung-func-medline",
+            "copd-nhlbi"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "为什么「轻度通气功能减退」有时只是没吹好？",
+      "short": "吹气配合度干扰",
+      "paragraphs": [
+        {
+          "text": "肺功能检查和抽血最大的不同在于：抽血只要伸出胳膊，结果基本客观；而肺功能是高度依赖受检者发力技巧的「主动配合测试」——要求先吸气吸到极限，口唇严密包紧咬嘴不漏气，然后瞬间爆发用力吹到底。",
+          "sourceIds": [
+            "lung-func-medline",
+            "lung-tests-nhlbi"
+          ]
+        },
+        {
+          "text": "体检大厅节奏快，很多第一次做吹气测试的人因为不好意思用力、没吸满气、刚吹一两秒就提前收力、嘴角漏气或恰好正值感冒咳嗽，机器测出来的 FVC 和 FEV1 就会明显偏低，报告上直接打出一句「轻度限制性/混合性通气功能减退」。",
+          "sourceIds": [
+            "lung-func-medline"
+          ]
+        },
+        {
+          "text": "因此，看到体检肺功能初次提示轻度减退且平时爬楼活动毫无气短时，先别急着自己对号入座慢阻肺或肺纤维化；规范医院呼吸科复测时通常需要连续吹出多条平滑且重复性达标的流量-容积曲线，才会拿来下结论。",
+          "sourceIds": [
+            "lung-func-medline",
+            "copd-nhlbi"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "「小气道功能轻度减退」与支气管舒张试验是什么？",
+      "short": "小气道与舒张试验",
+      "paragraphs": [
+        {
+          "text": "不少吸烟者或城市上班族的报告上会出现「小气道功能轻度减退」（常见对应 MMEF、FEF25–75% 等呼气中末段流速项）。小气道是肺里最纤细的末梢支气管分支，总截面积很大，早期轻度变化时人往往毫无感觉。",
+          "sourceIds": [
+            "lung-tests-nhlbi",
+            "copd-nhlbi"
+          ]
+        },
+        {
+          "text": "小气道参数本身的个体波动和测量变异度比 FEV1 更大，单次孤立轻度提示并不能确诊肺病，但对正在吸烟或长期暴露在二手烟、油烟中的人来说，它往往是一记非常值得重视的戒烟和气道保护提醒。",
+          "sourceIds": [
+            "copd-nhlbi",
+            "lung-tests-nhlbi"
+          ]
+        },
+        {
+          "text": "当常规吹气发现明显呼气受限时，呼吸内科医生往往会安排「支气管舒张试验」——先吹一次，再吸入短效支气管扩张剂静等片刻后再吹一次，通过对比气道能打开多少，帮助区分哮喘的可逆性气道痉挛与慢阻肺的持续性气流受限。",
+          "sourceIds": [
+            "copd-nhlbi",
+            "asthma-nhlbi"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "读报告边界：结合吸烟史、日常耐力与规范复测",
+      "short": "解读边界与准备",
+      "paragraphs": [
+        {
+          "text": "看懂肺功能报告一定要配齐三个背景：是否按技师口令吸满并尽力吹到底、近期有没有刚感冒发烧或胸腹手术后不敢用力、以及自己平时有无吸烟史、长期早晚咳嗽或爬楼喘息。",
+          "sourceIds": [
+            "lung-func-medline",
+            "copd-nhlbi"
+          ]
+        },
+        {
+          "text": "如果长期吸烟、有反复胸闷喘息或持续活动气短，且吹气曲线规范仍提示气流受限，建议携带完整肺功能波形报告及胸部 CT 前往呼吸内科进一步完善舒张试验等评估。",
+          "sourceIds": [
+            "copd-nhlbi",
+            "asthma-nhlbi"
+          ]
+        },
+        {
+          "text": "本文仅解释肺量计通气功能常见缩写含义、检查原理与配合度影响，不包含慢阻肺 GOLD 分级数值阈值、舒张试验阳性判定百分比或吸入药物处方。",
+          "sourceIds": [
+            "lung-func-medline"
+          ]
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "体检吹气报「轻度限制性通气功能减退」，但我平时跑 5 公里都不喘，严重吗？",
+      "answer": "高度可能是测试配合度导致的假象（如没吸气吸到最满、中途漏气或提前停吹）。如果平时运动耐力良好且胸部影像无异常，不必过度恐慌，必要时到呼吸科在技师一对一指导下规范复测即可。",
+      "sourceIds": [
+        "lung-func-medline",
+        "lung-tests-nhlbi"
+      ]
+    },
+    {
+      "question": "已经做了低剂量胸部 CT 没问题，体检还有必要测肺功能吗？",
+      "answer": "两者看的不一样：胸部 CT 看肺部有没有结节、炎症等形态结构问题，肺功能看气道通畅程度和呼气气流效率。对长期吸烟者、久咳人群或中老年人来说，肺功能能更早发现气道呼气受限。",
+      "sourceIds": [
+        "lung-tests-nhlbi",
+        "copd-nhlbi"
+      ]
+    },
+    {
+      "question": "报告提示「小气道功能轻度减退」，是不是快得慢阻肺了？",
+      "answer": "不能直接画等号。小气道指标本身变异度偏大，受吹气状态影响明显；但它确实常在长期吸烟或空气刺激人群中较早出现，是一次非常实用的「尽早戒烟、远离二手烟」提示信号。",
+      "sourceIds": [
+        "copd-nhlbi",
+        "lung-tests-nhlbi"
+      ]
+    },
+    {
+      "question": "做肺功能检查前需要注意什么？要空腹吗？",
+      "answer": "肺功能不需要严格空腹，但检查前 2 小时避免吃得过饱（以免顶住膈肌不好深吸气），检查前几小时避免吸烟、剧烈运动和穿太紧的束腰衣物；若正在使用吸入支气管扩张剂，是否暂停需提前询问医生。",
+      "sourceIds": [
+        "lung-func-medline"
+      ]
+    },
+    {
+      "question": "近期刚做完眼科、胸腹部手术或刚咳血，能做用力吹气肺功能吗？",
+      "answer": "用力爆发吹气会短暂升高胸腔、腹腔和颅内眼内压力，因此近期有胸腹或眼部手术史、气胸、活动性咯血、未控制的极高危血压或近期心梗者，应在检查前主动告知医生评估是否暂缓。",
+      "sourceIds": [
+        "lung-func-medline",
+        "lung-tests-nhlbi"
+      ]
+    }
+  ],
+  "metrics": [
+    {
+      "name": "用力肺活量（FVC）",
+      "text": "深吸至最满后尽力彻底吹出的最大气体总量，衡量肺部可容纳并呼出的总容积空间。",
+      "sourceIds": [
+        "lung-func-medline",
+        "lung-tests-nhlbi"
+      ]
+    },
+    {
+      "name": "第一秒用力呼气容积（FEV1）",
+      "text": "开始用力呼气的最初 1 秒钟内吹出的气体量，灵敏反映大气道和支气管通畅度与呼气爆发力。",
+      "sourceIds": [
+        "lung-func-medline",
+        "copd-nhlbi"
+      ]
+    },
+    {
+      "name": "一秒率（FEV1 / FVC 比值）",
+      "text": "第一秒呼出气量占总肺活量的比例，是识别气道变窄（阻塞性气流受限）的关键参照比值。",
+      "sourceIds": [
+        "copd-nhlbi",
+        "lung-func-medline"
+      ]
+    },
+    {
+      "name": "呼气峰流速（PEF）与小气道流速（FEF25–75%）",
+      "text": "PEF 反映吹气瞬间最高气流速度（易受发力配合影响）；呼气中末段流速侧重观察细小支气管通路，变异度较大。",
+      "sourceIds": [
+        "lung-tests-nhlbi",
+        "asthma-nhlbi"
+      ]
+    },
+    {
+      "name": "支气管舒张试验（呼吸科延伸）",
+      "text": "吸入短效支气管扩张剂前后对比吹气改善幅度，帮助医生区分可逆性气道痉挛与持续气流受限。",
+      "sourceIds": [
+        "copd-nhlbi",
+        "asthma-nhlbi"
+      ]
+    }
+  ],
+  "chain": [
+    "深吸一口气至肺部最满，爆发用力将气彻底吹入肺量计",
+    "仪器记录总呼气量（FVC）、第一秒呼气量（FEV1）及流速曲线",
+    "先核查曲线是否平滑达标，排除漏气或发力不足假性偏低",
+    "结合吸烟史、症状与胸部 CT 决定观察、戒烟或呼吸科舒张复测"
+  ],
+  "chainSourceIds": [
+    "lung-func-medline",
+    "lung-tests-nhlbi",
+    "copd-nhlbi"
+  ],
+  "tip": "吹气肺功能高度依赖吸满气和爆发呼气的配合度，初次体检报「轻度通气功能减退」但日常活动不喘时，先核实吹气曲线是否达标；它与看肺部形态的胸部 CT 互为补充，不能互相替代。",
+  "figures": [
+    {
+      "key": "spirometry",
+      "alt": "医学科普插图：细线淡彩描绘的气管与分支支气管向外送出柔和气流，右侧衔接一条平滑的流量-容积呼气曲线，不含文字与数字。",
+      "caption": "肺功能检查通过一次尽力深吸与爆发呼气，把气道通不通畅和肺能装多少气画成可量化的气流曲线。",
+      "simplification": "图为气道呼气气流与肺量计曲线的概念示意，不代表真实肺容量升数、预计值百分比或慢阻肺分级标准。",
+      "sourceIds": [
+        "lung-func-medline",
+        "lung-tests-nhlbi",
+        "copd-nhlbi"
+      ],
+      "attribution": {
+        "kind": "ai-generated",
+        "name": "AI 生成插图",
+        "model": "gpt-image-2.6",
+        "assetSha256": "a37b17a61cc17caf6ecf9a241a3111d3d50d402068b9fe1934d7be805f8a57e7"
+      },
+      "src": "/media/fig-spirometry.webp",
+      "width": 960,
+      "height": 640,
+      "legend": [
+        {
+          "title": "总气量（FVC）",
+          "text": "吸到最满后一口气吹空的总容积，反映肺部整体舒张空间。"
+        },
+        {
+          "title": "第一秒速度（FEV1）",
+          "text": "开头 1 秒冲出来的气量，反映支气管通道宽窄与呼气顺畅度。"
+        },
+        {
+          "title": "曲线形态与配合",
+          "text": "是否爆发用力、口唇是否漏气会直接改变曲线峰值与读数准确性。"
+        }
+      ]
+    }
+  ],
+  "organ": "肺 · 支气管气道",
+  "relatedOrgans": [
+    {
+      "id": "lung",
+      "title": "肺"
+    }
+  ],
+  "related": [
+    "lung-nodule",
+    "ecg",
+    "echocardiography"
+  ],
+  "kind": "indicator",
+  "category": "respiration",
+  "version": 1,
+  "updatedAt": "2026-12-01",
+  "reviewStatus": "pending",
+  "contentRisk": "foundational",
+  "publicationReady": true,
+  "applicability": "面向体检做完吹气肺功能检查，想看懂 FVC、FEV1、小气道及通气功能减退提示的一般成年读者。",
+  "limitations": "不提供慢阻肺或哮喘诊断数值切点、肺功能分级标准或支气管扩张剂用药方案；持续气短喘息请前往呼吸内科评估。",
+  "references": [
+    {
+      "id": "lung-func-medline",
+      "publisher": "美国国家医学图书馆（NLM）· MedlinePlus",
+      "title": "Lung Function Tests",
+      "url": "https://medlineplus.gov/lab-tests/lung-function-tests/",
+      "scope": "肺量计（Spirometry）测 FVC、FEV1 的方法、吹气配合要求、检查前注意事项及暂缓禁忌提示",
+      "locator": "What are lung function tests?; What happens during a lung function test?; Will I need to do anything to prepare?",
+      "accessedAt": "2026-12-01",
+      "language": "en",
+      "type": "机构健康科普",
+      "publicationDate": null
+    },
+    {
+      "id": "lung-tests-nhlbi",
+      "publisher": "美国国立心肺血液研究所（NHLBI）",
+      "title": "Tests for Lung Disease",
+      "url": "https://www.nhlbi.nih.gov/health/lung-tests",
+      "scope": "肺功能检查与胸部影像检查在评估气道气流与肺实质结构上的互补分工",
+      "locator": "Lung Function Tests; Chest Imaging Tests",
+      "accessedAt": "2026-12-01",
+      "language": "en",
+      "type": "机构健康科普",
+      "publicationDate": null
+    },
+    {
+      "id": "copd-nhlbi",
+      "publisher": "美国国立心肺血液研究所（NHLBI）",
+      "title": "COPD — Diagnosis",
+      "url": "https://www.nhlbi.nih.gov/health/copd/diagnosis",
+      "scope": "肺量计与支气管舒张试验在识别持续气流受限中的作用及吸烟人群早筛意义",
+      "locator": "Spirometry",
+      "accessedAt": "2026-12-01",
+      "language": "en",
+      "type": "机构健康科普",
+      "publicationDate": null
+    },
+    {
+      "id": "asthma-nhlbi",
+      "publisher": "美国国立心肺血液研究所（NHLBI）",
+      "title": "Asthma — Diagnosis",
+      "url": "https://www.nhlbi.nih.gov/health/asthma/diagnosis",
+      "scope": "呼气峰流速（PEF）与舒张试验帮助观察气道可逆性变化的原理",
+      "locator": "Lung Function Tests",
+      "accessedAt": "2026-12-01",
+      "language": "en",
+      "type": "机构健康科普",
+      "publicationDate": null
+    }
+  ],
+  "descriptionSourceIds": [
+    "lung-func-medline",
+    "lung-tests-nhlbi"
+  ],
+  "tipSourceIds": [
+    "lung-func-medline",
+    "lung-tests-nhlbi"
+  ]
+}

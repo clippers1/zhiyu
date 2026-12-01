@@ -1,0 +1,435 @@
+{
+  "id": "women-checkup-guide",
+  "catalogOrder": 209,
+  "title": "女性体检高频指南：为什么常同时遇到结节、囊肿与积液？复查怎么避开月经周期？",
+  "english": "WOMEN'S CHECKUP & CYCLE TIMING GUIDE",
+  "subtitle": "读懂乳腺结节、甲状腺结节、卵巢囊肿与少量盆腔积液的生理背景，选对复查时间窗少跑冤枉路。",
+  "question": "为什么女性体检常同时查出结节、囊肿或少量积液？复查该怎么避开月经周期？",
+  "questionAnswer": "育龄期女性受雌孕激素周期波动影响，叠加现代高频彩超分辨率极高，体检同时报出乳腺结节/增生、甲状腺结节、单纯性卵巢小囊肿和少量盆腔积液非常常见，其中绝大多数属于良性或周期性生理现象。选在月经刚干净后的 3–7 天复查超声和留取尿液/宫颈样本，能避开大量经期与排卵期假干扰。",
+  "icon": "layers",
+  "color": "purple",
+  "tags": [
+    "女性体检",
+    "月经周期时间窗",
+    "结节与囊肿"
+  ],
+  "searchAliases": [
+    "女性体检",
+    "妇科体检",
+    "三结节",
+    "乳腺结节",
+    "甲状腺结节",
+    "卵巢囊肿",
+    "子宫肌瘤",
+    "盆腔积液",
+    "月经期体检",
+    "经期后复查",
+    "什么时候做乳腺超声",
+    "什么时候做妇科B超",
+    "什么时候查TCT"
+  ],
+  "number": "",
+  "format": "article",
+  "featured": false,
+  "kind": "story",
+  "category": "endocrine",
+  "desc": "拿到年度体检报告，很多 25–45 岁女性会突然看到一串让人心惊的词：「乳腺 BI-RADS 分类」「甲状腺低回声结节」「右侧卵巢囊性暗区」「盆腔少量积液」「CA125 轻度升高」。把激素周期和检查时机理顺，就能少掉一大半无谓焦虑和不必要的理疗花销。",
+  "sections": [
+    {
+      "title": "为什么很多女性体检会同时看到「乳腺、甲状腺和盆腔」多处提示？",
+      "short": "为什么容易同现",
+      "paragraphs": [
+        {
+          "text": "这首先归功于检查设备越来越清晰：如今高频彩超能分辨出两三毫米的微小结构，过去肉眼触诊完全摸不到的极小囊泡和结节如今都会被如实记录。其次，乳腺组织、卵巢与子宫内膜每个月都在经历雌激素和孕激素的起伏波动，腺体水肿、卵泡发育和黄体形成本身就会留下动态影像变化。",
+          "sourceIds": [
+            "breast-changes",
+            "ovarian-cysts",
+            "women-checkup"
+          ]
+        },
+        {
+          "text": "同时，现代职场熬夜、高压情绪和缺铁疲惫感也会让很多女性对体检单上的「结节」「增生」「积液」格外敏感。把这些词拆开看本质：它们大多数属于良性结构描述或生理周期印记，和「恶性肿瘤」之间隔着非常遥远的距离。",
+          "sourceIds": [
+            "breast-changes",
+            "fibroids"
+          ]
+        },
+        {
+          "text": "理解它们背后的周期规律，不仅能稳住心态，还能帮你精准挑对复查日期——很多排卵前看到的卵巢小囊肿或经前胀痛期扫到的乳腺增生回声，换到月经刚干净时再查，就已经明显缩小甚至消失了。",
+          "sourceIds": [
+            "ovarian-cysts",
+            "breast-us"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "乳腺超声与钼靶：选在「经后松软期」，避开经前胀痛干扰",
+      "short": "乳腺检查时机",
+      "paragraphs": [
+        {
+          "text": "月经来潮前一周左右，体内激素水平让乳腺小叶充血水肿，很多人会明显觉得乳房胀痛、摸起来发硬有疙瘩。这时候做乳腺超声或钼靶，腺体回声会显得更致密杂乱，不仅受压更不舒服，还容易把一过性增生结节看得边界不够柔和。",
+          "sourceIds": [
+            "breast-changes",
+            "breast-us"
+          ]
+        },
+        {
+          "text": "对育龄期规律来月经的女性而言，安排乳腺超声或复查结节时，通常建议优先选在「月经完全干净后的 3–7 天」（周期第 7–10 天前后）。此时激素回落、乳腺组织最松软，探头更容易把良性单纯囊肿、纤维腺瘤边界看清，复查对比也更准确。",
+          "sourceIds": [
+            "breast-us",
+            "mammograms"
+          ]
+        },
+        {
+          "text": "同时记住：乳腺超声（无辐射、适合致密型年轻乳腺）与乳腺钼靶（对细微钙化敏感、常用于适龄筛查）是互补搭档，不是谁淘汰谁；报告里的 BI-RADS 分类是随访沟通标准，并不等同于癌症分期。",
+          "sourceIds": [
+            "mammograms",
+            "breast-changes"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "妇科 B 超与宫颈筛查（TCT / HPV）：最怕经期与排卵期误判",
+      "short": "妇科与宫颈时机",
+      "paragraphs": [
+        {
+          "text": "育龄女性做妇科超声，选在「月经刚干净后 3–5 天」最省心：这时子宫内膜正处于最薄、最平整的阶段，既容易看清有没有内膜息肉或黏膜下肌瘤，也能把随排卵和黄体期出现的生理性卵泡囊肿或黄体囊肿区分开来。",
+          "sourceIds": [
+            "ovarian-cysts",
+            "pelvic-us",
+            "tv-us"
+          ]
+        },
+        {
+          "text": "至于常被过度营销渲染的「盆腔少量积液」，在没有任何下腹痛、发烧或异常分泌物的情况下，往往只是腹膜正常润滑液或排卵后的少量卵泡液，属于生理现象，无需为此做毫无依据的消炎灌注或理疗。",
+          "sourceIds": [
+            "pelvic-us",
+            "ovarian-cysts"
+          ]
+        },
+        {
+          "text": "做宫颈液基细胞学（TCT）和 HPV 采样时，务必避开月经期，且采样前 48 小时不要有性生活、不要阴道冲洗或局部塞药，否则红细胞或药渣混进涂片容易干扰阅片，导致白跑一趟或重采。",
+          "sourceIds": [
+            "pap-smear",
+            "hpv-test"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "抽血和尿常规也要看经期吗？小心尿潜血与 CA125 的经期波动",
+      "short": "经期对检验的影响",
+      "paragraphs": [
+        {
+          "text": "最容易在经期踩坑的是尿常规：经血哪怕只有肉眼看不见的极微量混入尿杯，就会让尿常规试纸上的「尿潜血（BLD）」和镜下红细胞亮起红灯，造成一场虚惊。稳妥起见，留取尿常规最好避开月经前后 3 天。",
+          "sourceIds": [
+            "women-checkup",
+            "screen-women18"
+          ]
+        },
+        {
+          "text": "女性体检套餐里常见的糖类抗原 CA125 同样会在月经期出现明显生理性升高；另外，如果经期刚过或平时月经量偏大，检查血常规（血红蛋白 HGB、MCV）配合血清铁蛋白（Ferritin）则能更早发现很多女性习以为常却被忽略的「隐性缺铁」。",
+          "sourceIds": [
+            "ca125-medline",
+            "women-checkup"
+          ]
+        },
+        {
+          "text": "至于甲状腺功能（TSH、FT3/FT4、TPOAb/TgAb）和甲状腺超声，则基本不受月经期影响，按预约日期照常检查并妥善保留历年对比单即可。",
+          "sourceIds": [
+            "women-checkup",
+            "screen-women18"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "一份克制的女性体检心法：用周期规律替代过度焦虑",
+      "short": "女性体检心法",
+      "paragraphs": [
+        {
+          "text": "把整份女性体检单放一起读时，可以抓住三条主线：一是宫颈（适龄规范 TCT/HPV）与乳腺（按年龄和个体风险规律筛查），这是循证价值最高的两道防线；二是把甲状腺超声与甲功抗体放在一起观察功能是否平稳；三是关注育龄期极易漏掉的铁蛋白储备与维生素 D。",
+          "sourceIds": [
+            "screen-women18",
+            "nci-cervical",
+            "mammograms"
+          ]
+        },
+        {
+          "text": "切忌一看到「增生」「小囊肿」「少量积液」「良性低分类结节」就被不规范渠道推销高价理疗、排毒套餐或偏方按摩；反过来，如果出现非经期异常阴道出血、同房后出血、短期新发质硬无痛肿块或明显腹痛，不要等下次体检，应及时去妇科或乳腺外科门诊。",
+          "sourceIds": [
+            "breast-changes",
+            "fibroids",
+            "nci-cervical"
+          ]
+        },
+        {
+          "text": "本文提供女性体检常见发现与月经周期配合的科普框架，不替代妇科、乳腺外科或内分泌科医生针对个人的具体检查与治疗建议。",
+          "sourceIds": [
+            "women-checkup"
+          ]
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "体检正好撞上月经期，全套项目都要改期吗？",
+      "answer": "不必全盘取消，但尿常规、妇科经阴超声、宫颈 TCT/HPV、便潜血以及 CA125 建议错开经期补做；肝功、肾功、血脂、血糖、甲状腺超声和胸部 CT 等项目一般不受经期直接影响，具体以体检中心安排为准。",
+      "sourceIds": [
+        "women-checkup",
+        "pap-smear",
+        "ca125-medline"
+      ]
+    },
+    {
+      "question": "体检同时查出甲状腺结节、乳腺结节和子宫肌瘤，是不是「体质出了大问题」？",
+      "answer": "不必过度自责或恐慌。这三处都是高频超声极易扫清的常见良性高发部位，在成年女性中同时检出低分类小结节和无症状小肌瘤非常普遍；各自按对应专科建议定期随访对比即可，不存在必须一起彻底「清零」的说法。",
+      "sourceIds": [
+        "breast-changes",
+        "fibroids"
+      ]
+    },
+    {
+      "question": "已经接种了 HPV 疫苗，以后女性体检还需要做宫颈 TCT/HPV 筛查吗？",
+      "answer": "仍然需要。现有 HPV 疫苗能预防最主要的高危型别，但并未覆盖所有高危型病毒，且对已感染型别无清除作用，因此接种后仍应按适龄指南规律参加宫颈筛查。",
+      "sourceIds": [
+        "nci-cervical",
+        "hpv-test"
+      ]
+    },
+    {
+      "question": "没有性生活史的未婚女性，需要做妇科检查和宫颈 TCT 吗？",
+      "answer": "无性生活史者一般不做经阴道超声和常规窥器宫颈 TCT 采样，妇科评估通常选择需要适度憋尿的「经腹盆腔超声」；如存在明显经期异常或腹痛，请提前告知医生采用合适检查方式。",
+      "sourceIds": [
+        "pelvic-us",
+        "nci-cervical"
+      ]
+    },
+    {
+      "question": "报告提示「乳腺增生」和「盆腔少量积液」，要不要买推拿理疗或消炎药？",
+      "answer": "绝大多数随月经周期起伏的单纯乳腺增生和无症状少量盆腔积液属于正常生理变化，不需要靠昂贵按摩通乳或盲目吃抗生素「消掉」；规律作息、减少焦虑并按期随访才是靠谱做法。",
+      "sourceIds": [
+        "breast-changes",
+        "pelvic-us"
+      ]
+    }
+  ],
+  "figures": [
+    {
+      "key": "women-checkup",
+      "alt": "医学科普插图：柔和细线淡彩描绘的月度周期圆环，在经后平稳窗口段配以超声探头、蝴蝶状甲状腺与细胞显微视野意象，不含文字与数字。",
+      "caption": "顺应月经周期选对经后 3–7 天窗口，能让乳腺超声、妇科超声、宫颈筛查和尿检同时避开激素与经血干扰。",
+      "simplification": "图为女性月度生理周期与体检最佳时机配合的概念示意，周期长短因人而异，不替代医生个体化预约建议。",
+      "sourceIds": [
+        "women-checkup",
+        "breast-us",
+        "ovarian-cysts",
+        "pap-smear"
+      ],
+      "attribution": {
+        "kind": "ai-generated",
+        "name": "AI 生成插图",
+        "model": "gpt-image-2.6",
+        "assetSha256": "42e940d63490093a80ad9d46028ffbbfc3e371f4e45dad2c005204e576ae1678"
+      },
+      "src": "/media/fig-women-checkup.webp",
+      "width": 960,
+      "height": 640,
+      "legend": [
+        {
+          "title": "经后 3–7 天黄金窗口",
+          "text": "乳腺组织松软、子宫内膜最薄平整，复查结节囊肿和做 TCT/HPV 清晰度最高。"
+        },
+        {
+          "title": "经期前后避开的项目",
+          "text": "尿常规、便潜血、妇科经阴超声、宫颈采样和 CA125 易受经血或生理波动干扰。"
+        },
+        {
+          "title": "理性看待良性高频词",
+          "text": "单纯小囊肿、无症状少量盆腔积液与低分类小结节多属常见生理或良性随访项。"
+        }
+      ]
+    }
+  ],
+  "relatedOrgans": [],
+  "organ": "",
+  "version": 1,
+  "updatedAt": "2026-12-01",
+  "reviewStatus": "pending",
+  "contentRisk": "foundational",
+  "publicationReady": true,
+  "applicability": "面向 25–45 岁参加常规体检、想理清乳腺/妇科/宫颈/甲状腺检查时机与高频良性发现的女性读者。",
+  "limitations": "不提供妊娠期产检方案、结节手术阈值或妇科用药建议；若有异常出血或腹痛请及时赴妇科或乳腺外科就诊。",
+  "references": [
+    {
+      "id": "women-checkup",
+      "publisher": "美国国家医学图书馆（NLM）· MedlinePlus",
+      "title": "Women's Health Checkup",
+      "url": "https://medlineplus.gov/womenshealthcheckup.html",
+      "scope": "女性常规健康检查的核心内容与按周期、年龄沟通准备的科普概要",
+      "locator": "Summary",
+      "accessedAt": "2026-12-01",
+      "language": "en",
+      "type": "机构健康科普",
+      "publicationDate": null
+    },
+    {
+      "id": "screen-women18",
+      "publisher": "美国国家医学图书馆（NLM）· MedlinePlus",
+      "title": "Health screenings for women ages 18 to 39",
+      "url": "https://medlineplus.gov/ency/article/007462.htm",
+      "scope": "中青年女性常规血压、血脂、宫颈筛查及一般健康评估框架",
+      "locator": "Information",
+      "accessedAt": "2026-12-01",
+      "language": "en",
+      "type": "机构健康科普",
+      "publicationDate": null
+    },
+    {
+      "id": "breast-us",
+      "publisher": "美国国家医学图书馆（NLM）· MedlinePlus",
+      "title": "Breast ultrasound",
+      "url": "https://medlineplus.gov/ency/article/003379.htm",
+      "scope": "乳腺超声分辨液性囊肿与实性结节的用途及与钼靶互补关系",
+      "locator": "Why the Test is Performed",
+      "accessedAt": "2026-12-01",
+      "language": "en",
+      "type": "机构健康科普",
+      "publicationDate": null
+    },
+    {
+      "id": "breast-changes",
+      "publisher": "美国国家癌症研究所（NCI）",
+      "title": "Understanding Breast Changes and Conditions",
+      "url": "https://www.cancer.gov/types/breast/breast-changes",
+      "scope": "良性乳腺增生、囊肿与纤维腺瘤受激素周期起伏影响且多非癌变的说明",
+      "locator": "Common Benign Breast Conditions",
+      "accessedAt": "2026-12-01",
+      "language": "en",
+      "type": "机构健康科普",
+      "publicationDate": null
+    },
+    {
+      "id": "mammograms",
+      "publisher": "美国国家癌症研究所（NCI）",
+      "title": "Mammograms Fact Sheet",
+      "url": "https://www.cancer.gov/types/breast/mammograms-fact-sheet",
+      "scope": "乳腺钼靶在适龄乳腺筛查中的作用及与超声的协同",
+      "locator": "What is a mammogram?",
+      "accessedAt": "2026-12-01",
+      "language": "en",
+      "type": "机构健康科普",
+      "publicationDate": null
+    },
+    {
+      "id": "pelvic-us",
+      "publisher": "美国国家医学图书馆（NLM）· MedlinePlus",
+      "title": "Pelvic ultrasound — abdominal",
+      "url": "https://medlineplus.gov/ency/article/003336.htm",
+      "scope": "经腹盆腔超声观察子宫卵巢与盆腔液性结构及膀胱充盈准备说明",
+      "locator": "How the Test is Performed",
+      "accessedAt": "2026-12-01",
+      "language": "en",
+      "type": "机构健康科普",
+      "publicationDate": null
+    },
+    {
+      "id": "tv-us",
+      "publisher": "美国国家医学图书馆（NLM）· MedlinePlus",
+      "title": "Transvaginal ultrasound",
+      "url": "https://medlineplus.gov/ency/article/003779.htm",
+      "scope": "经阴道超声高分辨观察子宫内膜与卵巢囊肿的特点",
+      "locator": "Why the Test is Performed",
+      "accessedAt": "2026-12-01",
+      "language": "en",
+      "type": "机构健康科普",
+      "publicationDate": null
+    },
+    {
+      "id": "ovarian-cysts",
+      "publisher": "美国国家医学图书馆（NLM）· MedlinePlus",
+      "title": "Ovarian Cysts",
+      "url": "https://medlineplus.gov/ovariancysts.html",
+      "scope": "育龄女性生理性功能性卵巢囊肿常随月经周期自行消退的特点",
+      "locator": "Summary",
+      "accessedAt": "2026-12-01",
+      "language": "en",
+      "type": "机构健康科普",
+      "publicationDate": null
+    },
+    {
+      "id": "fibroids",
+      "publisher": "美国国家医学图书馆（NLM）· MedlinePlus",
+      "title": "Uterine Fibroids",
+      "url": "https://medlineplus.gov/uterinefibroids.html",
+      "scope": "子宫肌瘤多为良性平滑肌结节及无症状观察原则",
+      "locator": "Summary",
+      "accessedAt": "2026-12-01",
+      "language": "en",
+      "type": "机构健康科普",
+      "publicationDate": null
+    },
+    {
+      "id": "pap-smear",
+      "publisher": "美国国家医学图书馆（NLM）· MedlinePlus",
+      "title": "Pap Smear",
+      "url": "https://medlineplus.gov/lab-tests/pap-smear/",
+      "scope": "宫颈细胞学采样避开经期及采样前 48 小时注意事项",
+      "locator": "Will I need to do anything to prepare for the test?",
+      "accessedAt": "2026-12-01",
+      "language": "en",
+      "type": "机构健康科普",
+      "publicationDate": null
+    },
+    {
+      "id": "hpv-test",
+      "publisher": "美国国家医学图书馆（NLM）· MedlinePlus",
+      "title": "Human Papillomavirus (HPV) Test",
+      "url": "https://medlineplus.gov/lab-tests/human-papillomavirus-hpv-test/",
+      "scope": "HPV 高危分型检测与细胞学检查在宫颈筛查中的互补作用",
+      "locator": "What is an HPV test?",
+      "accessedAt": "2026-12-01",
+      "language": "en",
+      "type": "机构健康科普",
+      "publicationDate": null
+    },
+    {
+      "id": "nci-cervical",
+      "publisher": "美国国家癌症研究所（NCI）",
+      "title": "Cervical Cancer Screening",
+      "url": "https://www.cancer.gov/types/cervical/screening",
+      "scope": "接种 HPV 疫苗后仍须按指南定期参加宫颈筛查的权威说明",
+      "locator": "Who should be screened for cervical cancer?",
+      "accessedAt": "2026-12-01",
+      "language": "en",
+      "type": "机构健康科普",
+      "publicationDate": null
+    },
+    {
+      "id": "ca125-medline",
+      "publisher": "美国国家医学图书馆（NLM）· MedlinePlus",
+      "title": "CA 125 Blood Test",
+      "url": "https://medlineplus.gov/lab-tests/ca-125-blood-test-ovarian-cancer/",
+      "scope": "CA125 在月经期及子宫内膜异位症等良性状态下也会升高的说明",
+      "locator": "What do the results mean?",
+      "accessedAt": "2026-12-01",
+      "language": "en",
+      "type": "机构健康科普",
+      "publicationDate": null
+    }
+  ],
+  "descriptionSourceIds": [
+    "women-checkup",
+    "breast-changes",
+    "ovarian-cysts"
+  ],
+  "tip": "育龄女性复查乳腺超声、妇科超声或宫颈 TCT/HPV 时，尽量选在月经完全干净后 3–7 天，既能看清结构边界，也能避开大量经期与排卵期的一过性生理干扰。",
+  "tipSourceIds": [
+    "ovarian-cysts",
+    "pap-smear",
+    "breast-us"
+  ]
+}

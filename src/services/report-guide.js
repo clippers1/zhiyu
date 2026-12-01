@@ -288,6 +288,14 @@ export const REPORT_ROWS = {
     title: "同型半胱氨酸与超敏 CRP",
     rows: ["同型半胱氨酸（Hcy）", "超敏 C 反应蛋白（hs-CRP）", "C 反应蛋白（CRP）"],
   },
+  "eye-exam": {
+    title: "眼科与眼底检查",
+    rows: ["眼压（IOP）", "视网膜动脉硬化", "玻璃体混浊", "晶状体混浊", "杯盘比（C/D）"],
+  },
+  spirometry: {
+    title: "肺功能检查",
+    rows: ["用力肺活量（FVC）", "第一秒用力呼气容积（FEV1）", "一秒率（FEV1/FVC）", "呼气峰流速（PEF）"],
+  },
 };
 
 // The object SourceReferences expects: references plus the version fields it

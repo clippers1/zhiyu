@@ -1,42 +1,12 @@
-import React from "react";
-import { ArrowRight } from "lucide-react";
+import React, { useEffect } from "react";
+import { ArrowRight, CheckCircle2, Compass } from "lucide-react";
 import { useContent } from "../hooks";
 import { LoadState } from "./ContentUI";
 import { RouteLink } from "./RouteLink";
 import { readingRoute } from "../services/topics";
 import { contentTrust } from "../services/content-status";
 import { selectDiscovery } from "../services/discovery";
-
-const SCENARIO_BUNDLES = [
-  {
-    id: "metabolism-cluster",
-    kicker: "代谢联读",
-    title: "血糖、血脂、脂肪肝与尿酸，为什么总一起亮红灯？",
-    desc: "四项常见代谢指标共享能量储存与胰岛素响应链条，放在一起看比单盯某一行更有头绪。",
-    items: ["glucose", "lipids", "fatty-liver", "uric-acid", "liver-function"],
-  },
-  {
-    id: "nodules-vs-function",
-    kicker: "形态 vs 功能",
-    title: "B 超或 CT 报了结节息肉，抽血却全正常怎么理解？",
-    desc: "影像看「长什么样」，抽血看「干活快不快」；把两种检查的边界分清，能少走很多焦虑弯路。",
-    items: ["thyroid-nodule", "thyroid-function", "breast-ultrasound", "lung-nodule", "gallbladder"],
-  },
-  {
-    id: "vascular-load",
-    kicker: "血管长期负荷",
-    title: "从血压、心电图到颈动脉斑块，看懂心血管的长期线索",
-    desc: "把单次诊室测量、电信号节律与颈部大动脉超声串起来，理解为什么血压要配合家庭记录和血脂一起看。",
-    items: ["pressure", "white-coat-bp", "ecg", "carotid-ultrasound", "lipids"],
-  },
-  {
-    id: "report-literacy",
-    kicker: "体检前与拿到单子后",
-    title: "空腹准备、前测干扰、影像分工与历年旧单对比",
-    desc: "一套可转发给家人的体检实用通识：检查前别踩坑，拿到报告先排除假波动再和历年对照。",
-    items: ["fasting-test", "pre-test-factors", "lab-range", "imaging-guide", "report-history"],
-  },
-];
+import { AUDIENCE_PERSONAS } from "../services/personas";
 
 export function TopicReturn({ id, title }) {
   return <RouteLink className="text-link" page="topics" id={id}>查看{title}阅读路线 <ArrowRight size={15} /></RouteLink>;
@@ -50,46 +20,99 @@ function TopicIndex() {
     ...(state.data?.items || []).map(item => [item.id, item]),
     ...(storyState.data?.items || []).map(item => [item.id, item]),
   ]);
-  const bundles = SCENARIO_BUNDLES.map(bundle => ({
-    ...bundle,
-    resolved: bundle.items.map(id => byId.get(id)).filter(Boolean),
-  })).filter(bundle => bundle.resolved.length >= 2);
+
+  const personas = AUDIENCE_PERSONAS.map(persona => ({
+    ...persona,
+    leadStory: persona.leadStoryId ? byId.get(persona.leadStoryId) || null : null,
+    resolved: persona.items.map(id => byId.get(id)).filter(Boolean),
+  })).filter(persona => persona.resolved.length >= 2);
+
+  useEffect(() => {
+    if (state.data && window.location.hash.startsWith("#persona-")) {
+      const target = document.getElementById(window.location.hash.slice(1));
+      if (target) target.scrollIntoView();
+    }
+  }, [state.data]);
 
   return <div className="topic-reader">
     <RouteLink page="map" className="text-link">返回首页</RouteLink>
     <LoadState {...state} />
     {state.data && <>
       <header className="topic-heading">
-        <h1>拿到体检单，从哪里开始？</h1>
-        <p>选一个你关心的项目或体检场景，按顺序了解它的含义、关联和来源。下面只是阅读入口，不是检查顺序，也不解读个人结果。</p>
+        <span className="overline">AUDIENCE CHECKUP HUBS · 人群体检专场</span>
+        <h1>按体检人群与真实场景，把整本单子串起来读。</h1>
+        <p>不同年龄和身份拿到的体检报告重点完全不同。先对号入座找到你的专场，弄清哪些是常见良性/干扰提示、哪些值得优先串读与复核；以下仅作科普阅读编排，不构成个体检查处方。</p>
       </header>
-      <div className="topic-cards">{questions.map(item => <RouteLink key={item.id} page="topics" id={item.id}>
-        <span>{item.title}</span><h2>{item.question}</h2><p>{item.questionAnswer}</p>
-        <span>{contentTrust(item).short}</span>
-        <b>阅读解释与来源 <ArrowRight size={16} /></b>
-      </RouteLink>)}</div>
-      {bundles.length > 0 && (
-        <section className="topic-bundles" id="topic-scenarios" aria-labelledby="topic-bundles-title">
-          <h2 id="topic-bundles-title">按真实体检场景联读</h2>
-          <p className="topic-note">体检单上的发现常成组出现，可以顺着同一场景一次读懂几篇相关文章。</p>
-          <div className="bundle-list">
-            {bundles.map(bundle => (
-              <div className="bundle-card" key={bundle.id}>
-                <span className="bundle-kicker">{bundle.kicker}</span>
-                <h3>{bundle.title}</h3>
-                <p>{bundle.desc}</p>
-                <div className="bundle-links">
-                  {bundle.resolved.map(item => (
-                    <RouteLink key={item.id} page="article" id={item.id} className="bundle-pill">
-                      {item.title} <ArrowRight size={13} aria-hidden="true" />
-                    </RouteLink>
-                  ))}
-                </div>
-              </div>
+
+      {personas.length > 0 && (
+        <>
+          <nav className="persona-jump-nav" aria-label="快速跳转体检人群专场">
+            {personas.map(persona => (
+              <a key={persona.id} href={`#persona-${persona.id}`} className="persona-jump-pill">
+                <Compass size={13} aria-hidden="true" />
+                {persona.shortTitle}
+              </a>
             ))}
-          </div>
-        </section>
+          </nav>
+
+          <section className="persona-hubs" id="topic-scenarios" aria-label="五大体检人群专场">
+            {personas.map(persona => (
+              <article className="persona-card" key={persona.id} id={`persona-${persona.id}`}>
+                <div className="persona-card-head">
+                  <span className="bundle-kicker">{persona.badge}</span>
+                  <h2>{persona.title}</h2>
+                  <p className="persona-desc">{persona.desc}</p>
+                </div>
+
+                <div className="persona-calm-box">
+                  <span className="persona-calm-label">拿到单子先稳住：这类报告最常见提示</span>
+                  <ul>
+                    {persona.calmTips.map(tip => (
+                      <li key={tip}>
+                        <CheckCircle2 size={14} aria-hidden="true" />
+                        <span>{tip}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                {persona.leadStory && (
+                  <RouteLink page="article" id={persona.leadStory.id} className="persona-lead-cta">
+                    <div>
+                      <small>本专场导读长文</small>
+                      <b>{persona.leadStory.title}</b>
+                    </div>
+                    <ArrowRight size={16} aria-hidden="true" />
+                  </RouteLink>
+                )}
+
+                <div className="persona-reading-block">
+                  <span className="persona-reading-label">推荐顺手一起读（共 {persona.resolved.length} 篇）</span>
+                  <div className="bundle-links">
+                    {persona.resolved.map(item => (
+                      <RouteLink key={item.id} page="article" id={item.id} className="bundle-pill">
+                        {item.kind === "story" ? `长文 · ${item.title.slice(0, 14)}${item.title.length > 14 ? "…" : ""}` : item.title}
+                        <ArrowRight size={13} aria-hidden="true" />
+                      </RouteLink>
+                    ))}
+                  </div>
+                </div>
+              </article>
+            ))}
+          </section>
+        </>
       )}
+
+      <section className="topic-bundles" aria-labelledby="topic-single-routes-title">
+        <h2 id="topic-single-routes-title">按单个项目沿器官与来源深读</h2>
+        <p className="topic-note">如果想围绕某一个具体体检项目顺藤摸瓜认识关联器官和原始参考资料，也可以从下面进入单篇路线。</p>
+        <div className="topic-cards">{questions.map(item => <RouteLink key={item.id} page="topics" id={item.id}>
+          <span>{item.title}</span><h2>{item.question}</h2><p>{item.questionAnswer}</p>
+          <span>{contentTrust(item).short}</span>
+          <b>阅读解释与来源 <ArrowRight size={16} /></b>
+        </RouteLink>)}</div>
+      </section>
+
       {!questions.length && <p className="topic-note">目前没有可用的问题路线，可先浏览体检项目目录。</p>}
       <RouteLink page="indicators" className="text-link">查找全部已开放项目 <ArrowRight size={16} /></RouteLink>
     </>}

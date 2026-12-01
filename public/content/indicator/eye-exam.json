@@ -1,0 +1,413 @@
+{
+  "id": "eye-exam",
+  "catalogOrder": 30,
+  "title": "眼科与眼底检查",
+  "english": "EYE & RETINAL FUNDUS EXAM",
+  "subtitle": "「眼压偏高」「视网膜动脉硬化」「玻璃体混浊（飞蚊症）」分别在看什么？",
+  "question": "体检眼科查出眼压偏高、视网膜动脉硬化或玻璃体混浊，该怎么理解？",
+  "questionAnswer": "常规体检眼科包含视力屈光、裂隙灯看眼前节、非接触气冲眼压（IOP）以及眼底照相看视网膜血管与视神经。它是全身唯一能无创直接看到活体微血管的窗口，但单次气冲眼压偏高常受眨眼紧张或角膜厚度影响，需由眼科门诊复测核实。",
+  "icon": "layers",
+  "color": "blue",
+  "tags": [
+    "眼底照相",
+    "眼压",
+    "玻璃体混浊"
+  ],
+  "searchAliases": [
+    "眼科",
+    "眼底检查",
+    "眼底照相",
+    "眼压",
+    "眼压偏高",
+    "高眼压",
+    "IOP",
+    "青光眼",
+    "视网膜动脉硬化",
+    "眼底动脉硬化",
+    "玻璃体混浊",
+    "飞蚊症",
+    "晶状体混浊",
+    "白内障",
+    "裂隙灯",
+    "黄斑",
+    "视盘",
+    "杯盘比",
+    "OCT"
+  ],
+  "number": "30",
+  "format": "article",
+  "featured": false,
+  "desc": "体检眼科把「看得清不清」（视力屈光）与「眼球内部健康状态」（晶状体、眼压、玻璃体及眼底视网膜血管）分开评估，既有助于发现早期青光眼、白内障等眼病线索，也能侧面观察长期血压与血糖对微血管的影响。",
+  "sections": [
+    {
+      "title": "视力表之外，体检眼科真正重点查的是这四关",
+      "short": "眼科检查四关",
+      "paragraphs": [
+        {
+          "text": "很多人以为体检眼科只是遮着一只眼指「E」字开口方向，其实视力和验光只反映屈光状态（近视、远视或散光）。真正决定长期眼部健康的是后面三关：裂隙灯查角膜与晶状体、眼压计测眼内压力，以及眼底镜或免散瞳眼底照相看视网膜和视神经。",
+          "sourceIds": [
+            "eye-exam-medline",
+            "dilated-nei"
+          ]
+        },
+        {
+          "text": "许多慢性致盲眼病在早期几乎不痛不痒、中心视力也可以完全正常，等到自己明显感觉视野变窄或看东西变形时往往已发展一段时间。常规眼压与眼底筛查的价值，就在于在没有不适时提前留下一份可纵向对比的眼部基线。",
+          "sourceIds": [
+            "dilated-nei",
+            "glaucoma-nei"
+          ]
+        },
+        {
+          "text": "需要留意的是，体检中心大多采用快捷的「免散瞳眼底照相」和「气冲式非接触眼压计」，适合快速初筛；一旦初筛出现异常提示，仍需前往医院眼科做更精细的压平眼压、散瞳眼底或光学相干断层扫描（OCT）进一步核实。",
+          "sourceIds": [
+            "dilated-nei",
+            "tonometry-medline"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "「眼压偏高」：先别直接吓成青光眼，喷气瞬间紧张很常见",
+      "short": "眼压与青光眼",
+      "paragraphs": [
+        {
+          "text": "眼球内部充满维持眼球饱满形态的房水，房水产生的压力就是眼压（缩写 IOP）。长期过高的眼压可能逐渐压迫眼球后方的视神经，这也是眼压筛查常被用来提示青光眼风险的原因。",
+          "sourceIds": [
+            "glaucoma-nei",
+            "tonometry-medline"
+          ]
+        },
+        {
+          "text": "但体检中心最常用的「吹一口气」非接触眼压计极易受配合度干扰：很多人看到探头靠近会本能紧闭眼皮、屏气用力或下意识睁大压迫眼球，瞬间就会把读数测高；此外，天生中央角膜较厚的人，气冲眼压读数也会系统性显得偏高。",
+          "sourceIds": [
+            "tonometry-medline",
+            "glaucoma-nei"
+          ]
+        },
+        {
+          "text": "因此，单次体检眼压偏高绝不等于确诊青光眼；反过来，也有一部分青光眼患者在普通时段眼压并不高。眼科医生真正用来判断的，是复测眼压、中央角膜厚度、视神经杯盘比（C/D）、OCT 神经纤维层以及视野检查这一整套组合。",
+          "sourceIds": [
+            "glaucoma-nei",
+            "dilated-nei"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "「视网膜动脉硬化」：透过眼睛看见全身微血管的镜子",
+      "short": "眼底微血管",
+      "paragraphs": [
+        {
+          "text": "眼底视网膜是全身唯一一处无需开刀或造影、透过瞳孔就能直接用镜头看清活体微小动脉和静脉的地方。眼底照片里血管走形直不直、管径有没有变细、动脉与静脉交叉处有没有互相压迫，都能直观记录下来。",
+          "sourceIds": [
+            "bp-eye-medline",
+            "dilated-nei"
+          ]
+        },
+        {
+          "text": "在五十岁以上或长期血压、血糖偏高人群的体检报告上，「视网膜动脉硬化」「动脉反光增强」非常多见。它既可以是随年龄自然出现的老年退行性改变，也可能是在提醒长期偏高的血压已经开始在全身微血管留下印记。",
+          "sourceIds": [
+            "bp-eye-medline"
+          ]
+        },
+        {
+          "text": "看到眼底轻度动脉硬化提示，先不必担心马上失明，更该做的是翻回前面核对自己的血压、空腹血糖/HbA1c 与血脂（LDL-C）控制得如何；若有多年高血压或糖尿病史，定期眼科随访眼底变化尤为重要。",
+          "sourceIds": [
+            "bp-eye-medline",
+            "dilated-nei"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "「玻璃体混浊（飞蚊症）」与「晶状体混浊」：哪些多属自然老化？",
+      "short": "飞蚊症与晶状体",
+      "paragraphs": [
+        {
+          "text": "眼球内部大部分空间填充着像透明果冻一样的玻璃体。随着年龄增长或高度近视眼轴拉长，果冻里部分胶原纤维会逐渐液化凝结成微小细丝，光线穿过时在视网膜上投下淡淡小阴影，就是常说的「玻璃体混浊」或「飞蚊症」。",
+          "sourceIds": [
+            "floaters-nei"
+          ]
+        },
+        {
+          "text": "绝大多数长期稳定、数量稀少、只在看白墙或明亮天空时偶尔飘过的生理性飞蚊属于常见退行性现象，通常无需手术或乱滴宣称能「化掉飞蚊」的眼药水。但要注意一个关键红旗信号：如果眼前黑影在短时间内突然暴增、伴随持续闪电感或视野一角像被黑幕遮挡，应尽快眼科急诊排查视网膜裂孔或脱离。",
+          "sourceIds": [
+            "floaters-nei"
+          ]
+        },
+        {
+          "text": "另一句常见写法是「晶状体轻度混浊」——原本透明负责对焦的晶状体随年岁增长慢慢发黄变雾，早期常被称为轻度白内障改变。只要日常看东西仍够清晰、不影响阅读和夜间出行，大多先以防晒护眼和年度复查为主。",
+          "sourceIds": [
+            "cataracts-nei"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "保护视力的边界提醒：体检眼底只是起点，症状变化永远优先",
+      "short": "边界与就诊提示",
+      "paragraphs": [
+        {
+          "text": "对长期高强度盯屏幕的上班族、高度近视者、有青光眼家族史者以及血压/血糖偏高的中老年人来说，把历年眼底照相和眼压记录妥善保存，比某一年单独看一次结论更能帮眼科医生看清微血管和视神经的细微变化。",
+          "sourceIds": [
+            "dilated-nei",
+            "glaucoma-nei"
+          ]
+        },
+        {
+          "text": "如果平时出现突然视力骤降、看直线变弯、视野缺损、眼胀伴同侧头痛恶心，或突发大量飞蚊加闪光感，不要等待下一次单位体检，应尽快前往眼科门诊评估。",
+          "sourceIds": [
+            "floaters-nei",
+            "glaucoma-nei"
+          ]
+        },
+        {
+          "text": "本文仅解释体检眼科常见术语的解剖背景与初筛局限，不提供眼压毫米汞柱判定切点、青光眼分期或眼药水/手术治疗建议。",
+          "sourceIds": [
+            "eye-exam-medline",
+            "tonometry-medline"
+          ]
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "体检吹气测眼压偏高，是不是得了青光眼？",
+      "answer": "不一定。体检常用的非接触气冲眼压计很受眨眼屏气、紧张和天生角膜厚度影响。建议到医院眼科复测眼压，并结合视神经杯盘比、OCT 和视野检查由医生综合判断。",
+      "sourceIds": [
+        "tonometry-medline",
+        "glaucoma-nei"
+      ]
+    },
+    {
+      "question": "报告写着「玻璃体混浊」，平时看白墙也有小黑点飘，需要滴眼药水治好吗？",
+      "answer": "绝大多数长期稳定、数量不多的玻璃体混浊属于随年龄或近视出现的自然生理退化，目前普通滴眼液难以将其彻底消除，平时适应并避免焦虑即可；唯独突发大量黑影伴闪光或视野遮挡时需立即眼科排查视网膜。",
+      "sourceIds": [
+        "floaters-nei"
+      ]
+    },
+    {
+      "question": "体检眼底提示「视网膜动脉硬化 I 级」，眼睛会不会很快看不见？",
+      "answer": "轻度视网膜动脉硬化在中老年人中非常多见，本身通常不会立刻导致失明。它更像一面反映微血管状态的镜子，提示你重点关注血压、血糖与血脂的长期平稳控制。",
+      "sourceIds": [
+        "bp-eye-medline"
+      ]
+    },
+    {
+      "question": "报告写着「晶状体轻度混浊 / 早期白内障」，要不要趁早做手术？",
+      "answer": "晶状体轻度混浊是人眼随年岁增长的自然老化表现，早期往往对日常生活影响很小。是否需要手术主要看视力下降是否已经真正干扰阅读、驾驶等日常活动，并由眼科医生评估，并非一发现混浊就要立刻手术。",
+      "sourceIds": [
+        "cataracts-nei"
+      ]
+    },
+    {
+      "question": "做体检眼科前戴隐形眼镜有影响吗？",
+      "answer": "有影响。测量眼压和拍摄眼底照片前通常需要摘掉隐形眼镜，建议体检当天直接佩戴框架眼镜，省去现场摘戴不便并减少角膜短暂压痕对测量的干扰。",
+      "sourceIds": [
+        "eye-exam-medline",
+        "tonometry-medline"
+      ]
+    }
+  ],
+  "metrics": [
+    {
+      "name": "眼压测量（IOP / 非接触气冲眼压）",
+      "text": "评估眼球内部房水压力；单次气冲测量易受屏气眨眼与角膜厚度干扰，持续偏高需眼科复核视神经与视野。",
+      "sourceIds": [
+        "tonometry-medline",
+        "glaucoma-nei"
+      ]
+    },
+    {
+      "name": "眼底血管与视网膜（免散瞳眼底照相）",
+      "text": "无创直接观察视网膜微小动静脉和黄斑区，能发现早期微血管硬化、出血或渗出线索，常与血压血糖对照看。",
+      "sourceIds": [
+        "dilated-nei",
+        "bp-eye-medline"
+      ]
+    },
+    {
+      "name": "视盘与杯盘比（C/D）",
+      "text": "观察视神经穿出眼球处的盘状结构形态；杯盘比偏大或双眼明显不对称时，眼科医生常安排 OCT 进一步核查。",
+      "sourceIds": [
+        "glaucoma-nei",
+        "dilated-nei"
+      ]
+    },
+    {
+      "name": "玻璃体状态（玻璃体混浊 / 飞蚊症）",
+      "text": "查看眼球内部透明凝胶是否出现老化纤维团；长期稳定多属生理性，突发剧增伴闪光需及时查眼底。",
+      "sourceIds": [
+        "floaters-nei"
+      ]
+    },
+    {
+      "name": "晶状体与裂隙灯眼前节检查",
+      "text": "在放大光束下查看结膜、角膜及晶状体透明度，识别结膜炎、干眼表层改变或早期晶状体混浊（白内障线索）。",
+      "sourceIds": [
+        "eye-exam-medline",
+        "cataracts-nei"
+      ]
+    }
+  ],
+  "chain": [
+    "裂隙灯查眼前节、气冲测眼压并拍摄眼底视网膜图像",
+    "分别观察角膜晶状体透明度、房水压力与微血管视神经",
+    "区分眨眼紧张假性高眼压、自然老化飞蚊与微血管负荷",
+    "结合血压血糖或眼科 OCT / 视野复测明确随访方案"
+  ],
+  "chainSourceIds": [
+    "eye-exam-medline",
+    "tonometry-medline",
+    "dilated-nei",
+    "glaucoma-nei"
+  ],
+  "tip": "体检单次吹气眼压偏高受眨眼紧张和角膜厚度影响很大，不能直接等同于青光眼；稳定的少量玻璃体混浊也大多属于自然退行性现象，但突发黑影暴增伴闪光感必须及时眼科排查。",
+  "figures": [
+    {
+      "key": "eye-exam",
+      "alt": "医学科普插图：细线淡彩描绘的眼球矢状剖面，柔和检眼镜光束穿过透明角膜、晶状体与玻璃体，照亮眼底纤细的视网膜血管分支，不含文字与数字。",
+      "caption": "眼科检查从前到后依次穿过角膜、晶状体、玻璃体直达眼底，是全身唯一能无创直视活体微血管的窗口。",
+      "simplification": "图为眼球光学通道与眼底结构概念示意，不按真实解剖比例绘制，也不包含眼压数值或病变分级标准。",
+      "sourceIds": [
+        "eye-exam-medline",
+        "dilated-nei",
+        "bp-eye-medline"
+      ],
+      "attribution": {
+        "kind": "ai-generated",
+        "name": "AI 生成插图",
+        "model": "gpt-image-2.6",
+        "assetSha256": "2bb6fae775d9d5b39abe993a567fa7d85858532c9717832387c21e7585082e9d"
+      },
+      "src": "/media/fig-eye-exam.webp",
+      "width": 960,
+      "height": 640,
+      "legend": [
+        {
+          "title": "眼前节与晶状体",
+          "text": "裂隙灯观察角膜和晶状体透明度，判断有无早期老化混浊。"
+        },
+        {
+          "title": "玻璃体与眼压",
+          "text": "维持眼球饱满与透光；气冲眼压初筛需排除紧张与角膜厚度干扰。"
+        },
+        {
+          "title": "眼底视网膜与视神经",
+          "text": "直接观察微小动静脉走形与视盘形态，兼顾眼病早筛与血压血糖微血管印记。"
+        }
+      ]
+    }
+  ],
+  "organ": "眼睛 · 视网膜微血管",
+  "relatedOrgans": [],
+  "related": [
+    "pressure",
+    "glucose",
+    "carotid-ultrasound"
+  ],
+  "kind": "indicator",
+  "category": "circulation",
+  "version": 1,
+  "updatedAt": "2026-12-01",
+  "reviewStatus": "pending",
+  "contentRisk": "foundational",
+  "publicationReady": true,
+  "applicability": "面向体检做完眼科裂隙灯、非接触眼压或眼底照相，想看懂眼压偏高、眼底动脉硬化与飞蚊症描述的一般成年读者。",
+  "limitations": "不提供眼压毫米汞柱判定标准、青光眼或糖尿病视网膜病变分期及眼药水/手术建议；突发视力骤降、闪光或眼胀头痛请尽快就医。",
+  "references": [
+    {
+      "id": "dilated-nei",
+      "publisher": "美国国立眼科研究所（NEI / NIH）",
+      "title": "Get a Dilated Eye Exam",
+      "url": "https://www.nei.nih.gov/learn-about-eye-health/healthy-vision/get-dilated-eye-exam",
+      "scope": "眼底检查观察视网膜和视神经的价值，以及慢性眼病早期常无症状的科普说明",
+      "locator": "What happens during a dilated eye exam?; Why should I get a dilated eye exam?",
+      "accessedAt": "2026-12-01",
+      "language": "en",
+      "type": "机构健康科普",
+      "publicationDate": null
+    },
+    {
+      "id": "glaucoma-nei",
+      "publisher": "美国国立眼科研究所（NEI / NIH）",
+      "title": "Glaucoma",
+      "url": "https://www.nei.nih.gov/learn-about-eye-health/eye-conditions-and-diseases/glaucoma",
+      "scope": "眼压与视神经损伤的关系，以及眼压单测不能替代完整视神经与视野评估的原则",
+      "locator": "What is glaucoma?; Diagnosis",
+      "accessedAt": "2026-12-01",
+      "language": "en",
+      "type": "机构健康科普",
+      "publicationDate": null
+    },
+    {
+      "id": "floaters-nei",
+      "publisher": "美国国立眼科研究所（NEI / NIH）",
+      "title": "Floaters",
+      "url": "https://www.nei.nih.gov/learn-about-eye-health/eye-conditions-and-diseases/floaters",
+      "scope": "玻璃体老化凝结引发常见生理性飞蚊的原理，以及突发黑影暴增伴闪光需急诊排查视网膜裂孔的警示",
+      "locator": "What are floaters?; When to get checked right away",
+      "accessedAt": "2026-12-01",
+      "language": "en",
+      "type": "机构健康科普",
+      "publicationDate": null
+    },
+    {
+      "id": "cataracts-nei",
+      "publisher": "美国国立眼科研究所（NEI / NIH）",
+      "title": "Cataracts",
+      "url": "https://www.nei.nih.gov/learn-about-eye-health/eye-conditions-and-diseases/cataracts",
+      "scope": "晶状体随年龄自然混浊的原理与早期无需盲目手术的观察思路",
+      "locator": "What are cataracts?; Treatment",
+      "accessedAt": "2026-12-01",
+      "language": "en",
+      "type": "机构健康科普",
+      "publicationDate": null
+    },
+    {
+      "id": "eye-exam-medline",
+      "publisher": "美国国家医学图书馆（NLM）· MedlinePlus",
+      "title": "Standard eye exam",
+      "url": "https://medlineplus.gov/ency/article/003434.htm",
+      "scope": "常规眼科检查包含视力、裂隙灯、眼压及眼底观察的分工说明",
+      "locator": "How the Test is Performed",
+      "accessedAt": "2026-12-01",
+      "language": "en",
+      "type": "机构健康科普",
+      "publicationDate": null
+    },
+    {
+      "id": "tonometry-medline",
+      "publisher": "美国国家医学图书馆（NLM）· MedlinePlus",
+      "title": "Tonometry",
+      "url": "https://medlineplus.gov/ency/article/003447.htm",
+      "scope": "非接触气冲眼压计与压平眼压计的测量原理及角膜厚度/配合度对读数的影响",
+      "locator": "How the Test is Performed; What Abnormal Results Mean",
+      "accessedAt": "2026-12-01",
+      "language": "en",
+      "type": "机构健康科普",
+      "publicationDate": null
+    },
+    {
+      "id": "bp-eye-medline",
+      "publisher": "美国国家医学图书馆（NLM）· MedlinePlus",
+      "title": "High blood pressure and eye disease",
+      "url": "https://medlineplus.gov/ency/article/000999.htm",
+      "scope": "高血压在视网膜微小血管上形成动脉硬化与动静脉交叉压迫改变的机制说明",
+      "locator": "Causes; Exams and Tests",
+      "accessedAt": "2026-12-01",
+      "language": "en",
+      "type": "机构健康科普",
+      "publicationDate": null
+    }
+  ],
+  "descriptionSourceIds": [
+    "eye-exam-medline",
+    "dilated-nei"
+  ],
+  "tipSourceIds": [
+    "tonometry-medline",
+    "floaters-nei"
+  ]
+}

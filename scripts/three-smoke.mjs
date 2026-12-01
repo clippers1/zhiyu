@@ -134,6 +134,8 @@ try {
     ["echocardiography", /射血分数/, "vlab-echocardiography.png"],
     ["urinary-ultrasound", /肾盂分离/, "vlab-urinary-ultrasound.png"],
     ["hcy-crp", /感冒/, "vlab-hcy-crp.png"],
+    ["eye-exam", /玻璃体混浊/, "vlab-eye-exam.png"],
+    ["spirometry", /气道变窄/, "vlab-spirometry.png"],
     ["imaging-guide", /核磁共振/, "vlab-story-imaging.png"],
     ["lab-range", /两家医院仪器/, "vlab-story-lab-range.png"],
     ["pre-test-factors", /剧烈运动/, "vlab-story-pre-test.png"],
@@ -141,6 +143,10 @@ try {
     ["report-history", /串联近三年/, "vlab-story-history.png"],
     ["stairs-heart", /连爬几层楼梯/, "vlab-story-stairs.png"],
     ["white-coat-bp", /居家安静/, "vlab-story-white-coat.png"],
+    ["parents-report", /第三叠/, "vlab-story-parents.png"],
+    ["women-checkup-guide", /月经期/, "vlab-story-women.png"],
+    ["checkup-addons-guide", /担心肺部/, "vlab-story-addons.png"],
+    ["pre-employment-pitfalls", /熬夜赶工/, "vlab-story-preemp.png"],
   ]) {
     await page.goto(`${base}/article/${slug}`, { waitUntil: "networkidle" });
     const vlab = page.locator("#article-visual-lab");
@@ -212,6 +218,13 @@ try {
   await expect(cbcPanel.locator(".report-panel-card")).toHaveCount(1);
   await expect(cbcPanel.locator(".report-panel-card")).toContainText("血小板计数与体积参数");
   await expect(page.locator("#article-visit-prep")).toContainText("血液内科");
+
+  // 5d. Audience Persona Hubs on Home & /topics
+  await page.goto(`${base}/`, { waitUntil: "networkidle" });
+  await expect(page.locator("#home-personas .home-persona-card")).toHaveCount(5);
+  await page.goto(`${base}/topics`, { waitUntil: "networkidle" });
+  await expect(page.locator(".persona-card")).toHaveCount(5);
+  await expect(page.locator("#persona-parents")).toContainText("帮父母看体检单");
 
   // 6. Mobile 320px/390px overflow safety check with 3D + visual lab + glossary open
   for (const width of [320, 390]) {

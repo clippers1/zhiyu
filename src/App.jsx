@@ -44,7 +44,7 @@ function ReaderApp() {
     setSearchOpen(false);
     setToolsOpen(false);
     setTour(null);
-    if (!runtime.serverRendered) document.title = `${route.page === "not-found" ? "页面不存在" : route.page === "topics" ? "专题阅读路线" : route.page === "article" ? "体检项目" : route.page === "guide" ? "单子怎么读" : route.page === "glossary" ? "体检缩写 A–Z 速查" : nav.find((n) => n.id === route.page)?.title || "读体检单"} · 知愈`;
+    if (!runtime.serverRendered) document.title = `${route.page === "not-found" ? "页面不存在" : route.page === "topics" ? "人群体检专场" : route.page === "article" ? "体检项目" : route.page === "guide" ? "单子怎么读" : route.page === "glossary" ? "体检缩写与结论词速查" : nav.find((n) => n.id === route.page)?.title || "读体检单"} · 知愈`;
   }, [route.page, route.id, runtime.serverRendered]);
   const onOpen = (id) => navigate("article", id);
   const onOrgan = (id) => navigate("organs", id);

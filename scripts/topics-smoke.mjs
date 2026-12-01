@@ -12,7 +12,8 @@ try {
   await page.goto(base, { waitUntil: 'networkidle' });
   await page.locator('.home-reading-path a[href="/topics"]').click();
   await expect(page.locator('.topic-cards a')).toHaveCount(3);
-  await expect(page.locator('.bundle-card')).toHaveCount(4);
+  await expect(page.locator('.persona-card')).toHaveCount(5);
+  await expect(page.locator('.persona-jump-pill')).toHaveCount(5);
   await page.locator('.topic-cards a[href="/topics/glucose"]').click();
   await expect(page.getByRole('heading', { name: '认识血糖的阅读路线' })).toBeVisible();
   await expect(page.locator('.topic-steps li')).toHaveCount(4);

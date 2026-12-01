@@ -10,7 +10,7 @@ try {
   const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
   page.on('pageerror', error => errors.push(error.message));
   await page.goto(`${base}/indicators`, { waitUntil: 'networkidle' });
-  await expect(page.locator('.result-count')).toContainText('找到 29 个项目专题');
+  await expect(page.locator('.result-count')).toContainText('找到 31 个项目专题');
   await expect(page.locator('.question-row')).toHaveCount(6);
   await page.getByRole('button', { name: '下一页', exact: true }).click();
   await expect(page.locator('.question-row')).toHaveCount(6);
@@ -22,15 +22,18 @@ try {
   await expect(page.locator('.question-row')).toHaveCount(6);
   await expect(page.locator('.question-row .question-row-term b')).toHaveText(['便常规与便潜血', '骨密度检查', '乙肝两对半', '胃肠镜检查', '宫颈筛查', '妇科超声']);
   await page.getByRole('button', { name: '下一页', exact: true }).click();
-  await expect(page.locator('.question-row')).toHaveCount(2);
-  await expect(page.locator('.question-row .question-row-term b')).toHaveText(['前列腺超声与 PSA', '维生素 D 与铁蛋白']);
+  await expect(page.locator('.question-row')).toHaveCount(6);
+  await expect(page.locator('.question-row .question-row-term b')).toHaveText(['前列腺超声与 PSA', '维生素 D 与铁蛋白', '心脏彩超', '泌尿系超声', '同型半胱氨酸与超敏 CRP', '眼科与眼底检查']);
+  await page.getByRole('button', { name: '下一页', exact: true }).click();
+  await expect(page.locator('.question-row')).toHaveCount(1);
+  await expect(page.locator('.question-row .question-row-term b')).toHaveText(['肺功能检查']);
   await page.getByRole('button', { name: '返回首页', exact: true }).click();
 
   const input = page.getByRole('textbox', { name: '筛选体检项目', exact: true });
   for (const [query, title] of [
     ['CBC', '血常规'],
     ['TBIL', '肝功能'],
-    ['eGFR', '肾功能'],
+    ['BUN', '肾功能'],
     ['SUA', '尿酸'],
     ['FT4', '甲状腺功能'],
     ['尿沉渣', '尿常规'],
@@ -48,25 +51,30 @@ try {
     ['HBsAg', '乙肝两对半'],
     ['无痛胃肠镜', '胃肠镜检查'],
     ['ASC-US', '宫颈筛查'],
-    ['子宫肌瘤', '妇科超声'],
+    ['盆腔积液', '妇科超声'],
     ['tPSA', '前列腺超声与 PSA'],
     ['Ferritin', '维生素 D 与铁蛋白'],
+    ['LVEF', '心脏彩超'],
+    ['肾积水', '泌尿系超声'],
+    ['hs-CRP', '同型半胱氨酸与超敏 CRP'],
+    ['眼压', '眼科与眼底检查'],
+    ['FEV1', '肺功能检查'],
   ]) {
     await input.fill(query);
     await expect(page.locator('.question-row')).toHaveCount(1);
     await expect(page.locator('.question-row .question-row-term b')).toHaveText(title);
   }
   await input.fill('白大衣');
-  await expect(page.locator('.library-stories .index-row')).toHaveCount(1);
+  await expect(page.locator('.library-stories .index-row')).toHaveCount(2);
   await expect(page.locator('.library-stories')).toContainText('在家测血压挺正常');
   await input.fill('ALT');
   await expect(page.locator('.question-row')).toHaveCount(3);
   await expect(page.locator('.question-row .question-row-term b')).toHaveText(['肝功能', '脂肪肝', '乙肝两对半']);
 
   await input.fill('eGFR');
-  await page.locator('.question-row').click();
+  await page.locator('.question-row').first().click();
   await expect(page.getByRole('heading', { name: '肌酐和肾功能是什么关系？', exact: true })).toBeVisible();
-  await expect(page.locator('.source-list li')).toHaveCount(4);
+  await expect(page.locator('.source-list li')).toHaveCount(5);
   await expect(page.getByText(/^不覆盖：不提供分期阈值/)).toBeVisible();
   await expect(page.getByRole('link', { name: /继续了解肾脏|探索肾脏/ })).toBeVisible();
   await expect(page.locator('.related-indicator-card')).toHaveCount(3);

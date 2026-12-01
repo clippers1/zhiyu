@@ -1,6 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs/promises';
 import { readingRoute } from '../src/services/topics.js';
+import { AUDIENCE_PERSONAS, personaById } from '../src/services/personas.js';
 
 const detail = { kind: 'indicator', id: 'glucose', title: '血糖', reviewStatus: 'pending', relatedOrgans: [{ id: 'pancreas' }, { id: 'liver' }] };
 const pancreas = { kind: 'organ', id: 'pancreas', title: '胰腺', reviewStatus: 'pending' };
@@ -19,4 +21,23 @@ test('missing relationships leave a useful concept/source route, not a fabricate
 test('review labels remain independent for each publication', () => {
   const steps = readingRoute({ ...detail, reviewStatus: 'reviewed' }, [pancreas]);
   assert.deepEqual(steps.map(step => step.trust.reviewStatus), ['reviewed', 'pending', 'reviewed']);
+});
+
+test('audience persona hubs are unique, threshold-free and reference only published articles', async () => {
+  const catalog = JSON.parse(await fs.readFile('public/content/index.json', 'utf8'));
+  const validIds = new Set(catalog.items.filter(i => i.kind === 'indicator' || i.kind === 'story').map(i => i.id));
+  const ids = new Set();
+  assert.equal(AUDIENCE_PERSONAS.length, 5);
+  for (const p of AUDIENCE_PERSONAS) {
+    assert.ok(p.id && !ids.has(p.id), `Duplicate persona id: ${p.id}`);
+    ids.add(p.id);
+    assert.equal(personaById(p.id)?.id, p.id);
+    assert.ok(p.leadStoryId && validIds.has(p.leadStoryId), `${p.id}: invalid leadStoryId ${p.leadStoryId}`);
+    assert.ok(p.calmTips.length === 3, `${p.id}: expected 3 calm tips`);
+    for (const itemId of p.items) {
+      assert.ok(validIds.has(itemId), `${p.id}: unknown item ${itemId}`);
+    }
+    const text = `${p.title} ${p.desc} ${p.calmTips.join(' ')}`;
+    assert.doesNotMatch(text, /\d+(\.\d+)?\s*(mmol\/L|mmHg|U\/L|ng\/mL)/i, `${p.id}: numeric diagnostic threshold`);
+  }
 });

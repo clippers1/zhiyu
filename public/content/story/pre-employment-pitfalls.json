@@ -1,0 +1,364 @@
+{
+  "id": "pre-employment-pitfalls",
+  "catalogOrder": 211,
+  "title": "入职与年度体检前 72 小时：最容易制造「假异常」的 6 个生活坑",
+  "english": "72-HOUR CHECKUP PREP CHECKLIST",
+  "subtitle": "熬夜赶工、高强度撸铁、宵夜喝酒、过度禁水或踩点冲刺，都会让完全健康的体检单冒出一排无辜箭头。",
+  "question": "入职或年度体检前三天，避开哪些行为最能减少「假异常」和折腾复检？",
+  "questionAnswer": "不少年轻人平时健健康康，入职或年度体检却突然被报「转氨酶偏高」「肌酐/尿蛋白异常」「尿酮体阳性」「窦速」或「诊室血压偏高」，回头一查全是体检前 72 小时的生活波动所致。提前 3 天稳住作息饮食、暂停高强度健身、避免喝酒和过度节食禁水，以及抽血测压前静坐片刻，能挡掉绝大多数本可避免的复检麻烦。",
+  "icon": "layers",
+  "color": "green",
+  "tags": [
+    "入职体检",
+    "体检前72小时",
+    "假异常避坑"
+  ],
+  "searchAliases": [
+    "入职体检",
+    "考公体检",
+    "首次体检",
+    "体检前注意事项",
+    "体检前三天",
+    "体检避坑",
+    "体检复检",
+    "转氨酶高怎么办",
+    "体检前健身",
+    "体检前熬夜",
+    "体检前喝酒",
+    "体检前喝水"
+  ],
+  "number": "",
+  "format": "article",
+  "featured": false,
+  "kind": "story",
+  "category": "metabolism",
+  "desc": "不管是刚拿到心仪 Offer 的入职体检，还是公司一年一度的常规体检，最让人郁闷的莫过于明明身体没毛病，却因为前两天熬夜、撸铁或没喝水而在报告上喜提一堆箭头，被迫请假复查。这篇帮你按时间倒推，堵住 6 个最高发的假异常漏洞。",
+  "sections": [
+    {
+      "title": "坑 1 & 坑 2：前两天高强度健身撸铁 + 熬夜应酬喝酒",
+      "short": "运动与熬夜饮酒",
+      "paragraphs": [
+        {
+          "text": "很多自律的上班族习惯在体检前一天晚上照常去健身房做大重量力量训练或跑半马。剧烈肌肉微损伤会把骨骼肌里的酶和代谢产物短暂释放进血液和尿液——次日抽血极易出现天门冬氨酸氨基转移酶（AST）升高、血肌酐（CREA）轻度偏高，尿常规还可能冒出一过性「运动性尿蛋白」或「尿潜血」。",
+          "sourceIds": [
+            "prepare-lab",
+            "lab-results",
+            "liver-tests"
+          ]
+        },
+        {
+          "text": "另一个经典大坑是体检前 2–3 天熬夜赶项目、吃重油宵夜或喝几杯酒：酒精和熬夜对肝细胞膜与脂代谢刺激极直接，很容易让谷丙转氨酶（ALT）、γ-谷氨酰转肽酶（GGT）和甘油三酯（TG）在短期内明显冲高。",
+          "sourceIds": [
+            "liver-tests",
+            "lipids-medline",
+            "lab-results"
+          ]
+        },
+        {
+          "text": "稳妥做法是提前 72 小时切换为「温和模式」：暂停大重量增肌和长距离拉练（平时散步通勤无妨），饮食清淡、滴酒不沾，尽量保证连续两晚充足睡眠，让肝功、血脂和肾功测出你真实的日常基线。",
+          "sourceIds": [
+            "prepare-lab",
+            "lab-results"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "坑 3 & 坑 4：为了空腹一口水都不敢喝 + 刻意挨饿超过半天",
+      "short": "过度禁水与久饿",
+      "paragraphs": [
+        {
+          "text": "很多人把「空腹体检」理解成「从前一晚十点起连一口白开水都不能沾」。结果第二天清晨起床口干舌燥、轻度脱水血液浓缩，抽血不仅血管难找，还可能让血尿素氮（BUN）、红细胞压积（HCT）与血尿酸显得偏高，尿常规的尿比重（SG）也会偏高甚至析出结晶。",
+          "sourceIds": [
+            "prepare-lab",
+            "urinalysis-medline"
+          ]
+        },
+        {
+          "text": "同样，为了排上上午十一点的体检号，有人从前一晚六点吃完饭后硬撑十七八个小时滴米未进。长时间饥饿会迫使身体分解脂肪应急供能，导致尿常规里冒出「尿酮体（KET）+」，肝功能里的「总胆红素 / 间接胆红素」也容易因为空腹过久而孤立轻度偏高。",
+          "sourceIds": [
+            "urinalysis-medline",
+            "liver-tests"
+          ]
+        },
+        {
+          "text": "规范做法是按通知保持正常 8–12 小时夜间禁食，清晨起床可以小口喝一点纯白开水润喉（绝不喝含糖饮料、牛奶、咖啡或浓茶），并尽量预约早晨前几批完成抽血，既不脱水也不饿出酮体。",
+          "sourceIds": [
+            "prepare-lab"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "坑 5：踩着点一路狂奔赶到体检中心，立刻测血压和心电图",
+      "short": "踩点奔跑测心压",
+      "paragraphs": [
+        {
+          "text": "入职体检当天早上最常见的画面是：出门晚了，一路小跑赶地铁爬楼梯冲进体检大厅，气还没喘匀就被叫号去绑血压袖带、躺床上贴心电图导联。",
+          "sourceIds": [
+            "bp-medline",
+            "ecg-medline"
+          ]
+        },
+        {
+          "text": "刚结束快走奔跑叠加担心体检通不过的紧张情绪，交感神经正处在亢奋状态，单次血压很容易临时冲高（类似「白大衣效应」），心电图则动辄打出「窦性心动过速」，白白多一道静坐复测甚至改日复检的工序。",
+          "sourceIds": [
+            "bp-medline",
+            "ecg-medline"
+          ]
+        },
+        {
+          "text": "给自己留出 15 分钟富余时间：到了大厅先坐下来放松缓口气，测血压和心电图前静坐 5 分钟、双脚平放不翘二郎腿、憋尿的话先去排空（但需做经腹憋尿 B 超者按导诊顺序安排），往往一次就能测出平稳读数。",
+          "sourceIds": [
+            "bp-medline"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "坑 6：忽视近期感冒药/草药补品，或留尿不规范",
+      "short": "感冒用药与留尿",
+      "paragraphs": [
+        {
+          "text": "如果体检前一周刚好感冒发烧、拉肚子或牙龈发炎，白细胞（WBC）、中性粒细胞和超敏 CRP 本就会处于免疫应答升高期；更要留意的是，很多复方感冒药、解热镇痛药或成分不明的保健草药可能短暂引起转氨酶轻度波动。",
+          "sourceIds": [
+            "prepare-lab",
+            "lab-results",
+            "liver-tests"
+          ]
+        },
+        {
+          "text": "留尿常规时，如果直接把最初几毫升尿接进杯子（前段尿），尿道口附着的分泌物或上皮细胞混进去，极易造成「白细胞酯酶阳性」「粘液丝高」或女性经期前后混血致「尿潜血假阳性」。规范动作是先排掉开头一小段，接取中间那段清洁「中段尿」。",
+          "sourceIds": [
+            "urinalysis-medline"
+          ]
+        },
+        {
+          "text": "若当天确实在服用医生开的长期处方药（如降压药）或刚结束短期感冒药，切勿隐瞒或擅自停掉必需慢病药，提前在登记台如实告知医生，方便后续正确解读波动原因。",
+          "sourceIds": [
+            "prepare-lab"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "拿到单子还是冒了一两个小箭头？先区分「常见无害微波动」",
+      "short": "拿到报告别慌",
+      "paragraphs": [
+        {
+          "text": "即使准备得很充分，普通健康人的血常规和尿常规也常常出现一两个轻微贴边箭头：比如血小板总数（PLT）完全正常时的单独 MPV/PCT 轻度偏低、白细胞总数正常时的单核细胞百分比略高、年轻人随呼吸出现的窦性心律不齐，或喝水少引起的尿比重偏高。",
+          "sourceIds": [
+            "lab-results",
+            "cbc-medline"
+          ]
+        },
+        {
+          "text": "记住参考区间本就是按约 95% 健康人群统计划定的范围，查的项目越多，健康人偶然有一两项落在区间边缘的概率本就越高。若入职或年度体检真的遇到复检通知，先对照上面 6 个坑自查是否踩中干扰，调整作息后按机构要求规范复核即可。",
+          "sourceIds": [
+            "lab-results"
+          ]
+        },
+        {
+          "text": "本文提供常规健康体检前的科学准备参考，不涉及任何入职录用合格标准、规避真实疾病的偏方或擅自停药建议。",
+          "sourceIds": [
+            "prepare-lab",
+            "lab-results"
+          ]
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "入职体检前一天晚上吃了一顿火锅，第二天会不会查出肝功或血脂异常？",
+      "answer": "重油高脂宵夜和饮酒确实最容易在短期内推高甘油三酯（TG），若叠加熬夜或酒精还可能波动转氨酶（ALT/GGT）。如果时间来得及，尽量在体检前 2–3 天保持清淡饮食、不饮酒；如已吃完，当天按正常空腹时长检查并在结果偏高时说明情况再复测即可。",
+      "sourceIds": [
+        "lipids-medline",
+        "liver-tests",
+        "prepare-lab"
+      ]
+    },
+    {
+      "question": "体检当天早上太渴了，喝两口纯白开水会影响空腹血糖和腹部 B 超吗？",
+      "answer": "一般少量饮用纯白开水（润润喉咙或送服必需降压药）不会明显改变空腹血糖，也不会影响抽血结果；但切忌大杯狂饮或在查腹部 B 超前喝牛奶、豆浆、含糖饮料和咖啡，以免刺激胆囊收缩看不清胆囊壁。",
+      "sourceIds": [
+        "prepare-lab"
+      ]
+    },
+    {
+      "question": "平时每周健身 4 次，体检前一定要完全躺平不动吗？",
+      "answer": "不需要绝对卧床，日常散步、通勤和轻度拉伸完全没问题；需要提前 48–72 小时暂停的是高强度力量撸铁、长跑拉练或极限间歇训练，避免肌肉微损伤一过性推高 AST、肌酸激酶、血肌酐或尿蛋白。",
+      "sourceIds": [
+        "prepare-lab",
+        "lab-results"
+      ]
+    },
+    {
+      "question": "正在感冒吃复方感冒药，能改期做入职/年度体检吗？",
+      "answer": "如果预约时间允许改期，等感冒完全痊愈且停用临时感冒药数天后再体检，确实最容易测出真实的白细胞、超敏 CRP 和肝功能基线；如果无法改期，务必提前向体检医生说明近期感染和用药情况。",
+      "sourceIds": [
+        "prepare-lab",
+        "lab-results"
+      ]
+    },
+    {
+      "question": "一进医院测血压就心跳加速、血压偏高，入职体检时怎么办？",
+      "answer": "提前到场静坐 10–15 分钟平复呼吸，测量前不喝咖啡浓茶、不低头刷焦虑消息，袖带绑在裸露上臂并与心脏齐平；如首次读数偏高，多数体检中心允许安静休息几分钟后复测。",
+      "sourceIds": [
+        "bp-medline"
+      ]
+    }
+  ],
+  "figures": [
+    {
+      "key": "pre-employment",
+      "alt": "医学科普插图：一条柔和的淡青瓷与暖棉纸时间轴从左向右串联起安稳睡眠、清淡饮食与清水润喉、以及安静就坐体检三个生活准备场景，不含文字与数字。",
+      "caption": "体检前 72 小时稳住睡眠、清淡饮食、暂停高强度健身并提前到场静坐，能挡掉大多数无辜的「假异常」。",
+      "simplification": "图为常规体检前生活准备节奏的科普概念示意，具体禁食或停药要求请以各检查机构通知和医嘱为准。",
+      "sourceIds": [
+        "prepare-lab",
+        "lab-results",
+        "bp-medline"
+      ],
+      "attribution": {
+        "kind": "ai-generated",
+        "name": "AI 生成插图",
+        "model": "gpt-image-2.6",
+        "assetSha256": "e4df1c7361ba863b09e8f608a11d8b67e7337ed8bcc2dc5f4cc8d181177076c2"
+      },
+      "src": "/media/fig-pre-employment.webp",
+      "width": 960,
+      "height": 640,
+      "legend": [
+        {
+          "title": "提前 72 小时：停剧烈运动与饮酒",
+          "text": "避开撸铁拉练、宵夜喝酒和熬夜，减少 AST/ALT/GGT/TG 与运动尿蛋白波动。"
+        },
+        {
+          "title": "体检当天晨起：规范空腹不断水",
+          "text": "保持 8–12 小时正常夜间禁食，可小口喝白开水润喉，接取清洁中段尿。"
+        },
+        {
+          "title": "到场检测前：留 15 分钟静坐缓神",
+          "text": "别踩点狂奔直接测血压和心电图，静坐平复心跳再配合测量最稳妥。"
+        }
+      ]
+    }
+  ],
+  "relatedOrgans": [],
+  "organ": "",
+  "version": 1,
+  "updatedAt": "2026-12-01",
+  "reviewStatus": "pending",
+  "contentRisk": "foundational",
+  "publicationReady": true,
+  "applicability": "面向即将参加入职体检、考公考编体检或年度公司体检，希望避开生活因素造成假性波动的一般成年读者。",
+  "limitations": "仅介绍符合医学规范的检前准备原则，不提供任何录用体检合格标准数值或规避真实疾病的非正规操作。",
+  "references": [
+    {
+      "id": "prepare-lab",
+      "publisher": "美国国家医学图书馆（NLM）· MedlinePlus",
+      "title": "How to Prepare for a Lab Test",
+      "url": "https://medlineplus.gov/lab-tests/how-to-prepare-for-a-lab-test/",
+      "scope": "抽血前空腹、饮水、饮食、运动与药物沟通的标准准备指南",
+      "locator": "How do I prepare for a lab test?; Will I need to take other steps to prepare for my lab test?",
+      "accessedAt": "2026-12-01",
+      "language": "en",
+      "type": "机构健康科普",
+      "publicationDate": null
+    },
+    {
+      "id": "lab-results",
+      "publisher": "美国国家医学图书馆（NLM）· MedlinePlus",
+      "title": "How to Understand Your Lab Results",
+      "url": "https://medlineplus.gov/lab-tests/how-to-understand-your-lab-results/",
+      "scope": "生活行为、应激、感染和参考区间统计边界导致健康人出现孤立波动的说明",
+      "locator": "What can affect my results?; What is a reference range?",
+      "accessedAt": "2026-12-01",
+      "language": "en",
+      "type": "机构健康科普",
+      "publicationDate": null
+    },
+    {
+      "id": "liver-tests",
+      "publisher": "美国国家医学图书馆（NLM）· MedlinePlus",
+      "title": "Liver Function Tests",
+      "url": "https://medlineplus.gov/lab-tests/liver-function-tests/",
+      "scope": "饮酒、药物、运动及空腹对转氨酶（ALT/AST/GGT）和胆红素的影响",
+      "locator": "What do the results mean?",
+      "accessedAt": "2026-12-01",
+      "language": "en",
+      "type": "机构健康科普",
+      "publicationDate": null
+    },
+    {
+      "id": "lipids-medline",
+      "publisher": "美国国家医学图书馆（NLM）· MedlinePlus",
+      "title": "Cholesterol Levels",
+      "url": "https://medlineplus.gov/lab-tests/cholesterol-levels/",
+      "scope": "饮食与空腹对甘油三酯及血脂测量的短期影响说明",
+      "locator": "Will I need to do anything to prepare for the test?",
+      "accessedAt": "2026-12-01",
+      "language": "en",
+      "type": "机构健康科普",
+      "publicationDate": null
+    },
+    {
+      "id": "urinalysis-medline",
+      "publisher": "美国国家医学图书馆（NLM）· MedlinePlus",
+      "title": "Urinalysis",
+      "url": "https://medlineplus.gov/urinalysis.html",
+      "scope": "中段尿采集规范、脱水浓缩、空腹尿酮体与运动/经期对尿检的干扰说明",
+      "locator": "Summary",
+      "accessedAt": "2026-12-01",
+      "language": "en",
+      "type": "机构健康科普",
+      "publicationDate": null
+    },
+    {
+      "id": "bp-medline",
+      "publisher": "美国国立心肺血液研究所（NHLBI）",
+      "title": "High Blood Pressure — Diagnosis",
+      "url": "https://www.nhlbi.nih.gov/health/high-blood-pressure/diagnosis",
+      "scope": "测量血压前静坐休息、情绪紧张（白大衣效应）和重复测量的重要性",
+      "locator": "Blood Pressure Readings",
+      "accessedAt": "2026-12-01",
+      "language": "en",
+      "type": "机构健康科普",
+      "publicationDate": null
+    },
+    {
+      "id": "ecg-medline",
+      "publisher": "美国国家医学图书馆（NLM）· MedlinePlus",
+      "title": "Electrocardiogram",
+      "url": "https://medlineplus.gov/ency/article/003868.htm",
+      "scope": "静息心电图测量前避免刚结束运动与情绪紧张影响心率的说明",
+      "locator": "How to Prepare for the Test",
+      "accessedAt": "2026-12-01",
+      "language": "en",
+      "type": "机构健康科普",
+      "publicationDate": null
+    },
+    {
+      "id": "cbc-medline",
+      "publisher": "美国国家医学图书馆（NLM）· MedlinePlus",
+      "title": "Complete Blood Count (CBC)",
+      "url": "https://medlineplus.gov/lab-tests/complete-blood-count-cbc/",
+      "scope": "血常规多项参数联合判读及轻微孤立波动需结合整体看待的说明",
+      "locator": "What do the results mean?",
+      "accessedAt": "2026-12-01",
+      "language": "en",
+      "type": "机构健康科普",
+      "publicationDate": null
+    }
+  ],
+  "descriptionSourceIds": [
+    "prepare-lab",
+    "lab-results"
+  ],
+  "tip": "体检前 72 小时暂停大重量健身与饮酒、清晨可小口喝白开水不断水、到场静坐 10 分钟再测血压心电图，能避开绝大多数让人白跑复检的「假异常」。",
+  "tipSourceIds": [
+    "prepare-lab",
+    "lab-results"
+  ]
+}

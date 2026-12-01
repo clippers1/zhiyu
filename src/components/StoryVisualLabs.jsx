@@ -799,3 +799,301 @@ export function WhiteCoatBpLab({ detail }) {
     </div>
   );
 }
+
+/* -------------------------------------------------------------------------- */
+/* 8. Parents Report Triage Lab (parents-report)                              */
+/* -------------------------------------------------------------------------- */
+const PARENT_STACKS = [
+  {
+    id: "calm",
+    label: "第一叠 · 先宽心",
+    badge: "随年龄极常见，先稳住父母情绪",
+    tone: "#0f766e",
+    fill: "#eef8f7",
+    examples: ["单纯性肾/肝囊肿", "前列腺 / 肺内陈旧钙化灶", "二/三尖瓣孤立微量反流", "晶状体轻度混浊 / 稳定飞蚊"],
+    action: "用大白话告诉爸妈这就像岁月留下的小印记，无需乱买保健品，留好报告按常规年度复查对比即可。",
+    sourceIds: ["kidney-cysts-niddk", "valve-nhlbi", "checkup-medline"],
+  },
+  {
+    id: "chronic",
+    label: "第二叠 · 管日常",
+    badge: "拼在一起看慢病趋势，不擅停药",
+    tone: "#b45309",
+    fill: "#fff8f0",
+    examples: ["血压与居家 7 天记录", "空腹血糖 + HbA1c", "LDL-C 血脂 + 颈动脉斑块", "脂肪肝 / 尿酸 / 骨密度"],
+    action: "把今年与往年旧单排一起看趋势，帮长辈核对常规处方药是否规律服用，预约全科/心内/内分泌定期调方案。",
+    sourceIds: ["screen-men65", "screen-women65", "lab-results"],
+  },
+  {
+    id: "clinic",
+    label: "第三叠 · 快复核",
+    badge: "带齐三件套尽早陪去对应专科",
+    tone: "#c1453e",
+    fill: "#fff5f5",
+    examples: ["较去年明显增大的肺/甲/乳结节", "便潜血（FIT）阳性或不明贫血", "中重度瓣膜反流 / eGFR 明显下滑", "伴黑便、消瘦、胸痛或气喘"],
+    action: "别只拍一页文字去挂号！带齐「近 1–3 年旧单 + 电子薄层影像/云胶片 + 全部用药清单」，一次高效看清。",
+    sourceIds: ["checkup-medline", "screen-women65", "valve-nhlbi"],
+  },
+];
+
+export function ParentsReportLab({ detail }) {
+  const [stackId, setStackId] = useState("calm");
+  const cur = PARENT_STACKS.find((s) => s.id === stackId) || PARENT_STACKS[0];
+
+  return (
+    <div className="vlab-body">
+      <div className="vlab-pills" role="group" aria-label="切换父母体检报告三叠分拣视角">
+        {PARENT_STACKS.map((s) => (
+          <button
+            key={s.id}
+            type="button"
+            aria-pressed={stackId === s.id}
+            className={stackId === s.id ? "active" : ""}
+            onClick={() => setStackId(s.id)}
+          >
+            {s.label}
+          </button>
+        ))}
+      </div>
+
+      <div className="vlab-canvas-card" style={{ borderColor: cur.tone, background: cur.fill, padding: "16px 18px" }}>
+        <div className="vlab-explain-head" style={{ marginBottom: "10px" }}>
+          <b style={{ color: cur.tone }}>{cur.label}</b>
+          <span>{cur.badge}</span>
+        </div>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: "8px", marginBottom: "12px" }}>
+          {cur.examples.map((ex) => (
+            <div key={ex} style={{ background: "#ffffff", border: "1px solid #e2e8f0", borderRadius: "10px", padding: "9px 12px", fontSize: "13.5px", color: "#0f172a", fontWeight: 500 }}>
+              {ex}
+            </div>
+          ))}
+        </div>
+        <p style={{ margin: 0, fontSize: "13.5px", lineHeight: 1.68, color: "#334155" }}>
+          <b>子女应对建议：</b>{cur.action}
+          <Citation ids={cur.sourceIds} references={detail.references} prefix="article-source" />
+        </p>
+      </div>
+    </div>
+  );
+}
+
+/* -------------------------------------------------------------------------- */
+/* 9. Women's Checkup Cycle Timing Lab (women-checkup-guide)                  */
+/* -------------------------------------------------------------------------- */
+const CYCLE_PHASES = [
+  {
+    id: "menses",
+    label: "月经期（第 1–5 天）",
+    tone: "#c1453e",
+    fill: "#fff5f5",
+    avoid: "建议避开：尿常规、便潜血、妇科经阴超声、宫颈 TCT / HPV、CA125",
+    ok: "一般可照常做：血脂、血糖、肝肾功、甲状腺超声/甲功、胸部 CT",
+    summary: "经血微量混入极易造成尿潜血和涂片假干扰，CA125 在经期也常生理性升高；撞上经期不必取消全套，错开受影响项补检即可。",
+    sourceIds: ["women-checkup", "pap-smear", "ca125-medline"],
+  },
+  {
+    id: "golden",
+    label: "经后 3–7 天（黄金复查窗）",
+    tone: "#0f766e",
+    fill: "#eef8f7",
+    avoid: "采样前 48 小时：避免性生活、阴道冲洗或局部上药",
+    ok: "最推荐集中安排：乳腺超声/钼靶、妇科超声（查囊肿/内膜）、宫颈 TCT/HPV、尿常规",
+    summary: "此时激素回落、乳腺最松软、子宫内膜最薄平整，既最容易看清结节边界，也能区分生理性卵泡囊肿是否已自行消退。",
+    sourceIds: ["breast-us", "ovarian-cysts", "pap-smear"],
+  },
+  {
+    id: "pre-menses",
+    label: "经前一周（黄体期）",
+    tone: "#b45309",
+    fill: "#fff8f0",
+    avoid: "易受波动影响：乳腺胀痛致密、子宫内膜增厚、排卵后生理性黄体囊肿 / 少量盆腔积液",
+    ok: "如在此期扫出小囊肿或少量积液：先记下周期日期，等下次经后 3–5 天再复查对比",
+    summary: "经前乳腺易胀痛、排卵后常有生理性黄体囊肿和少量积液，看到这类提示先对照自己处于周期哪一天，切忌被诱导过度消炎理疗。",
+    sourceIds: ["breast-changes", "ovarian-cysts", "pelvic-us"],
+  },
+];
+
+export function WomenCheckupLab({ detail }) {
+  const [phaseId, setPhaseId] = useState("golden");
+  const cur = CYCLE_PHASES.find((p) => p.id === phaseId) || CYCLE_PHASES[1];
+
+  return (
+    <div className="vlab-body">
+      <div className="vlab-pills" role="group" aria-label="切换女性月经周期体检时机">
+        {CYCLE_PHASES.map((p) => (
+          <button
+            key={p.id}
+            type="button"
+            aria-pressed={phaseId === p.id}
+            className={phaseId === p.id ? "active" : ""}
+            onClick={() => setPhaseId(p.id)}
+          >
+            {p.label}
+          </button>
+        ))}
+      </div>
+
+      <div className="vlab-canvas-card" style={{ borderColor: cur.tone, background: cur.fill, padding: "16px 18px" }}>
+        <div style={{ display: "grid", gap: "8px", marginBottom: "10px" }}>
+          <div style={{ background: "#ffffff", border: "1px solid #e2e8f0", borderRadius: "10px", padding: "10px 12px", fontSize: "13.5px", color: "#0f172a" }}>
+            <b style={{ color: "#0f766e" }}>适宜 / 对策：</b>{cur.ok}
+          </div>
+          <div style={{ background: "#ffffff", border: "1px solid #e2e8f0", borderRadius: "10px", padding: "10px 12px", fontSize: "13.5px", color: "#0f172a" }}>
+            <b style={{ color: "#b45309" }}>留意 / 避开：</b>{cur.avoid}
+          </div>
+        </div>
+        <p style={{ margin: 0, fontSize: "13.5px", lineHeight: 1.68, color: "#334155" }}>
+          {cur.summary}
+          <Citation ids={cur.sourceIds} references={detail.references} prefix="article-source" />
+        </p>
+      </div>
+    </div>
+  );
+}
+
+/* -------------------------------------------------------------------------- */
+/* 10. Evidence-Based Checkup Add-ons Lab (checkup-addons-guide)              */
+/* -------------------------------------------------------------------------- */
+const ADDON_GOALS = [
+  {
+    id: "gi",
+    label: "担心胃肠道",
+    direct: "适龄规范胃肠镜（直视黏膜 + 同步取病理）+ 便潜血（FIT）",
+    myth: "单靠抽血查 CA72-4、CA19-9 或 CEA 无法替代胃肠镜",
+    summary: "胃肠镜既能直接发现息肉和早期黏膜病变，还能顺手处理或取活检；抽血标志物受胃炎胆囊炎干扰极大且早期常正常。",
+    sourceIds: ["nci-screening", "nci-markers"],
+  },
+  {
+    id: "lung",
+    label: "担心肺部 / 吸烟史",
+    direct: "低剂量薄层胸部 CT（LDCT）+ 必要时肺功能吹气检查",
+    myth: "普通胸片易漏微小阴影；CYFRA21-1 / NSE 抽血溶血假阳性多",
+    summary: "对长期吸烟、二手烟暴露或有家族史的适龄人群，低剂量胸部 CT 能清晰呈现肺结节，而肺功能则能更早发现气道呼气受限。",
+    sourceIds: ["nci-screening", "screen-men40"],
+  },
+  {
+    id: "women",
+    label: "女性乳腺与宫颈",
+    direct: "规范宫颈 TCT / HPV 联合 + 乳腺超声（适龄配合钼靶）",
+    myth: "CA125 / CA15-3 不能代替宫颈与乳腺规范筛查，且经期易假高",
+    summary: "宫颈与乳腺是女性循证收益最明确的两道筛查防线，规律按周期检查远比盲目买高价多联抽血包更有保障。",
+    sourceIds: ["nci-screening", "screen-women18"],
+  },
+  {
+    id: "vascular",
+    label: "担心心脑血管 / 父母长辈",
+    direct: "血压 + LDL-C 血脂 + HbA1c + 颈动脉超声 / 心脏彩超 / 眼底",
+    myth: "忽视基础三高却花大钱查模糊「全身热成像」或「一滴血测百病」",
+    summary: "心脑血管保护最扎实的数据来自基础血压、血脂、血糖和规范血管/心脏超声，再结合家族史与戒烟运动长期管理。",
+    sourceIds: ["health-screening", "screen-men65"],
+  },
+];
+
+export function CheckupAddonsLab({ detail }) {
+  const [goalId, setGoalId] = useState("gi");
+  const cur = ADDON_GOALS.find((g) => g.id === goalId) || ADDON_GOALS[0];
+
+  return (
+    <div className="vlab-body">
+      <div className="vlab-pills" role="group" aria-label="按关注方向对照体检加项分工">
+        {ADDON_GOALS.map((g) => (
+          <button
+            key={g.id}
+            type="button"
+            aria-pressed={goalId === g.id}
+            className={goalId === g.id ? "active" : ""}
+            onClick={() => setGoalId(g.id)}
+          >
+            {g.label}
+          </button>
+        ))}
+      </div>
+
+      <div className="vlab-canvas-card" style={{ padding: "16px 18px", background: "#f7fbfb" }}>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: "10px", marginBottom: "10px" }}>
+          <div style={{ background: "#eef8f7", border: "1px solid #99d6cf", borderRadius: "12px", padding: "12px 14px" }}>
+            <div style={{ fontSize: "12px", fontWeight: 700, color: "#0f766e", marginBottom: "4px" }}>更有循证价值的直接窗口</div>
+            <div style={{ fontSize: "13.5px", lineHeight: 1.6, color: "#0f172a" }}>{cur.direct}</div>
+          </div>
+          <div style={{ background: "#fff8f0", border: "1px solid #f0cfa4", borderRadius: "12px", padding: "12px 14px" }}>
+            <div style={{ fontSize: "12px", fontWeight: 700, color: "#b45309", marginBottom: "4px" }}>常见加项误区</div>
+            <div style={{ fontSize: "13.5px", lineHeight: 1.6, color: "#0f172a" }}>{cur.myth}</div>
+          </div>
+        </div>
+        <p style={{ margin: 0, fontSize: "13.5px", lineHeight: 1.68, color: "#334155" }}>
+          {cur.summary}
+          <Citation ids={cur.sourceIds} references={detail.references} prefix="article-source" />
+        </p>
+      </div>
+    </div>
+  );
+}
+
+/* -------------------------------------------------------------------------- */
+/* 11. Pre-Employment / 72h Pitfall Lab (pre-employment-pitfalls)             */
+/* -------------------------------------------------------------------------- */
+const PREP_PITFALLS = [
+  {
+    id: "workout",
+    label: "前两天撸铁 / 长跑",
+    affected: "AST（谷草转氨酶）、血肌酐（CREA）、尿蛋白 / 尿潜血",
+    fix: "提前 48–72 小时暂停大重量力量训练和极限跑，日常散步通勤不受影响。",
+    sourceIds: ["prepare-lab", "liver-tests"],
+  },
+  {
+    id: "alcohol",
+    label: "熬夜赶工 / 宵夜饮酒",
+    affected: "ALT、GGT（谷氨酰转肽酶）、甘油三酯（TG）",
+    fix: "提前 3 天清淡饮食、滴酒不沾并保证睡眠，避免脂血和肝细胞膜短暂波动。",
+    sourceIds: ["liver-tests", "lipids-medline"],
+  },
+  {
+    id: "starve",
+    label: "一滴水不喝 / 饿超 14 小时",
+    affected: "尿酮体（KET）+、总胆红素偏高、尿比重 / 血尿素氮偏高",
+    fix: "夜间正常空腹 8–12 小时，清晨可小口喝白开水润喉，尽量预约早段抽血。",
+    sourceIds: ["prepare-lab", "urinalysis-medline"],
+  },
+  {
+    id: "rush",
+    label: "踩点奔跑直接测压",
+    affected: "诊室血压短暂冲高（白大衣效应）、心电图窦性心动过速",
+    fix: "提前 15 分钟到场，静坐 5–10 分钟缓口气、不翘二郎腿再测血压心电图。",
+    sourceIds: ["bp-medline", "ecg-medline"],
+  },
+];
+
+export function PreEmploymentLab({ detail }) {
+  const [pitId, setPitId] = useState("workout");
+  const cur = PREP_PITFALLS.find((p) => p.id === pitId) || PREP_PITFALLS[0];
+
+  return (
+    <div className="vlab-body">
+      <div className="vlab-pills" role="group" aria-label="选择体检前 72 小时高频踩坑情景">
+        {PREP_PITFALLS.map((p) => (
+          <button
+            key={p.id}
+            type="button"
+            aria-pressed={pitId === p.id}
+            className={pitId === p.id ? "active" : ""}
+            onClick={() => setPitId(p.id)}
+          >
+            {p.label}
+          </button>
+        ))}
+      </div>
+
+      <div className="vlab-canvas-card" style={{ padding: "16px 18px", background: "#f7fbfb" }}>
+        <div style={{ display: "grid", gap: "8px" }}>
+          <div style={{ background: "#fff8f0", border: "1px solid #f0cfa4", borderRadius: "10px", padding: "10px 12px", fontSize: "13.5px", color: "#0f172a" }}>
+            <b style={{ color: "#b45309" }}>最容易被波及的指标：</b>{cur.affected}
+          </div>
+          <div style={{ background: "#eef8f7", border: "1px solid #99d6cf", borderRadius: "10px", padding: "10px 12px", fontSize: "13.5px", color: "#0f172a" }}>
+            <b style={{ color: "#0f766e" }}>稳妥避坑做法：</b>{cur.fix}
+            <Citation ids={cur.sourceIds} references={detail.references} prefix="article-source" />
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}

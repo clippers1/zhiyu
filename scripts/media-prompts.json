@@ -414,6 +414,60 @@
       "size": "1024x1024",
       "maxWidth": 960,
       "prompt": "Contemporary scientific editorial ink-and-wash medical illustration of homocysteine metabolism and high-sensitivity C-reactive protein vascular signaling in a balanced 3:2 plate: a refined horizontal fine-line cross-section of a serene blood vessel carrying calm stippled cells, paired on the left with a delicate botanical-style circular metabolic cycle of tiny slate-teal folate and vitamin cofactor nodes gently transforming muted ochre homocysteine beads, and on the right with a subtle pale parchment liver silhouette releasing delicate pentameric five-dot ring motifs (CRP concept) floating quietly into the vessel stream. Generous warm cotton paper margin, zero text, zero numbers, zero letters."
+    },
+    {
+      "id": "fig-eye-exam",
+      "kind": "figure",
+      "palette": "respiratory",
+      "target": "public/media/fig-eye-exam.webp",
+      "size": "1024x1024",
+      "maxWidth": 960,
+      "prompt": "Contemporary scientific editorial ink-and-wash medical illustration of an eye and retinal fundus examination in a balanced 3:2 plate: a refined anatomical sagittal cross-section of the human eyeball drawn in ultra-fine graphite pen and airy misty Prussian-slate and warm parchment watercolor washes showing the clear cornea, crystalline lens, quiet translucent vitreous gel with two tiny floating filaments, and delicate branching fine terracotta retinal vessels along the inner back wall, gently illuminated from the left by a soft slender ophthalmoscope light beam. Generous warm cotton paper margin, zero text, zero numbers, zero letters."
+    },
+    {
+      "id": "fig-spirometry",
+      "kind": "figure",
+      "palette": "respiratory",
+      "target": "public/media/fig-spirometry.webp",
+      "size": "1024x1024",
+      "maxWidth": 960,
+      "prompt": "Contemporary scientific editorial ink-and-wash medical illustration of pulmonary function spirometry testing in a balanced 3:2 plate: on the left an anatomical fine-pen silhouette of a ringed trachea and translucent Prussian-slate branching airways releasing a smooth flowing airflow stream toward the right into a refined minimalist flow-volume loop curve sketched cleanly in fine charcoal ink and pale misty blue wash with one subtle muted raw-ochre peak dot. Generous calm warm cotton paper margin, zero text, zero numbers, zero letters."
+    },
+    {
+      "id": "fig-parents-report",
+      "kind": "figure",
+      "palette": "metabolism",
+      "target": "public/media/fig-parents-report.webp",
+      "size": "1024x1024",
+      "maxWidth": 960,
+      "prompt": "Contemporary scientific editorial ink-and-wash editorial still life about organizing a parent's multi-page checkup report into three calm priority stacks in a balanced 3:2 plate: three neat blank archival paper folios arranged gently side by side on a quiet warm cotton paper desk, distinguished solely by three subtle wax-seal or watercolor corner tabs—a calm sage-slate tab on the left (routine observation), a soft warm oat-ochre tab in the center (lifestyle management), and a restrained muted terracotta tab on the right (clinic review with imaging film)—with a delicate brass reading glasses silhouette resting beside them. Zero text, zero numbers, zero letters."
+    },
+    {
+      "id": "fig-women-checkup",
+      "kind": "figure",
+      "palette": "endocrine",
+      "target": "public/media/fig-women-checkup.webp",
+      "size": "1024x1024",
+      "maxWidth": 960,
+      "prompt": "Contemporary scientific editorial ink-and-wash editorial illustration of women's routine health checkup timing aligned with the natural monthly hormonal cycle in a balanced 3:2 plate: a graceful delicate fine-pen circular lunar/monthly rhythm ring washed in translucent warm parchment and mist-lavender watercolor, with one softly highlighted calm pale sage-rose window arc on the upper-right segment paired with three minimalist botanical-style medical line icons around the outer edge (a gentle ultrasound wave arc, a delicate butterfly thyroid outline, and a microscope viewing circle). Generous quiet warm cotton paper margin, zero text, zero numbers, zero letters."
+    },
+    {
+      "id": "fig-checkup-addons",
+      "kind": "figure",
+      "palette": "respiratory",
+      "target": "public/media/fig-checkup-addons.webp",
+      "size": "1024x1024",
+      "maxWidth": 960,
+      "prompt": "Contemporary scientific editorial ink-and-wash editorial illustration comparing evidence-based targeted screening versus broad blood-panel add-ons in a balanced 3:2 plate: a calm symmetrical apothecary balance scale drawn in fine graphite pen, resting thoughtfully alongside four subtle quiet medical instrument vignettes arranged in a harmonious semicircle—a slender optical endoscope tip, a delicate low-dose CT ring contour, a minimalist ultrasound transducer, and a single sealed blood sample tube—unified in translucent Prussian-slate wash and restrained warm ochre highlights. Generous warm cotton paper margin, zero text, zero numbers, zero letters."
+    },
+    {
+      "id": "fig-pre-employment",
+      "kind": "figure",
+      "palette": "digestive",
+      "target": "public/media/fig-pre-employment.webp",
+      "size": "1024x1024",
+      "maxWidth": 960,
+      "prompt": "Contemporary scientific editorial ink-and-wash editorial illustration of calm 72-hour preparation before an onboarding or annual physical exam in a balanced 3:2 plate: a serene horizontal fine-pen timeline ribbon washed in pale sage-celadon and warm parchment flowing calmly from left to right across three delicate botanical-style daily preparation vignettes—a quiet crescent moon over a pillow (steady sleep), a clear glass of water beside fresh leafy greens (light diet and hydration), and a calm seated posture next to a clean checkup folio on the right. Generous warm cotton paper margin, zero text, zero numbers, zero letters."
     }
   ]
 }

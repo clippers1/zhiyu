@@ -1,0 +1,130 @@
+// Audience-centered checkup reading hubs (人群体检专场).
+// Pure navigation and curation over already-published content; never introduces
+// diagnostic cutoffs or personal risk scoring.
+
+export const AUDIENCE_PERSONAS = [
+  {
+    id: "workplace",
+    badge: "25–40 岁 · 公司年检",
+    shortTitle: "职场打工人",
+    hook: "脂肪肝、ALT/GGT、尿酸、幽门螺杆菌与早搏",
+    title: "职场打工人：公司体检 PDF 一打开五六个箭头，先看哪几项？",
+    desc: "熬夜外卖、久坐少动加上体检前赶项目，让这一代打工人的年度报告高度雷同。先分清哪些是熬夜饮酒推高的一过性波动，哪些是提醒调整生活节奏的早期代谢信号。",
+    calmTips: [
+      "ALT/GGT 或甘油三酯轻度升高，先排查体检前一周有没有熬夜、饮酒或吃重油宵夜",
+      "血小板正常时单独 MPV/PCT 偏低、年轻人随呼吸出现的窦性心律不齐大多不必紧张",
+      "幽门螺杆菌阳性、维 D 偏低和轻度脂肪肝在上班族中极常见，按步复核调习惯即可",
+    ],
+    leadStoryId: "pre-employment-pitfalls",
+    items: [
+      "pre-employment-pitfalls",
+      "fatty-liver",
+      "liver-function",
+      "uric-acid",
+      "h-pylori",
+      "ecg",
+      "thyroid-nodule",
+      "vitamin-d-ferritin",
+    ],
+  },
+  {
+    id: "women",
+    badge: "25–45 岁 · 女性专场",
+    shortTitle: "女性体检专场",
+    hook: "乳腺/甲状腺结节、囊肿积液、TCT/HPV 与缺铁",
+    title: "女性体检专场：为什么常遇「结节 / 囊肿 / 积液」？复查怎么挑日子？",
+    desc: "高频彩超叠加雌孕激素月度周期，让女性体检特别容易出现一串听起来吓人的良性词。把「经后 3–7 天黄金复查窗」和宫颈/乳腺/甲功/铁蛋白四条线理顺，少走焦虑弯路。",
+    calmTips: [
+      "育龄期单纯性卵巢小囊肿和少量盆腔积液大多属于生理周期变化，切忌轻信过度理疗",
+      "复查乳腺超声、妇科超声、宫颈 TCT/HPV 与尿常规，优先选在月经完全干净后 3–7 天",
+      "血红蛋白正常也可能已经隐性缺铁，长期疲惫或经量大的女性可配合看血清铁蛋白",
+    ],
+    leadStoryId: "women-checkup-guide",
+    items: [
+      "women-checkup-guide",
+      "breast-ultrasound",
+      "gynecologic-ultrasound",
+      "cervical-screening",
+      "thyroid-nodule",
+      "thyroid-function",
+      "vitamin-d-ferritin",
+    ],
+  },
+  {
+    id: "parents",
+    badge: "50+ 岁 · 帮父母看单",
+    shortTitle: "帮父母看报告",
+    hook: "斑块、瓣膜轻度反流、肺结节、骨密度与眼底",
+    title: "帮父母看体检单：20 页中老年报告，怎么分清「先宽心」和「快陪诊」？",
+    desc: "爸妈在微信群甩来厚厚一叠报告，最怕一页页照念吓到老人、又怕漏掉真正该陪去门诊的重点。学会三叠分拣法，并可直接在任意专题生成「发给家人 · 大字一图读懂」转给长辈。",
+    calmTips: [
+      "单纯肾囊肿、前列腺/肺陈旧钙化灶、孤立微量瓣膜反流多为岁数印记，先稳住父母心态",
+      "把血压（配 7 天居家记录）、HbA1c 血糖、LDL-C 血脂、颈动脉斑块与眼底拼在一起管慢病",
+      "陪诊复核肺结节或胃肠镜，务必带齐近 1–3 年旧单、电子薄层云胶片/病理单与药单",
+    ],
+    leadStoryId: "parents-report",
+    items: [
+      "parents-report",
+      "pressure",
+      "carotid-ultrasound",
+      "echocardiography",
+      "lung-nodule",
+      "bone-density",
+      "eye-exam",
+      "urinary-ultrasound",
+      "prostate-check",
+    ],
+  },
+  {
+    id: "metabolic",
+    badge: "35–55 岁 · 代谢与加项",
+    shortTitle: "应酬代谢与加项",
+    hook: "三高四联、Hcy/hs-CRP、胃肠镜与理性选加项",
+    title: "应酬压力与中年升级套餐：代谢四联怎么串读？体检加项怎么不踩坑？",
+    desc: "血糖、血脂、脂肪肝、尿酸常成组出现，同型半胱氨酸（Hcy）与超敏 CRP 也越来越常进升级包。一边把代谢与血管拼图连起来看，一边用循证尺子理性挑胃肠镜、CT 等真正值钱的加项。",
+    calmTips: [
+      "抽一管血查全套肿瘤标志物不等于防癌筛查，胃肠镜与适龄低剂量 CT 才是直接观察窗口",
+      "超敏 CRP 突然偏高先排查感冒、牙炎或外伤，平稳期复测再结合血压和 LDL-C 看拼图",
+      "脂肪肝、甘油三酯、空腹血糖与血尿酸共享代谢链条，控腰围与规律运动往往一举多得",
+    ],
+    leadStoryId: "checkup-addons-guide",
+    items: [
+      "checkup-addons-guide",
+      "glucose",
+      "lipids",
+      "fatty-liver",
+      "hcy-crp",
+      "gi-endoscopy",
+      "gallbladder",
+      "spirometry",
+    ],
+  },
+  {
+    id: "first-time",
+    badge: "入职 / 考公 · 首次体检",
+    shortTitle: "入职与首次体检",
+    hook: "72h 避坑、空腹喝水、白大衣血压与血尿小箭头",
+    title: "入职 / 考公与首次体检：提前 72 小时挡掉绝大多数「无辜假异常」",
+    desc: "人生第一份完整体检或临近入职复检，最冤枉的是明明身体没毛病，却因为前两天撸铁、熬夜、饿出尿酮体或踩点狂奔测血压而喜提复查通知。这份 3 分钟避坑清单专为临检前准备。",
+    calmTips: [
+      "提前 72 小时暂停大重量撸铁与饮酒，能挡掉大量一过性 AST/ALT/肌酐与运动尿蛋白",
+      "规范空腹 8–12 小时清晨可小口喝白开水润喉，切忌一滴水不喝饿超 14 小时惹出尿酮体",
+      "提前 15 分钟到场静坐缓口气再测血压和心电图，留尿时记得接取清洁中段尿",
+    ],
+    leadStoryId: "pre-employment-pitfalls",
+    items: [
+      "pre-employment-pitfalls",
+      "fasting-test",
+      "pre-test-factors",
+      "white-coat-bp",
+      "cbc",
+      "urinalysis",
+      "hepatitis-b",
+      "lab-range",
+    ],
+  },
+];
+
+export function personaById(id) {
+  return AUDIENCE_PERSONAS.find((p) => p.id === id) || null;
+}

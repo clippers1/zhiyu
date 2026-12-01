@@ -257,3 +257,135 @@
   border-radius: var(--r-card);
   background: var(--surface);
 }
+
+/* ---------- 人群体检专场（5 大人群） ---------- */
+.persona-jump-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: var(--s-5);
+}
+.persona-jump-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 0 13px;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--rule-strong);
+  background: var(--card);
+  color: var(--ink-2);
+  font-size: 13px;
+  font-weight: 600;
+  transition: all 0.15s ease;
+}
+.persona-jump-pill:hover {
+  border-color: var(--accent);
+  background: var(--accent-wash);
+  color: var(--accent-deep);
+}
+.persona-hubs {
+  display: grid;
+  gap: 18px;
+}
+.persona-card {
+  padding: 22px 22px 20px;
+  border: 1px solid var(--rule);
+  border-radius: 16px;
+  background: var(--card);
+  scroll-margin-top: 88px;
+}
+.persona-card-head h2 {
+  margin: 10px 0 6px;
+  font-size: 20px;
+  line-height: 1.38;
+  color: var(--ink);
+}
+.persona-desc {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.7;
+  color: var(--ink-2);
+}
+.persona-calm-box {
+  margin-top: 14px;
+  padding: 13px 15px;
+  border-radius: 12px;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+}
+.persona-calm-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--accent-deep);
+  margin-bottom: 8px;
+}
+.persona-calm-box ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 7px;
+}
+.persona-calm-box li {
+  display: grid;
+  grid-template-columns: 15px minmax(0, 1fr);
+  gap: 8px;
+  align-items: start;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--ink-2);
+}
+.persona-calm-box li svg {
+  margin-top: 4px;
+  color: var(--accent);
+}
+.persona-lead-cta {
+  margin-top: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 16px;
+  border-radius: 12px;
+  border: 1px solid var(--accent-border);
+  background: var(--accent-wash);
+  color: var(--accent-deep);
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+.persona-lead-cta:hover {
+  border-color: var(--accent);
+  background: #e6faf7;
+}
+.persona-lead-cta small {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--accent);
+  margin-bottom: 2px;
+}
+.persona-lead-cta b {
+  display: block;
+  font-size: 14.5px;
+  line-height: 1.45;
+  color: var(--ink);
+}
+.persona-reading-block {
+  margin-top: 14px;
+}
+.persona-reading-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-3);
+}
+@media (max-width: 600px) {
+  .persona-card {
+    padding: 16px 14px;
+  }
+  .persona-card-head h2 {
+    font-size: 18px;
+  }
+}

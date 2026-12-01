@@ -12,6 +12,8 @@ import {
   EchoVisualLab,
   UrinaryUltrasoundLab,
   HcyCrpLab,
+  EyeExamLab,
+  SpirometryLab,
 } from "./ExpandedVisualLabs";
 import {
   ImagingGuideLab,
@@ -21,6 +23,10 @@ import {
   ReportHistoryLab,
   StairsHeartLab,
   WhiteCoatBpLab,
+  ParentsReportLab,
+  WomenCheckupLab,
+  CheckupAddonsLab,
+  PreEmploymentLab,
 } from "./StoryVisualLabs";
 import "./indicator-visual-lab.css";
 
@@ -1933,6 +1939,42 @@ const LABS = {
     title: "为什么感冒牙炎会让 hs-CRP 假警报？Hcy 和 B 族维生素是什么关系？",
     boundary: "本图仅说明 Hcy 代谢通路与 hs-CRP 非特异性炎症波动概念，不含心血管危险分层切点或营养剂补充剂量。",
     render: (detail) => <HcyCrpLab detail={detail} />,
+  },
+  "eye-exam": {
+    kicker: "专项交互图解 · 眼科与眼底检查",
+    title: "一眼分清气冲眼压假性偏高、眼底动脉硬化与稳定/急症飞蚊症",
+    boundary: "本图仅说明常规体检眼科高频描述的解剖背景与初筛局限，不含眼压毫米汞柱切点或眼科治疗方案。",
+    render: (detail) => <EyeExamLab detail={detail} />,
+  },
+  "spirometry": {
+    kicker: "专项交互图解 · 肺功能检查",
+    title: "切换流量-容积曲线：为什么「没吹满」和「气道变窄」长得不一样？",
+    boundary: "本图为肺量计呼气曲线形态概念示意，不含预计值百分比切点、慢阻肺分级标准或用药建议。",
+    render: (detail) => <SpirometryLab detail={detail} />,
+  },
+  "parents-report": {
+    kicker: "互动原理图解 · 帮父母看体检单",
+    title: "20 页中老年体检报告三叠分拣器：先宽心 · 管日常 · 快复核",
+    boundary: "本图仅提供家庭阅读归类与陪诊准备框架，不构成个人病情轻重判断或急诊分流；有新发不适症状请及时就医。",
+    render: (detail) => <ParentsReportLab detail={detail} />,
+  },
+  "women-checkup-guide": {
+    kicker: "互动原理图解 · 女性体检时间窗",
+    title: "月经周期三个阶段，哪些体检项目最建议错开或集中安排？",
+    boundary: "本图适用于常规规律周期的一般参考，个体周期差异或有明显不适症状时请以妇科与乳腺外科医生安排为准。",
+    render: (detail) => <WomenCheckupLab detail={detail} />,
+  },
+  "checkup-addons-guide": {
+    kicker: "互动原理图解 · 体检加项分工",
+    title: "按最关心的器官切换：哪些才是更有循证依据的「直接观察窗口」？",
+    boundary: "本图仅对比常见检查手段的循证分工与局限，不构成个体体检套餐推荐或具体起筛年龄数值规定。",
+    render: (detail) => <CheckupAddonsLab detail={detail} />,
+  },
+  "pre-employment-pitfalls": {
+    kicker: "互动原理图解 · 检前 72 小时避坑",
+    title: "点选体检前常见生活行为，提前看清它会牵连哪几行指标",
+    boundary: "本图仅说明符合规范的检前准备原则，不涉及任何入职录用标准，切勿擅自停用必需慢病处方药。",
+    render: (detail) => <PreEmploymentLab detail={detail} />,
   },
   "imaging-guide": {
     kicker: "互动原理图解 · 影像检查分工",

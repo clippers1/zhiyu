@@ -1042,3 +1042,196 @@ export function HcyCrpLab({ detail }) {
     </div>
   );
 }
+
+/* -------------------------------------------------------------------------- */
+/* 27. Eye & Retinal Fundus Exam Lab (eye-exam)                               */
+/* -------------------------------------------------------------------------- */
+const EYE_ZONES = [
+  {
+    id: "iop",
+    label: "眼压（IOP）偏高",
+    tag: "单次吹气偏高 ≠ 青光眼",
+    tone: "#b45309",
+    fill: "#fff8f0",
+    leftTitle: "常见初筛假性推高",
+    leftNote: "喷气瞬间眨眼屏气紧张、角膜天生偏厚",
+    rightTitle: "眼科门诊怎么核实？",
+    rightNote: "复测眼压 + 视神经杯盘比 + OCT + 视野",
+    summary: "非接触气冲眼压计易受紧张挤眼和角膜厚度干扰。单次体检眼压偏高不必直接恐慌青光眼，去医院眼科做整套视神经与视野评估才能定论。",
+    sourceIds: ["tonometry-medline", "glaucoma-nei"],
+  },
+  {
+    id: "retina",
+    label: "眼底动脉硬化",
+    tag: "全身微血管的直观镜子",
+    tone: "#0f766e",
+    fill: "#eef8f7",
+    leftTitle: "眼底照相看什么？",
+    leftNote: "活体视网膜微小动静脉管径与交叉走形",
+    rightTitle: "拿到提示怎么应对？",
+    rightNote: "对照血压、HbA1c 血糖与血脂并定期随访",
+    summary: "眼底视网膜动脉轻度硬化在中老年人及血压偏高者中很常见，本身通常不会立刻失明，核心是提醒把血压、血糖和血脂长期控稳。",
+    sourceIds: ["bp-eye-medline", "dilated-nei"],
+  },
+  {
+    id: "floaters",
+    label: "玻璃体混浊（飞蚊）",
+    tag: "稳定多属老化，突发暴增须急诊",
+    tone: "#3b6e96",
+    fill: "#eff5fa",
+    leftTitle: "常见生理性飞蚊",
+    leftNote: "长期稳定、数量稀少，看白墙偶有淡丝飘过",
+    rightTitle: "必须立刻查眼底信号",
+    rightNote: "短期黑影突然暴增 + 闪光感 + 视野黑幕遮挡",
+    summary: "随着年龄或高度近视，玻璃体凝胶自然液化产生少量稳定飞蚊大多无需焦虑；但若突发大量黑影伴持续闪光感或视野缺损，须立刻眼科排查视网膜。",
+    sourceIds: ["floaters-nei"],
+  },
+];
+
+export function EyeExamLab({ detail }) {
+  const [zoneId, setZoneId] = useState("iop");
+  const cur = EYE_ZONES.find((z) => z.id === zoneId) || EYE_ZONES[0];
+
+  return (
+    <div className="vlab-body">
+      <div className="vlab-pills" role="group" aria-label="切换眼科体检高频发现">
+        {EYE_ZONES.map((z) => (
+          <button
+            key={z.id}
+            type="button"
+            aria-pressed={zoneId === z.id}
+            className={zoneId === z.id ? "active" : ""}
+            onClick={() => setZoneId(z.id)}
+          >
+            {z.label}
+          </button>
+        ))}
+      </div>
+
+      <div className="vlab-stage-card">
+        <svg viewBox="0 0 600 184" className="vlab-svg" role="img" aria-label={`眼科与眼底体检概念示意：${cur.label}`}>
+          <rect x="0" y="0" width="600" height="184" rx="14" fill="#f7fafa" />
+          <rect x="20" y="20" width="268" height="114" rx="14" fill={cur.fill} stroke={cur.tone} strokeWidth="1.8" />
+          <text x="154" y="48" textAnchor="middle" className="vlab-box-title">{cur.leftTitle}</text>
+          <text x="154" y="84" textAnchor="middle" className="vlab-mini-tag">{cur.leftNote}</text>
+
+          <rect x="312" y="20" width="268" height="114" rx="14" fill="#ffffff" stroke="#d5e4e2" strokeWidth="1.8" />
+          <text x="446" y="48" textAnchor="middle" className="vlab-box-title">{cur.rightTitle}</text>
+          <text x="446" y="84" textAnchor="middle" className="vlab-mini-tag">{cur.rightNote}</text>
+
+          <rect x="20" y="144" width="560" height="28" rx="8" fill="#ffffff" stroke="#dce7ea" />
+          <text x="300" y="162" textAnchor="middle" className="vlab-mini-tag active">
+            读报告提示：{cur.tag}
+          </text>
+        </svg>
+      </div>
+
+      <div className="vlab-explain" aria-live="polite">
+        <div className="vlab-explain-head">
+          <b>{cur.label}</b>
+          <span>体检免散瞳照相与气冲眼压属于初筛，复核需以医院眼科为准</span>
+        </div>
+        <p>
+          {cur.summary}
+          <Citation ids={cur.sourceIds} references={detail.references} prefix="article-source" />
+        </p>
+      </div>
+    </div>
+  );
+}
+
+/* -------------------------------------------------------------------------- */
+/* 28. Spirometry & Lung Function Lab (spirometry)                            */
+/* -------------------------------------------------------------------------- */
+const SPIRO_MODES = [
+  {
+    id: "effort",
+    label: "没吹满 / 漏气（假减退）",
+    tag: "最常见体检误差：发力不足易误报「轻度限制性减退」",
+    curve: "M76 126 Q142 62 248 92 T388 126",
+    stroke: "#b45309",
+    badge: "曲线峰值偏矮 · 需核实配合度",
+    summary: "肺功能高度依赖受检者深吸气吸满再瞬间爆发吹到底。体检大厅节奏快、没吸满或嘴角漏气，都会把 FVC 和 FEV1 拉低；平时活动不喘者可到呼吸科规范复测。",
+    sourceIds: ["lung-func-medline"],
+  },
+  {
+    id: "normal",
+    label: "规范配合（气道通畅）",
+    tag: "第一秒迅速冲高（FEV1），总容积饱满（FVC）",
+    curve: "M76 126 Q128 24 218 68 T460 126",
+    stroke: "#0f766e",
+    badge: "瞬间达峰 · 呼气平稳顺畅",
+    summary: "规范配合下，呼气一开始气流立刻冲到高峰（PEF），第 1 秒就能吹出大部分气体（FEV1/FVC 比例协调），反映支气管通道宽敞且肺弹性良好。",
+    sourceIds: ["lung-func-medline", "lung-tests-nhlbi"],
+  },
+  {
+    id: "obstructive",
+    label: "气道变窄（呼气变慢）",
+    tag: "通道变窄致第一秒吹不快，呼气下降段向内凹陷",
+    curve: "M76 126 Q118 68 188 104 Q296 120 448 126",
+    stroke: "#c1453e",
+    badge: "呼气段凹陷 · 需呼吸科舒张试验评估",
+    summary: "长期吸烟或哮喘引起支气管变窄时，总气量未必马上缩小，但第一秒呼出气量（FEV1）与一秒率明显下降，曲线下降段呈向内凹弧；需配合支气管舒张试验由呼吸科评估。",
+    sourceIds: ["copd-nhlbi", "asthma-nhlbi"],
+  },
+];
+
+export function SpirometryLab({ detail }) {
+  const [modeId, setModeId] = useState("normal");
+  const cur = SPIRO_MODES.find((m) => m.id === modeId) || SPIRO_MODES[1];
+
+  return (
+    <div className="vlab-body">
+      <div className="vlab-pills" role="group" aria-label="切换肺功能吹气曲线情景">
+        {SPIRO_MODES.map((m) => (
+          <button
+            key={m.id}
+            type="button"
+            aria-pressed={modeId === m.id}
+            className={modeId === m.id ? "active" : ""}
+            onClick={() => setModeId(m.id)}
+          >
+            {m.label}
+          </button>
+        ))}
+      </div>
+
+      <div className="vlab-stage-card">
+        <svg viewBox="0 0 560 176" className="vlab-svg" role="img" aria-label={`肺功能流量-容积呼气曲线概念示意：${cur.label}`}>
+          <rect x="0" y="0" width="560" height="176" rx="14" fill="#f7fafa" />
+          {/* Axes */}
+          <line x1="76" y1="22" x2="76" y2="128" stroke="#94a3b8" strokeWidth="1.5" />
+          <line x1="76" y1="126" x2="500" y2="126" stroke="#94a3b8" strokeWidth="1.5" />
+          <text x="68" y="34" textAnchor="end" className="vlab-mini-tag">流速</text>
+          <text x="500" y="142" textAnchor="end" className="vlab-mini-tag">吹出总气量（FVC）→</text>
+
+          {/* Reference dashed normal curve */}
+          <path d="M76 126 Q128 24 218 68 T460 126" fill="none" stroke="#cbd5e1" strokeWidth="1.6" strokeDasharray="5 4" />
+          {/* Active curve */}
+          <path d={cur.curve} fill="none" stroke={cur.stroke} strokeWidth="3" strokeLinecap="round" />
+
+          <rect x="296" y="24" width="236" height="32" rx="9" fill="#ffffff" stroke="#dce7ea" />
+          <text x="414" y="44" textAnchor="middle" style={{ fontSize: "12px", fontWeight: 700, fill: cur.stroke }}>
+            {cur.badge}
+          </text>
+
+          <rect x="20" y="148" width="520" height="22" rx="7" fill="#ffffff" stroke="#dce7ea" />
+          <text x="280" y="163" textAnchor="middle" className="vlab-mini-tag active">
+            核心判断：{cur.tag}
+          </text>
+        </svg>
+      </div>
+
+      <div className="vlab-explain" aria-live="polite">
+        <div className="vlab-explain-head">
+          <b>{cur.label}</b>
+          <span>肺功能看气道通畅度，与看肺部形态的胸部 CT 互为补充</span>
+        </div>
+        <p>
+          {cur.summary}
+          <Citation ids={cur.sourceIds} references={detail.references} prefix="article-source" />
+        </p>
+      </div>
+    </div>
+  );
+}
