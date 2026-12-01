@@ -542,13 +542,27 @@ export default function Article({
                       key={item.id}
                       page="article"
                       id={item.id}
-                      className="related-indicator-card"
+                      className="related-indicator-card has-thumb"
                       onNavigate={() => onOpen(item.id)}
                     >
-                      <span className="related-indicator-meta">{item.number ? `${item.number} · ` : ""}{item.title}</span>
-                      <b>{item.question || `认识${item.title}`}</b>
-                      <span className="persona-companion-angle">{item.angle}</span>
-                      <span className="related-indicator-go">查看专题详解 <ArrowRight size={14} aria-hidden="true" /></span>
+                      {item.leadFigure?.src && (
+                        <span className="related-indicator-thumb">
+                          <img
+                            src={item.leadFigure.src}
+                            alt=""
+                            width={96}
+                            height={64}
+                            loading="lazy"
+                            decoding="async"
+                          />
+                        </span>
+                      )}
+                      <span className="related-indicator-copy">
+                        <span className="related-indicator-meta">{item.number ? `${item.number} · ` : ""}{item.title}</span>
+                        <b>{item.question || `认识${item.title}`}</b>
+                        <span className="persona-companion-angle">{item.angle}</span>
+                        <span className="related-indicator-go">查看专题详解 <ArrowRight size={14} aria-hidden="true" /></span>
+                      </span>
                     </RouteLink>
                   ))}
                 </div>
@@ -579,10 +593,30 @@ export default function Article({
                 <p className="related-indicators-note">以下项目常与本文一起出现在同一份体检报告中，横向对照有助于了解整体背景，不用于推断个人病因。</p>
                 <div className="related-indicators-grid">
                   {relatedIndicators.map(item => (
-                    <RouteLink key={item.id} page="article" id={item.id} className="related-indicator-card" onNavigate={() => onOpen(item.id)}>
-                      <span className="related-indicator-meta">{item.number ? `${item.number} · ` : ""}{item.title}</span>
-                      <b>{item.question || `认识${item.title}`}</b>
-                      <span className="related-indicator-go">查看解释 <ArrowRight size={14} aria-hidden="true" /></span>
+                    <RouteLink
+                      key={item.id}
+                      page="article"
+                      id={item.id}
+                      className={`related-indicator-card${item.leadFigure?.src ? " has-thumb" : ""}`}
+                      onNavigate={() => onOpen(item.id)}
+                    >
+                      {item.leadFigure?.src && (
+                        <span className="related-indicator-thumb">
+                          <img
+                            src={item.leadFigure.src}
+                            alt=""
+                            width={96}
+                            height={64}
+                            loading="lazy"
+                            decoding="async"
+                          />
+                        </span>
+                      )}
+                      <span className="related-indicator-copy">
+                        <span className="related-indicator-meta">{item.number ? `${item.number} · ` : ""}{item.title}</span>
+                        <b>{item.question || `认识${item.title}`}</b>
+                        <span className="related-indicator-go">查看解释 <ArrowRight size={14} aria-hidden="true" /></span>
+                      </span>
                     </RouteLink>
                   ))}
                 </div>

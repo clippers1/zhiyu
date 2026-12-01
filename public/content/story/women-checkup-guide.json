@@ -88,7 +88,8 @@
             "breast-changes"
           ]
         }
-      ]
+      ],
+      "figure": "breast-window"
     },
     {
       "title": "妇科 B 超与宫颈筛查（TCT / HPV）：最怕经期与排卵期误判",
@@ -143,7 +144,8 @@
             "screen-women18"
           ]
         }
-      ]
+      ],
+      "figure": "cycle-labs"
     },
     {
       "title": "一份克制的女性体检心法：用周期规律替代过度焦虑",
@@ -250,6 +252,65 @@
         {
           "title": "理性看待良性高频词",
           "text": "单纯小囊肿、无症状少量盆腔积液与低分类小结节多属常见生理或良性随访项。"
+        }
+      ]
+    },
+    {
+      "key": "breast-window",
+      "src": "/media/fig-women-breast-window.webp",
+      "width": 960,
+      "height": 640,
+      "alt": "双联超声概念示意图：左侧背景较致密重叠模拟经前充血状态，右侧结构松软清晰、声束勾勒出光滑圆形良性囊性轮廓",
+      "caption": "经前腺体充血水肿时回声更显杂乱，选在月经完全干净后的松软期做超声复查，结构边界往往更清晰。",
+      "simplification": "抽象声像对比示意图，仅解释激素周期对超声背景清晰度的影响，不代表任何具体结节或囊肿的诊断分级。",
+      "sourceIds": [
+        "breast-us",
+        "breast-changes",
+        "mammograms"
+      ],
+      "attribution": {
+        "kind": "ai-generated",
+        "name": "AI 生成插图",
+        "model": "gpt-image-2.6",
+        "assetSha256": "2898f507a66f9abf44bc2e60936033f1310aa505764d36db6b11a900fe4c7b26"
+      },
+      "legend": [
+        {
+          "title": "经前致密充血期",
+          "text": "受周期激素影响，经前一周腺体易胀痛、回声较致密，轻微增生变化可能干扰观察。"
+        },
+        {
+          "title": "经后松软观察窗",
+          "text": "月经干净后 3–7 天激素回落，探头下更容易看清单纯囊肿或纤维腺瘤的光滑边界。"
+        }
+      ]
+    },
+    {
+      "key": "cycle-labs",
+      "src": "/media/fig-women-cycle-labs.webp",
+      "width": 960,
+      "height": 640,
+      "alt": "示意图：上方为周期激素波动曲线，下方左侧为清亮尿杯与镜检视野，右侧为铁蛋白储备瓶与红细胞",
+      "caption": "经期不仅影响超声与宫颈采样，也可能干扰尿常规潜血与 CA125 读数；关注乏力时可结合红细胞与铁储备一起看。",
+      "simplification": "概念示意图，用来说明生理周期与检验项之间的关联，具体采血与留尿安排请以检查科室通知为准。",
+      "sourceIds": [
+        "ca125-medline",
+        "women-checkup"
+      ],
+      "attribution": {
+        "kind": "ai-generated",
+        "name": "AI 生成插图",
+        "model": "gpt-image-2.6",
+        "assetSha256": "f6bd9f51aa34ef124f9bd130b0df742c049f0cc8fb97321c09a93dd54e146a35"
+      },
+      "legend": [
+        {
+          "title": "避开经血混入尿检",
+          "text": "经期留尿容易混入少量经血，导致尿潜血或红细胞假阳性，通常建议经后复核。"
+        },
+        {
+          "title": "留意 CA125 与铁储备",
+          "text": "CA125 在经期或良性妇科状态下也可能波动；评估疲惫与贫血线索时，血红蛋白与铁蛋白各有侧重。"
         }
       ]
     }

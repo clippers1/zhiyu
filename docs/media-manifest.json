@@ -2,6 +2,34 @@
   "schemaVersion": 1,
   "model": "gpt-image-2.6",
   "items": {
+    "fig-addons-age-ladder": {
+      "id": "fig-addons-age-ladder",
+      "kind": "figure",
+      "src": "/media/fig-addons-age-ladder.webp",
+      "model": "gpt-image-2.6",
+      "width": 960,
+      "height": 640,
+      "bytes": 64428,
+      "sha256": "c91772d6bb9012efa0683b44eea63c56cb828a642b24fb52280d85e4968ce623",
+      "rawSha256": "f2c31ffb2745548f4fe073848f1b3d09a17a5e4c2ebd4ff8a0f38e49ab160d18",
+      "background": "opaque",
+      "prompt": "Contemporary scientific editorial ink-and-wash editorial illustration representing age-tailored health screening priorities across three calm life stages in a balanced 3:2 plate: three graceful ascending architectural botanical-medical paper steps moving gently from left to right washed in airy pale Prussian-slate and warm parchment—the lower-left step holding a quiet blood-pressure wave and tiny specimen vial (young adult baseline), the center step holding a delicate arterial cross-section and slender optical scope arc (midlife vascular and digestive check), and the upper-right step holding a fine retinal eye disc and airy trabecular bone lattice (senior function protection). Generous quiet paper margin, zero text, zero numbers, zero letters.",
+      "generatedAt": "2026-12-01T15:19:26.057Z"
+    },
+    "fig-addons-direct-windows": {
+      "id": "fig-addons-direct-windows",
+      "kind": "figure",
+      "src": "/media/fig-addons-direct-windows.webp",
+      "model": "gpt-image-2.6",
+      "width": 960,
+      "height": 640,
+      "bytes": 54400,
+      "sha256": "75a22a4b20d6e65eac1312718d53ab34a0b4f63cea0d2aa15af6b89455f7f0d0",
+      "rawSha256": "55777872986ac246a96afb579f841de75958c6f23a7d6a8f08f88d9d39a41e95",
+      "background": "opaque",
+      "prompt": "Contemporary scientific editorial ink-and-wash medical illustration showing four direct anatomical screening windows arranged cleanly side by side in a balanced 3:2 plate: four identical fine-pen circular optical viewing lenses washed in airy misty Prussian-slate and pale parchment framing distinct calm internal anatomy—first delicate branching lung airways, second smooth folded digestive mucosa seen through a gentle optical arc, third a serene soft glandular contour beneath gentle sound waves, and fourth a clean smooth vascular pulse tube—with one tiny isolated muted ochre blood-tube silhouette resting quietly apart below. Generous warm cotton paper margin, zero text, zero numbers, zero letters.",
+      "generatedAt": "2026-12-01T15:17:18.667Z"
+    },
     "fig-bone-density": {
       "id": "fig-bone-density",
       "kind": "figure",
@@ -352,6 +380,34 @@
       "prompt": "Contemporary scientific editorial ink-and-wash medical illustration of a lung lobe observed on follow-up CT screening in a balanced 3:2 plate: exquisite ultra-fine charcoal pen linework and light stippling of one stylized lung lobe and delicate branching bronchial tree over a breathable translucent misty slate-blue watercolor wash, containing a single tiny muted raw-ochre pigment nodule dot framed by two hairline dotted observation rings. Generous calm warm cotton paper margin.",
       "generatedAt": "2026-11-30T13:51:48.024Z"
     },
+    "fig-parents-chronic-map": {
+      "id": "fig-parents-chronic-map",
+      "kind": "figure",
+      "src": "/media/fig-parents-chronic-map.webp",
+      "model": "gpt-image-2.6",
+      "width": 960,
+      "height": 640,
+      "bytes": 88944,
+      "sha256": "a5700926b0a278e104fa372dfc8e2f3e1960eba587094d2aa5a27e7c1d68eb1b",
+      "rawSha256": "6279216b24fd3131f1a6f6de584591014145d1eb275adbee5457c72f12624e71",
+      "background": "opaque",
+      "prompt": "Contemporary scientific editorial ink-and-wash medical illustration depicting how chronic senior checkup indicators connect into one unified map in a balanced 3:2 plate: four refined botanical-medical vignettes linked gently by whisper-fine dashed graphite constellation lines on warm archival cotton paper—upper-left a calm arterial pulse wave and home cuff contour, upper-right a cross-section of a carotid artery with a tiny pale oat-ochre wall thickening, lower-left a delicate circular retinal fundus disc with fine branching vessels, and lower-right airy porous trabecular bone lattice in warm sand wash. Generous quiet margin, zero text, zero numbers, zero letters.",
+      "generatedAt": "2026-12-01T15:16:48.917Z"
+    },
+    "fig-parents-clinic-kit": {
+      "id": "fig-parents-clinic-kit",
+      "kind": "figure",
+      "src": "/media/fig-parents-clinic-kit.webp",
+      "model": "gpt-image-2.6",
+      "width": 960,
+      "height": 640,
+      "bytes": 92006,
+      "sha256": "dbb7253a73190f7450e11525f14446711dcc08394be359d96eeb42167f686ed6",
+      "rawSha256": "880236b0947601a5c486308baa858937fe05e3a422e169b4d7537e2485935f7f",
+      "background": "opaque",
+      "prompt": "Contemporary scientific editorial ink-and-wash overhead flat-lay still life of a thoughtful clinic follow-up kit prepared for accompanying aging parents in a balanced 3:2 plate: neatly arranged on warm archival cotton paper in ultra-fine charcoal pen and soft oat-ochre and slate-teal watercolor wash—a slim linen folder of blank stacked past-year checkup pages, a translucent medical imaging film card held by a paper clip, a small tidy daily pill organizer tray, classic round reading glasses, and a minimal open blank monthly grid notebook with a single small ochre bookmark ribbon. Zero text, zero numbers, zero letters.",
+      "generatedAt": "2026-12-01T15:21:37.010Z"
+    },
     "fig-parents-report": {
       "id": "fig-parents-report",
       "kind": "figure",
@@ -365,6 +421,34 @@
       "background": "opaque",
       "prompt": "Contemporary scientific editorial ink-and-wash editorial still life about organizing a parent's multi-page checkup report into three calm priority stacks in a balanced 3:2 plate: three neat blank archival paper folios arranged gently side by side on a quiet warm cotton paper desk, distinguished solely by three subtle wax-seal or watercolor corner tabs—a calm sage-slate tab on the left (routine observation), a soft warm oat-ochre tab in the center (lifestyle management), and a restrained muted terracotta tab on the right (clinic review with imaging film)—with a delicate brass reading glasses silhouette resting beside them. Zero text, zero numbers, zero letters.",
       "generatedAt": "2026-12-01T06:47:56.256Z"
+    },
+    "fig-pre-emp-hydration": {
+      "id": "fig-pre-emp-hydration",
+      "kind": "figure",
+      "src": "/media/fig-pre-emp-hydration.webp",
+      "model": "gpt-image-2.6",
+      "width": 960,
+      "height": 640,
+      "bytes": 70294,
+      "sha256": "458c55c2305f18dbeb279279c181b396a0c81e8a2bc54339ab7c65a851b55687",
+      "rawSha256": "8a24b27a1b49473bc59b5071a142806c1cfc5c5857ee011bf96bdc13aca58aa6",
+      "background": "opaque",
+      "prompt": "Contemporary scientific editorial ink-and-wash medical illustration comparing balanced overnight fasting hydration against dehydration and prolonged starvation in a balanced 3:2 plate: arranged cleanly side by side, on the left a narrow stressed stippled blood vessel and dark-ochre concentrated specimen vial with tiny angular ketone crystal shapes beside an empty tilted cup, contrasted on the right with a serene clear glass of pure water next to a calmly flowing vessel washed in airy sage-celadon and pale translucent droplets. Generous quiet warm cotton paper margin, zero text, zero numbers, zero letters.",
+      "generatedAt": "2026-12-01T15:15:33.366Z"
+    },
+    "fig-pre-emp-prep": {
+      "id": "fig-pre-emp-prep",
+      "kind": "figure",
+      "src": "/media/fig-pre-emp-prep.webp",
+      "model": "gpt-image-2.6",
+      "width": 960,
+      "height": 640,
+      "bytes": 41752,
+      "sha256": "e1538b098d85290ec4bee512dcc262f56c8683158b0ab96ea309fdbd0aa0e466",
+      "rawSha256": "1d87c9de66e850435647dcd5287246fda6dd4a7126fdec0814a4fbc17249ffbe",
+      "background": "opaque",
+      "prompt": "Contemporary scientific editorial ink-and-wash editorial triptych illustrating calm morning checkup habits in a balanced 3:2 plate: three quiet minimalist fine-pen vignettes arranged neatly across warm cotton paper—on the left a calm seated armchair silhouette beneath a smooth gentle heartbeat curve settling from rapid peaks into even resting waves, in the center a clean slender laboratory glass specimen cup washed in faint pale celadon, and on the right a tiny apothecary pill capsule resting politely beside a soft stippled liver outline. Generous airy paper margin, zero text, zero numbers, zero letters.",
+      "generatedAt": "2026-12-01T15:15:45.668Z"
     },
     "fig-pre-employment": {
       "id": "fig-pre-employment",
@@ -604,6 +688,20 @@
       "prompt": "Contemporary scientific editorial ink-and-wash editorial illustration comparing calm home blood pressure and temporary clinic white-coat elevation in a balanced 3:2 plate: a refined minimalist sketched blood-pressure cuff loop in the center, flanked on the left by a quiet window-frame arch with a low steady graphite pulse wave (calm home rest), and on the right by a tall clinic doorway silhouette with a momentarily taller muted sienna-terracotta pulse ripple (temporary clinic tension). Generous warm cotton paper margin, zero text, zero digits, zero screens.",
       "generatedAt": "2026-11-30T14:19:58.342Z"
     },
+    "fig-women-breast-window": {
+      "id": "fig-women-breast-window",
+      "kind": "figure",
+      "src": "/media/fig-women-breast-window.webp",
+      "model": "gpt-image-2.6",
+      "width": 960,
+      "height": 640,
+      "bytes": 73678,
+      "sha256": "2898f507a66f9abf44bc2e60936033f1310aa505764d36db6b11a900fe4c7b26",
+      "rawSha256": "313758654a346e7499b51ce94d9deff85f8035015b39f9bfdf555cc14165e320",
+      "background": "opaque",
+      "prompt": "Contemporary scientific editorial ink-and-wash diagnostic ultrasound illustration comparing denser pre-cycle tissue echogenicity against calmer post-cycle imaging clarity in a balanced 3:2 plate: two symmetrical fine-pen circular acoustic viewing fields arranged side by side beneath sleek minimalist ultrasound transducer silhouettes—on the left denser overlapping translucent mist-lavender and dusty-rose botanical-cellular stipple layers softening echo contrast, contrasted on the right with airy open warm-parchment layers traversed by whisper-fine concentric acoustic wave arcs cleanly revealing one smooth round translucent benign fluid circle. Generous quiet cotton paper margin, zero text, zero numbers, zero letters.",
+      "generatedAt": "2026-12-01T15:18:48.848Z"
+    },
     "fig-women-checkup": {
       "id": "fig-women-checkup",
       "kind": "figure",
@@ -617,6 +715,20 @@
       "background": "opaque",
       "prompt": "Contemporary scientific editorial ink-and-wash editorial illustration of women's routine health checkup timing aligned with the natural monthly hormonal cycle in a balanced 3:2 plate: a graceful delicate fine-pen circular lunar/monthly rhythm ring washed in translucent warm parchment and mist-lavender watercolor, with one softly highlighted calm pale sage-rose window arc on the upper-right segment paired with three minimalist botanical-style medical line icons around the outer edge (a gentle ultrasound wave arc, a delicate butterfly thyroid outline, and a microscope viewing circle). Generous quiet warm cotton paper margin, zero text, zero numbers, zero letters.",
       "generatedAt": "2026-12-01T06:48:58.665Z"
+    },
+    "fig-women-cycle-labs": {
+      "id": "fig-women-cycle-labs",
+      "kind": "figure",
+      "src": "/media/fig-women-cycle-labs.webp",
+      "model": "gpt-image-2.6",
+      "width": 960,
+      "height": 640,
+      "bytes": 40790,
+      "sha256": "f6bd9f51aa34ef124f9bd130b0df742c049f0cc8fb97321c09a93dd54e146a35",
+      "rawSha256": "6fee093356e6052156def7f90d0af725d834148108c8ffadec97c858e26a377b",
+      "background": "opaque",
+      "prompt": "Contemporary scientific editorial ink-and-wash medical illustration explaining how the menstrual cycle affects urinalysis and blood markers in a balanced 3:2 plate: across the top a delicate flowing hairline sine wave washed in pale mist-lavender with a brief muted dusty-rose phase band on the left, paired below with two serene laboratory vignettes—on the left a clear glass urine specimen vial next to a hairline circular microscope ring with clear background, and on the right a delicate iron-ferritin apothecary storage droplet motif beside a calm stippled red blood cell disc. Generous airy warm cotton paper margin, zero text, zero numbers, zero letters.",
+      "generatedAt": "2026-12-01T15:16:14.710Z"
     },
     "organ-heart": {
       "id": "organ-heart",

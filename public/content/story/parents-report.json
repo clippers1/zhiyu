@@ -109,7 +109,8 @@
             "lab-results"
           ]
         }
-      ]
+      ],
+      "figure": "chronic-map"
     },
     {
       "title": "第三叠「快复核」：哪些提示值得尽早预约专科、带齐原片陪诊？",
@@ -161,7 +162,8 @@
             "checkup-medline"
           ]
         }
-      ]
+      ],
+      "figure": "clinic-kit"
     }
   ],
   "faq": [
@@ -237,6 +239,73 @@
         {
           "title": "第三叠：快复核（带齐三件套陪诊）",
           "text": "重点影像占位、便潜血阳性或伴新发症状，带齐旧单、电子原片与药单尽快专科评估。"
+        }
+      ]
+    },
+    {
+      "key": "chronic-map",
+      "src": "/media/fig-parents-chronic-map.webp",
+      "width": 960,
+      "height": 640,
+      "alt": "四联关联图：居家血压袖带与脉搏波、颈动脉纵切面与轻度壁增厚、眼底视网膜血管圆盘及松质骨小梁结构通过虚线相连",
+      "caption": "血压、血糖血脂、颈动脉斑块、眼底血管与骨量彼此牵连，拼成一张中老年慢病趋势图比盯单个箭头更有意义。",
+      "simplification": "概念关联示意图，展示常见中老年慢病随访维度的整体联系，不代表个体发病因果或诊疗路径。",
+      "sourceIds": [
+        "screen-men65",
+        "screen-women65",
+        "lab-results"
+      ],
+      "attribution": {
+        "kind": "ai-generated",
+        "name": "AI 生成插图",
+        "model": "gpt-image-2.6",
+        "assetSha256": "a5700926b0a278e104fa372dfc8e2f3e1960eba587094d2aa5a27e7c1d68eb1b"
+      },
+      "legend": [
+        {
+          "title": "血压与血管壁",
+          "text": "居家静息血压记录与血脂、血糖结合颈动脉超声，有助于观察长期血管负荷。"
+        },
+        {
+          "title": "眼底微血管窗口",
+          "text": "眼底检查能直观看到细小视网膜血管形态，常与慢病随访互为补充。"
+        },
+        {
+          "title": "骨量与功能维护",
+          "text": "中老年同步关注骨密度与防跌倒，把慢病管理落到长期生活质量上。"
+        }
+      ]
+    },
+    {
+      "key": "clinic-kit",
+      "src": "/media/fig-parents-clinic-kit.webp",
+      "width": 960,
+      "height": 640,
+      "alt": "俯视静物插图：亚麻文件夹装有历年空白报告纸、回形针夹着影像胶片、七日分药盒、圆框老花镜与空白月历笔记本",
+      "caption": "陪长辈去专科复核时，备齐历年旧单、电子影像或原片、在服药单和复查日历，沟通效率会高得多。",
+      "simplification": "陪诊资料准备概念静物图，不含真实病历、影像或药物信息，具体携带资料以接诊医院要求为准。",
+      "sourceIds": [
+        "checkup-medline",
+        "prepare-lab"
+      ],
+      "attribution": {
+        "kind": "ai-generated",
+        "name": "AI 生成插图",
+        "model": "gpt-image-2.6",
+        "assetSha256": "dbb7253a73190f7450e11525f14446711dcc08394be359d96eeb42167f686ed6"
+      },
+      "legend": [
+        {
+          "title": "历年旧报告与原片",
+          "text": "对比 1–3 年连续变化与薄层电子影像，比单次文字结论更能帮医生判断趋势。"
+        },
+        {
+          "title": "正在服用的药单",
+          "text": "把降压药、降糖药、抗凝药及保健品名称拍照或整理成清单，方便医生综合评估。"
+        },
+        {
+          "title": "大字复查日历",
+          "text": "把医嘱复查时间与日常居家记录写进日历，少吓唬老人，稳步跟进。"
         }
       ]
     }

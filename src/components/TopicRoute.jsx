@@ -96,11 +96,25 @@ function TopicIndex() {
                   <div className="persona-companion-grid">
                     {persona.companions.map(item => (
                       <RouteLink key={item.id} page="article" id={item.id} className="persona-companion-item">
-                        <span className="persona-companion-head">
-                          <b>{item.title}</b>
-                          <ArrowRight size={13} aria-hidden="true" />
+                        {item.leadFigure?.src && (
+                          <span className="persona-companion-thumb">
+                            <img
+                              src={item.leadFigure.src}
+                              alt=""
+                              width={72}
+                              height={48}
+                              loading="lazy"
+                              decoding="async"
+                            />
+                          </span>
+                        )}
+                        <span className="persona-companion-copy">
+                          <span className="persona-companion-head">
+                            <b>{item.title}</b>
+                            <ArrowRight size={13} aria-hidden="true" />
+                          </span>
+                          <small>{item.angle}</small>
                         </span>
-                        <small>{item.angle}</small>
                       </RouteLink>
                     ))}
                   </div>

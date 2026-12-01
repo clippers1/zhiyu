@@ -219,18 +219,22 @@ try {
   await expect(cbcPanel.locator(".report-panel-card")).toContainText("血小板计数与体积参数");
   await expect(page.locator("#article-visit-prep")).toContainText("血液内科");
 
-  // 5d. Audience Persona Hubs: 1-click from Home directly into full guide + companion hub, plus rich /topics overview
+  // 5d. Audience Persona Hubs: 1-click from Home directly into full guide (3 editorial plates + lab + illustrated companion hub) + rich /topics overview
   await page.goto(`${base}/`, { waitUntil: "networkidle" });
   await expect(page.locator("#home-personas .home-persona-card")).toHaveCount(4);
+  await expect(page.locator("#home-personas .home-persona-art img")).toHaveCount(4);
   await page.locator("#home-personas .home-persona-card").filter({ hasText: "帮父母看报告" }).click();
   await expect(page).toHaveURL(/\/article\/parents-report$/);
+  await expect(page.locator(".article-figure")).toHaveCount(3);
   await expect(page.locator("#article-visual-lab")).toBeVisible();
   await expect(page.locator("#article-persona-companions .related-indicator-card")).toHaveCount(8);
+  await expect(page.locator("#article-persona-companions .related-indicator-thumb img")).toHaveCount(8);
   await expect(page.locator("#article-persona-companions .persona-switch-pill")).toHaveCount(3);
   await page.goto(`${base}/topics`, { waitUntil: "networkidle" });
   await expect(page.locator(".persona-card")).toHaveCount(4);
   await expect(page.locator("#persona-parents")).toContainText("帮父母看体检单");
   await expect(page.locator("#persona-parents .persona-highlights li")).toHaveCount(3);
+  await expect(page.locator("#persona-parents .persona-companion-thumb img")).toHaveCount(8);
 
   // 6. Mobile 320px/390px overflow safety check with 3D + visual lab + glossary open
   for (const width of [320, 390]) {

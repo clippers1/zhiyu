@@ -419,14 +419,36 @@
   gap: 8px;
 }
 .persona-companion-item {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  padding: 11px 13px;
+  display: grid;
+  grid-template-columns: 68px minmax(0, 1fr);
+  gap: 10px;
+  align-items: start;
+  padding: 10px 12px;
   border-radius: 12px;
   border: 1px solid var(--rule);
   background: var(--surface);
   transition: border-color 0.15s ease, background 0.15s ease;
+}
+.persona-companion-thumb {
+  display: block;
+  width: 68px;
+  aspect-ratio: 3 / 2;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid var(--rule);
+  background: var(--card);
+}
+.persona-companion-thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.persona-companion-copy {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
 }
 .persona-companion-item:hover {
   border-color: var(--accent);

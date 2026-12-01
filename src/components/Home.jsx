@@ -170,12 +170,26 @@ export default function Home({ go, onOpen, onOrgan, onSearch, setTour }) {
                     className="home-persona-card"
                     onNavigate={() => onOpen(persona.leadStory.id)}
                   >
-                    <span className="home-persona-badge">{persona.badge}</span>
-                    <b>{persona.shortTitle}</b>
-                    <span className="home-persona-hook">{persona.hook}</span>
-                    <span className="home-persona-go">
-                      直接读专场指南 · 配套 {persona.companions.length} 个项目
-                      <ArrowRight size={13} aria-hidden="true" />
+                    {persona.leadStory.leadFigure?.src && (
+                      <span className="home-persona-art">
+                        <img
+                          src={persona.leadStory.leadFigure.src}
+                          alt=""
+                          width={320}
+                          height={214}
+                          loading="lazy"
+                          decoding="async"
+                        />
+                      </span>
+                    )}
+                    <span className="home-persona-body">
+                      <span className="home-persona-badge">{persona.badge}</span>
+                      <b>{persona.shortTitle}</b>
+                      <span className="home-persona-hook">{persona.hook}</span>
+                      <span className="home-persona-go">
+                        直接读专场指南 · 配套 {persona.companions.length} 个项目
+                        <ArrowRight size={13} aria-hidden="true" />
+                      </span>
                     </span>
                   </RouteLink>
                 ))}

@@ -88,7 +88,8 @@
             "prepare-lab"
           ]
         }
-      ]
+      ],
+      "figure": "hydration"
     },
     {
       "title": "坑 5：踩着点一路狂奔赶到体检中心，立刻测血压和心电图",
@@ -140,7 +141,8 @@
             "prepare-lab"
           ]
         }
-      ]
+      ],
+      "figure": "morning-prep"
     },
     {
       "title": "拿到单子还是冒了一两个小箭头？先区分「常见无害微波动」",
@@ -242,6 +244,70 @@
         {
           "title": "到场检测前：留 15 分钟静坐缓神",
           "text": "别踩点狂奔直接测血压和心电图，静坐平复心跳再配合测量最稳妥。"
+        }
+      ]
+    },
+    {
+      "key": "hydration",
+      "src": "/media/fig-pre-emp-hydration.webp",
+      "width": 960,
+      "height": 640,
+      "alt": "示意图：左侧为过度禁水与空腹过久导致血液浓缩和深色尿液结晶，右侧为规范空腹并适量饮白开水时的平稳状态",
+      "caption": "规范空腹不等于一口水都不喝：过度脱水或挨饿过久，容易让血液与尿液浓缩并出现一过性酮体。",
+      "simplification": "概念示意图，用来说明水分与空腹时长对样本浓缩程度的影响，不代表具体检验判定标准。",
+      "sourceIds": [
+        "prepare-lab",
+        "urinalysis-medline",
+        "liver-tests"
+      ],
+      "attribution": {
+        "kind": "ai-generated",
+        "name": "AI 生成插图",
+        "model": "gpt-image-2.6",
+        "assetSha256": "458c55c2305f18dbeb279279c181b396a0c81e8a2bc54339ab7c65a851b55687"
+      },
+      "legend": [
+        {
+          "title": "过度禁水 / 久饿",
+          "text": "体内水分不足与长时间饥饿易造成血液和尿液浓缩，可能干扰尿比重、尿酮体及部分生化指标。"
+        },
+        {
+          "title": "规范空腹 + 少量纯水",
+          "text": "按要求保持夜间禁食，晨起小口饮白开水并尽早完成抽血，样本更能反映平稳基线。"
+        }
+      ]
+    },
+    {
+      "key": "morning-prep",
+      "src": "/media/fig-pre-emp-prep.webp",
+      "width": 960,
+      "height": 640,
+      "alt": "三联示意图：左侧为静坐平复后的平稳心率曲线，中间为清洁中段尿杯，右侧为肝脏轮廓旁的胶囊提醒留意近期用药",
+      "caption": "体检当天留出 15 分钟静坐缓神、规范留取清洁中段尿，并主动告知近期感冒药或补品服用情况。",
+      "simplification": "概念示意图，汇总测压前静坐、尿样采集与用药告知三项常见检前细节，具体流程以体检中心说明为准。",
+      "sourceIds": [
+        "bp-medline",
+        "urinalysis-medline",
+        "liver-tests"
+      ],
+      "attribution": {
+        "kind": "ai-generated",
+        "name": "AI 生成插图",
+        "model": "gpt-image-2.6",
+        "assetSha256": "e1538b098d85290ec4bee512dcc262f56c8683158b0ab96ea309fdbd0aa0e466"
+      },
+      "legend": [
+        {
+          "title": "到场静坐缓神",
+          "text": "避免一路奔跑后立刻绑袖带或贴心电图，静坐数分钟让交感神经与心率回归平稳。"
+        },
+        {
+          "title": "规范留取中段尿",
+          "text": "按指引丢弃前段尿液、留取清洁中段尿，减少尿道口分泌物混入引起的假性提示。"
+        },
+        {
+          "title": "留意近期用药",
+          "text": "感冒药、解热镇痛药或草药补品可能短暂影响肝酶，检前及复查时应如实告知医生。"
         }
       ]
     }

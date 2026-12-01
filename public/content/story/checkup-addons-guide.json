@@ -86,7 +86,8 @@
             "screen-men40"
           ]
         }
-      ]
+      ],
+      "figure": "direct-windows"
     },
     {
       "title": "第三把尺子：按「年龄段 × 个人风险」思考加项，而不是人云亦云",
@@ -114,7 +115,8 @@
             "screen-women65"
           ]
         }
-      ]
+      ],
+      "figure": "age-ladder"
     },
     {
       "title": "别把「加项越多」等同于「越安全」：警惕过度检查的隐性代价",
@@ -243,6 +245,71 @@
         {
           "title": "权衡假阳性代价",
           "text": "无指征乱加模糊项目容易招致假阳性焦虑、反复复查与不必要的辐射负担。"
+        }
+      ]
+    },
+    {
+      "key": "direct-windows",
+      "src": "/media/fig-addons-direct-windows.webp",
+      "width": 960,
+      "height": 640,
+      "alt": "示意图：上方并排四个光学观察镜（支气管气道、消化道黏膜、甲状腺超声轮廓、血管壁），下方孤立放置一支小型抽血管",
+      "caption": "循证重点筛查依靠针对具体器官的直接观察窗口（影像与内镜），单一抽血管里的肿瘤标志物无法替代它们。",
+      "simplification": "概念分工示意图，对比直接结构检查与广撒网血液标志物的观察视角差异，不构成个体检查处方。",
+      "sourceIds": [
+        "nci-screening",
+        "nci-markers",
+        "health-screening"
+      ],
+      "attribution": {
+        "kind": "ai-generated",
+        "name": "AI 生成插图",
+        "model": "gpt-image-2.6",
+        "assetSha256": "75a22a4b20d6e65eac1312718d53ab34a0b4f63cea0d2aa15af6b89455f7f0d0"
+      },
+      "legend": [
+        {
+          "title": "四个直接观察窗口",
+          "text": "低剂量胸部 CT、胃肠镜、适龄乳腺/宫颈及血管超声能直接看清目标器官的形态与黏膜变化。"
+        },
+        {
+          "title": "抽血标志物的定位",
+          "text": "多数血液肿标易受炎症等良性因素影响且早期敏感度有限，更常用于定向随访或医嘱评估。"
+        }
+      ]
+    },
+    {
+      "key": "age-ladder",
+      "src": "/media/fig-addons-age-ladder.webp",
+      "width": 960,
+      "height": 640,
+      "alt": "三层递进阶梯插图：第一阶为血压计与基础采血管，第二阶为血管横切面与柔性内镜，第三阶为眼底圆盘与骨小梁结构",
+      "caption": "不同年龄与风险背景的体检重点并不相同：从打好代谢基线，到关注血管与消化道，再到守护视力与骨量。",
+      "simplification": "分龄筛查思路示意图，仅展示常见风险重点随年龄变化的趋势，具体加项需结合家族史与医生评估。",
+      "sourceIds": [
+        "screen-women18",
+        "screen-men40",
+        "screen-women65",
+        "screen-men65"
+      ],
+      "attribution": {
+        "kind": "ai-generated",
+        "name": "AI 生成插图",
+        "model": "gpt-image-2.6",
+        "assetSha256": "c91772d6bb9012efa0683b44eea63c56cb828a642b24fb52280d85e4968ce623"
+      },
+      "legend": [
+        {
+          "title": "20–30+ 岁：打好基础基线",
+          "text": "优先把血压、血糖血脂、肝肾功、血尿常规与适龄基础筛查留存清晰基线。"
+        },
+        {
+          "title": "40–50+ 岁：血管与消化道重点",
+          "text": "结合饮食、吸烟史与家族史，与医生讨论胃肠镜、血管评估或适龄低剂量 CT。"
+        },
+        {
+          "title": "60+ 岁：慢病与功能守护",
+          "text": "重点围绕长期慢病平稳、肾功能、眼底眼压与骨密度等生活质量相关项目。"
         }
       ]
     }
