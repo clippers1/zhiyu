@@ -39,6 +39,11 @@ export default function Library({ initialQuery = "", onOpen }) {
     },
   ]);
   const publishedState = useContent("list", [{ kind: "indicator", limit: 48 }]);
+  const catalogState = publishedState.error
+    ? "error"
+    : publishedState.data?.items
+      ? "ready"
+      : "loading";
   const publishedIds = useMemo(() => {
     if (!publishedState.data?.items) return null;
     return new Set(publishedState.data.items.map((item) => item.id));
@@ -55,8 +60,8 @@ export default function Library({ initialQuery = "", onOpen }) {
 
   const termMatches = useMemo(() => {
     if (pending || !effective.trim() || category) return { ambiguous: [], terms: [] };
-    return searchReportTerms(effective, { publishedIds, limit: 4 });
-  }, [effective, pending, category, publishedIds]);
+    return searchReportTerms(effective, { publishedIds, catalogState, limit: 4 });
+  }, [effective, pending, category, publishedIds, catalogState]);
   const hasTermMatches = termMatches.ambiguous.length > 0 || termMatches.terms.length > 0;
 
   function filter(setter, value) {
@@ -110,9 +115,27 @@ export default function Library({ initialQuery = "", onOpen }) {
         </div>
       </section>
       {pending ? <p className="search-hint" role="status">输入完成后查找…</p> : <LoadState {...state} />}
+      {!pending && !data && hasTermMatches && (
+        <ReportTermMatches
+          matches={termMatches}
+          catalogState={catalogState}
+          onRetryCatalog={() => {
+            publishedState.retry();
+            state.retry();
+          }}
+          onOpen={onOpen}
+        />
+      )}
       {data && (
         <>
-          {hasTermMatches && <ReportTermMatches matches={termMatches} onOpen={onOpen} />}
+          {hasTermMatches && (
+            <ReportTermMatches
+              matches={termMatches}
+              catalogState={catalogState}
+              onRetryCatalog={publishedState.retry}
+              onOpen={onOpen}
+            />
+          )}
           <div className="result-count">
             找到 {data.total} 个项目专题
             <span>按问题慢慢了解，不必一次记住</span>

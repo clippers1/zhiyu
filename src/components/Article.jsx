@@ -200,8 +200,9 @@ export default function Article({
   const guide = readingGuide(detail);
   const trust = contentTrust(detail);
   const catalog = useContent("list", [{ kind: isStory ? "story" : "indicator", limit: 48 }]);
-  const publishedIndicatorIds = !isStory && catalog.data?.items
-    ? new Set(catalog.data.items.map((item) => item.id))
+  const indicatorCatalog = useContent("list", [{ kind: "indicator", limit: 48 }]);
+  const publishedIndicatorIds = indicatorCatalog.data?.items
+    ? new Set(indicatorCatalog.data.items.map((item) => item.id))
     : null;
   const relatedState = useContent("list", [{ kind: "organ", ids: (detail?.relatedOrgans || []).map((item) => item.id), limit: 48 }]);
   const relatedIndicatorsState = useContent("list", [{ kind: "indicator", ids: detail?.related || [], limit: 48 }]);

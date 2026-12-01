@@ -12,7 +12,7 @@
     "test:content": "npm run content:check && node --test scripts/content.test.mjs",
     "test:routes": "node --test scripts/routes.test.mjs",
     "test:discovery": "node --test scripts/discovery.test.mjs",
-    "test:search": "node --test scripts/search.test.mjs scripts/unified-search.test.mjs",
+    "test:search": "node --test scripts/search.test.mjs scripts/unified-search.test.mjs scripts/feedback-contract.test.mjs",
     "test:topics": "node --test scripts/topics.test.mjs",
     "test:share": "node --test scripts/share.test.mjs",
     "test:guide": "node --test scripts/reading-guide.test.mjs",

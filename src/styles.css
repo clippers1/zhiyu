@@ -1178,6 +1178,45 @@ a:hover .lucide-arrow-up-right {
   font-size: 12px;
   color: var(--ink-3);
 }
+.search-term-retry-wrap {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.search-term-retry {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 30px;
+  padding: 0 10px;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--clay-border);
+  background: var(--card);
+  color: var(--clay);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.search-term-retry:hover {
+  border-color: var(--clay);
+  background: var(--clay-wash);
+}
+.search-catalog-warning {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--clay-border);
+  background: var(--clay-wash);
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--clay);
+}
 .search-results {
   margin-top: var(--s-3);
   display: grid;

@@ -1,10 +1,34 @@
 import React from "react";
-import { AlertCircle, ArrowUpRight, BookMarked } from "lucide-react";
+import { AlertCircle, ArrowUpRight, BookMarked, RefreshCw } from "lucide-react";
 import { RouteLink } from "./RouteLink";
+
+function UnavailableHint({ linkState, hasArticleId, onRetryCatalog }) {
+  if (!hasArticleId) {
+    return <span className="search-term-muted">站内暂未设独立专题</span>;
+  }
+  if (linkState === "loading") {
+    return <span className="search-term-muted">正在核对专题开放状态…</span>;
+  }
+  if (linkState === "error") {
+    return (
+      <span className="search-term-muted search-term-retry-wrap">
+        公开目录暂未连通，暂不跳转
+        {onRetryCatalog && (
+          <button type="button" className="search-term-retry" onClick={onRetryCatalog}>
+            <RefreshCw size={12} aria-hidden="true" />
+            重新核对
+          </button>
+        )}
+      </span>
+    );
+  }
+  return <span className="search-term-muted">关联专题暂未在当前频道开放</span>;
+}
 
 // Renders exact report-term quick matches (abbreviations, conclusion phrases,
 // and multi-meaning context disambiguation) above general article/organ search results.
-export default function ReportTermMatches({ matches, onOpen }) {
+// Strictly fail-closed: only renders jumps when catalog verification succeeds.
+export default function ReportTermMatches({ matches, catalogState, onRetryCatalog, onOpen }) {
   const ambiguous = matches?.ambiguous || [];
   const terms = matches?.terms || [];
   if (!ambiguous.length && !terms.length) return null;
@@ -13,8 +37,20 @@ export default function ReportTermMatches({ matches, onOpen }) {
     <section className="search-term-matches" aria-label="报告原词精确速查">
       <div className="search-term-matches-head">
         <BookMarked size={14} aria-hidden="true" />
-        <span>报告原词速查与子项目直达</span>
+        <span>报告原词速查与专题入口</span>
       </div>
+
+      {catalogState === "error" && (
+        <div className="search-catalog-warning" role="alert">
+          <span>当前无法连接公开目录核对专题状态，以下保留术语基础释义，暂不开放专题跳转。</span>
+          {onRetryCatalog && (
+            <button type="button" className="search-term-retry" onClick={onRetryCatalog}>
+              <RefreshCw size={12} aria-hidden="true" />
+              重新核对目录
+            </button>
+          )}
+        </div>
+      )}
 
       {ambiguous.map((entry) => (
         <article className="search-ambiguous-card" key={`amb-${entry.code}`}>
@@ -37,12 +73,15 @@ export default function ReportTermMatches({ matches, onOpen }) {
                     className="search-term-jump"
                     onNavigate={() => onOpen?.(ctx.articleId, ctx.hash)}
                   >
-                    定位对应子项目解释 <ArrowUpRight size={14} aria-hidden="true" />
+                    {ctx.isSubItem ? "定位对应子项目解释" : "查看对应专题详解"}
+                    <ArrowUpRight size={14} aria-hidden="true" />
                   </RouteLink>
                 ) : (
-                  <span className="search-term-muted">
-                    {ctx.articleId ? "关联专题暂未在当前频道开放" : "站内暂未设独立专题"}
-                  </span>
+                  <UnavailableHint
+                    linkState={ctx.linkState}
+                    hasArticleId={Boolean(ctx.articleId)}
+                    onRetryCatalog={onRetryCatalog}
+                  />
                 )}
               </div>
             ))}
@@ -72,11 +111,15 @@ export default function ReportTermMatches({ matches, onOpen }) {
                   className="search-term-jump"
                   onNavigate={() => onOpen?.(item.articleId, item.hash)}
                 >
-                  {item.kind === "glossary" ? `定位专题中的 ${item.code}` : "查看对应专题详解"}
+                  {item.isSubItem ? `定位专题中的 ${item.code}` : "查看对应专题详解"}
                   <ArrowUpRight size={14} aria-hidden="true" />
                 </RouteLink>
               ) : (
-                <span className="search-term-muted">关联专题暂未在当前频道开放</span>
+                <UnavailableHint
+                  linkState={item.linkState}
+                  hasArticleId={true}
+                  onRetryCatalog={onRetryCatalog}
+                />
               )}
             </article>
           ))}

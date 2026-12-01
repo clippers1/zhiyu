@@ -17,6 +17,11 @@ export default function SearchDialog({ onOpen, onOrgan }) {
   };
   const state = useContent("list", [{ query: effective, cursor, limit: 6 }]);
   const publishedIndicators = useContent("list", [{ kind: "indicator", limit: 48 }]);
+  const catalogState = publishedIndicators.error
+    ? "error"
+    : publishedIndicators.data?.items
+      ? "ready"
+      : "loading";
   const publishedIds = useMemo(() => {
     if (!publishedIndicators.data?.items) return null;
     return new Set(publishedIndicators.data.items.map((item) => item.id));
@@ -24,8 +29,8 @@ export default function SearchDialog({ onOpen, onOrgan }) {
 
   const termMatches = useMemo(() => {
     if (pending || !effective.trim()) return { ambiguous: [], terms: [] };
-    return searchReportTerms(effective, { publishedIds, limit: 3 });
-  }, [effective, pending, publishedIds]);
+    return searchReportTerms(effective, { publishedIds, catalogState, limit: 3 });
+  }, [effective, pending, publishedIds, catalogState]);
 
   const hasTermMatches = termMatches.ambiguous.length > 0 || termMatches.terms.length > 0;
 
@@ -44,9 +49,27 @@ export default function SearchDialog({ onOpen, onOrgan }) {
       </div>
       <p className="search-safety">这里查找知识内容，不解读个人数值。请勿输入姓名、联系方式或完整体检报告。</p>
       {pending ? <p role="status" className="search-hint">输入完成后查找…</p> : <LoadState {...state} />}
+      {!pending && !state.data && hasTermMatches && (
+        <ReportTermMatches
+          matches={termMatches}
+          catalogState={catalogState}
+          onRetryCatalog={() => {
+            publishedIndicators.retry();
+            state.retry();
+          }}
+          onOpen={onOpen}
+        />
+      )}
       {!pending && state.data && (
         <>
-          {hasTermMatches && <ReportTermMatches matches={termMatches} onOpen={onOpen} />}
+          {hasTermMatches && (
+            <ReportTermMatches
+              matches={termMatches}
+              catalogState={catalogState}
+              onRetryCatalog={publishedIndicators.retry}
+              onOpen={onOpen}
+            />
+          )}
           <p className="search-hint">
             {effective.trim()
               ? `找到 ${state.data.total} 个相关专题与器官`

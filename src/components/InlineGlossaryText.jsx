@@ -28,10 +28,12 @@ function GlossaryPopoverTerm({ term, item, currentArticleId, publishedIds, onOpe
     };
   }, [open]);
 
+  // Fail-closed: only show jump link when publishedIds is a confirmed Set containing articleId.
   const showArticleLink = Boolean(
     item.articleId
       && item.articleId !== currentArticleId
-      && (!publishedIds || publishedIds.has(item.articleId)),
+      && publishedIds instanceof Set
+      && publishedIds.has(item.articleId),
   );
 
   return (

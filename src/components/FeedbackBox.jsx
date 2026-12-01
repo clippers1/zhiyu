@@ -1,6 +1,7 @@
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { Check, Copy, MessageSquareWarning, Search, Send, Trash2 } from "lucide-react";
 import { useReader } from "../reader-context";
+import { feedbackStatusLabel } from "../services/feedback-status";
 
 const CATEGORIES = [
   { id: "clarity", label: "表述不清 / 建议补充未收录词" },
@@ -9,19 +10,17 @@ const CATEGORIES = [
   { id: "experience", label: "页面排版或使用问题" },
 ];
 
-const STATUS_LABELS = {
-  new: "已收到，待编辑核对",
-  reviewing: "编辑核对中",
-  resolved: "已核对处理",
-  declined: "已评估（见说明）",
-};
-
 const RECEIPT_RE = /^[a-f0-9]{64}$/;
 
 function generateReceipt() {
   const bytes = new Uint8Array(32);
   window.crypto.getRandomValues(bytes);
   return Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+function maskReceipt(code) {
+  if (!code || code.length < 12) return code || "";
+  return `${code.slice(0, 6)}…${code.slice(-6)}`;
 }
 
 function formatDate(value) {
@@ -52,6 +51,12 @@ export default function FeedbackBox({ content }) {
   const [confirmDelete, setConfirmDelete] = useState(false);
   const [deleting, setDeleting] = useState(false);
   const [deletedNotice, setDeletedNotice] = useState("");
+  const lookupSeqRef = useRef(0);
+  const lookupAbortRef = useRef(null);
+
+  useEffect(() => () => {
+    lookupAbortRef.current?.abort();
+  }, []);
 
   const channel = content?.demo ? "demo" : "official";
   const releaseID = content?.releaseID;
@@ -73,6 +78,23 @@ export default function FeedbackBox({ content }) {
     setAmbiguousError(false);
   }
 
+  function invalidateLookup() {
+    lookupSeqRef.current += 1;
+    lookupAbortRef.current?.abort();
+    lookupAbortRef.current = null;
+    setLookupLoading(false);
+    setLookupResult(null);
+    setConfirmDelete(false);
+    setLookupError("");
+    setDeletedNotice("");
+  }
+
+  function updateLookupCode(next) {
+    setLookupCode(next);
+    // Clear any previous record & abort in-flight requests immediately so a stale delete target can never survive.
+    invalidateLookup();
+  }
+
   async function copyCode(code) {
     if (!code) return;
     try {
@@ -86,9 +108,7 @@ export default function FeedbackBox({ content }) {
 
   function openLookupWith(code = "") {
     setPanel("lookup");
-    setLookupError("");
-    setDeletedNotice("");
-    setConfirmDelete(false);
+    invalidateLookup();
     if (code) {
       setLookupCode(code);
       queryStatus(code);
@@ -169,23 +189,25 @@ export default function FeedbackBox({ content }) {
 
   async function queryStatus(rawCode) {
     const normalized = String(rawCode ?? lookupCode).trim().toLowerCase();
-    setLookupError("");
-    setDeletedNotice("");
-    setConfirmDelete(false);
+    // Always invalidate any previously fetched record & abort older requests before starting a new lookup.
+    invalidateLookup();
     if (!RECEIPT_RE.test(normalized)) {
-      setLookupResult(null);
       setLookupError("查询码格式应为 64 位小写十六进制字符，请核对是否完整复制。");
       return;
     }
+    const seq = ++lookupSeqRef.current;
+    const controller = new AbortController();
+    lookupAbortRef.current = controller;
     setLookupLoading(true);
     try {
       const res = await fetch(`${base}/status`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ receipt: normalized }),
+        signal: controller.signal,
       });
+      if (lookupSeqRef.current !== seq) return;
       if (res.status === 404) {
-        setLookupResult(null);
         setLookupError("未找到该查询码对应的记录，可能输入有误或已被删除。");
         return;
       }
@@ -198,23 +220,35 @@ export default function FeedbackBox({ content }) {
         return;
       }
       const data = await res.json();
+      if (lookupSeqRef.current !== seq) return;
       setLookupResult({ ...data, receipt: normalized });
-    } catch {
+    } catch (err) {
+      if (err?.name === "AbortError" || lookupSeqRef.current !== seq) return;
       setLookupError("网络异常，暂时无法查询状态，请稍后重试。");
     } finally {
-      setLookupLoading(false);
+      if (lookupSeqRef.current === seq) {
+        lookupAbortRef.current = null;
+        setLookupLoading(false);
+      }
     }
   }
 
   async function deleteRecord() {
-    if (!lookupResult?.receipt) return;
+    const activeInput = lookupCode.trim().toLowerCase();
+    if (!lookupResult?.receipt || lookupResult.receipt !== activeInput) {
+      setLookupResult(null);
+      setConfirmDelete(false);
+      setLookupError("当前输入的查询码已变更，请先重新查询后再执行删除。");
+      return;
+    }
+    const targetReceipt = lookupResult.receipt;
     setDeleting(true);
     setLookupError("");
     try {
       const res = await fetch(`${base}/delete`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ receipt: lookupResult.receipt }),
+        body: JSON.stringify({ receipt: targetReceipt }),
       });
       if (res.status === 404) {
         setLookupResult(null);
@@ -233,13 +267,18 @@ export default function FeedbackBox({ content }) {
       setLookupResult(null);
       setConfirmDelete(false);
       setLookupCode("");
-      setDeletedNotice("已删除该条匿名反馈，原查询码随即失效。");
+      setDeletedNotice(`已删除查询码 ${maskReceipt(targetReceipt)} 对应的匿名反馈，原查询码随即失效。`);
     } catch {
       setLookupError("网络异常，暂时无法删除，请稍后重试。");
     } finally {
       setDeleting(false);
     }
   }
+
+  const normalizedLookupInput = lookupCode.trim().toLowerCase();
+  const confirmedResult = lookupResult && lookupResult.receipt === normalizedLookupInput
+    ? lookupResult
+    : null;
 
   return (
     <section className="feedback-box" aria-label="内容纠错与改进建议">
@@ -382,10 +421,11 @@ export default function FeedbackBox({ content }) {
                 autoComplete="off"
                 spellCheck="false"
                 value={lookupCode}
-                onChange={(e) => setLookupCode(e.target.value)}
+                disabled={deleting}
+                onChange={(e) => updateLookupCode(e.target.value)}
                 placeholder="粘贴提交时保存的 64 位查询码"
               />
-              <button type="submit" className="primary-button" disabled={lookupLoading}>
+              <button type="submit" className="primary-button" disabled={lookupLoading || deleting}>
                 <Search size={15} aria-hidden="true" />
                 {lookupLoading ? "查询中…" : "查询进度"}
               </button>
@@ -393,21 +433,22 @@ export default function FeedbackBox({ content }) {
           </form>
           {lookupError && <p className="feedback-error" role="alert">{lookupError}</p>}
           {deletedNotice && <p className="feedback-deleted" role="status">{deletedNotice}</p>}
-          {lookupResult && (
+          {confirmedResult && (
             <div className="feedback-status-card" role="status">
               <div className="feedback-status-head">
-                <span className={`feedback-status-pill status-${lookupResult.status || "new"}`}>
-                  {STATUS_LABELS[lookupResult.status] || "已收到"}
+                <span className={`feedback-status-pill status-${confirmedResult.status || "new"}`}>
+                  {feedbackStatusLabel(confirmedResult.status)}
                 </span>
                 <small>
-                  关联内容：{lookupResult.contentTitle || content.title}
-                  {lookupResult.version ? ` · 版本 #${lookupResult.version}` : ""}
-                  {lookupResult.updatedAt ? ` · 更新于 ${formatDate(lookupResult.updatedAt)}` : ""}
+                  查询码：{maskReceipt(confirmedResult.receipt)}
+                  {" · "}关联内容：{confirmedResult.contentTitle || content.title}
+                  {confirmedResult.version ? ` · 版本 #${confirmedResult.version}` : ""}
+                  {confirmedResult.updatedAt ? ` · 更新于 ${formatDate(confirmedResult.updatedAt)}` : ""}
                 </small>
               </div>
               <p className="feedback-status-reply">
-                {lookupResult.publicReply
-                  ? <><b>编辑公开说明：</b>{lookupResult.publicReply}</>
+                {confirmedResult.publicReply
+                  ? <><b>编辑公开说明：</b>{confirmedResult.publicReply}</>
                   : "编辑尚未填写公开说明，可保留查询码稍后再查。"}
               </p>
               <div className="feedback-delete-bar">
@@ -422,7 +463,7 @@ export default function FeedbackBox({ content }) {
                   </button>
                 ) : (
                   <div className="feedback-delete-confirm">
-                    <span>删除后不可恢复，确定删除这条匿名反馈？</span>
+                    <span>删除后不可恢复，确定删除查询码 {maskReceipt(confirmedResult.receipt)} 的记录？</span>
                     <button
                       type="button"
                       className="feedback-delete-btn danger"

@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useState } from "react";
 import { ListFilter, Search, X } from "lucide-react";
 import { Citation } from "./ContentUI";
 import InlineGlossaryText from "./InlineGlossaryText";
-import { findMetricIndexForHash, metricAnchorId } from "../services/unified-search";
+import { buildMetricAnchorIds, findMetricIndexForHash } from "../services/unified-search";
 import "./report-panel-table.css";
 
 function normalize(text) {
@@ -15,6 +15,7 @@ export default function ReportPanelTable({ detail, isStory = false, publishedIds
   const [filter, setFilter] = useState("");
   const [highlightedIdx, setHighlightedIdx] = useState(-1);
   const metrics = Array.isArray(detail?.metrics) ? detail.metrics : [];
+  const anchorIds = useMemo(() => buildMetricAnchorIds(metrics), [metrics]);
 
   const [lastId, setLastId] = useState(detail?.id);
   if (detail?.id !== lastId) {
@@ -30,7 +31,7 @@ export default function ReportPanelTable({ detail, isStory = false, publishedIds
       if (idx < 0) return;
       setFilter("");
       setHighlightedIdx(idx);
-      const targetId = metricAnchorId(metrics[idx].name, idx);
+      const targetId = anchorIds[idx];
       requestAnimationFrame(() => {
         const el = document.getElementById(targetId);
         if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
@@ -39,7 +40,7 @@ export default function ReportPanelTable({ detail, isStory = false, publishedIds
     focusHashMetric();
     window.addEventListener("hashchange", focusHashMetric);
     return () => window.removeEventListener("hashchange", focusHashMetric);
-  }, [detail?.id, metrics]);
+  }, [detail?.id, metrics, anchorIds]);
 
   const showSearch = metrics.length >= 6;
   const filtered = useMemo(() => {
@@ -108,7 +109,7 @@ export default function ReportPanelTable({ detail, isStory = false, publishedIds
       {filtered.length > 0 ? (
         <div className={`report-panel-grid${metrics.length >= 6 ? " dense" : ""}`}>
           {filtered.map(({ item, idx }) => {
-            const anchorId = metricAnchorId(item.name, idx);
+            const anchorId = anchorIds[idx];
             const isHighlighted = highlightedIdx === idx;
             return (
               <article

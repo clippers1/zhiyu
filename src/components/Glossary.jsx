@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from "react";
-import { ArrowRight, BookMarked, Search, X } from "lucide-react";
+import { ArrowRight, BookMarked, RefreshCw, Search, X } from "lucide-react";
 import { useContent } from "../hooks";
 import { BoundaryNote, RunHead } from "./ContentUI";
 import { RouteLink } from "./RouteLink";
@@ -12,6 +12,7 @@ import {
   GLOSSARY_LETTERS,
   GLOSSARY_META,
 } from "../services/glossary";
+import { glossaryMetricHash, resolveLinkAvailability } from "../services/unified-search";
 import "./glossary.css";
 
 const ALL_LETTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
@@ -22,11 +23,51 @@ export default function Glossary({ go, onOpen }) {
   const [letter, setLetter] = useState("");
   const [group, setGroup] = useState("all");
   const publishedState = useContent("list", [{ kind: "indicator", limit: 48 }]);
+  const catalogState = publishedState.error
+    ? "error"
+    : publishedState.data?.items
+      ? "ready"
+      : "loading";
   const publishedIds = useMemo(() => {
     if (!publishedState.data?.items) return null;
     return new Set(publishedState.data.items.map((item) => item.id));
   }, [publishedState.data]);
-  const isArticleAvailable = (id) => Boolean(id && (!publishedIds || publishedIds.has(id)));
+
+  function renderArticleLink(articleId, code = "") {
+    const { available, linkState } = resolveLinkAvailability(articleId, {
+      publishedIds,
+      catalogState,
+    });
+    if (available) {
+      const hash = code ? glossaryMetricHash(code) : "";
+      return (
+        <RouteLink
+          page="article"
+          id={articleId}
+          hash={hash}
+          className="text-link glossary-link"
+          onNavigate={() => onOpen?.(articleId, hash)}
+        >
+          {hash ? `定位专题中的 ${code}` : "查看对应专题详解"} <ArrowRight size={14} aria-hidden="true" />
+        </RouteLink>
+      );
+    }
+    if (linkState === "loading") {
+      return <span className="glossary-link-muted">正在核对专题开放状态…</span>;
+    }
+    if (linkState === "error") {
+      return (
+        <span className="glossary-link-muted search-term-retry-wrap">
+          公开目录暂未连通，暂不跳转
+          <button type="button" className="search-term-retry" onClick={publishedState.retry}>
+            <RefreshCw size={12} aria-hidden="true" />
+            重新核对
+          </button>
+        </span>
+      );
+    }
+    return <span className="glossary-link-muted">关联专题暂未在当前频道开放</span>;
+  }
 
   const filteredCodes = useMemo(
     () => filterGlossary({ query, letter, group }),
@@ -176,6 +217,16 @@ export default function Glossary({ go, onOpen }) {
         )}
       </div>
 
+      {catalogState === "error" && (
+        <div className="search-catalog-warning" role="alert">
+          <span>当前无法连接公开目录核对专题开放状态，以下保留术语基础释义，暂不开放专题跳转。</span>
+          <button type="button" className="search-term-retry" onClick={publishedState.retry}>
+            <RefreshCw size={12} aria-hidden="true" />
+            重新核对目录
+          </button>
+        </div>
+      )}
+
       {isFindings ? (
         filteredFindings.length > 0 ? (
           <div className="glossary-grid glossary-findings-grid">
@@ -187,18 +238,7 @@ export default function Glossary({ go, onOpen }) {
                 </div>
                 <p className="glossary-summary">{item.summary}</p>
                 {item.note && <p className="finding-note">{item.note}</p>}
-                {isArticleAvailable(item.articleId) ? (
-                  <RouteLink
-                    page="article"
-                    id={item.articleId}
-                    className="text-link glossary-link"
-                    onNavigate={() => onOpen?.(item.articleId)}
-                  >
-                    查看对应专题详解 <ArrowRight size={14} aria-hidden="true" />
-                  </RouteLink>
-                ) : (
-                  <span className="glossary-link-muted">关联专题暂未在当前频道开放</span>
-                )}
+                {renderArticleLink(item.articleId)}
               </article>
             ))}
           </div>
@@ -225,18 +265,7 @@ export default function Glossary({ go, onOpen }) {
                   </div>
                 </div>
                 <p className="glossary-summary">{item.summary}</p>
-                {isArticleAvailable(item.articleId) ? (
-                  <RouteLink
-                    page="article"
-                    id={item.articleId}
-                    className="text-link glossary-link"
-                    onNavigate={() => onOpen?.(item.articleId)}
-                  >
-                    查看对应专题详解 <ArrowRight size={14} aria-hidden="true" />
-                  </RouteLink>
-                ) : (
-                  <span className="glossary-link-muted">关联专题暂未在当前频道开放</span>
-                )}
+                {renderArticleLink(item.articleId, item.code)}
               </article>
             ))}
           </div>
@@ -259,18 +288,7 @@ export default function Glossary({ go, onOpen }) {
                         </div>
                       </div>
                       <p className="glossary-summary">{item.summary}</p>
-                      {isArticleAvailable(item.articleId) ? (
-                        <RouteLink
-                          page="article"
-                          id={item.articleId}
-                          className="text-link glossary-link"
-                          onNavigate={() => onOpen?.(item.articleId)}
-                        >
-                          查看对应专题详解 <ArrowRight size={14} aria-hidden="true" />
-                        </RouteLink>
-                      ) : (
-                        <span className="glossary-link-muted">关联专题暂未在当前频道开放</span>
-                      )}
+                      {renderArticleLink(item.articleId, item.code)}
                     </article>
                   ))}
                 </div>

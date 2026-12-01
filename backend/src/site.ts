@@ -49,6 +49,7 @@ export async function buildPage(pathname: string, options: { query?: string } = 
       // The next-entry link is part of the readable page, so its catalog order
       // must be present in the server-rendered HTML as well.
       route.page === 'article' ? load('list', [{ kind: detail.kind === 'story' ? 'story' : 'indicator', limit: 48 }]) : Promise.resolve(),
+      route.page === 'article' && detail.kind === 'story' ? load('list', [{ kind: 'indicator', limit: 48 }]) : Promise.resolve(),
     ]);
   } else if (route.page === 'topics') {
     await Promise.all([
