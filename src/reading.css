@@ -552,8 +552,14 @@
 }
 
 @media (max-width: 768px) {
+  .article-reader {
+    padding-bottom: calc(48px + env(safe-area-inset-bottom, 0px));
+  }
   .reading-bar {
     margin: 0 calc(-1 * var(--pad));
+  }
+  .article-head {
+    padding-top: var(--s-4);
   }
   .article-head h1 {
     font-size: 23px;
@@ -570,6 +576,9 @@
   }
   .article-figure-stage {
     padding: 12px;
+  }
+  .article-figure-stage img {
+    max-height: 280px;
   }
   .reading-toc {
     flex-wrap: nowrap;
