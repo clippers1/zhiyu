@@ -1,0 +1,382 @@
+{
+  "id": "echocardiography",
+  "catalogOrder": 27,
+  "title": "心脏彩超",
+  "english": "ECHOCARDIOGRAPHY",
+  "subtitle": "「二/三尖瓣轻度反流」「射血分数」「舒张功能减退」分别在说什么？",
+  "question": "心脏彩超查出瓣膜轻度反流或舒张功能减退，需要紧张吗？",
+  "questionAnswer": "心脏彩超（超声心动图）是用超声波实时观察心脏「房间结构、瓣膜开关与泵血血流」的无创检查。体检中极常见的微量或轻度三尖瓣/二尖瓣反流，很多时候属于正常生理性关闭渗漏；理解报告需结合射血分数、心腔大小以及有无胸闷气短等症状综合评估。",
+  "icon": "heart-pulse",
+  "color": "blue",
+  "tags": [
+    "心脏彩超",
+    "瓣膜反流",
+    "射血分数"
+  ],
+  "searchAliases": [
+    "超声心动图",
+    "心脏超声",
+    "心脏B超",
+    "UCG",
+    "ECHO",
+    "二尖瓣反流",
+    "三尖瓣反流",
+    "主动脉瓣反流",
+    "瓣膜轻度反流",
+    "微量反流",
+    "射血分数",
+    "LVEF",
+    "EF",
+    "左室舒张功能减退",
+    "舒张功能减退",
+    "室间隔增厚",
+    "心包积液",
+    "卵圆孔未闭"
+  ],
+  "number": "27",
+  "format": "article",
+  "featured": false,
+  "desc": "心脏彩超（经胸超声心动图）利用超声波与彩色多普勒技术，无创呈现心脏四个腔室、心室壁厚度、四组瓣膜开合以及血液流动方向，与记录电活动的心电图互为补充。",
+  "sections": [
+    {
+      "title": "心脏彩超和心电图，各自看心脏哪一面？",
+      "short": "结构与电路分工",
+      "paragraphs": [
+        {
+          "text": "把心脏想象成一栋带水泵的房子：心电图查的是屋里的「电路系统」（心跳快慢、节律齐不齐、电信号传导顺不顺），而心脏彩超查的是房子的「建筑结构与水流阀门」（心腔有没有扩大、心肌壁厚不厚、瓣膜关得严不严、泵血有力没力）。",
+          "sourceIds": [
+            "echo-medline",
+            "heart-tests-nhlbi"
+          ]
+        },
+        {
+          "text": "正因为侧重点完全不同，心电图完全正常的人，心脏彩超仍能发现早期瓣膜或心肌结构变化；反过来，心脏彩超结构完全正常，也不能替代心电图去捕捉阵发性早搏或心律失常。两项检查互相补充，谁也不能取代谁。",
+          "sourceIds": [
+            "heart-tests-nhlbi",
+            "echo-medline"
+          ]
+        },
+        {
+          "text": "常规体检做的是「经胸超声心动图」，只需在胸壁涂抹耦合剂并用探头轻压扫描，没有电离辐射，也不用空腹，过程通常只需十来分钟。",
+          "sourceIds": [
+            "echo-medline"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "「二尖瓣 / 三尖瓣轻度反流」：体检单上最常吓到人的生理现象",
+      "short": "瓣膜轻度反流",
+      "paragraphs": [
+        {
+          "text": "心脏里有四扇单向「阀门」（二尖瓣、三尖瓣、主动脉瓣和肺动脉瓣），保证血液沿着正确方向单向前进。所谓「反流」，是指瓣膜关闭瞬间有一小股血流向反方向回漏，彩色多普勒超声能把这股极其微弱的血流拍得一清二楚。",
+          "sourceIds": [
+            "valve-nhlbi",
+            "echo-medline"
+          ]
+        },
+        {
+          "text": "现代高分辨率彩超非常灵敏，在完全健康的成年人甚至年轻人中，也常常能检出「三尖瓣微量/轻度反流」或「二尖瓣轻度反流」。只要瓣膜本身形态柔软光滑、心腔大小正常且没有明显不适，这类孤立的轻度反流在临床上大多属于生理性或良性退行性变化，并不等于得了严重心脏瓣膜病。",
+          "sourceIds": [
+            "valve-nhlbi",
+            "echo-medline"
+          ]
+        },
+        {
+          "text": "医生真正会重点关注的，往往是中度及以上的反流、合并心房或心室扩大、瓣叶明显增厚钙化或脱垂，或者伴随活动后气短、胸闷、下肢浮肿等症状的情况；单纯体检偶然发现的微量/轻度反流，通常只需按医生建议定期复查观察即可。",
+          "sourceIds": [
+            "valve-nhlbi"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "左室射血分数（LVEF / EF）：衡量心脏泵血效率的核心窗口",
+      "short": "射血分数 LVEF",
+      "paragraphs": [
+        {
+          "text": "心脏彩超报告里常见一个百分数叫「左室射血分数」（缩写 LVEF 或 EF）。它表示左心室每次装满血液后，用力收缩一下能把其中多大比例的血液泵进主动脉送往全身。",
+          "sourceIds": [
+            "echo-medline",
+            "heart-tests-nhlbi"
+          ]
+        },
+        {
+          "text": "很多人第一次看到 EF 不是 100% 就心里发慌，其实健康心脏在收缩结束时心室里本就会留下一部分余血，正常泵血比例远低于 100%，并非「越高越接近满分才好」。",
+          "sourceIds": [
+            "echo-medline",
+            "heart-failure-nhlbi"
+          ]
+        },
+        {
+          "text": "同时，射血分数只是心脏功能的一个侧面。它主要反映心肌「收缩挤血」的力气；即使收缩力正常，心脏在舒张期能不能顺畅放松接纳回流血液，还需要配合其他多普勒指标一起评估。",
+          "sourceIds": [
+            "heart-failure-nhlbi",
+            "echo-medline"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "「左室舒张功能减退」与室壁增厚：看清年龄与血压的背景",
+      "short": "舒张功能与室壁",
+      "paragraphs": [
+        {
+          "text": "在四十岁以上或有长期血压偏高背景的体检报告里，「左室舒张功能减退」几乎和「轻度反流」一样高频。它描述的是心肌在收缩完准备放松充血时，弹性不如年轻时那样柔软迅速。",
+          "sourceIds": [
+            "echo-medline",
+            "heart-failure-nhlbi"
+          ]
+        },
+        {
+          "text": "随着年龄自然增长，心肌胶原纤维逐渐增多，舒张弹性轻度下降本身十分常见；长期未控制好的高血压，也会让左心室为了对抗更高阻力而逐渐「练厚」（报告可能出现室间隔或左室后壁轻度增厚），进而让心肌变硬、舒张受限。",
+          "sourceIds": [
+            "heart-failure-nhlbi",
+            "echo-medline"
+          ]
+        },
+        {
+          "text": "因此，看到「舒张功能减退」先别直接和「心衰」划等号：如果平时爬楼活动如常、没有气喘和下肢水肿，它更多是在提醒你重视血压管理、体重控制和规律有氧运动，而不是已经进入严重器质性病变。",
+          "sourceIds": [
+            "heart-failure-nhlbi"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "什么情况才需要尽快带着报告去心内科复核？",
+      "short": "解读边界与复核",
+      "paragraphs": [
+        {
+          "text": "阅读心脏彩超要抓住「整体趋势」：把心腔内径、室壁厚度、瓣膜开合、射血分数以及彩色血流描述连起来看，并结合血压、血脂、心电图和自身症状一起交给医生判断。",
+          "sourceIds": [
+            "echo-medline",
+            "heart-tests-nhlbi"
+          ]
+        },
+        {
+          "text": "如果报告提示中重度瓣膜反流或狭窄、明显心腔扩大、节段性室壁运动异常、显著心包积液或射血分数明显偏低，或者平时已经出现活动耐力明显下降、夜间平躺憋气、胸痛或晕厥，应尽早携带完整报告前往心血管内科进一步评估。",
+          "sourceIds": [
+            "valve-nhlbi",
+            "heart-failure-nhlbi"
+          ]
+        },
+        {
+          "text": "本文仅解释心脏彩超的检查原理、常见术语含义与整体阅读思路，不包含具体毫米内径标准、射血分数诊断切点或个体化用药与手术建议。",
+          "sourceIds": [
+            "echo-medline"
+          ]
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "体检查出「三尖瓣轻度反流」或「二尖瓣轻度反流」，以后会越漏越严重吗？",
+      "answer": "多数健康成人偶然检出的孤立微量或轻度瓣膜反流属于生理现象，多年随访往往保持稳定不变，无需服药或限制日常正常活动；按常规体检节奏复查对比即可。",
+      "sourceIds": [
+        "valve-nhlbi",
+        "echo-medline"
+      ]
+    },
+    {
+      "question": "「左室舒张功能减退」是不是就是早期心力衰竭？",
+      "answer": "不是。单纯超声上出现轻度舒张弹性下降在中老年人群和血压偏高者中很常见，若没有呼吸困难、浮肿或活动耐力明显减退等表现，不能等同于心力衰竭，更应关注血压、体重与生活方式管理。",
+      "sourceIds": [
+        "heart-failure-nhlbi"
+      ]
+    },
+    {
+      "question": "做完心脏彩超正常，为什么医生有时还要让我做心电图或冠脉 CT？",
+      "answer": "三项检查各有分工：心脏彩超看心腔、瓣膜与泵血动态，心电图看心律和电传导，而直接观察给心肌供血的冠状动脉管腔有没有明显斑块狭窄，则需要冠脉影像等其他专项评估。",
+      "sourceIds": [
+        "heart-tests-nhlbi",
+        "echo-medline"
+      ]
+    },
+    {
+      "question": "报告里写的「少量心包积液」或「主动脉瓣钙化」严重吗？",
+      "answer": "心包腔内原本就含有极少量起润滑作用的液体，微量或生理性少量积液常无特殊临床意义；瓣膜轻度增厚或钙化则常随年龄退行性出现。是否需要干预取决于积液量变化、瓣膜开合是否受限以及伴随症状。",
+      "sourceIds": [
+        "echo-medline",
+        "valve-nhlbi"
+      ]
+    },
+    {
+      "question": "做心脏彩超前需要空腹或停吃降压药吗？",
+      "answer": "常规经胸心脏彩超不需要空腹，也一般不需要停用日常规律服用的降压药；检查当天穿宽松易穿脱的上衣、检查前静坐平复心跳即可，具体以预约须知为准。",
+      "sourceIds": [
+        "echo-medline"
+      ]
+    }
+  ],
+  "metrics": [
+    {
+      "name": "左室射血分数（LVEF / EF）",
+      "text": "反映左心室每次收缩将腔内血液泵向全身的比例，是衡量心脏收缩泵血效率的核心参数。",
+      "sourceIds": [
+        "echo-medline",
+        "heart-failure-nhlbi"
+      ]
+    },
+    {
+      "name": "瓣膜血流与反流（二尖瓣 / 三尖瓣 / 主动脉瓣）",
+      "text": "彩色多普勒观察四组单向阀门开关是否严密；孤立微量或轻度反流在健康人群中十分常见。",
+      "sourceIds": [
+        "valve-nhlbi",
+        "echo-medline"
+      ]
+    },
+    {
+      "name": "左室舒张功能（E/A、e' 等多普勒参数）",
+      "text": "观察心肌在舒张期放松并接纳血液的顺应性，易受年龄增长和长期血压水平影响。",
+      "sourceIds": [
+        "echo-medline",
+        "heart-failure-nhlbi"
+      ]
+    },
+    {
+      "name": "心腔内径与室壁厚度（LVEDD / IVS / LVPW）",
+      "text": "测量左房、左室等腔室大小及室间隔、后壁厚度，评估心脏是否出现长期负荷下的代偿性增厚或扩大。",
+      "sourceIds": [
+        "echo-medline",
+        "heart-tests-nhlbi"
+      ]
+    },
+    {
+      "name": "室壁运动与心包状态",
+      "text": "观察各节段心肌收缩是否协调同步，以及心脏外层心包腔有无异常积液。",
+      "sourceIds": [
+        "echo-medline",
+        "heart-tests-nhlbi"
+      ]
+    }
+  ],
+  "chain": [
+    "超声探头经胸壁发射声波，实时成像心脏结构与血流",
+    "分别评估心腔室壁、瓣膜开合与射血收缩/舒张功能",
+    "区分生理性微量反流、年龄弹性变化与器质性负荷改变",
+    "结合心电图、血压与症状决定常规观察或心内科复核"
+  ],
+  "chainSourceIds": [
+    "echo-medline",
+    "valve-nhlbi",
+    "heart-tests-nhlbi"
+  ],
+  "tip": "高灵敏度彩超查出的孤立微量或轻度二/三尖瓣反流、轻度舒张弹性下降在中青年与中老年体检中都极常见，单凭这两句描述不能直接等同于瓣膜病或心衰，应结合心腔结构、血压与临床症状综合看待。",
+  "figures": [
+    {
+      "key": "echocardiography",
+      "alt": "医学科普插图：细线淡彩描绘的心脏四腔室与瓣膜纵切面，上方超声探头发出柔和声波弧观察心腔血流与瓣膜开合，不含文字与数字。",
+      "caption": "心脏彩超就像给心脏拍动态结构与血流影片：看腔室大小、看瓣膜单向开关、看每次泵血的协调性。",
+      "simplification": "图为心脏结构与彩色超声观察原理的科普示意，不按真实比例绘制，也不包含心腔内径或射血分数判定数值。",
+      "sourceIds": [
+        "echo-medline",
+        "valve-nhlbi",
+        "heart-tests-nhlbi"
+      ],
+      "attribution": {
+        "kind": "ai-generated",
+        "name": "AI 生成插图",
+        "model": "gpt-image-2.6",
+        "assetSha256": "c6d8fd90ff9620d97d32582f2d26f99478a85833403e1db779297f0e0d5adc5b"
+      },
+      "src": "/media/fig-echocardiography.webp",
+      "width": 960,
+      "height": 640,
+      "legend": [
+        {
+          "title": "心腔与室壁",
+          "text": "观察四个心腔大小及心肌厚薄，反映心脏长期承受压力负荷的状态。"
+        },
+        {
+          "title": "瓣膜单向阀门",
+          "text": "查看二尖瓣、三尖瓣等开合是否顺畅，区分生理性轻微渗漏与明显病变。"
+        },
+        {
+          "title": "泵血与舒张节律",
+          "text": "同步评估心肌收缩泵血效率（LVEF）与舒张期放松充血的顺应性。"
+        }
+      ]
+    }
+  ],
+  "organ": "心脏",
+  "relatedOrgans": [
+    {
+      "id": "heart",
+      "title": "心脏"
+    }
+  ],
+  "related": [
+    "ecg",
+    "pressure",
+    "carotid-ultrasound"
+  ],
+  "kind": "indicator",
+  "category": "circulation",
+  "version": 1,
+  "updatedAt": "2026-12-01",
+  "reviewStatus": "pending",
+  "contentRisk": "foundational",
+  "publicationReady": true,
+  "applicability": "面向体检做完心脏彩超（超声心动图），想看懂瓣膜轻度反流、射血分数与舒张功能描述的一般成年读者。",
+  "limitations": "不提供心腔毫米参考值、射血分数分级切点、反流严重度诊断判定或个体化心血管治疗方案；有胸闷气短等症状请及时咨询心血管内科医生。",
+  "references": [
+    {
+      "id": "echo-medline",
+      "publisher": "美国国家医学图书馆（NLM）· MedlinePlus",
+      "title": "Echocardiogram",
+      "url": "https://medlineplus.gov/lab-tests/echocardiogram/",
+      "scope": "经胸超声心动图的检查方式、观察结构与血流、LVEF 含义及检查前无需特殊准备的说明",
+      "locator": "What is an echocardiogram?; What happens during an echocardiogram?; What do the results mean?",
+      "accessedAt": "2026-12-01",
+      "language": "en",
+      "type": "机构健康科普",
+      "publicationDate": null
+    },
+    {
+      "id": "heart-tests-nhlbi",
+      "publisher": "美国国立心肺血液研究所（NHLBI）",
+      "title": "Heart Tests",
+      "url": "https://www.nhlbi.nih.gov/health/heart-tests",
+      "scope": "超声心动图、心电图与其他心血管影像检查之间的分工互补关系",
+      "locator": "Echocardiography; Electrocardiogram (EKG)",
+      "accessedAt": "2026-12-01",
+      "language": "en",
+      "type": "机构健康科普",
+      "publicationDate": null
+    },
+    {
+      "id": "valve-nhlbi",
+      "publisher": "美国国立心肺血液研究所（NHLBI）",
+      "title": "Heart Valve Diseases",
+      "url": "https://www.nhlbi.nih.gov/health/heart-valve-diseases",
+      "scope": "心脏瓣膜反流（Regurgitation）的基本概念、轻微渗漏可无症状及超声在随访中的作用",
+      "locator": "What Are Heart Valve Diseases?; Diagnosis",
+      "accessedAt": "2026-12-01",
+      "language": "en",
+      "type": "机构健康科普",
+      "publicationDate": null
+    },
+    {
+      "id": "heart-failure-nhlbi",
+      "publisher": "美国国立心肺血液研究所（NHLBI）",
+      "title": "Heart Failure — Diagnosis",
+      "url": "https://www.nhlbi.nih.gov/health/heart-failure/diagnosis",
+      "scope": "收缩功能（射血分数）与舒张充盈功能的区分，以及高血压与心肌重构背景",
+      "locator": "Echocardiography; Ejection Fraction",
+      "accessedAt": "2026-12-01",
+      "language": "en",
+      "type": "机构健康科普",
+      "publicationDate": null
+    }
+  ],
+  "descriptionSourceIds": [
+    "echo-medline",
+    "heart-tests-nhlbi"
+  ],
+  "tipSourceIds": [
+    "valve-nhlbi",
+    "heart-failure-nhlbi"
+  ]
+}

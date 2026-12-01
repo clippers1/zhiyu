@@ -26,29 +26,63 @@
     "甲状腺抗体",
     "TPOAb",
     "TgAb",
-    "甲状腺素"
+    "甲状腺素",
+    "TT3",
+    "TT4",
+    "游离T3",
+    "游离T4",
+    "TRAb",
+    "抗甲状腺过氧化物酶抗体",
+    "抗甲状腺球蛋白抗体",
+    "桥本甲状腺炎"
   ],
   "number": "08",
   "desc": "甲状腺功能血液检查常测量 TSH 和甲状腺激素。脑下垂体释放 TSH，向甲状腺发出调节信号；甲状腺产生的 T4 和 T3 参与身体能量使用等过程。",
   "metrics": [
     {
       "name": "促甲状腺激素（TSH）",
-      "text": "TSH 由脑下垂体产生，调节甲状腺制造和释放激素，常作为甲状腺功能评估的重要起点。",
+      "text": "由脑垂体分泌的「总调度指令」，对体内甲状腺激素微小变化最为敏感，是甲功筛查的第一观察窗口。",
       "sourceIds": [
+        "tsh",
         "thyroid-tests"
       ]
     },
     {
-      "name": "甲状腺素（T4）",
-      "text": "T4 是甲状腺产生的主要激素之一，检查可测总 T4 或游离 T4。",
+      "name": "游离甲状腺素（FT4）与总甲状腺素（TT4）",
+      "text": "T4 是甲状腺分泌量最大的主力激素；其中未与蛋白结合的「游离 FT4」才是真正能进入细胞发挥活性的部分，受血液蛋白浓度波动干扰更小。",
       "sourceIds": [
+        "t4",
         "thyroid-tests"
       ]
     },
     {
-      "name": "三碘甲状腺原氨酸（T3）",
-      "text": "T3 是另一种甲状腺激素，通常与 TSH、T4 以及具体检查目的一起理解。",
+      "name": "游离三碘甲状腺原氨酸（FT3）与总 T3（TT3）",
+      "text": "生物活性更强的甲状腺激素，大部分由 T4 在外周组织转化而来，常与 TSH、FT4 联看以反映代谢节律状态。",
       "sourceIds": [
+        "t3",
+        "thyroid-tests"
+      ]
+    },
+    {
+      "name": "抗甲状腺过氧化物酶抗体（TPOAb）",
+      "text": "体检甲功五项/七项最常见的自身免疫抗体之一；单项升高提示可能存在自身免疫性甲状腺背景（如桥本倾向），但只要 TSH 和 FT4 正常，通常以定期随访甲功为主。",
+      "sourceIds": [
+        "thyroid-ab",
+        "thyroid-tests"
+      ]
+    },
+    {
+      "name": "抗甲状腺球蛋白抗体（TgAb）",
+      "text": "常与 TPOAb 同步出现在自身免疫性甲状腺背景中，也用于甲状腺术后随访时辅助核对甲状腺球蛋白读数。",
+      "sourceIds": [
+        "thyroid-ab"
+      ]
+    },
+    {
+      "name": "促甲状腺激素受体抗体（TRAb，必要时延伸）",
+      "text": "一般不在普通体检基础包内，多在甲功提示亢进倾向时由医生加查，用于帮助鉴别甲状腺功能亢进的具体来源。",
+      "sourceIds": [
+        "thyroid-ab",
         "thyroid-tests"
       ]
     }
@@ -74,7 +108,7 @@
   "category": "endocrine",
   "featured": false,
   "version": 2,
-  "updatedAt": "2026-10-27",
+  "updatedAt": "2026-12-01",
   "reviewStatus": "pending",
   "contentRisk": "foundational",
   "publicationReady": true,
@@ -137,6 +171,18 @@
       "scope": "参考区间的来源与结果解释限制",
       "locator": "What is a reference range?",
       "accessedAt": "2026-10-27",
+      "language": "en",
+      "type": "机构健康科普",
+      "publicationDate": null
+    },
+    {
+      "id": "thyroid-ab",
+      "publisher": "美国国家医学图书馆（NLM）· MedlinePlus",
+      "title": "Thyroid Antibodies",
+      "url": "https://medlineplus.gov/lab-tests/thyroid-antibodies/",
+      "scope": "甲状腺自身抗体（TPOAb、TgAb、TRAb）在识别自身免疫性甲状腺背景中的作用及需与 TSH/FT4 联读原则",
+      "locator": "What are thyroid antibodies?; What do the results mean?",
+      "accessedAt": "2026-12-01",
       "language": "en",
       "type": "机构健康科普",
       "publicationDate": null

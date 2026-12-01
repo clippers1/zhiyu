@@ -34,7 +34,8 @@ import IndicatorVisualLab, { hasIndicatorVisualLab } from "./IndicatorVisualLab"
 import ConceptSlice3D from "./three/ConceptSlice3D";
 import InlineGlossaryText from "./InlineGlossaryText";
 import FigureLightbox from "./FigureLightbox";
-import DoctorChecklist from "./DoctorChecklist";
+import ReportPanelTable from "./ReportPanelTable";
+import VisitPrepNote from "./VisitPrepNote";
 
 function FigureBlock({ figure, id = "article-figure", onZoom }) {
   const [imageFailed, setImageFailed] = useState(false);
@@ -220,23 +221,23 @@ export default function Article({
     { href: "#article-overview", label: "它是什么" },
     ...(hasReportRows ? [{ href: "#article-report-rows", label: "单子上的位置" }] : []),
     ...(figures.firstAnchor ? [{ href: `#${figures.firstAnchor}`, label: "图解" }] : []),
+    ...(detail.metrics?.length ? [{ href: "#article-metrics", label: "常见子项目", highlight: detail.metrics.length >= 6 }] : []),
     ...(!isOrgan && hasIndicatorVisualLab(id)
       ? [{ href: "#article-visual-lab", label: isStory ? "互动原理图解" : "专项交互图解", highlight: true }]
       : []),
-    ...(!isStory && detail.chain?.length >= 3 ? [{ href: "#article-flowchart", label: "可视化流程图" }] : []),
     ...(longForm
       ? detail.sections.slice(1).map((section, index) => ({
           href: `#article-section-${index + 2}`,
           label: section.short || section.title,
         }))
       : []),
-    ...(detail.metrics?.length ? [{ href: "#article-metrics", label: "常见项目" }] : []),
+    ...(!isStory && detail.chain?.length >= 3 ? [{ href: "#article-flowchart", label: "看单流程图" }] : []),
     ...(questions.length > 0
       ? [{ href: "#article-questions", label: longForm && detail.faq?.length ? "常见问题" : "术语问答" }]
       : []),
     ...(!longForm && detail.chain?.length > 0 ? [{ href: "#article-process", label: "理解过程" }] : []),
     ...(detail.tip ? [{ href: "#article-reminder", label: "不能说明什么" }] : []),
-    ...(!isStory && !isOrgan ? [{ href: "#article-doctor-checklist", label: "复诊提问清单" }] : []),
+    ...(!isStory && !isOrgan ? [{ href: "#article-visit-prep", label: "复诊实用贴士" }] : []),
     { href: "#article-source-panel", label: "核对来源" },
   ] : [];
 
@@ -408,61 +409,41 @@ export default function Article({
           </header>
           {entryFigure && <FigureBlock key={detail.id} figure={entryFigure} onZoom={setLightboxFigure} />}
           {figures.opening && <FigureBlock key={`${detail.id}-opening`} figure={figures.opening} onZoom={setLightboxFigure} />}
-          {!isOrgan && <IndicatorVisualLab detail={detail} />}
-          {!isStory && (
-            <IndicatorFlowchart
-              detail={detail}
-              relatedIndicators={relatedIndicators}
-              go={go}
-              onOpen={onOpen}
-            />
+          {longForm && Boolean(detail.metrics?.length) && (
+            <ReportPanelTable detail={detail} isStory={isStory} onOpen={onOpen} />
           )}
+          {!isOrgan && <IndicatorVisualLab detail={detail} />}
           {!isStory && <ConceptSlice3D id={id} />}
           <nav className="reading-toc" aria-label="文章目录">
             <span>深入阅读</span>
             <a href="#article-overview">它是什么</a>
             {hasReportRows && <a href="#article-report-rows">单子上的位置</a>}
             {figures.firstAnchor && <a href={`#${figures.firstAnchor}`}>图解</a>}
+            {Boolean(detail.metrics?.length) && <a href="#article-metrics">常见子项目</a>}
             {!isOrgan && hasIndicatorVisualLab(id) && (
               <a href="#article-visual-lab">{isStory ? "互动原理图解" : "专项交互图解"}</a>
             )}
-            {!isStory && detail.chain?.length >= 3 && <a href="#article-flowchart">可视化流程图</a>}
             {longForm && detail.sections.slice(1).map((section, index) => (
               <a key={section.title} href={`#article-section-${index + 2}`}>{section.short || section.title}</a>
             ))}
-            {Boolean(detail.metrics?.length) && <a href="#article-metrics">常见项目</a>}
+            {!isStory && detail.chain?.length >= 3 && <a href="#article-flowchart">看单流程图</a>}
             {questions.length > 0 && <a href="#article-questions">{longForm && detail.faq?.length ? "常见问题" : "术语问答"}</a>}
             {!longForm && detail.chain?.length > 0 && <a href="#article-process">理解过程</a>}
             {detail.tip && <a href="#article-reminder">不能说明什么</a>}
-            {!isStory && !isOrgan && <a href="#article-doctor-checklist">复诊提问清单</a>}
+            {!isStory && !isOrgan && <a href="#article-visit-prep">复诊实用贴士</a>}
             <a href="#article-source-panel">核对来源</a>
           </nav>
           <div className="detail-body">
             {longForm ? (
               <>
                 <LongForm detail={detail} figures={figures} onZoom={setLightboxFigure} onOpen={onOpen} />
-                {Boolean(detail.metrics?.length) && (
-                  <>
-                    <h2 id="article-metrics">{isStory ? "" : <i>附</i>}常见项目与分工</h2>
-                    <div className="metric-list">
-                      {detail.metrics.map((metric, i) => (
-                        <div key={metric.name}>
-                          <span>0{i + 1}</span>
-                          <div>
-                            <h3>{metric.name}</h3>
-                            <p>
-                              {metric.text}
-                              <Citation
-                                ids={metric.sourceIds}
-                                references={detail.references}
-                                prefix="article-source"
-                              />
-                            </p>
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                  </>
+                {!isStory && (
+                  <IndicatorFlowchart
+                    detail={detail}
+                    relatedIndicators={relatedIndicators}
+                    go={go}
+                    onOpen={onOpen}
+                  />
                 )}
               </>
             ) : (
@@ -536,7 +517,7 @@ export default function Article({
               </section>
             )}
             {!isStory && !isOrgan && (
-              <DoctorChecklist detail={detail} relatedIndicators={relatedIndicators} />
+              <VisitPrepNote detail={detail} />
             )}
             <SourceReferences content={detail} prefix="article-source" />
             <FeedbackBox content={detail} />

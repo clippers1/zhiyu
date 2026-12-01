@@ -86,6 +86,20 @@
       "prompt": "Contemporary scientific editorial ink-and-wash medical illustration of cardiac electrical rhythm in a balanced 3:2 plate: an ultra-fine graphite pen-and-stipple anatomical heart with delicate translucent blush-rose watercolor wash centered in the upper half, gently linked downward to a crisp fine graphite ink heartbeat waveform trace gliding across faint archival ruled horizontal lines below, with calm graphite peaks and a single restrained mineral terracotta-ink premature beat peak. Generous airy cotton paper margin, zero grid numbers, zero letters.",
       "generatedAt": "2026-11-30T13:52:19.969Z"
     },
+    "fig-echocardiography": {
+      "id": "fig-echocardiography",
+      "kind": "figure",
+      "src": "/media/fig-echocardiography.webp",
+      "model": "gpt-image-2.6",
+      "width": 960,
+      "height": 640,
+      "bytes": 86082,
+      "sha256": "c6d8fd90ff9620d97d32582f2d26f99478a85833403e1db779297f0e0d5adc5b",
+      "rawSha256": "1f6936e87fcdea76039a235bdce47be6bee1048feeed6bcb3b8960ad0fee53b7",
+      "background": "opaque",
+      "prompt": "Contemporary scientific editorial ink-and-wash medical illustration of cardiac ultrasound (echocardiography) in a balanced 3:2 plate: a refined longitudinal four-chamber anatomical cross-section of a human heart drawn in ultra-fine graphite pen and translucent blush-rose watercolor wash showing delicate valve leaflets and graceful subtle sienna-terracotta curved directional blood-flow wisps moving smoothly through the chambers, gently scanned from the upper-left chest angle by a minimalist hairline ultrasound transducer emitting three whisper-thin arched sound-wave arcs. Generous warm cotton paper margin, zero text, zero numbers, zero letters.",
+      "generatedAt": "2026-12-01T02:40:08.059Z"
+    },
     "fig-fasting-test": {
       "id": "fig-fasting-test",
       "kind": "figure",
@@ -197,6 +211,20 @@
       "background": "opaque",
       "prompt": "Contemporary scientific editorial ink-and-wash medical illustration of a non-invasive urea breath test for H. pylori in a balanced 3:2 plate: an anatomical fine-pen stylized stomach contour on the left washed in translucent warm parchment and pale sage-celadon, releasing a graceful rising stream of delicate stippled micro-bubbles along a curved hairline flow path into a clean simple sketched breath collection pouch on the right. Purely calm scientific clarity, generous warm cotton paper margin, zero text, zero numbers.",
       "generatedAt": "2026-11-30T14:16:51.181Z"
+    },
+    "fig-hcy-crp": {
+      "id": "fig-hcy-crp",
+      "kind": "figure",
+      "src": "/media/fig-hcy-crp.webp",
+      "model": "gpt-image-2.6",
+      "width": 960,
+      "height": 640,
+      "bytes": 85618,
+      "sha256": "944a0d33ddeb663526d498e90bf6a977daead1c11587ebe29af1e73d6d5242b7",
+      "rawSha256": "fb6c15413756ec182a82bf363f8b98ea68ed6715fb14570f0ebf1d3324c5f049",
+      "background": "opaque",
+      "prompt": "Contemporary scientific editorial ink-and-wash medical illustration of homocysteine metabolism and high-sensitivity C-reactive protein vascular signaling in a balanced 3:2 plate: a refined horizontal fine-line cross-section of a serene blood vessel carrying calm stippled cells, paired on the left with a delicate botanical-style circular metabolic cycle of tiny slate-teal folate and vitamin cofactor nodes gently transforming muted ochre homocysteine beads, and on the right with a subtle pale parchment liver silhouette releasing delicate pentameric five-dot ring motifs (CRP concept) floating quietly into the vessel stream. Generous warm cotton paper margin, zero text, zero numbers, zero letters.",
+      "generatedAt": "2026-12-01T02:39:53.672Z"
     },
     "fig-hepatitis-b": {
       "id": "fig-hepatitis-b",
@@ -463,6 +491,20 @@
       "background": "opaque",
       "prompt": "Contemporary scientific editorial ink-and-wash medical illustration of the three urinalysis inspection steps arranged cleanly from left to right in a balanced 3:2 plate: on the left a slender delicate pen-drawn glass specimen vial with very faint pale warm-ochre fluid wash, in the center a vertical thin laboratory test strip showing three quiet pastel mineral reagent squares (pale slate, soft parchment, faint ochre), and on the right a hairline circular microscope field revealing tiny delicate stippled cells and smooth mineral rings. Generous calm warm cotton paper margin, zero text, zero numbers.",
       "generatedAt": "2026-11-30T14:13:23.707Z"
+    },
+    "fig-urinary-ultrasound": {
+      "id": "fig-urinary-ultrasound",
+      "kind": "figure",
+      "src": "/media/fig-urinary-ultrasound.webp",
+      "model": "gpt-image-2.6",
+      "width": 960,
+      "height": 640,
+      "bytes": 57130,
+      "sha256": "8748276634fecc6ee259234f2c6991323b5c8022f2b9af7ef12b7a5d994d6528",
+      "rawSha256": "8784877e37be05adb727914614acbc40f6eab57c448670ec9665865dd939a93c",
+      "background": "opaque",
+      "prompt": "Contemporary scientific editorial ink-and-wash medical illustration of renal and urinary tract ultrasound in a balanced 3:2 plate: an exquisite fine-graphite cross-section of one anatomical kidney and proximal ureter washed in airy translucent misty Prussian-slate watercolor, cleanly contrasting one smooth pale clear circular fluid sac at the outer cortex (simple renal cyst concept) and one tiny stippled muted raw-ochre pebble resting calmly inside a lower renal calyx (renal calculus concept), gently scanned from the side by a minimalist hairline ultrasound transducer emitting three whisper-thin arched sound-wave lines. Generous warm cotton paper margin, zero text, zero numbers, zero letters.",
+      "generatedAt": "2026-12-01T02:39:39.314Z"
     },
     "fig-vitamin-d-ferritin": {
       "id": "fig-vitamin-d-ferritin",

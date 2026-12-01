@@ -1,0 +1,79 @@
+/* 每篇专属轻量「复诊实用贴士」卡片（替代旧版模板勾选清单） */
+.visit-prep-note {
+  margin: 28px 0;
+  padding: 20px 22px;
+  border-radius: 16px;
+  border: 1px solid var(--rule);
+  background: var(--surface);
+  scroll-margin-top: 88px;
+}
+
+.visit-prep-head {
+  margin-bottom: 14px;
+}
+
+.visit-prep-kicker {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent);
+  margin-bottom: 4px;
+}
+
+.visit-prep-head h2,
+.detail-body .visit-prep-head h2 {
+  margin: 0;
+  padding: 0;
+  border-top: 0;
+  font-size: 18px;
+  line-height: 1.35;
+  color: var(--ink);
+}
+
+.visit-prep-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+}
+
+.visit-prep-item {
+  padding: 13px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--rule);
+  background: var(--card);
+}
+
+.visit-prep-item dt {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--accent-deep);
+  margin-bottom: 6px;
+}
+
+.visit-prep-item dd {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: var(--ink-2);
+}
+
+.visit-prep-disclaimer {
+  margin: 12px 0 0;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--ink-3);
+}
+
+@media (max-width: 760px) {
+  .visit-prep-note {
+    padding: 16px 14px;
+  }
+
+  .visit-prep-grid {
+    grid-template-columns: 1fr;
+  }
+}

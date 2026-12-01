@@ -120,27 +120,20 @@ try {
   assert.equal((await decode()).height, 1440);
   await page.keyboard.press('Escape');
 
-  // Doctor visit checklist interaction + copy + 320px responsive check
-  const checklist = page.locator('#article-doctor-checklist');
-  await checklist.scrollIntoViewIfNeeded();
-  await expect(checklist).toBeVisible();
-  await page.evaluate(() => {
-    Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: async text => { window.copiedChecklist = text; } } });
-  });
-  await checklist.getByRole('button', { name: /复制提问清单/ }).click();
-  await expect(checklist.locator('.checklist-status')).toContainText('已复制');
-  const copiedChecklist = await page.evaluate(() => window.copiedChecklist);
-  assert.match(copiedChecklist, /乙肝两对半/);
-  assert.match(copiedChecklist, /不含个人检查数值或医学诊断结论/);
+  // Tailored per-indicator visit prep card + 320px responsive check
+  const visitPrep = page.locator('#article-visit-prep');
+  await visitPrep.scrollIntoViewIfNeeded();
+  await expect(visitPrep).toBeVisible();
+  await expect(visitPrep).toContainText('感染科');
   if (process.env.SCREENSHOT_DIR) {
     await page.setViewportSize({ width: 900, height: 1100 });
-    await checklist.evaluate(el => el.scrollIntoView({ block: 'center' }));
+    await visitPrep.evaluate(el => el.scrollIntoView({ block: 'center' }));
     await page.waitForTimeout(150);
-    await checklist.screenshot({ path: `${shotDir}/doctor-checklist.png` });
+    await visitPrep.screenshot({ path: `${shotDir}/visit-prep.png` });
     await page.setViewportSize({ width: 390, height: 844 });
   }
   await page.setViewportSize({ width: 320, height: 844 });
-  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'Checklist + family share buttons overflow at 320px');
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'Visit prep + family share buttons overflow at 320px');
   await page.setViewportSize({ width: 390, height: 844 });
   if (ssr) {
     const noJS = await browser.newPage({ javaScriptEnabled: false });

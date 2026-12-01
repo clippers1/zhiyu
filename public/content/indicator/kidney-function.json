@@ -29,7 +29,13 @@
     "肾损伤",
     "尿素氮",
     "BUN",
-    "蛋白尿"
+    "蛋白尿",
+    "UREA",
+    "血尿素氮",
+    "尿素",
+    "Cys-C",
+    "胱抑素C",
+    "β2微球蛋白"
   ],
   "number": "06",
   "format": "article",
@@ -227,24 +233,42 @@
   ],
   "metrics": [
     {
-      "name": "血肌酐",
-      "text": "肌酐是肌肉日常活动产生的废物，主要由肾脏从血液中过滤。血肌酐会受到肌肉量等因素影响。",
+      "name": "血肌酐（CREA / Scr）",
+      "text": "肌肉日常代谢产生的废物，主要经肾小球滤过排出；读数会受个人肌肉量、前一天高蛋白饮食或剧烈健身影响。",
       "sourceIds": [
         "creatinine"
       ]
     },
     {
       "name": "估算肾小球滤过率（eGFR）",
-      "text": "eGFR 通常根据血肌酐以及年龄、性别等信息估算，用来描述肾脏过滤血液的总体能力。",
+      "text": "结合血肌酐、年龄和性别公式推算出的综合滤过效率指标，比单独看血肌酐更能客观衡量肾脏整体工作能力。",
       "sourceIds": [
-        "gfr"
+        "gfr",
+        "kidney"
+      ]
+    },
+    {
+      "name": "血尿素氮（BUN / UREA）",
+      "text": "蛋白质消化分解产生的含氮废物经肾排出；前两天大鱼大肉、喝水太少或轻度脱水都可能让 BUN 单独轻微偏高，需和肌酐/eGFR 一起对照。",
+      "sourceIds": [
+        "bun-test",
+        "kidney"
+      ]
+    },
+    {
+      "name": "胱抑素 C（Cys-C）",
+      "text": "全身有核细胞以相对恒定速度产生的小分子蛋白，几乎不受肌肉量多少和肉类饮食干扰，常用来补充复核肌肉发达者或消瘦者的肾滤过评估。",
+      "sourceIds": [
+        "gfr",
+        "kidney"
       ]
     },
     {
       "name": "尿白蛋白肌酐比（UACR）",
-      "text": "UACR 比较尿中白蛋白与肌酐，有助于减少尿液浓稀差异对单次白蛋白结果的影响。",
+      "text": "从尿液侧检测极微量白蛋白渗漏的灵敏窗口，常比血肌酐更早提示肾小球滤过屏障变化。",
       "sourceIds": [
-        "uacr"
+        "uacr",
+        "kidney"
       ]
     }
   ],
@@ -301,7 +325,7 @@
   "kind": "indicator",
   "category": "urinary",
   "version": 2,
-  "updatedAt": "2026-10-27",
+  "updatedAt": "2026-12-01",
   "reviewStatus": "pending",
   "contentRisk": "foundational",
   "publicationReady": true,
@@ -352,6 +376,18 @@
       "scope": "肾脏的过滤与调节功能",
       "locator": "Why are the kidneys important?; How do my kidneys work?",
       "accessedAt": "2026-10-27",
+      "language": "en",
+      "type": "机构健康科普",
+      "publicationDate": null
+    },
+    {
+      "id": "bun-test",
+      "publisher": "美国国家医学图书馆（NLM）· MedlinePlus",
+      "title": "BUN (Blood Urea Nitrogen)",
+      "url": "https://medlineplus.gov/lab-tests/bun-blood-urea-nitrogen/",
+      "scope": "血尿素氮（BUN）反映蛋白质代谢废物排出，受高蛋白饮食、饮水不足脱水影响明显",
+      "locator": "What is a BUN test?; What do the results mean?",
+      "accessedAt": "2026-12-01",
       "language": "en",
       "type": "机构健康科普",
       "publicationDate": null

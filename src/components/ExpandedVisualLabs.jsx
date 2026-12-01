@@ -760,3 +760,285 @@ export function VitaminDFerritinLab({ detail }) {
     </div>
   );
 }
+
+/* -------------------------------------------------------------------------- */
+/* 24. Echocardiography Lab (echocardiography)                                */
+/* -------------------------------------------------------------------------- */
+const ECHO_MODES = [
+  {
+    id: "regurg",
+    label: "瓣膜轻度反流",
+    tag: "健康成人体检中极其常见",
+    leftTitle: "正常单向阀门",
+    leftNote: "血液向前泵出后瓣叶迅速闭合，彩超偶见极细微渗漏属常见生理现象",
+    rightTitle: "孤立轻度反流怎么看？",
+    rightNote: "若瓣膜柔软、心腔不大、无胸闷气短，通常按常规体检随访即可",
+    summary: "高灵敏度彩色多普勒超声能拍到瓣膜关闭瞬间极其微弱的回流。体检偶然发现的孤立微量或轻度三尖瓣/二尖瓣反流，大多属于生理性关闭渗漏，不能直接等同于严重瓣膜病。",
+    sourceIds: ["valve-nhlbi", "echo-medline"],
+  },
+  {
+    id: "lvef",
+    label: "射血分数（LVEF）",
+    tag: "衡量泵血效率而非 100% 满分",
+    leftTitle: "舒张期充盈装血",
+    leftNote: "左心室放松接纳来自肺静脉的含氧血，为下一次泵血蓄力",
+    rightTitle: "收缩期泵出比例",
+    rightNote: "每次收缩只泵出其中一部分比例，腔内本就会留有余血，正常远非 100%",
+    summary: "左室射血分数（LVEF）表示每次心跳左心室向外泵出血液占腔内总血量的比例，主要反映收缩挤血力气；即使收缩力正常，也仍要配合舒张功能与心腔大小一起阅读。",
+    sourceIds: ["echo-medline", "heart-failure-nhlbi"],
+  },
+  {
+    id: "diastolic",
+    label: "左室舒张功能减退",
+    tag: "常见于年龄增长与血压背景",
+    leftTitle: "年轻柔软心肌",
+    leftNote: "收缩结束后快速放松回弹，血液顺畅回流进心室",
+    rightTitle: "弹性轻度下降",
+    rightNote: "随年龄增长或长期血压偏高，心肌略变僵硬，放松速度稍减慢",
+    summary: "单纯超声提示「左室舒张功能减退」在四十岁以上或血压偏高人群中很常见，若日常爬楼活动自如、无浮肿气喘，不应直接等同于心衰，重在管好血压与规律运动。",
+    sourceIds: ["heart-failure-nhlbi", "echo-medline"],
+  },
+];
+
+export function EchoVisualLab({ detail }) {
+  const [modeId, setModeId] = useState("regurg");
+  const cur = ECHO_MODES.find((m) => m.id === modeId) || ECHO_MODES[0];
+
+  return (
+    <div className="vlab-body">
+      <div className="vlab-pills" role="group" aria-label="切换心脏彩超核心概念">
+        {ECHO_MODES.map((m) => (
+          <button
+            key={m.id}
+            type="button"
+            aria-pressed={modeId === m.id}
+            className={modeId === m.id ? "active" : ""}
+            onClick={() => setModeId(m.id)}
+          >
+            {m.label}
+          </button>
+        ))}
+      </div>
+
+      <div className="vlab-stage-card">
+        <svg viewBox="0 0 600 184" className="vlab-svg" role="img" aria-label={`心脏彩超概念对比：${cur.label}`}>
+          <rect x="0" y="0" width="600" height="184" rx="14" fill="#f7fafa" />
+          <rect x="20" y="20" width="268" height="114" rx="14" fill="#eef8f7" stroke="#0f766e" strokeWidth="1.8" />
+          <text x="154" y="48" textAnchor="middle" className="vlab-box-title">{cur.leftTitle}</text>
+          <text x="154" y="76" textAnchor="middle" className="vlab-mini-tag">{cur.leftNote.slice(0, 17)}</text>
+          <text x="154" y="96" textAnchor="middle" className="vlab-mini-tag">{cur.leftNote.slice(17)}</text>
+
+          <rect x="312" y="20" width="268" height="114" rx="14" fill="#ffffff" stroke="#d5e4e2" strokeWidth="1.8" />
+          <text x="446" y="48" textAnchor="middle" className="vlab-box-title">{cur.rightTitle}</text>
+          <text x="446" y="76" textAnchor="middle" className="vlab-mini-tag">{cur.rightNote.slice(0, 17)}</text>
+          <text x="446" y="96" textAnchor="middle" className="vlab-mini-tag">{cur.rightNote.slice(17)}</text>
+
+          <rect x="20" y="144" width="560" height="28" rx="8" fill="#ffffff" stroke="#dce7ea" />
+          <text x="300" y="162" textAnchor="middle" className="vlab-mini-tag active">
+            读报告提示：{cur.tag}
+          </text>
+        </svg>
+      </div>
+
+      <div className="vlab-explain" aria-live="polite">
+        <div className="vlab-explain-head">
+          <b>{cur.label}</b>
+          <span>心脏彩超看结构与血流，与心电图互为补充</span>
+        </div>
+        <p>
+          {cur.summary}
+          <Citation ids={cur.sourceIds} references={detail.references} prefix="article-source" />
+        </p>
+      </div>
+    </div>
+  );
+}
+
+/* -------------------------------------------------------------------------- */
+/* 25. Urinary Ultrasound Lab (urinary-ultrasound)                            */
+/* -------------------------------------------------------------------------- */
+const URINARY_MODES = [
+  {
+    id: "cyst",
+    label: "单纯性肾囊肿",
+    tag: "薄壁清亮小水泡，随年龄常见且多属良性",
+    tone: "#0f766e",
+    fill: "#eef8f7",
+    echoFeature: "无回声圆球 · 边界光滑清晰",
+    action: "形态单纯且无症状时多按常规年度超声随访对比",
+    summary: "单纯性肾囊肿就像肾脏上长出的小水泡，并不是实性肿瘤，也不同于家族遗传性的多囊肾病。绝大多数体积不大、无分隔无症状者不影响肾功能。",
+    sourceIds: ["kidney-cysts-niddk"],
+  },
+  {
+    id: "stone",
+    label: "肾结石 / 强回声",
+    tag: "矿物质沉积形成固态颗粒，典型伴声影",
+    tone: "#b45309",
+    fill: "#fff8f0",
+    echoFeature: "强回声光团 · 后方常伴声影",
+    action: "多饮水并结合尿常规潜血、尿酸与医生评估位置变化",
+    summary: "饮水偏少、尿液浓缩易促使矿物质析出形成结晶或结石。静息在肾盏的小结石常无痛感，但若掉入输尿管堵塞通路，则可能引起腰腹绞痛或肾积水。",
+    sourceIds: ["kidney-stones-niddk", "ultrasound-medline"],
+  },
+  {
+    id: "hydro",
+    label: "肾盂分离与憋尿",
+    tag: "轻度分离先排除「检查前憋尿太满」",
+    tone: "#3b6e96",
+    fill: "#eff5fa",
+    echoFeature: "集合系统轻度分离 · 排尿后可复测",
+    action: "先核实检查时是否过度憋尿，排空膀胱复查仍存在再排查梗阻",
+    summary: "做腹部或盆腔 B 超前大量喝水强忍憋尿，会让膀胱压力一过性回传至肾盂造成轻度分离；排完尿复扫常可消失。持续存在的肾积水则需排查结石或排尿不畅。",
+    sourceIds: ["hydronephrosis-medline", "ultrasound-medline"],
+  },
+];
+
+export function UrinaryUltrasoundLab({ detail }) {
+  const [modeId, setModeId] = useState("cyst");
+  const cur = URINARY_MODES.find((m) => m.id === modeId) || URINARY_MODES[0];
+
+  return (
+    <div className="vlab-body">
+      <div className="vlab-pills" role="group" aria-label="切换泌尿系超声常见发现">
+        {URINARY_MODES.map((m) => (
+          <button
+            key={m.id}
+            type="button"
+            aria-pressed={modeId === m.id}
+            className={modeId === m.id ? "active" : ""}
+            onClick={() => setModeId(m.id)}
+          >
+            {m.label}
+          </button>
+        ))}
+      </div>
+
+      <div className="vlab-stage-card">
+        <svg viewBox="0 0 600 180" className="vlab-svg" role="img" aria-label={`泌尿系超声常见发现示意：${cur.label}`}>
+          <rect x="0" y="0" width="600" height="180" rx="14" fill="#f7fafa" />
+          <rect x="20" y="22" width="256" height="106" rx="14" fill={cur.fill} stroke={cur.tone} strokeWidth="2" />
+          <text x="148" y="54" textAnchor="middle" className="vlab-box-title">超声影像典型写法</text>
+          <text x="148" y="88" textAnchor="middle" style={{ fontSize: "13px", fontWeight: 700, fill: cur.tone }}>
+            {cur.echoFeature}
+          </text>
+
+          <line x1="282" y1="75" x2="316" y2="75" stroke={cur.tone} strokeWidth="2.2" strokeDasharray="5 4" className="vlab-dash-right" />
+
+          <rect x="324" y="22" width="256" height="106" rx="14" fill="#ffffff" stroke="#d5e4e2" strokeWidth="1.8" />
+          <text x="452" y="54" textAnchor="middle" className="vlab-box-title">临床常见思路</text>
+          <text x="452" y="84" textAnchor="middle" className="vlab-mini-tag">{cur.action.slice(0, 16)}</text>
+          <text x="452" y="104" textAnchor="middle" className="vlab-mini-tag">{cur.action.slice(16)}</text>
+
+          <rect x="20" y="140" width="560" height="28" rx="8" fill="#ffffff" stroke="#dce7ea" />
+          <text x="300" y="158" textAnchor="middle" className="vlab-mini-tag active">
+            核心要点：{cur.tag}
+          </text>
+        </svg>
+      </div>
+
+      <div className="vlab-explain" aria-live="polite">
+        <div className="vlab-explain-head">
+          <b>{cur.label}</b>
+          <span>建议与肾功能抽血及尿常规结果互相印证</span>
+        </div>
+        <p>
+          {cur.summary}
+          <Citation ids={cur.sourceIds} references={detail.references} prefix="article-source" />
+        </p>
+      </div>
+    </div>
+  );
+}
+
+/* -------------------------------------------------------------------------- */
+/* 26. Homocysteine & hs-CRP Lab (hcy-crp)                                    */
+/* -------------------------------------------------------------------------- */
+const HCY_MODES = [
+  {
+    id: "hcy",
+    label: "同型半胱氨酸（Hcy）通路",
+    tag: "依赖叶酸、维生素 B12 与 B6 协同转化",
+    leftTitle: "代谢转化变慢原因",
+    leftNote: "深绿蔬菜偏少、吸收不足、吸烟饮酒或肾功减退",
+    rightTitle: "正确应对方向",
+    rightNote: "核对叶酸与 B12 储备，并与血压血脂综合评估",
+    summary: "同型半胱氨酸是蛋白质代谢的中间产物，需要叶酸、维生素 B12 和 B6 帮忙回收转化。单次偏高不直接等于血管病变，常先从营养储备、生活习惯与血压背景综合排查。",
+    sourceIds: ["hcy-medline", "b12-medline"],
+  },
+  {
+    id: "crp-acute",
+    label: "hs-CRP 遇到感冒 / 牙炎",
+    tag: "急性炎症会让读数骤升，此时不能拿来推算心血管风险",
+    leftTitle: "常见急性「假警报」",
+    leftNote: "感冒嗓子痛、牙周发炎、外伤或超负荷运动",
+    rightTitle: "应该怎么核对？",
+    rightNote: "等感冒发炎完全恢复平稳后再复查，取平静基线",
+    summary: "C 反应蛋白没有「定位能力」，只要身体任何部位有急性炎症，hs-CRP 都会迅速拉高。体检当天若正处于感冒、口腔发炎或肌肉拉伤期，单次偏高大多反映这次急性小毛病。",
+    sourceIds: ["hscrp-medline", "crp-medline"],
+  },
+  {
+    id: "crp-base",
+    label: "平稳期 hs-CRP 与整体拼图",
+    tag: "必须和血压、LDL-C、血糖与吸烟史一起看",
+    leftTitle: "平稳期低度炎症信号",
+    leftNote: "在无感染状态下可辅助提示血管慢性炎症背景",
+    rightTitle: "配角线索不替代三高",
+    rightNote: "管好血压、LDL-C、腰围与戒烟始终比单盯指标重要",
+    summary: "在身体健康平稳状态下测得的 hs-CRP，可与血压、低密度脂蛋白胆固醇、血糖及颈动脉超声拼成完整心血管风险拼图；两项指标均不能脱离整体单独下诊断。",
+    sourceIds: ["hscrp-medline", "heart-tests-nhlbi"],
+  },
+];
+
+export function HcyCrpLab({ detail }) {
+  const [modeId, setModeId] = useState("hcy");
+  const cur = HCY_MODES.find((m) => m.id === modeId) || HCY_MODES[0];
+
+  return (
+    <div className="vlab-body">
+      <div className="vlab-pills" role="group" aria-label="切换同型半胱氨酸与超敏 CRP 场景">
+        {HCY_MODES.map((m) => (
+          <button
+            key={m.id}
+            type="button"
+            aria-pressed={modeId === m.id}
+            className={modeId === m.id ? "active" : ""}
+            onClick={() => setModeId(m.id)}
+          >
+            {m.label}
+          </button>
+        ))}
+      </div>
+
+      <div className="vlab-stage-card">
+        <svg viewBox="0 0 600 184" className="vlab-svg" role="img" aria-label={`同型半胱氨酸与超敏 CRP 示意：${cur.label}`}>
+          <rect x="0" y="0" width="600" height="184" rx="14" fill="#f7fafa" />
+          <rect x="20" y="20" width="268" height="114" rx="14" fill={modeId === "crp-acute" ? "#fff8f0" : "#eef8f7"} stroke={modeId === "crp-acute" ? "#b45309" : "#0f766e"} strokeWidth="1.8" />
+          <text x="154" y="48" textAnchor="middle" className="vlab-box-title">{cur.leftTitle}</text>
+          <text x="154" y="80" textAnchor="middle" className="vlab-mini-tag">{cur.leftNote.slice(0, 16)}</text>
+          <text x="154" y="100" textAnchor="middle" className="vlab-mini-tag">{cur.leftNote.slice(16)}</text>
+
+          <rect x="312" y="20" width="268" height="114" rx="14" fill="#ffffff" stroke="#d5e4e2" strokeWidth="1.8" />
+          <text x="446" y="48" textAnchor="middle" className="vlab-box-title">{cur.rightTitle}</text>
+          <text x="446" y="80" textAnchor="middle" className="vlab-mini-tag">{cur.rightNote.slice(0, 16)}</text>
+          <text x="446" y="100" textAnchor="middle" className="vlab-mini-tag">{cur.rightNote.slice(16)}</text>
+
+          <rect x="20" y="144" width="560" height="28" rx="8" fill="#ffffff" stroke="#dce7ea" />
+          <text x="300" y="162" textAnchor="middle" className="vlab-mini-tag active">
+            核心判断：{cur.tag}
+          </text>
+        </svg>
+      </div>
+
+      <div className="vlab-explain" aria-live="polite">
+        <div className="vlab-explain-head">
+          <b>{cur.label}</b>
+          <span>心血管补充线索，不替代基础三高管理与临床评估</span>
+        </div>
+        <p>
+          {cur.summary}
+          <Citation ids={cur.sourceIds} references={detail.references} prefix="article-source" />
+        </p>
+      </div>
+    </div>
+  );
+}

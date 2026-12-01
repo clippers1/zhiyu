@@ -9,6 +9,9 @@ import {
   GynecologicUltrasoundLab,
   ProstateCheckLab,
   VitaminDFerritinLab,
+  EchoVisualLab,
+  UrinaryUltrasoundLab,
+  HcyCrpLab,
 } from "./ExpandedVisualLabs";
 import {
   ImagingGuideLab,
@@ -1912,6 +1915,24 @@ const LABS = {
     title: "为什么血红蛋白正常也可能缺铁？看清「铁仓库」与「维生素 D 钙吸收」",
     boundary: "本图仅演示铁蛋白储备与维生素 D 生理协作概念，不含缺乏数值切点或补充剂剂量处方。",
     render: (detail) => <VitaminDFerritinLab detail={detail} />,
+  },
+  "echocardiography": {
+    kicker: "专项交互图解 · 心脏彩超",
+    title: "瓣膜轻度反流、射血分数（LVEF）与左室舒张功能减退分别在看什么？",
+    boundary: "本图仅解释经胸心脏彩超常见报告术语的生理与结构概念，不含心腔毫米参考值、射血分数诊断切点或治疗建议。",
+    render: (detail) => <EchoVisualLab detail={detail} />,
+  },
+  "urinary-ultrasound": {
+    kicker: "专项交互图解 · 泌尿系超声",
+    title: "一眼区分单纯性肾囊肿、肾结石强回声与「憋尿引起的一过性肾盂分离」",
+    boundary: "本图仅解释泌尿系超声常见发现的影像特点与复查思路，不含结石或囊肿干预毫米阈值与药物方案。",
+    render: (detail) => <UrinaryUltrasoundLab detail={detail} />,
+  },
+  "hcy-crp": {
+    kicker: "专项交互图解 · 同型半胱氨酸与超敏 CRP",
+    title: "为什么感冒牙炎会让 hs-CRP 假警报？Hcy 和 B 族维生素是什么关系？",
+    boundary: "本图仅说明 Hcy 代谢通路与 hs-CRP 非特异性炎症波动概念，不含心血管危险分层切点或营养剂补充剂量。",
+    render: (detail) => <HcyCrpLab detail={detail} />,
   },
   "imaging-guide": {
     kicker: "互动原理图解 · 影像检查分工",

@@ -1,0 +1,398 @@
+{
+  "id": "hcy-crp",
+  "catalogOrder": 29,
+  "title": "同型半胱氨酸与超敏 CRP",
+  "english": "HOMOCYSTEINE (HCY) & HS-CRP",
+  "subtitle": "中高端体检常加的 Hcy 和 hs-CRP，为什么要和血脂、血压放一起看？",
+  "question": "体检单里的同型半胱氨酸（Hcy）和超敏 C 反应蛋白（hs-CRP）高了说明什么？",
+  "questionAnswer": "同型半胱氨酸（Hcy）是体内氨基酸代谢的中间产物，水平常受叶酸、维生素 B12、B6 储备以及肾功能影响；超敏 C 反应蛋白（hs-CRP）则用来捕捉血液里微弱的炎症信号。两项都是辅助观察心血管长期风险的线索，但均不能单独诊断血管疾病，尤其是 hs-CRP 极易被一次普通感冒、牙龈发炎或熬夜外伤大幅拉高。",
+  "icon": "droplet",
+  "color": "orange",
+  "tags": [
+    "同型半胱氨酸",
+    "超敏CRP",
+    "心血管线索"
+  ],
+  "searchAliases": [
+    "Hcy",
+    "HCY",
+    "同型半胱氨酸",
+    "血同型半胱氨酸",
+    "高同型半胱氨酸",
+    "hs-CRP",
+    "hsCRP",
+    "超敏CRP",
+    "超敏C反应蛋白",
+    "C反应蛋白",
+    "CRP",
+    "高敏C反应蛋白",
+    "血管炎症",
+    "叶酸",
+    "维生素B12",
+    "H型高血压"
+  ],
+  "number": "29",
+  "format": "article",
+  "featured": false,
+  "desc": "同型半胱氨酸（Hcy）与超敏 C 反应蛋白（hs-CRP）是近年体检心血管评估包里常加测的两项血液线索：前者反映 B 族维生素参与的代谢通路状态，后者衡量低度全身炎症水平，需结合血压、血脂和近期身体状态整体解读。",
+  "sections": [
+    {
+      "title": "同型半胱氨酸（Hcy）：蛋白质代谢路上的「中转产物」",
+      "short": "Hcy 代谢通路",
+      "paragraphs": [
+        {
+          "text": "我们日常吃进去的富含蛋氨酸的蛋白质，在体内拆解利用的过程中会自然生成一种中间产物——同型半胱氨酸（缩写 Hcy）。正常情况下，身体会很快把它重新转化回收，不会让它在血液里大量堆积。",
+          "sourceIds": [
+            "hcy-medline"
+          ]
+        },
+        {
+          "text": "完成这道「转化清理」工序，离不开三位关键帮手：叶酸（维生素 B9）、维生素 B12 和维生素 B6。一旦平时深绿叶蔬菜摄入偏少、吸收不良、长期饮酒吸烟，或者存在遗传代谢酶活性差异，清理速度变慢，血里的同型半胱氨酸就会升高。",
+          "sourceIds": [
+            "hcy-medline",
+            "b12-medline"
+          ]
+        },
+        {
+          "text": "此外，肾功能减退、甲状腺功能减退或部分长期服用药物也可能让 Hcy 走高。因此看到 Hcy 偏高，第一时间想到的不只是「血管问题」，还要排查营养储备、生活习惯以及肾脏和甲状腺等背景因素。",
+          "sourceIds": [
+            "hcy-medline"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "为什么体检常把 Hcy 和血压、颈动脉超声放在一起看？",
+      "short": "Hcy 与血管背景",
+      "paragraphs": [
+        {
+          "text": "长期处于较高水平的同型半胱氨酸可能对血管内皮产生温和而持续的刺激，因此医学上常把它作为评估心脑血管综合风险时的辅助参考指标之一。",
+          "sourceIds": [
+            "hcy-medline",
+            "heart-tests-nhlbi"
+          ]
+        },
+        {
+          "text": "特别是在本身已经有血压偏高、血脂异常、吸烟或颈动脉斑块的人群中，把 Hcy 一并纳入视野更有整体意义；反过来，如果一个年轻人的血压、血脂、血糖都很理想，单次轻度 Hcy 波动往往先从均衡饮食和复查核实入手，无需过度恐慌。",
+          "sourceIds": [
+            "hcy-medline",
+            "heart-tests-nhlbi"
+          ]
+        },
+        {
+          "text": "如果 Hcy 明显且持续偏高，医生有时会进一步抽血核对血清叶酸和维生素 B12 水平，先弄清是不是营养储备不足，再决定饮食调整或针对性补充，而不是在没查清原因前盲目长期吃大剂量复合补剂。",
+          "sourceIds": [
+            "hcy-medline",
+            "b12-medline"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "超敏 C 反应蛋白（hs-CRP）和普通 CRP 有什么区别？",
+      "short": "hs-CRP 与普通 CRP",
+      "paragraphs": [
+        {
+          "text": "C 反应蛋白（CRP）是肝脏在察觉身体有炎症信号后迅速合成并释放到血液中的一种蛋白质。普通 CRP 检验的量程偏宽，常用于发烧、细菌感染或明显创伤时评估急性炎症的强弱。",
+          "sourceIds": [
+            "crp-medline",
+            "hscrp-medline"
+          ]
+        },
+        {
+          "text": "超敏 C 反应蛋白（hs-CRP）测的其实是同一种蛋白质，只是使用了灵敏度更高的检测方法，能够分辨出极低浓度范围内的细微差别——在心血管评估场景里，它被用来观察血管壁可能存在的慢性低度炎症背景。",
+          "sourceIds": [
+            "hscrp-medline"
+          ]
+        },
+        {
+          "text": "需要特别牢记的是：hs-CRP 只能告诉你「身体里有炎症信号」，却完全没有「定位能力」，它分不清这股炎症究竟来自血管壁、一颗发炎的智齿、昨晚刚起苗头的感冒，还是运动拉伤的肌肉。",
+          "sourceIds": [
+            "hscrp-medline",
+            "crp-medline"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "hs-CRP 突然画了向上箭头？先排除「假警报」再谈心血管",
+      "short": "hs-CRP 常见干扰",
+      "paragraphs": [
+        {
+          "text": "在日常体检里，超敏 CRP 升高最常见的原因其实并不是心脏病，而是采样前后的急性小毛病：比如轻微上呼吸道感染、嗓子痛、牙周炎、皮肤破损发炎、关节扭伤、痛风发作，甚至是前一天超负荷剧烈运动。",
+          "sourceIds": [
+            "hscrp-medline",
+            "crp-medline"
+          ]
+        },
+        {
+          "text": "只要当时正处于急性感染或组织损伤期，hs-CRP 就会被迅速推高，此时拿它去推算长期心血管风险完全失真。权威机构通常建议，若想把 hs-CRP 用作心血管背景参考，应在身体完全无感冒发炎的平稳状态下间隔复测取稳定水平。",
+          "sourceIds": [
+            "hscrp-medline"
+          ]
+        },
+        {
+          "text": "长期腹型肥胖、吸烟、缺乏运动或睡眠不足，也可能让静息状态下的基础炎症水平略偏高；反过来，戒烟、规律运动和改善腰围往往能让平稳期的 hs-CRP 自然回落。",
+          "sourceIds": [
+            "hscrp-medline",
+            "heart-tests-nhlbi"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "组合拼图原则：两项都是「配角线索」，不是独立诊断",
+      "short": "综合解读边界",
+      "paragraphs": [
+        {
+          "text": "无论是同型半胱氨酸还是超敏 CRP，在体检里的定位都属于「补充拼图」：它们应该和血压、低密度脂蛋白胆固醇（LDL-C）、血糖、吸烟史以及年龄一起放在心血管整体评估框架下看，单凭其中某一项升高无法确诊冠心病或卒中风险。",
+          "sourceIds": [
+            "hscrp-medline",
+            "hcy-medline",
+            "heart-tests-nhlbi"
+          ]
+        },
+        {
+          "text": "反过来说，即使这两项完全落在参考区间内，也不能抵消高血压、高血脂或长期吸烟带来的核心风险。把基础三高和生活习惯管好，始终比单盯某一项加查指标更重要。",
+          "sourceIds": [
+            "heart-tests-nhlbi",
+            "hscrp-medline"
+          ]
+        },
+        {
+          "text": "本文仅解释同型半胱氨酸与超敏 C 反应蛋白的生理背景、常见波动原因与组合阅读思路，不提供心血管危险分层切点、叶酸/维生素 B12 具体补充剂量或降脂抗炎用药建议。",
+          "sourceIds": [
+            "hcy-medline",
+            "hscrp-medline"
+          ]
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "体检只发现同型半胱氨酸（Hcy）轻度偏高，要不要立刻买叶酸片吃？",
+      "answer": "先不要急着自行长期大剂量服药。建议先结合近期饮食习惯（绿叶蔬菜与均衡蛋白）、吸烟饮酒情况，必要时在医生指导下加查血清叶酸和维生素 B12；若存在维生素 B12 缺乏而只单独大剂量补叶酸，反而可能掩盖 B12 缺乏线索。",
+      "sourceIds": [
+        "hcy-medline",
+        "b12-medline"
+      ]
+    },
+    {
+      "question": "超敏 CRP 突然高出参考区间好几倍，是不是血管快堵了？",
+      "answer": "绝大多数突发大幅升高来自感冒、扁桃体或牙龈发炎、胃肠炎、外伤或剧烈运动等急性炎症反应，而不是血管突然堵塞。等身体完全恢复平稳后再复查，才是观察基础炎症水平的合理做法。",
+      "sourceIds": [
+        "hscrp-medline",
+        "crp-medline"
+      ]
+    },
+    {
+      "question": "体检单上同时有「CRP」和「hs-CRP」，它们测的是两种不同的东西吗？",
+      "answer": "测的是同一种蛋白质（C 反应蛋白），区别在于检测灵敏度。普通 CRP 适合观察明显感染或组织炎症的波动幅度，hs-CRP 则能在极低浓度区间分辨细微的基础炎症差异。",
+      "sourceIds": [
+        "hscrp-medline",
+        "crp-medline"
+      ]
+    },
+    {
+      "question": "查同型半胱氨酸和超敏 CRP 需要空腹吗？",
+      "answer": "抽血查同型半胱氨酸时，检验机构通常会建议空腹采血以减少近期高蛋白饮食带来的短暂波动；若同时抽血脂和血糖，按常规晨起空腹准备即可。",
+      "sourceIds": [
+        "hcy-medline",
+        "hscrp-medline"
+      ]
+    },
+    {
+      "question": "为什么医生看到我 Hcy 高，又问我有没有高血压？",
+      "answer": "高血压本身就会增加血管壁的长期机械压力，若同时叠加持续偏高的同型半胱氨酸，两项因素叠加往往更受临床重视，因此医生通常会把血压、血脂和 Hcy 放在同一个风险视图里综合管理。",
+      "sourceIds": [
+        "hcy-medline",
+        "heart-tests-nhlbi"
+      ]
+    }
+  ],
+  "metrics": [
+    {
+      "name": "同型半胱氨酸（Hcy）",
+      "text": "氨基酸代谢中间产物，受叶酸、维生素 B12/B6 储备、肾功能与生活习惯影响，常作为心血管综合背景线索。",
+      "sourceIds": [
+        "hcy-medline"
+      ]
+    },
+    {
+      "name": "超敏 C 反应蛋白（hs-CRP）",
+      "text": "高灵敏度检测极低浓度 CRP，用于平稳期观察全身低度炎症背景，但极易受感冒、牙炎等急性炎症干扰。",
+      "sourceIds": [
+        "hscrp-medline"
+      ]
+    },
+    {
+      "name": "普通 C 反应蛋白（CRP）",
+      "text": "与 hs-CRP 为同一种蛋白，量程偏宽，更常在发烧、急性感染或明显炎症发作时用于观察活跃程度。",
+      "sourceIds": [
+        "crp-medline"
+      ]
+    },
+    {
+      "name": "配套代谢参考（叶酸 / 维生素 B12）",
+      "text": "当 Hcy 持续偏高时，医生常借此排查究竟是 B 族维生素储备不足还是其他代谢背景所致。",
+      "sourceIds": [
+        "hcy-medline",
+        "b12-medline"
+      ]
+    },
+    {
+      "name": "核心心血管对照项（血压 / LDL-C / 血糖）",
+      "text": "Hcy 与 hs-CRP 均为补充线索，必须与血压、血脂、血糖和吸烟史共同拼合阅读。",
+      "sourceIds": [
+        "heart-tests-nhlbi",
+        "hscrp-medline"
+      ]
+    }
+  ],
+  "chain": [
+    "抽血评估 Hcy 代谢通路余额与 hs-CRP 低度炎症信号",
+    "先排查感冒、牙炎、熬夜运动或非空腹等短期干扰",
+    "必要时核对叶酸、维生素 B12 与肾功能背景",
+    "与血压、血脂、血糖及颈动脉超声拼合做整体评估"
+  ],
+  "chainSourceIds": [
+    "hcy-medline",
+    "hscrp-medline",
+    "b12-medline",
+    "heart-tests-nhlbi"
+  ],
+  "tip": "超敏 CRP 无法区分炎症来自血管还是普通感冒、牙龈发炎或剧烈运动，单次突高切勿直接联想为血管堵塞；同型半胱氨酸则受叶酸与维生素 B12 储备影响，两项都应结合血压和血脂整体看待。",
+  "figures": [
+    {
+      "key": "hcy-crp",
+      "alt": "医学科普插图：细线淡彩描绘的血管剖面，左侧示意叶酸与 B 族维生素辅因子参与同型半胱氨酸代谢循环，右侧示意肝脏释放微量 C 反应蛋白进入血流，不含文字与数字。",
+      "caption": "同型半胱氨酸映射 B 族维生素参与的代谢转化，超敏 CRP 映射肝脏释放的微弱炎症信号，两者共同作为血管健康的辅助线索。",
+      "simplification": "图为代谢辅因子与肝脏炎症信号分工的科普概念示意，不展示完整生化反应式，也不包含心血管分层数值标准。",
+      "sourceIds": [
+        "hcy-medline",
+        "hscrp-medline",
+        "b12-medline"
+      ],
+      "attribution": {
+        "kind": "ai-generated",
+        "name": "AI 生成插图",
+        "model": "gpt-image-2.6",
+        "assetSha256": "944a0d33ddeb663526d498e90bf6a977daead1c11587ebe29af1e73d6d5242b7"
+      },
+      "src": "/media/fig-hcy-crp.webp",
+      "width": 960,
+      "height": 640,
+      "legend": [
+        {
+          "title": "Hcy 代谢转化",
+          "text": "依赖叶酸、维生素 B12 与 B6 等辅因子顺利回收代谢，储备不足时易在血中堆积。"
+        },
+        {
+          "title": "肝脏释放 CRP 信号",
+          "text": "身体出现感染、外伤或慢性低度炎症时，肝脏会释放 CRP 入血，hs-CRP 能测出极微弱水平。"
+        },
+        {
+          "title": "与三高拼合解读",
+          "text": "避开急性感冒发炎干扰，与血压、LDL-C、血糖放在同一张风险视图里评估更有意义。"
+        }
+      ]
+    }
+  ],
+  "organ": "血管 · 肝脏 · 代谢通路",
+  "relatedOrgans": [
+    {
+      "id": "heart",
+      "title": "心脏"
+    },
+    {
+      "id": "liver",
+      "title": "肝脏"
+    }
+  ],
+  "related": [
+    "lipids",
+    "pressure",
+    "carotid-ultrasound",
+    "vitamin-d-ferritin"
+  ],
+  "kind": "indicator",
+  "category": "circulation",
+  "version": 1,
+  "updatedAt": "2026-12-01",
+  "reviewStatus": "pending",
+  "contentRisk": "foundational",
+  "publicationReady": true,
+  "applicability": "面向体检套餐加测同型半胱氨酸（Hcy）或超敏 C 反应蛋白（hs-CRP），想弄清指标来源与常见干扰因素的一般成年读者。",
+  "limitations": "不提供心血管风险分层数值切点、叶酸或维生素 B12 补充剂量及心血管用药方案；持续异常请携完整报告咨询医生。",
+  "references": [
+    {
+      "id": "hcy-medline",
+      "publisher": "美国国家医学图书馆（NLM）· MedlinePlus",
+      "title": "Homocysteine Test",
+      "url": "https://medlineplus.gov/lab-tests/homocysteine-test/",
+      "scope": "同型半胱氨酸代谢与维生素 B12、叶酸、B6 的关系、空腹采样说明及升高常见背景",
+      "locator": "What is a homocysteine test?; What do the results mean?",
+      "accessedAt": "2026-12-01",
+      "language": "en",
+      "type": "机构健康科普",
+      "publicationDate": null
+    },
+    {
+      "id": "hscrp-medline",
+      "publisher": "美国国家医学图书馆（NLM）· MedlinePlus",
+      "title": "High-Sensitivity C-Reactive Protein (hs-CRP) Test",
+      "url": "https://medlineplus.gov/lab-tests/high-sensitivity-c-reactive-protein-hs-crp-test/",
+      "scope": "hs-CRP 与普通 CRP 的灵敏度差异、心血管辅助风险评估角色及急性感染/损伤造成的假性干扰",
+      "locator": "What is an hs-CRP test?; What do the results mean?",
+      "accessedAt": "2026-12-01",
+      "language": "en",
+      "type": "机构健康科普",
+      "publicationDate": null
+    },
+    {
+      "id": "crp-medline",
+      "publisher": "美国国家医学图书馆（NLM）· MedlinePlus",
+      "title": "C-Reactive Protein (CRP) Test",
+      "url": "https://medlineplus.gov/lab-tests/c-reactive-protein-crp-test/",
+      "scope": "肝脏在炎症反应中生成 CRP 的机制及其非特异性定位特点",
+      "locator": "What is a C-reactive protein (CRP) test?",
+      "accessedAt": "2026-12-01",
+      "language": "en",
+      "type": "机构健康科普",
+      "publicationDate": null
+    },
+    {
+      "id": "b12-medline",
+      "publisher": "美国国家医学图书馆（NLM）· MedlinePlus",
+      "title": "Vitamin B12 Level",
+      "url": "https://medlineplus.gov/lab-tests/vitamin-b12-level/",
+      "scope": "维生素 B12 与叶酸在血液与同型半胱氨酸代谢中的协同作用及单独补叶酸掩盖线索的提醒",
+      "locator": "What is a vitamin B12 test?; Why do I need a vitamin B12 test?",
+      "accessedAt": "2026-12-01",
+      "language": "en",
+      "type": "机构健康科普",
+      "publicationDate": null
+    },
+    {
+      "id": "heart-tests-nhlbi",
+      "publisher": "美国国立心肺血液研究所（NHLBI）",
+      "title": "Blood Tests for Heart Disease",
+      "url": "https://www.nhlbi.nih.gov/health/heart-tests",
+      "scope": "血液标志物在心血管综合评估中需结合血压、血脂与生活史整体判断",
+      "locator": "Blood Tests",
+      "accessedAt": "2026-12-01",
+      "language": "en",
+      "type": "机构健康科普",
+      "publicationDate": null
+    }
+  ],
+  "descriptionSourceIds": [
+    "hcy-medline",
+    "hscrp-medline"
+  ],
+  "tipSourceIds": [
+    "hscrp-medline",
+    "hcy-medline"
+  ]
+}

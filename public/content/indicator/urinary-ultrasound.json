@@ -1,0 +1,389 @@
+{
+  "id": "urinary-ultrasound",
+  "catalogOrder": 28,
+  "title": "泌尿系超声",
+  "english": "RENAL & URINARY TRACT ULTRASOUND",
+  "subtitle": "「单纯性肾囊肿」「肾结石 / 强回声」「肾盂分离」分别意味着什么？",
+  "question": "腹部 B 超查出肾囊肿、肾结石或肾盂分离，该怎么看懂报告？",
+  "questionAnswer": "泌尿系超声无创查看双侧肾脏、输尿管和膀胱的形态结构。体检中检出率极高的单纯性肾囊肿大多是随年龄出现的良性「小水泡」；而肾内强回声光点/结石与肾盂轻度分离，则需要结合憋尿状态、尿常规潜血以及有无腰痛来判断是否需要进一步处理。",
+  "icon": "layers",
+  "color": "blue",
+  "tags": [
+    "泌尿系超声",
+    "肾囊肿",
+    "肾结石"
+  ],
+  "searchAliases": [
+    "肾脏B超",
+    "双肾超声",
+    "泌尿系B超",
+    "肾囊肿",
+    "单纯性肾囊肿",
+    "肾结石",
+    "肾结晶",
+    "强回声光点",
+    "强回声伴声影",
+    "肾盂分离",
+    "肾积水",
+    "输尿管结石",
+    "膀胱残余尿",
+    "肾错构瘤",
+    "血管平滑肌脂肪瘤"
+  ],
+  "number": "28",
+  "format": "article",
+  "featured": false,
+  "desc": "泌尿系超声通过腹部超声波无创评估双肾大小与皮质回声、肾盂集合系统有无扩张积水，以及肾内囊肿、结石和膀胱壁与残余尿状态，与抽血肾功能和尿常规相互印证。",
+  "sections": [
+    {
+      "title": "泌尿系超声和肾功能、尿常规，各自负责哪一关？",
+      "short": "结构与化验分工",
+      "paragraphs": [
+        {
+          "text": "理解肾脏健康常需要三条线索互相照应：抽血查肾功能（血肌酐、eGFR）看肾脏整体的「过滤工作效率」，尿常规看排出来的尿液里有没有红细胞、蛋白或感染线索，而泌尿系超声看的则是肾脏与尿路的「实体管道与外形」。",
+          "sourceIds": [
+            "kidney-tests-niddk",
+            "ultrasound-medline"
+          ]
+        },
+        {
+          "text": "许多静止在肾脏里的小结石或单纯性肾囊肿，在没有堵塞尿路时并不会让血肌酐升高，也没有明显痛感，往往是在年度腹部 B 超里才第一次被看见。",
+          "sourceIds": [
+            "kidney-cysts-niddk",
+            "kidney-stones-niddk"
+          ]
+        },
+        {
+          "text": "超声没有电离辐射，适合作为初筛和年度对比工具；如果涉及需要明确位置的微小结石或复杂囊性结构，医生有时会建议进一步做泌尿系 CT 等精细影像来核实。",
+          "sourceIds": [
+            "ultrasound-medline",
+            "kidney-stones-niddk"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "「单纯性肾囊肿」：为什么年纪越大越容易在体检里见到它？",
+      "short": "单纯性肾囊肿",
+      "paragraphs": [
+        {
+          "text": "单纯性肾囊肿可以理解为肾脏表面或内部长出的一个薄壁、里面装着清亮液体的小水泡。它在超声图像上通常表现为边界非常光滑、内部透声良好的无回声圆球，并非实性肿瘤。",
+          "sourceIds": [
+            "kidney-cysts-niddk"
+          ]
+        },
+        {
+          "text": "单纯性肾囊肿的发生率随年龄增长明显上升，在五十岁以上体检人群中相当常见。绝大多数体积不大、形态规整的单纯性肾囊肿不会影响肾功能，也不会引起疼痛或恶变，更和遗传性的「多囊肾病」是两回事。",
+          "sourceIds": [
+            "kidney-cysts-niddk"
+          ]
+        },
+        {
+          "text": "医生读囊肿报告时主要看两点：一是结构是否「单纯」（壁薄光滑、无明显分隔或实性结节），二是尺寸与位置有没有压迫到周围肾组织或肾盂出口。普通无症状小囊肿一般只需定期随访对比变化即可。",
+          "sourceIds": [
+            "kidney-cysts-niddk"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "「肾结石」「肾结晶」与「强回声光点」：声音里的石头线索",
+      "short": "肾结石与结晶",
+      "paragraphs": [
+        {
+          "text": "尿液中的钙盐、草酸盐或尿酸盐在饮水偏少、尿液长期浓缩时，容易在肾盂或肾盏里析出沉积，形成微小的结晶，进一步聚集长大就会变成肾结石。",
+          "sourceIds": [
+            "kidney-stones-niddk"
+          ]
+        },
+        {
+          "text": "在超声报告里，比较典型的结石常被描述为「强回声光团，后方伴声影」（因为坚硬的结石把超声波挡住并在背后投下暗影）；而体积极小的「点状强回声」或「结晶」则可能只是早期微细沉积，有时也需与血管钙化斑点鉴别。",
+          "sourceIds": [
+            "kidney-stones-niddk",
+            "ultrasound-medline"
+          ]
+        },
+        {
+          "text": "不少安静待在肾盏里的小结石平时可以完全不痛，但一旦脱落掉进细长的输尿管卡住，就可能引发剧烈腰腹绞痛、血尿或尿路梗阻。日常充足饮水、避免长期憋尿并关注尿酸等代谢因素，是减少结石反复形成的重要生活基础。",
+          "sourceIds": [
+            "kidney-stones-niddk"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "「肾盂分离 / 轻度积水」：先别慌，有时只是检查前憋尿太满",
+      "short": "肾盂分离与憋尿",
+      "paragraphs": [
+        {
+          "text": "肾盂是肾脏内部用来汇集尿液再送进输尿管的「漏斗」。如果尿液向下排出的通路暂时变慢或受阻，尿液在漏斗里稍微积聚，超声上就会看到「肾盂分离」或「肾积水」。",
+          "sourceIds": [
+            "hydronephrosis-medline",
+            "ultrasound-medline"
+          ]
+        },
+        {
+          "text": "做泌尿系或盆腔 B 超时，很多体检者为了把膀胱充盈好会提前大量喝水并长时间强忍憋尿。膀胱过度充盈本身就会给输尿管末端带来一过性回流压力，从而造成轻度、生理性的肾盂分离——排完尿再扫一次往往就立刻恢复正常了。",
+          "sourceIds": [
+            "hydronephrosis-medline",
+            "ultrasound-medline"
+          ]
+        },
+        {
+          "text": "只有在排尿后肾盂分离依然持续存在或明显加重时，医生才会重点排查输尿管小结石、前列腺增生排尿不畅或其他尿路梗阻原因，同时结合肾功能化验查看是否影响肾实质。",
+          "sourceIds": [
+            "hydronephrosis-medline",
+            "kidney-stones-niddk"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "看懂报告边界：结合尿常规、饮水习惯与复查对比",
+      "short": "综合阅读与边界",
+      "paragraphs": [
+        {
+          "text": "把泌尿系超声和同一份体检单里的尿常规（潜血、白细胞、结晶）、血尿酸及血肌酐放在一起看，常常能迅速串联出完整线索：例如肾内强回声配合镜下红细胞增多，或者高尿酸背景下的结石倾向。",
+          "sourceIds": [
+            "kidney-tests-niddk",
+            "kidney-stones-niddk"
+          ]
+        },
+        {
+          "text": "如果平时出现突发一侧腰背部剧痛、肉眼血尿、发烧寒战伴排尿灼痛，或报告提示复杂囊肿、实性占位、明显持续肾积水，请及时携带影像图文前往泌尿外科或肾内科就诊。",
+          "sourceIds": [
+            "kidney-stones-niddk",
+            "hydronephrosis-medline"
+          ]
+        },
+        {
+          "text": "本文仅解释泌尿系超声中常见影像词的生理与结构含义，不提供结石毫米排石标准、囊肿穿刺尺寸阈值或具体排石溶石药物方案。",
+          "sourceIds": [
+            "kidney-cysts-niddk",
+            "kidney-stones-niddk"
+          ]
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "体检报告写「左肾单纯性囊肿」，以后会变成肾癌或者多囊肾吗？",
+      "answer": "单纯性肾囊肿是随年龄常见的良性薄壁水泡，绝大多数不会恶变，也与具有家族遗传背景、双肾布满无数囊肿的多囊肾病完全不同；形态单纯且无症状的小囊肿按医生建议定期超声随访即可。",
+      "sourceIds": [
+        "kidney-cysts-niddk"
+      ]
+    },
+    {
+      "question": "查出「肾结晶」或「强回声光点」就一定要吃排石药吗？",
+      "answer": "不一定。微小结晶或安静无症状的小强回声灶在体检中非常多见，是否需要干预取决于大小、位置、是否引起梗阻或感染；日常均衡充足饮水、不长期憋尿往往比自行盲目吃药更基础，具体应由泌尿外科医生评估。",
+      "sourceIds": [
+        "kidney-stones-niddk"
+      ]
+    },
+    {
+      "question": "报告提示「轻度肾盂分离」，要不要立刻拍 CT？",
+      "answer": "先回想做 B 超时是不是憋尿憋得很胀。过度憋尿常导致一过性轻度分离，通常可先遵医嘱在排空膀胱后复查超声确认是否消失；若排尿后仍存在或伴腰痛、血尿，再由医生决定是否进一步影像检查。",
+      "sourceIds": [
+        "hydronephrosis-medline",
+        "ultrasound-medline"
+      ]
+    },
+    {
+      "question": "肾结石平时不疼不痒，是不是就可以完全不管了？",
+      "answer": "不建议彻底忘记它。虽然静止的小结石可以长期无症状，但定期复查超声有助于观察它有没有长大或移动堵塞输尿管，避免默默引起慢性肾积水而自己毫无察觉。",
+      "sourceIds": [
+        "kidney-stones-niddk",
+        "hydronephrosis-medline"
+      ]
+    },
+    {
+      "question": "体检报告上看到「肾血管平滑肌脂肪瘤（错构瘤）」吓一跳，带「瘤」字是恶性吗？",
+      "answer": "肾错构瘤虽然名字带「瘤」，但本质上是一种由血管、平滑肌和脂肪构成的常见良性占位。只要超声或进一步影像确认形态典型且体积不大，通常以定期随访观察为主，具体评估请交给泌尿外科医生。",
+      "sourceIds": [
+        "ultrasound-medline",
+        "kidney-tests-niddk"
+      ]
+    }
+  ],
+  "metrics": [
+    {
+      "name": "单纯性肾囊肿（无回声区）",
+      "text": "壁薄光滑、内含清亮液体的常见良性小水泡，随年龄检出率升高，大多无症状且不影响肾功能。",
+      "sourceIds": [
+        "kidney-cysts-niddk"
+      ]
+    },
+    {
+      "name": "肾结石与结晶（强回声光团 / 声影）",
+      "text": "尿液矿物质沉积形成的固态颗粒；典型结石后方常伴声影，需关注大小、位置及是否堵塞尿路。",
+      "sourceIds": [
+        "kidney-stones-niddk",
+        "ultrasound-medline"
+      ]
+    },
+    {
+      "name": "肾盂分离与肾积水",
+      "text": "肾盂集合系统轻度扩张，既可能是尿路梗阻线索，也常由检查前过度憋尿造成一过性表现。",
+      "sourceIds": [
+        "hydronephrosis-medline"
+      ]
+    },
+    {
+      "name": "双肾大小、皮质厚度与回声",
+      "text": "评估肾脏整体轮廓是否对称饱满，帮助发现慢性肾脏结构改变。",
+      "sourceIds": [
+        "kidney-tests-niddk",
+        "ultrasound-medline"
+      ]
+    },
+    {
+      "name": "膀胱壁与排尿后残余尿",
+      "text": "观察膀胱壁是否光滑及排尿后是否排空充分，常与前列腺检查或排尿不适症状对照阅读。",
+      "sourceIds": [
+        "ultrasound-medline",
+        "hydronephrosis-medline"
+      ]
+    }
+  ],
+  "chain": [
+    "腹部超声无创扫查双肾实质、肾盂通道与膀胱形态",
+    "识别单纯性液性囊肿、强回声结石或肾盂扩张线索",
+    "排除过度憋尿干扰，对照尿常规、尿酸与血肌酐",
+    "按无症状随访或泌尿外科进一步影像核查路径处理"
+  ],
+  "chainSourceIds": [
+    "ultrasound-medline",
+    "kidney-cysts-niddk",
+    "kidney-stones-niddk",
+    "hydronephrosis-medline"
+  ],
+  "tip": "单纯性肾囊肿大多是随年龄出现的良性水泡，轻度肾盂分离则常受检查前憋尿过满影响；判断肾内强回声与积水是否需要处理，应结合排尿后复查、尿常规与症状综合评估。",
+  "figures": [
+    {
+      "key": "urinary-ultrasound",
+      "alt": "医学科普插图：细线淡彩描绘的一侧肾脏与输尿管剖面，左侧超声探头发出柔和声波弧扫查，区分外缘清晰液性囊泡（单纯肾囊肿）与肾盏内微小淡赭石颗粒（肾结石），不含文字与数字。",
+      "caption": "泌尿系超声像给肾脏和尿路做一次无创「管道与外观巡检」，区分良性小水泡（囊肿）与矿物质沉积（结石）。",
+      "simplification": "图为肾脏剖面与超声扫查常见发现的概念示意，不按真实解剖比例绘制，也不包含尺寸处理阈值。",
+      "sourceIds": [
+        "ultrasound-medline",
+        "kidney-cysts-niddk",
+        "kidney-stones-niddk"
+      ],
+      "attribution": {
+        "kind": "ai-generated",
+        "name": "AI 生成插图",
+        "model": "gpt-image-2.6",
+        "assetSha256": "8748276634fecc6ee259234f2c6991323b5c8022f2b9af7ef12b7a5d994d6528"
+      },
+      "src": "/media/fig-urinary-ultrasound.webp",
+      "width": 960,
+      "height": 640,
+      "legend": [
+        {
+          "title": "单纯性肾囊肿",
+          "text": "位于皮质附近的薄壁清亮液性小泡，边界光滑，大多属良性随访观察项。"
+        },
+        {
+          "title": "肾结石与结晶",
+          "text": "沉积在肾盏或肾盂里的矿物质颗粒，超声常呈强回声并可能伴后方声影。"
+        },
+        {
+          "title": "肾盂尿路通道",
+          "text": "观察尿液汇流通道是否通畅，注意区分过度憋尿带来的一过性轻度分离。"
+        }
+      ]
+    }
+  ],
+  "organ": "肾脏 · 输尿管 · 膀胱",
+  "relatedOrgans": [
+    {
+      "id": "kidney",
+      "title": "肾脏"
+    }
+  ],
+  "related": [
+    "kidney-function",
+    "urinalysis",
+    "uric-acid"
+  ],
+  "kind": "indicator",
+  "category": "urinary",
+  "version": 1,
+  "updatedAt": "2026-12-01",
+  "reviewStatus": "pending",
+  "contentRisk": "foundational",
+  "publicationReady": true,
+  "applicability": "面向腹部或泌尿系超声查出肾囊肿、肾结石/结晶或轻度肾盂分离，想弄清影像术语与复查思路的一般成年读者。",
+  "limitations": "不提供结石毫米手术指征、囊肿分级处理阈值或药物排石处方；若出现剧烈腰痛、肉眼血尿或发热请尽快就医。",
+  "references": [
+    {
+      "id": "kidney-cysts-niddk",
+      "publisher": "美国国立糖尿病、消化和肾脏疾病研究所（NIDDK）",
+      "title": "Simple Kidney Cysts",
+      "url": "https://www.niddk.nih.gov/health-information/kidney-disease/simple-kidney-cysts",
+      "scope": "单纯性肾囊肿的良性特征、随年龄高发趋势、与遗传性多囊肾的区别及随访原则",
+      "locator": "What are simple kidney cysts?; How are simple kidney cysts diagnosed?",
+      "accessedAt": "2026-12-01",
+      "language": "en",
+      "type": "机构健康科普",
+      "publicationDate": null
+    },
+    {
+      "id": "kidney-stones-niddk",
+      "publisher": "美国国立糖尿病、消化和肾脏疾病研究所（NIDDK）",
+      "title": "Kidney Stones",
+      "url": "https://www.niddk.nih.gov/health-information/urologic-diseases/kidney-stones",
+      "scope": "肾结石的形成原因、无症状静息结石与输尿管梗阻症状、超声/CT 检查分工及饮水预防",
+      "locator": "Definition & Facts; Diagnosis; Eating, Diet, & Nutrition",
+      "accessedAt": "2026-12-01",
+      "language": "en",
+      "type": "机构健康科普",
+      "publicationDate": null
+    },
+    {
+      "id": "hydronephrosis-medline",
+      "publisher": "美国国家医学图书馆（NLM）· MedlinePlus",
+      "title": "Hydronephrosis",
+      "url": "https://medlineplus.gov/ency/article/000506.htm",
+      "scope": "肾盂积水/扩张的基本机制、尿路回流或梗阻因素及影像评估思路",
+      "locator": "Causes; Exams and Tests",
+      "accessedAt": "2026-12-01",
+      "language": "en",
+      "type": "机构健康科普",
+      "publicationDate": null
+    },
+    {
+      "id": "kidney-tests-niddk",
+      "publisher": "美国国立糖尿病、消化和肾脏疾病研究所（NIDDK）",
+      "title": "Kidney Testing: Everything You Need to Know",
+      "url": "https://www.niddk.nih.gov/health-information/kidney-disease/chronic-kidney-disease-ckd/tests-diagnosis",
+      "scope": "肾脏超声影像与血肌酐/eGFR、尿液检查之间的互补关系",
+      "locator": "Tests for Kidney Disease",
+      "accessedAt": "2026-12-01",
+      "language": "en",
+      "type": "机构健康科普",
+      "publicationDate": null
+    },
+    {
+      "id": "ultrasound-medline",
+      "publisher": "美国国家医学图书馆（NLM）· MedlinePlus",
+      "title": "Ultrasound",
+      "url": "https://medlineplus.gov/lab-tests/sonogram/",
+      "scope": "腹部及泌尿系超声无辐射成像原理与膀胱充盈准备说明",
+      "locator": "What is an ultrasound?; Will I need to do anything to prepare?",
+      "accessedAt": "2026-12-01",
+      "language": "en",
+      "type": "机构健康科普",
+      "publicationDate": null
+    }
+  ],
+  "descriptionSourceIds": [
+    "kidney-tests-niddk",
+    "ultrasound-medline"
+  ],
+  "tipSourceIds": [
+    "kidney-cysts-niddk",
+    "hydronephrosis-medline"
+  ]
+}

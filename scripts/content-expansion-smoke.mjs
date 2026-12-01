@@ -10,7 +10,7 @@ try {
   const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
   page.on('pageerror', error => errors.push(error.message));
   await page.goto(`${base}/indicators`, { waitUntil: 'networkidle' });
-  await expect(page.locator('.result-count')).toContainText('找到 26 个项目专题');
+  await expect(page.locator('.result-count')).toContainText('找到 29 个项目专题');
   await expect(page.locator('.question-row')).toHaveCount(6);
   await page.getByRole('button', { name: '下一页', exact: true }).click();
   await expect(page.locator('.question-row')).toHaveCount(6);

@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs/promises";
 import { buildStructuredData, serializeJsonLd } from "../src/services/structured-data.js";
-import { buildDoctorChecklistItems, formatChecklistText } from "../src/services/doctor-checklist.js";
+import { VISIT_PREP, visitPrepFor } from "../src/services/visit-prep.js";
 import { GLOSSARY_ITEMS } from "../src/services/glossary.js";
 import { GUIDE_FAQ } from "../src/services/report-guide.js";
 
@@ -63,15 +63,17 @@ test("serializeJsonLd strictly escapes script-breaking characters", () => {
   assert.equal(JSON.parse(serialized).text, "</script><script>alert(1)&</script>");
 });
 
-test("doctor visit checklist builds threshold-free tailored questions and clean copy text", async () => {
-  const detail = JSON.parse(await fs.readFile("public/content/indicator/hepatitis-b.json", "utf8"));
-  const bundle = buildDoctorChecklistItems(detail, [{ title: "肝功能" }, { title: "脂肪肝" }], ["乙肝表面抗原（HBsAg）"]);
-  assert.equal(bundle.questions.length, 5);
-  assert.equal(bundle.preps.length, 3);
-  const text = formatChecklistText(detail.title, bundle.questions.slice(0, 2), bundle.preps);
-  assert.match(text, /乙肝两对半/);
-  assert.match(text, /肝功能、脂肪肝/);
-  assert.match(text, /不含个人检查数值或医学诊断结论/);
-  assert.doesNotMatch(text, /\d+(\.\d+)?\s*(mmol\/L|mmHg|U\/L|ng\/mL)/i);
-  assert.deepEqual(buildDoctorChecklistItems({ kind: "story", id: "lab-range" }), []);
+test("tailored visit prep covers every published indicator with threshold-free practical notes", async () => {
+  const catalog = JSON.parse(await fs.readFile("public/content/index.json", "utf8"));
+  const indicators = catalog.items.filter((item) => item.kind === "indicator");
+  assert.ok(indicators.length >= 29);
+  for (const ind of indicators) {
+    const prep = visitPrepFor(ind.id);
+    assert.ok(prep, `Missing VISIT_PREP entry for indicator: ${ind.id}`);
+    assert.ok(prep.dept && prep.timing && prep.bring, `${ind.id}: incomplete VISIT_PREP fields`);
+    const combined = `${prep.dept} ${prep.timing} ${prep.bring}`;
+    assert.doesNotMatch(combined, /\d+(\.\d+)?\s*(mmol\/L|mmHg|U\/L|ng\/mL)/i, `${ind.id}: numeric threshold in visit prep`);
+  }
+  assert.equal(visitPrepFor("lab-range"), null);
+  assert.equal(Object.keys(VISIT_PREP).length, indicators.length);
 });

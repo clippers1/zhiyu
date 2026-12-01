@@ -29,13 +29,13 @@ try {
   await expect(page.locator('.report-anatomy-col')).toHaveCount(4);
   await expect(page.locator('.guide-legend li')).toHaveCount(4);
   await expect(page.locator('.article-section')).toHaveCount(6);
-  await expect(page.locator('.guide-rows-item')).toHaveCount(26);
+  await expect(page.locator('.guide-rows-item')).toHaveCount(29);
   await expect(page.locator('.source-list li')).toHaveCount(3);
   await expect(page.locator('#guide-source-panel')).toContainText('How to Understand Your Lab Results');
   await expect(page.locator('.load-state')).toHaveCount(0);
   await page.getByRole('group').first().locator('summary').first().click();
 
-  for (const [slug, count] of [['glucose', 4], ['liver-function', 4], ['urinalysis', 4], ['uric-acid', 1]]) {
+  for (const [slug, count] of [['glucose', 4], ['liver-function', 6], ['urinalysis', 6], ['uric-acid', 1]]) {
     await page.goto(`${base}/article/${slug}`, { waitUntil: 'networkidle' });
     const strip = page.locator('#article-report-rows');
     await expect(strip).toBeVisible();

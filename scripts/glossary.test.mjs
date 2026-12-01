@@ -2,7 +2,9 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs/promises";
 import {
+  filterFindings,
   filterGlossary,
+  FINDING_ITEMS,
   GLOSSARY_GROUPS,
   GLOSSARY_ITEMS,
   GLOSSARY_LETTERS,
@@ -64,4 +66,26 @@ test("inline glossary tokenizer matches medical codes safely and deduplicates pe
     safe.filter((t) => typeof t === "object").map((t) => t.term),
     ["Cr", "Hb"],
   );
+});
+
+test("report conclusion findings are unique, threshold-free, filterable and link only to published indicators", async () => {
+  const catalog = JSON.parse(await fs.readFile("public/content/index.json", "utf8"));
+  const indicatorIds = new Set(
+    catalog.items.filter((item) => item.kind === "indicator").map((item) => item.id),
+  );
+  const groupIds = new Set(GLOSSARY_GROUPS.map((g) => g.id));
+  const ids = new Set();
+  assert.ok(FINDING_ITEMS.length >= 20, `Expected at least 20 finding phrases, got ${FINDING_ITEMS.length}`);
+  for (const item of FINDING_ITEMS) {
+    assert.ok(item.id && !ids.has(item.id), `Duplicate or empty finding id: ${item.id}`);
+    ids.add(item.id);
+    assert.ok(item.term && item.tag && item.summary, `${item.id}: missing fields`);
+    assert.ok(groupIds.has(item.group) && item.group !== "all", `${item.id}: invalid group ${item.group}`);
+    assert.ok(indicatorIds.has(item.articleId), `${item.id}: unknown articleId ${item.articleId}`);
+    assert.doesNotMatch(`${item.summary} ${item.note || ""}`, /\d+(\.\d+)?\s*(mmol\/L|mg\/dL|mmHg|U\/L|μmol\/L|ng\/mL)/i);
+  }
+  assert.ok(filterFindings({ query: "轻度反流" }).some((f) => f.articleId === "echocardiography"));
+  assert.ok(filterFindings({ query: "钙化灶" }).some((f) => f.id === "calcification"));
+  assert.ok(filterFindings({ query: "肾盂分离" }).some((f) => f.articleId === "urinary-ultrasound"));
+  assert.ok(filterFindings({ group: "cardio" }).every((f) => f.group === "cardio"));
 });

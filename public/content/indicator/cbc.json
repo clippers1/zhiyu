@@ -30,7 +30,29 @@
     "血小板低",
     "中性粒细胞",
     "淋巴细胞",
-    "感染"
+    "感染",
+    "HCT",
+    "红细胞压积",
+    "MCV",
+    "MCH",
+    "MCHC",
+    "RDW",
+    "红细胞分布宽度",
+    "NEUT",
+    "NEUT%",
+    "LYM",
+    "LYM%",
+    "MONO",
+    "单核细胞",
+    "EOS",
+    "嗜酸性粒细胞",
+    "BASO",
+    "嗜碱性粒细胞",
+    "MPV",
+    "平均血小板体积",
+    "PCT",
+    "血小板压积",
+    "PDW"
   ],
   "number": "04",
   "format": "article",
@@ -215,24 +237,94 @@
   ],
   "metrics": [
     {
-      "name": "红细胞、血红蛋白与红细胞压积",
-      "text": "红细胞负责携带氧气；血红蛋白是红细胞中的携氧蛋白，红细胞压积描述红细胞在血液中所占的比例。",
+      "name": "红细胞计数（RBC）",
+      "text": "统计单位体积血液中的红细胞总数，负责把肺里的氧气运送到全身组织，需和血红蛋白一起看。",
       "sourceIds": [
         "cbc"
       ]
     },
     {
-      "name": "白细胞（WBC）",
-      "text": "白细胞是免疫系统的一部分。血常规可报告白细胞总数，有些检查还会进一步区分不同类型。",
+      "name": "血红蛋白（HGB / Hb）",
+      "text": "红细胞内负责结合并携带氧气的蛋白质，是观察整体携氧能力与是否存在贫血线索的核心指标。",
+      "sourceIds": [
+        "cbc",
+        "hemoglobin"
+      ]
+    },
+    {
+      "name": "红细胞压积 / 比容（HCT）",
+      "text": "红细胞在全血体积中所占的比例；饮水少、出汗多致血液浓缩或妊娠血容量增加时都可能出现波动。",
       "sourceIds": [
         "cbc"
       ]
     },
     {
-      "name": "血小板（PLT）",
-      "text": "血小板参与凝血。血小板计数描述一定体积血液中的血小板数量。",
+      "name": "平均红细胞体积（MCV）",
+      "text": "描述单个红细胞的平均大小，本身不直接定好坏，但能帮医生区分不同形态类型的红细胞变化（如偏小或偏大）。",
       "sourceIds": [
         "cbc"
+      ]
+    },
+    {
+      "name": "平均红细胞血红蛋白含量与浓度（MCH / MCHC）",
+      "text": "分别反映单个红细胞里装了多少血红蛋白及装得满不满，通常与 MCV 联看，辅助判断贫血线索的方向。",
+      "sourceIds": [
+        "cbc",
+        "hemoglobin"
+      ]
+    },
+    {
+      "name": "红细胞分布宽度（RDW）",
+      "text": "衡量红细胞个头大小整齐不整齐的离散程度；读数偏高提示红细胞大小不一，常配合 MCV 一起解读。",
+      "sourceIds": [
+        "rdw-test",
+        "cbc"
+      ]
+    },
+    {
+      "name": "白细胞总数（WBC）",
+      "text": "反映血液里免疫防御细胞的总量，受感冒感染、熬夜应激、剧烈运动、妊娠及部分药物影响较大。",
+      "sourceIds": [
+        "cbc",
+        "blood-tests"
+      ]
+    },
+    {
+      "name": "中性粒细胞（NEUT% / NEUT#）",
+      "text": "白细胞中占比最高的主力成员，常在急性细菌感染、炎症或应激运动后反应性升高；读报告时绝对值（#）常比单纯百分比（%）更有参考意义。",
+      "sourceIds": [
+        "blood-diff",
+        "cbc"
+      ]
+    },
+    {
+      "name": "淋巴细胞（LYM% / LYM#）",
+      "text": "参与抗病毒与特异性免疫应答；常见于病毒性感冒恢复期波动，且当其他分类占比变化时百分比可能被动反向浮动。",
+      "sourceIds": [
+        "blood-diff",
+        "cbc"
+      ]
+    },
+    {
+      "name": "单核细胞（MONO% / MONO#）",
+      "text": "负责吞噬清理与免疫协调的细胞，在慢性炎症、感染恢复阶段常见轻度起伏，孤立轻微超标常无特殊临床意义。",
+      "sourceIds": [
+        "blood-diff"
+      ]
+    },
+    {
+      "name": "嗜酸性与嗜碱性粒细胞（EOS% / BASO%）",
+      "text": "平时占比很小；嗜酸性粒细胞常与过敏性鼻炎、湿疹、哮喘或寄生虫反应相关，体检轻微偏高需结合过敏史看待。",
+      "sourceIds": [
+        "blood-diff"
+      ]
+    },
+    {
+      "name": "血小板计数与体积参数（PLT / MPV / PCT / PDW）",
+      "text": "PLT 数的是参与初期止血的血小板数量，MPV、PCT、PDW 描述血小板的平均个头与压积；当 PLT 本身在参考区间内时，单独 MPV 或 PCT 轻微起伏大多不必过度紧张。",
+      "sourceIds": [
+        "cbc",
+        "mpv-test"
       ]
     }
   ],
@@ -294,7 +386,7 @@
   "kind": "indicator",
   "category": "blood",
   "version": 2,
-  "updatedAt": "2026-10-27",
+  "updatedAt": "2026-12-01",
   "reviewStatus": "pending",
   "contentRisk": "foundational",
   "publicationReady": true,
@@ -345,6 +437,42 @@
       "scope": "参考区间的来源、检测方法差异与结果解释限制",
       "locator": "What is a reference range?",
       "accessedAt": "2026-10-27",
+      "language": "en",
+      "type": "机构健康科普",
+      "publicationDate": null
+    },
+    {
+      "id": "blood-diff",
+      "publisher": "美国国家医学图书馆（NLM）· MedlinePlus",
+      "title": "Blood Differential",
+      "url": "https://medlineplus.gov/lab-tests/blood-differential/",
+      "scope": "白细胞五分类（中性粒细胞、淋巴细胞、单核细胞、嗜酸性与嗜碱性粒细胞）的功能与波动线索",
+      "locator": "What is a blood differential?; What do the results mean?",
+      "accessedAt": "2026-12-01",
+      "language": "en",
+      "type": "机构健康科普",
+      "publicationDate": null
+    },
+    {
+      "id": "rdw-test",
+      "publisher": "美国国家医学图书馆（NLM）· MedlinePlus",
+      "title": "RDW (Red Cell Distribution Width)",
+      "url": "https://medlineplus.gov/lab-tests/rdw-red-cell-distribution-width/",
+      "scope": "红细胞分布宽度衡量红细胞大小均匀程度的意义及与 MCV 联合解读方式",
+      "locator": "What is an RDW blood test?",
+      "accessedAt": "2026-12-01",
+      "language": "en",
+      "type": "机构健康科普",
+      "publicationDate": null
+    },
+    {
+      "id": "mpv-test",
+      "publisher": "美国国家医学图书馆（NLM）· MedlinePlus",
+      "title": "MPV Blood Test",
+      "url": "https://medlineplus.gov/lab-tests/mpv-blood-test/",
+      "scope": "平均血小板体积（MPV）描述血小板平均大小及其需结合血小板计数整体判读的原则",
+      "locator": "What is an MPV blood test?; What do the results mean?",
+      "accessedAt": "2026-12-01",
       "language": "en",
       "type": "机构健康科普",
       "publicationDate": null

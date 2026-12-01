@@ -387,6 +387,33 @@
       "size": "1024x1024",
       "maxWidth": 960,
       "prompt": "Contemporary scientific editorial ink-and-wash medical illustration of vitamin D and ferritin nutritional reserves side by side in a balanced 3:2 plate: on the left a delicate fine-pen radiant sun motif in airy oat-ochre wash casting gentle hairline rays onto a finely drawn trabecular bone cross-section, paired on the right with a refined apothecary spherical ferritin storage shell gently releasing tiny muted amber-clay iron beads into a slender slate-teal bloodstream channel. Balanced editorial symmetry, generous warm cotton paper margin, zero text, zero letters."
+    },
+    {
+      "id": "fig-echocardiography",
+      "kind": "figure",
+      "palette": "cardio",
+      "target": "public/media/fig-echocardiography.webp",
+      "size": "1024x1024",
+      "maxWidth": 960,
+      "prompt": "Contemporary scientific editorial ink-and-wash medical illustration of cardiac ultrasound (echocardiography) in a balanced 3:2 plate: a refined longitudinal four-chamber anatomical cross-section of a human heart drawn in ultra-fine graphite pen and translucent blush-rose watercolor wash showing delicate valve leaflets and graceful subtle sienna-terracotta curved directional blood-flow wisps moving smoothly through the chambers, gently scanned from the upper-left chest angle by a minimalist hairline ultrasound transducer emitting three whisper-thin arched sound-wave arcs. Generous warm cotton paper margin, zero text, zero numbers, zero letters."
+    },
+    {
+      "id": "fig-urinary-ultrasound",
+      "kind": "figure",
+      "palette": "respiratory",
+      "target": "public/media/fig-urinary-ultrasound.webp",
+      "size": "1024x1024",
+      "maxWidth": 960,
+      "prompt": "Contemporary scientific editorial ink-and-wash medical illustration of renal and urinary tract ultrasound in a balanced 3:2 plate: an exquisite fine-graphite cross-section of one anatomical kidney and proximal ureter washed in airy translucent misty Prussian-slate watercolor, cleanly contrasting one smooth pale clear circular fluid sac at the outer cortex (simple renal cyst concept) and one tiny stippled muted raw-ochre pebble resting calmly inside a lower renal calyx (renal calculus concept), gently scanned from the side by a minimalist hairline ultrasound transducer emitting three whisper-thin arched sound-wave lines. Generous warm cotton paper margin, zero text, zero numbers, zero letters."
+    },
+    {
+      "id": "fig-hcy-crp",
+      "kind": "figure",
+      "palette": "metabolism",
+      "target": "public/media/fig-hcy-crp.webp",
+      "size": "1024x1024",
+      "maxWidth": 960,
+      "prompt": "Contemporary scientific editorial ink-and-wash medical illustration of homocysteine metabolism and high-sensitivity C-reactive protein vascular signaling in a balanced 3:2 plate: a refined horizontal fine-line cross-section of a serene blood vessel carrying calm stippled cells, paired on the left with a delicate botanical-style circular metabolic cycle of tiny slate-teal folate and vitamin cofactor nodes gently transforming muted ochre homocysteine beads, and on the right with a subtle pale parchment liver silhouette releasing delicate pentameric five-dot ring motifs (CRP concept) floating quietly into the vessel stream. Generous warm cotton paper margin, zero text, zero numbers, zero letters."
     }
   ]
 }

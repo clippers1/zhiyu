@@ -182,19 +182,19 @@ export const REPORT_ROWS = {
   },
   lipids: {
     title: "血脂",
-    rows: ["总胆固醇（TC）", "甘油三酯（TG）", "低密度脂蛋白胆固醇（LDL-C）", "高密度脂蛋白胆固醇（HDL-C）"],
+    rows: ["总胆固醇（TC）", "甘油三酯（TG）", "低密度脂蛋白胆固醇（LDL-C）", "高密度脂蛋白胆固醇（HDL-C）", "脂蛋白(a)（Lp(a)）", "载脂蛋白（ApoA1 / ApoB）"],
   },
   cbc: {
     title: "血常规",
-    rows: ["白细胞（WBC）", "红细胞（RBC）", "血红蛋白（HGB）", "血小板（PLT）"],
+    rows: ["白细胞（WBC）", "中性粒细胞（NEUT%）", "淋巴细胞（LYM%）", "血红蛋白（HGB）", "平均红细胞体积（MCV）", "血小板（PLT / MPV）"],
   },
   "liver-function": {
     title: "肝功能",
-    rows: ["丙氨酸氨基转移酶（ALT）", "天门冬氨酸氨基转移酶（AST）", "胆红素（TBIL）", "白蛋白（ALB）"],
+    rows: ["丙氨酸氨基转移酶（ALT）", "天门冬氨酸氨基转移酶（AST）", "γ-谷氨酰转肽酶（GGT）", "碱性磷酸酶（ALP）", "总胆红素（TBIL）", "白蛋白（ALB）"],
   },
   "kidney-function": {
     title: "肾功能",
-    rows: ["血肌酐（CREA）", "估算肾小球滤过率（eGFR）", "尿白蛋白肌酐比（UACR）"],
+    rows: ["血肌酐（CREA）", "估算肾小球滤过率（eGFR）", "血尿素氮（BUN）", "胱抑素 C（Cys-C）", "尿白蛋白肌酐比（UACR）"],
   },
   "uric-acid": {
     title: "尿酸",
@@ -202,11 +202,11 @@ export const REPORT_ROWS = {
   },
   "thyroid-function": {
     title: "甲状腺功能",
-    rows: ["促甲状腺激素（TSH）", "甲状腺素（T4）", "三碘甲状腺原氨酸（T3）"],
+    rows: ["促甲状腺激素（TSH）", "游离甲状腺素（FT4）", "游离三碘甲状腺原氨酸（FT3）", "抗甲状腺过氧化物酶抗体（TPOAb）", "抗甲状腺球蛋白抗体（TgAb）"],
   },
   urinalysis: {
     title: "尿常规",
-    rows: ["尿蛋白", "尿糖", "尿潜血", "尿沉渣镜检"],
+    rows: ["尿潜血（BLD）", "尿蛋白（PRO）", "白细胞酯酶（LEU）", "尿糖（GLU）", "尿酮体（KET）", "尿沉渣镜检"],
   },
   "fatty-liver": {
     title: "脂肪肝",
@@ -222,11 +222,11 @@ export const REPORT_ROWS = {
   },
   ecg: {
     title: "心电图",
-    rows: ["窦性心律", "期前收缩", "ST-T改变", "动态心电图（Holter）"],
+    rows: ["窦性心律不齐", "期前收缩", "不完全性右束支传导阻滞", "ST-T改变", "左室高电压", "动态心电图（Holter）"],
   },
   "tumor-markers": {
     title: "肿瘤标志物",
-    rows: ["癌胚抗原（CEA）", "甲胎蛋白（AFP）", "肿瘤指标（CA125 / CA199 / PSA）"],
+    rows: ["癌胚抗原（CEA）", "甲胎蛋白（AFP）", "CA125", "CA19-9", "CA15-3 / CA72-4", "CYFRA21-1 / NSE"],
   },
   "h-pylori": {
     title: "幽门螺杆菌",
@@ -275,6 +275,18 @@ export const REPORT_ROWS = {
   "vitamin-d-ferritin": {
     title: "维生素 D 与铁蛋白",
     rows: ["25-羟维生素 D", "血清铁蛋白（SF）", "Ferritin"],
+  },
+  echocardiography: {
+    title: "心脏彩超",
+    rows: ["左室射血分数（LVEF / EF）", "二尖瓣反流", "三尖瓣反流", "左室舒张功能减退"],
+  },
+  "urinary-ultrasound": {
+    title: "泌尿系超声",
+    rows: ["单纯性肾囊肿", "肾结石", "强回声光点", "肾盂分离"],
+  },
+  "hcy-crp": {
+    title: "同型半胱氨酸与超敏 CRP",
+    rows: ["同型半胱氨酸（Hcy）", "超敏 C 反应蛋白（hs-CRP）", "C 反应蛋白（CRP）"],
   },
 };
 

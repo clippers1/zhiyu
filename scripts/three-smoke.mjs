@@ -131,6 +131,9 @@ try {
     ["gynecologic-ultrasound", /子宫肌瘤/, "vlab-gynecologic-ultrasound.png"],
     ["prostate-check", /前列腺增生/, "vlab-prostate-check.png"],
     ["vitamin-d-ferritin", /维生素 D/, "vlab-vitamin-d-ferritin.png"],
+    ["echocardiography", /射血分数/, "vlab-echocardiography.png"],
+    ["urinary-ultrasound", /肾盂分离/, "vlab-urinary-ultrasound.png"],
+    ["hcy-crp", /感冒/, "vlab-hcy-crp.png"],
     ["imaging-guide", /核磁共振/, "vlab-story-imaging.png"],
     ["lab-range", /两家医院仪器/, "vlab-story-lab-range.png"],
     ["pre-test-factors", /剧烈运动/, "vlab-story-pre-test.png"],
@@ -196,6 +199,19 @@ try {
   await page.locator(".glossary-clear-input").click();
   await page.locator(".glossary-alpha").getByRole("button", { name: "T", exact: true }).click();
   await expect(page.locator(".glossary-letter-heading span")).toHaveText("T");
+  await page.locator(".glossary-mode-switch").getByRole("button", { name: /体检结论高频词/ }).click();
+  await expect(page.locator(".finding-card").first()).toBeVisible();
+  await page.locator("#glossary-search").fill("轻度反流");
+  await expect(page.locator(".finding-card").first()).toContainText("三尖瓣轻度反流");
+
+  // 5c. Deepened multi-row report panel search (CBC 12 items) + tailored VisitPrepNote
+  await page.goto(`${base}/article/cbc`, { waitUntil: "networkidle" });
+  const cbcPanel = page.locator("#article-metrics");
+  await expect(cbcPanel.locator(".report-panel-card")).toHaveCount(12);
+  await cbcPanel.locator('input[type="search"]').fill("MPV");
+  await expect(cbcPanel.locator(".report-panel-card")).toHaveCount(1);
+  await expect(cbcPanel.locator(".report-panel-card")).toContainText("血小板计数与体积参数");
+  await expect(page.locator("#article-visit-prep")).toContainText("血液内科");
 
   // 6. Mobile 320px/390px overflow safety check with 3D + visual lab + glossary open
   for (const width of [320, 390]) {

@@ -29,7 +29,16 @@
     "血稠",
     "甘油三酯高",
     "胆固醇高",
-    "坏胆固醇"
+    "坏胆固醇",
+    "Lp(a)",
+    "脂蛋白a",
+    "脂蛋白(a)",
+    "ApoA1",
+    "ApoB",
+    "载脂蛋白A1",
+    "载脂蛋白B",
+    "non-HDL-C",
+    "非高密度脂蛋白胆固醇"
   ],
   "number": "03",
   "format": "article",
@@ -230,24 +239,51 @@
   ],
   "metrics": [
     {
-      "name": "低密度脂蛋白胆固醇（LDL-C）",
-      "text": "常被叫作“坏胆固醇”。它与动脉粥样硬化风险密切相关，目标值需要结合个人整体心血管风险确定。",
+      "name": "总胆固醇（TC）",
+      "text": "血液中所有脂蛋白所携带胆固醇的总和；因为里面同时包含 LDL-C 和 HDL-C，单看总数容易误判，必须拆分细项。",
       "sourceIds": [
-        "lipids"
-      ]
-    },
-    {
-      "name": "高密度脂蛋白胆固醇（HDL-C）",
-      "text": "参与把多余胆固醇带回肝脏，常被叫作“好胆固醇”。解读时仍要同时看 LDL-C、甘油三酯和个人整体风险。",
-      "sourceIds": [
+        "lipids",
         "chol"
       ]
     },
     {
-      "name": "甘油三酯（TG）与总胆固醇（TC）",
-      "text": "TG 是重要的能量储存形式，受饮食等因素影响；TC 是多种脂蛋白所携带胆固醇的总量。",
+      "name": "低密度脂蛋白胆固醇（LDL-C）",
+      "text": "主要负责把胆固醇从肝脏运往全身血管和组织，长期偏高易在动脉内膜沉积，是心血管评估最常重点关注的核心项。",
       "sourceIds": [
+        "lipids",
+        "chol"
+      ]
+    },
+    {
+      "name": "高密度脂蛋白胆固醇（HDL-C）",
+      "text": "参与把外周多余胆固醇转运回肝脏代谢清除；一般希望保持在相对充足的水平，但也需放在整套血脂中综合看。",
+      "sourceIds": [
+        "chol",
         "lipids"
+      ]
+    },
+    {
+      "name": "甘油三酯（TG）",
+      "text": "体内储存能量的主要血脂形式，极易受抽血前几天高油高糖饮食、宵夜、饮酒与空腹时长影响，短期波动幅度远大于胆固醇。",
+      "sourceIds": [
+        "lipids",
+        "lab-results"
+      ]
+    },
+    {
+      "name": "非高密度脂蛋白胆固醇（non-HDL-C）与载脂蛋白（ApoA1 / ApoB）",
+      "text": "non-HDL-C 等于总胆固醇减去 HDL-C，ApoB 则像给所有可能沉积的脂蛋白颗粒逐个「点数」，两者能补充单一 LDL-C 未必覆盖的颗粒总量信息。",
+      "sourceIds": [
+        "lipids",
+        "chol"
+      ]
+    },
+    {
+      "name": "脂蛋白(a)（Lp(a)）",
+      "text": "一种结构特殊的低密度脂蛋白颗粒，血液水平主要由个人基因遗传决定、受日常饮食和运动改变的幅度较小，常作为辅助了解长期心血管背景的线索。",
+      "sourceIds": [
+        "lpa-test",
+        "chol"
       ]
     }
   ],
@@ -301,7 +337,7 @@
   "kind": "indicator",
   "category": "metabolism",
   "version": 2,
-  "updatedAt": "2026-10-27",
+  "updatedAt": "2026-12-01",
   "reviewStatus": "pending",
   "contentRisk": "foundational",
   "publicationReady": true,
@@ -340,6 +376,18 @@
       "scope": "参考区间的来源、检测方法差异与结果解释限制",
       "locator": "What is a reference range?; What can affect my results?",
       "accessedAt": "2026-10-27",
+      "language": "en",
+      "type": "机构健康科普",
+      "publicationDate": null
+    },
+    {
+      "id": "lpa-test",
+      "publisher": "美国国家医学图书馆（NLM）· MedlinePlus",
+      "title": "Lipoprotein (a) Blood Test",
+      "url": "https://medlineplus.gov/lab-tests/lipoprotein-a-blood-test/",
+      "scope": "脂蛋白(a)主要受遗传决定、受常规饮食运动影响有限及其作为独立心血管参考线索的特点",
+      "locator": "What is a lipoprotein (a) blood test?; What do the results mean?",
+      "accessedAt": "2026-12-01",
       "language": "en",
       "type": "机构健康科普",
       "publicationDate": null

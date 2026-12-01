@@ -28,7 +28,16 @@
     "甲胎蛋白高",
     "CA19-9",
     "CA-125",
-    "肿瘤筛查"
+    "肿瘤筛查",
+    "CA153",
+    "CA15-3",
+    "CA724",
+    "CA72-4",
+    "CYFRA21-1",
+    "NSE",
+    "SCC",
+    "鳞状细胞癌抗原",
+    "铁蛋白"
   ],
   "number": "14",
   "format": "article",
@@ -206,7 +215,7 @@
   "metrics": [
     {
       "name": "癌胚抗原（CEA）",
-      "text": "临床常用于部分肿瘤的疗效与复发监测，吸烟和消化道/肺部良性炎症也常导致轻度升高。",
+      "text": "最常见的广谱蛋白信号之一；长期吸烟、慢性结肠炎、胃炎或良性肺部炎症都可能引起轻度波动，不能单凭一项定性。",
       "sourceIds": [
         "cea",
         "nci-markers"
@@ -214,15 +223,55 @@
     },
     {
       "name": "甲胎蛋白（AFP）",
-      "text": "与肝细胞再生、孕期生理状态及特定高危人群肝脏监测有关，单次升高不能直接确诊肿瘤。",
+      "text": "常用于肝脏背景随访评估，但在妊娠期、慢性肝炎活动期或肝细胞再生修复阶段也常出现良性升高，需配肝脏超声同看。",
       "sourceIds": [
         "afp",
         "medline-markers"
       ]
     },
     {
-      "name": "影像学与病理活检（对照手段）",
-      "text": "超声、CT、内镜及组织病理才是定位和明确病变性质的核心依据，血液肿标不能替代它们。",
+      "name": "糖类抗原 125（CA125）",
+      "text": "女性体检套餐常含项目；月经期抽血、子宫内膜异位症、子宫肌瘤、盆腔炎或肝硬化积液都极易造成良性升高，单独轻度偏高不必恐慌。",
+      "sourceIds": [
+        "ca125-medline",
+        "nci-markers"
+      ]
+    },
+    {
+      "name": "糖类抗原 19-9（CA19-9）",
+      "text": "与肝胆胰及消化道相关，但胆囊结石、胆道炎症、慢性胰腺炎、脂肪肝或血糖控制不佳时也常出现良性一过性升高。",
+      "sourceIds": [
+        "ca199-medline",
+        "medline-markers"
+      ]
+    },
+    {
+      "name": "糖类抗原 15-3（CA15-3）与 CA72-4",
+      "text": "分别常出现在乳腺与胃肠道体检组合中；CA72-4 在体检人群中的良性波动（如胃炎、痛风或服药影响）尤为常见，需结合胃镜或乳腺影像而非单次血值判断。",
+      "sourceIds": [
+        "nci-markers",
+        "medline-markers"
+      ]
+    },
+    {
+      "name": "CYFRA21-1 与神经元特异性烯醇化酶（NSE）",
+      "text": "常出现在胸部体检加项里；标本轻微溶血极易导致 NSE 假性骤高，肺部良性炎症也可能让 CYFRA21-1 轻度波动，核心仍应看胸部薄层 CT。",
+      "sourceIds": [
+        "nci-markers",
+        "medline-markers"
+      ]
+    },
+    {
+      "name": "鳞状细胞癌抗原（SCC）与前列腺特异性抗原（PSA）",
+      "text": "SCC 受湿疹、银屑病等皮肤炎症影响明显；PSA 则受前列腺良性增生、发炎、近期骑行或导尿影响，均需结合专科检查综合评估。",
+      "sourceIds": [
+        "nci-markers",
+        "medline-markers"
+      ]
+    },
+    {
+      "name": "影像学与病理活检（真正定性的对照手段）",
+      "text": "抽血肿瘤标志物本身不能确诊癌症，也不能替代胸部低剂量 CT、胃肠镜、超声或宫颈筛查等规范检查。",
       "sourceIds": [
         "nci-markers",
         "medline-markers"
@@ -285,7 +334,7 @@
   "kind": "indicator",
   "category": "blood",
   "version": 1,
-  "updatedAt": "2026-11-24",
+  "updatedAt": "2026-12-01",
   "reviewStatus": "pending",
   "contentRisk": "foundational",
   "publicationReady": true,
@@ -336,6 +385,30 @@
       "scope": "甲胎蛋白（AFP）的生理背景、良性肝病波动与临床应用限制",
       "locator": "What is an AFP tumor marker test?; What do the results mean?",
       "accessedAt": "2026-11-24",
+      "language": "en",
+      "type": "机构健康科普",
+      "publicationDate": null
+    },
+    {
+      "id": "ca125-medline",
+      "publisher": "美国国家医学图书馆（NLM）· MedlinePlus",
+      "title": "CA 125 Blood Test",
+      "url": "https://medlineplus.gov/lab-tests/ca-125-blood-test-ovarian-cancer/",
+      "scope": "CA125 在经期、子宫内膜异位症、盆腔炎等良性情况中也会升高的特点及不作为普通人群普筛的说明",
+      "locator": "What is a CA 125 blood test?; What do the results mean?",
+      "accessedAt": "2026-12-01",
+      "language": "en",
+      "type": "机构健康科普",
+      "publicationDate": null
+    },
+    {
+      "id": "ca199-medline",
+      "publisher": "美国国家医学图书馆（NLM）· MedlinePlus",
+      "title": "CA 19-9 Blood Test",
+      "url": "https://medlineplus.gov/lab-tests/ca-19-9-blood-test-pancreatic-cancer/",
+      "scope": "CA19-9 受胆结石、胆囊炎、胰腺炎或肝病等良性消化系统状态影响的说明及需结合影像核查原则",
+      "locator": "What is a CA 19-9 blood test?; What do the results mean?",
+      "accessedAt": "2026-12-01",
       "language": "en",
       "type": "机构健康科普",
       "publicationDate": null

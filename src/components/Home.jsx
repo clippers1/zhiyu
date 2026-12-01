@@ -25,7 +25,7 @@ const QUICK_TOPICS = [
   { id: "carotid-ultrasound", label: "颈动脉斑块" },
 ];
 
-export default function Home({ go, onOpen, onOrgan, setTour }) {
+export default function Home({ go, onOpen, onOrgan, onSearch, setTour }) {
   const [showAllStories, setShowAllStories] = useState(false);
   const state = useContent("list", [{ kind: "indicator", limit: 48 }]);
   const organState = useContent("list", [{ kind: "organ", limit: 48 }]);
@@ -54,9 +54,17 @@ export default function Home({ go, onOpen, onOrgan, setTour }) {
               ? `${totalIndicators} 个常见项目，讲清它能说明什么，以及不能说明什么。`
               : "从一个常见项目开始，讲清它依据什么、能说明什么，以及不能说明什么。"}
           </p>
-          <a href="/indicators#indicator-search" className="home-search-trigger">
+          <a
+            href="/indicators#indicator-search"
+            className="home-search-trigger"
+            onClick={(event) => {
+              if (!onSearch) return;
+              event.preventDefault();
+              onSearch();
+            }}
+          >
             <Search size={17} aria-hidden="true" />
-            <span>搜索项目名称、缩写或你的问题</span>
+            <span>搜索项目名称、缩写（如 MCV、GGT、LVEF）或你的问题</span>
           </a>
           <RouteLink page="guide" className="home-report-guide" onNavigate={() => go("guide")}>
             <b>单子怎么读</b>
@@ -83,7 +91,7 @@ export default function Home({ go, onOpen, onOrgan, setTour }) {
                   className="home-quick-pill"
                   onNavigate={() => go("glossary")}
                 >
-                  A–Z 全部缩写 →
+                  缩写与结论词速查 →
                 </RouteLink>
               </div>
             </nav>

@@ -120,6 +120,7 @@ function ReaderApp() {
             go={navigate}
             onOpen={onOpen}
             onOrgan={onOrgan}
+            onSearch={() => setSearchOpen(true)}
             setTour={setTour}
           />
         )}
