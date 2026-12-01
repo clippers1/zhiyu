@@ -131,6 +131,8 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
+  min-height: 36px;
+  padding: 2px 0;
 }
 .topic-steps a:hover {
   color: var(--accent-deep);
@@ -381,11 +383,51 @@
   font-weight: 600;
   color: var(--ink-3);
 }
-@media (max-width: 600px) {
+@media (max-width: 768px) {
+  .topic-reader {
+    padding-top: var(--s-4);
+  }
+  .topic-heading {
+    margin: var(--s-3) 0 var(--s-4);
+  }
+  .topic-heading h1 {
+    font-size: 23px;
+  }
+  .persona-jump-nav {
+    position: sticky;
+    top: var(--header-h);
+    z-index: 9;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    margin: 0 calc(-1 * var(--pad)) var(--s-4);
+    padding: 10px var(--pad);
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+  }
+  .persona-jump-nav::-webkit-scrollbar {
+    display: none;
+  }
+  .persona-jump-pill {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    min-height: 38px;
+  }
   .persona-card {
     padding: 16px 14px;
+    scroll-margin-top: calc(var(--header-h) + 68px);
   }
   .persona-card-head h2 {
     font-size: 18px;
+  }
+  .persona-lead-cta {
+    padding: 12px 14px;
+  }
+  .topic-steps li {
+    padding: 14px;
   }
 }

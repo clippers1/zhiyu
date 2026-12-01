@@ -50,7 +50,8 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 8px 12px;
+  min-height: 44px;
+  padding: 4px 8px 4px 12px;
   border-radius: 10px;
   border: 1px solid var(--rule-strong);
   background: var(--card);
@@ -65,6 +66,7 @@
 .report-panel-search input {
   flex: 1;
   min-width: 0;
+  min-height: 36px;
   border: 0;
   outline: 0;
   background: transparent;
@@ -76,8 +78,8 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 22px;
-  height: 22px;
+  width: 32px;
+  height: 32px;
   border-radius: 999px;
   border: 0;
   background: var(--surface);
@@ -171,6 +173,14 @@
 @media (max-width: 720px) {
   .report-panel-section {
     padding: 16px 14px;
+  }
+
+  .report-panel-search input {
+    font-size: 16px;
+  }
+
+  .report-panel-card {
+    padding: 12px 13px;
   }
 
   .report-panel-grid.dense {

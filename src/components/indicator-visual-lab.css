@@ -7,6 +7,7 @@
   border-radius: 20px;
   background: linear-gradient(180deg, #ffffff 0%, #f6fbfb 100%);
   box-shadow: var(--shadow-sm);
+  scroll-margin-top: calc(var(--header-h) + 18px);
 }
 
 .vlab-head {
@@ -341,6 +342,36 @@
 
 .vlab-boundary b {
   color: var(--ink-2);
+}
+
+@media (max-width: 640px) {
+  .indicator-vlab {
+    padding: 16px 14px;
+    border-radius: 16px;
+  }
+  .vlab-head h2 {
+    font-size: 17px;
+  }
+  .vlab-badge {
+    padding: 3px 9px;
+    font-size: 11px;
+  }
+  .vlab-canvas-card,
+  .vlab-strip-box {
+    padding: 12px;
+    border-radius: 12px;
+  }
+  .vlab-explain {
+    padding: 12px 13px;
+  }
+  .vlab-pills button {
+    min-height: 38px;
+    padding: 6px 11px;
+    font-size: 12.5px;
+  }
+  .vlab-mode-tabs button {
+    min-height: 36px;
+  }
 }
 
 @media (min-width: 760px) {

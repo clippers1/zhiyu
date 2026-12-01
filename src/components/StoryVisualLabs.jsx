@@ -861,7 +861,7 @@ export function ParentsReportLab({ detail }) {
           <b style={{ color: cur.tone }}>{cur.label}</b>
           <span>{cur.badge}</span>
         </div>
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: "8px", marginBottom: "12px" }}>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(200px, 100%), 1fr))", gap: "8px", marginBottom: "12px" }}>
           {cur.examples.map((ex) => (
             <div key={ex} style={{ background: "#ffffff", border: "1px solid #e2e8f0", borderRadius: "10px", padding: "9px 12px", fontSize: "13.5px", color: "#0f172a", fontWeight: 500 }}>
               {ex}
@@ -1010,7 +1010,7 @@ export function CheckupAddonsLab({ detail }) {
       </div>
 
       <div className="vlab-canvas-card" style={{ padding: "16px 18px", background: "#f7fbfb" }}>
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: "10px", marginBottom: "10px" }}>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(220px, 100%), 1fr))", gap: "10px", marginBottom: "10px" }}>
           <div style={{ background: "#eef8f7", border: "1px solid #99d6cf", borderRadius: "12px", padding: "12px 14px" }}>
             <div style={{ fontSize: "12px", fontWeight: 700, color: "#0f766e", marginBottom: "4px" }}>更有循证价值的直接窗口</div>
             <div style={{ fontSize: "13.5px", lineHeight: 1.6, color: "#0f172a" }}>{cur.direct}</div>

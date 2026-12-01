@@ -7,6 +7,7 @@
   border-radius: 20px;
   background: linear-gradient(180deg, #ffffff 0%, #f8fbfc 100%);
   box-shadow: var(--shadow-sm);
+  scroll-margin-top: calc(var(--header-h) + 18px);
 }
 
 .flowchart-header {
@@ -289,6 +290,32 @@
   margin-top: 4px;
   font-size: var(--t-13);
   color: var(--ink-3);
+}
+
+@media (max-width: 640px) {
+  .indicator-flowchart,
+  .guide-flowchart {
+    padding: 16px 14px;
+    border-radius: 16px;
+  }
+  .flowchart-header h2,
+  .guide-flowchart h2 {
+    font-size: 17px;
+  }
+  .flowchart-tabs {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .flowchart-tabs button {
+    justify-content: center;
+    padding: 0 8px;
+    font-size: 12.5px;
+    min-height: 38px;
+  }
+  .flowchart-detail {
+    padding: 12px 14px;
+  }
 }
 
 @media (min-width: 780px) {

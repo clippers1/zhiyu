@@ -62,9 +62,9 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 28px;
-  height: 28px;
-  border-radius: 8px;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
   color: var(--ink-3);
   cursor: pointer;
 }
@@ -387,6 +387,31 @@
   font-size: 12px;
   color: var(--ink-3);
   text-align: center;
+}
+
+@media (max-width: 640px) {
+  .reading-toc-drawer {
+    left: 12px;
+    right: 12px;
+    width: auto;
+    max-height: 62dvh;
+    overscroll-behavior: contain;
+  }
+  .reading-toc-drawer-list a {
+    min-height: 42px;
+    font-size: 14px;
+  }
+  .glossary-pop-close {
+    width: 36px;
+    height: 36px;
+  }
+  .figure-lightbox {
+    padding: 10px;
+  }
+  .figure-lightbox-sheet {
+    padding: 14px;
+    border-radius: 16px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

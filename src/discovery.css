@@ -21,15 +21,21 @@
   width: 100%;
   max-width: 540px;
   min-height: 48px;
-  margin-top: var(--s-6);
-  padding: 0 16px;
+  margin-top: var(--s-4);
+  padding: 0 14px;
   border: 1px solid var(--rule-strong);
   border-radius: 14px;
   background: var(--surface);
   color: var(--ink-3);
-  font-size: 15px;
+  font-size: 14.5px;
   line-height: 1.5;
   transition: border-color 0.16s ease, background 0.16s ease, box-shadow 0.16s ease;
+}
+.home-search-trigger > span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 .home-search-trigger:hover {
   border-color: var(--accent);
@@ -59,20 +65,54 @@
 .home-quick-pill {
   display: inline-flex;
   align-items: center;
-  min-height: 34px;
-  padding: 0 12px;
+  min-height: 36px;
+  padding: 0 13px;
   border: 1px solid var(--rule);
   border-radius: var(--r-pill);
   background: var(--surface);
   color: var(--ink-2);
   font-size: 13px;
   font-weight: 500;
+  white-space: nowrap;
   transition: border-color 0.16s ease, background 0.16s ease, color 0.16s ease;
 }
 .home-quick-pill:hover {
   border-color: var(--accent-border);
   background: var(--accent-wash);
   color: var(--accent-deep);
+}
+@media (max-width: 768px) {
+  .home-content {
+    padding-top: var(--s-4);
+  }
+  .home-quick-links {
+    max-width: none;
+  }
+  .home-quick-pills {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    margin: 0 calc(-1 * var(--pad));
+    padding: 2px var(--pad) 4px;
+  }
+  .home-quick-pills::-webkit-scrollbar {
+    display: none;
+  }
+  .home-quick-pill {
+    flex: 0 0 auto;
+  }
+  .home-feature {
+    margin-top: var(--s-4);
+    padding: 16px;
+    border-radius: 16px;
+  }
+  .feature-title {
+    font-size: 20px;
+  }
+  .feature-figure {
+    padding: 12px;
+  }
 }
 
 /* 主推英雄卡 */
@@ -477,11 +517,24 @@
   gap: var(--s-2);
   margin-top: 14px;
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
   padding-bottom: 2px;
   scrollbar-width: none;
 }
 .category-filters::-webkit-scrollbar {
   display: none;
+}
+@media (max-width: 768px) {
+  .library-head {
+    padding-top: var(--s-4);
+  }
+  .library-controls {
+    margin-top: var(--s-4);
+  }
+  .category-filters {
+    margin: 12px calc(-1 * var(--pad)) 0;
+    padding: 2px var(--pad) 4px;
+  }
 }
 .category-filters button {
   flex: none;

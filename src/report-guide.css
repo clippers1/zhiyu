@@ -303,6 +303,26 @@
 .home-report-guide:hover {
   background: var(--accent-border);
 }
+@media (max-width: 540px) {
+  .home-report-guide {
+    display: flex;
+    width: 100%;
+    padding: 8px 14px;
+    border-radius: 14px;
+  }
+  .home-report-guide svg {
+    margin-left: auto;
+  }
+  .guide-page {
+    padding-top: var(--s-4);
+  }
+  .guide-title {
+    font-size: 24px;
+  }
+  .report-anatomy-card {
+    padding: 12px;
+  }
+}
 
 /* ---------- large reading preference ---------- */
 .reading-large .guide-lede,

@@ -171,6 +171,11 @@
   .learning-controls .learning-play { grid-column: 1 / -1; grid-row: 1; }
   .learning-transcript ol { columns: 1; }
 }
+@media (max-width: 640px) {
+  .visual-learning { padding: 16px 14px; border-radius: 16px; margin: var(--s-6) 0; }
+  .visual-learning h2 { font-size: 21px; }
+  .learning-route button { height: 38px; }
+}
 @media (prefers-reduced-motion: reduce) {
   .learning-path.active { animation: none; stroke-dasharray: none; }
   .heart-flow-line { animation: none; stroke-dasharray: none; }

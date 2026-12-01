@@ -166,5 +166,11 @@
   color: var(--clay);
 }
 @media (max-width: 600px) {
-  .share-card-modal { padding: var(--s-6) var(--s-4) var(--s-4); }
+  .share-card-modal { padding: var(--s-6) var(--s-4) calc(var(--s-4) + env(safe-area-inset-bottom, 0px)); }
+  .share-card-triggers { width: 100%; }
+  .share-card-trigger,
+  .share-family-trigger { flex: 1 1 150px; justify-content: center; }
+  .share-card-actions a,
+  .share-card-actions button { flex: 1 1 130px; }
+  .share-card-link input { font-size: 16px; }
 }
