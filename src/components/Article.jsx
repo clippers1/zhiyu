@@ -542,7 +542,7 @@ export default function Article({
                       key={item.id}
                       page="article"
                       id={item.id}
-                      className="related-indicator-card has-thumb"
+                      className={`related-indicator-card${item.leadFigure?.src ? " has-thumb" : ""}`}
                       onNavigate={() => onOpen(item.id)}
                     >
                       {item.leadFigure?.src && (

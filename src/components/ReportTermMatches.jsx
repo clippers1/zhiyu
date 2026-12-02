@@ -104,16 +104,34 @@ export default function ReportTermMatches({ matches, catalogState, onRetryCatalo
                 <p>{item.summary}</p>
               </div>
               {item.available ? (
-                <RouteLink
-                  page="article"
-                  id={item.articleId}
-                  hash={item.hash}
-                  className="search-term-jump"
-                  onNavigate={() => onOpen?.(item.articleId, item.hash)}
-                >
-                  {item.isSubItem ? `定位专题中的 ${item.code}` : "查看对应专题详解"}
-                  <ArrowUpRight size={14} aria-hidden="true" />
-                </RouteLink>
+                item.targets?.length > 1 ? (
+                  <div className="search-term-jump-group">
+                    {item.targets.map((target) => (
+                      <RouteLink
+                        key={target.hash}
+                        page="article"
+                        id={item.articleId}
+                        hash={target.hash}
+                        className="search-term-jump"
+                        onNavigate={() => onOpen?.(item.articleId, target.hash)}
+                      >
+                        定位专题中的 {target.label}
+                        <ArrowUpRight size={14} aria-hidden="true" />
+                      </RouteLink>
+                    ))}
+                  </div>
+                ) : (
+                  <RouteLink
+                    page="article"
+                    id={item.articleId}
+                    hash={item.hash}
+                    className="search-term-jump"
+                    onNavigate={() => onOpen?.(item.articleId, item.hash)}
+                  >
+                    {item.isSubItem ? `定位专题中的 ${item.targetLabel || item.code}` : "查看对应专题详解"}
+                    <ArrowUpRight size={14} aria-hidden="true" />
+                  </RouteLink>
+                )
               ) : (
                 <UnavailableHint
                   linkState={item.linkState}

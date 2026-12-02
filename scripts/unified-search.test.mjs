@@ -9,6 +9,7 @@ import {
   buildMetricAnchorIds,
   findMetricIndexForHash,
   glossaryMetricHash,
+  resolveGlossaryTargets,
   searchReportTerms,
   WHOLE_TOPIC_GLOSSARY_CODES,
 } from "../src/services/unified-search.js";
@@ -40,23 +41,32 @@ test("every indicator article generates 100% unique metric anchor IDs (including
   assert.equal(glossaryMetricHash("FEV1/FVC"), "#metric-fev1-fvc");
 });
 
-test("all 110 glossary entries either resolve to a verified sub-item card or explicitly fall back to topic level", async () => {
+test("all 110 glossary entries emit ONLY exact real SSR HTML id anchors or explicit whole-topic fallbacks", async () => {
   const articles = await loadAllIndicatorArticles();
   const allPublished = new Set(articles.keys());
 
   for (const item of GLOSSARY_ITEMS) {
     const art = articles.get(item.articleId);
     assert.ok(art, `Glossary item ${item.code} points to unknown article ${item.articleId}`);
-    const hash = glossaryMetricHash(item.code);
-    if (!hash) {
+    const realHtmlIds = buildMetricAnchorIds(art.metrics || []);
+    const targets = resolveGlossaryTargets(item.code);
+
+    if (targets.length === 0) {
       assert.ok(
         WHOLE_TOPIC_GLOSSARY_CODES.has(item.code),
-        `Unexpected empty sub-item hash for ${item.code}`,
+        `Unexpected empty target list for ${item.code}`,
       );
       continue;
     }
-    const idx = findMetricIndexForHash(art.metrics || [], hash);
-    assert.ok(idx >= 0, `Glossary ${item.code} hash ${hash} did not resolve in ${item.articleId}`);
+
+    for (const target of targets) {
+      assert.ok(target.hash.startsWith("#metric-"), `Invalid hash ${target.hash} for ${item.code}`);
+      const rawId = target.hash.slice(1);
+      assert.ok(
+        realHtmlIds.includes(rawId),
+        `Glossary ${item.code} (${target.label}) emitted ${target.hash}, which is NOT a real HTML id in ${item.articleId} (real ids: ${realHtmlIds.join(", ")})`,
+      );
+    }
   }
 
   // Whole-topic code (CBC) must mark isSubItem=false and empty hash
@@ -66,16 +76,98 @@ test("all 110 glossary entries either resolve to a verified sub-item card or exp
   assert.equal(cbcRes.terms[0].isSubItem, false);
   assert.equal(cbcRes.terms[0].hash, "");
 
-  // Mapped Chinese-named sub-items (SBP, DBP, UA) must resolve with isSubItem=true
-  for (const [code, articleId] of [["SBP", "pressure"], ["DBP", "pressure"], ["UA", "uric-acid"]]) {
-    const res = searchReportTerms(code, { publishedIds: allPublished, catalogState: "ready" });
-    assert.equal(res.terms[0].articleId, articleId);
-    assert.equal(res.terms[0].isSubItem, true);
-    assert.ok(res.terms[0].hash.startsWith("#metric-"));
+  // Spot-check previously mismatched entries resolve to exact real HTML IDs AND correct card meaning
+  const realIdChecks = [
+    ["MPV / PCT", "cbc", "#metric-plt", /血小板.*MPV/],
+    ["BASO%", "cbc", "#metric-eos", /嗜碱性粒细胞|BASO/],
+    ["BI-RADS", "breast-ultrasound", "#metric-row-3", /BI-RADS/],
+    ["Lp(a)", "lipids", "#metric-row-6", /Lp\(a\)/],
+    ["ApoB / ApoA1", "lipids", "#metric-non-hdl-c", /ApoA1.*ApoB|载脂蛋白/],
+    ["Ferritin / SF", "vitamin-d-ferritin", "#metric-sf", /铁蛋白/],
+    ["FOBT", "stool-fobt", "#metric-gfobt", /便潜血/],
+    ["GLO", "liver-function", "#metric-tp", /球蛋白/],
+    ["IBIL", "liver-function", "#metric-dbil", /间接胆红素/],
+    ["HBeAb", "hepatitis-b", "#metric-hbeag", /HBeAb/],
+    ["HPV", "cervical-screening", "#metric-row-2", /HPV/],
+    ["NIT", "urinalysis", "#metric-leu", /亚硝酸盐|NIT/],
+    ["PSA", "tumor-markers", "#metric-scc", /PSA/],
+    ["ST-T", "ecg", "#metric-row-5", /ST-T/],
+    ["CA72-4", "tumor-markers", "#metric-ca15-3", /CA72-4/],
+    ["CYFRA21-1", "tumor-markers", "#metric-nse", /CYFRA21-1/],
+    ["SBP", "pressure", "#metric-row-1", /收缩压/],
+    ["DBP", "pressure", "#metric-row-2", /舒张压/],
+    ["UA", "uric-acid", "#metric-row-1", /尿酸/],
+  ];
+  for (const [code, articleId, expectedHash, expectedCardRe] of realIdChecks) {
+    const art = articles.get(articleId);
+    const ids = buildMetricAnchorIds(art.metrics);
+    const targets = resolveGlossaryTargets(code);
+    assert.equal(targets.length, 1, `${code}: expected single target`);
+    assert.equal(targets[0].hash, expectedHash, `${code}: expected real HTML hash ${expectedHash}`);
+    const idx = ids.indexOf(expectedHash.slice(1));
+    assert.ok(idx >= 0, `${code}: ${expectedHash} missing from ${articleId} real HTML IDs`);
+    assert.match(art.metrics[idx].name, expectedCardRe, `${code}: landed on wrong metric card "${art.metrics[idx].name}"`);
   }
 });
 
-test("all ambiguous abbreviation contexts point to verified anchors (including Urinalysis RBC/WBC)", async () => {
+test("split-card merged entries route FT3/FT4, T3/T4, TPOAb/TgAb and tPSA/fPSA to their exact distinct cards", async () => {
+  const articles = await loadAllIndicatorArticles();
+  const allPublished = new Set(articles.keys());
+
+  const exactCases = [
+    ["FT3", "thyroid-function", "#metric-ft3", "FT3", /游离三碘甲状腺原氨酸|FT3/],
+    ["ft3", "thyroid-function", "#metric-ft3", "FT3", /游离三碘甲状腺原氨酸|FT3/],
+    ["FT4", "thyroid-function", "#metric-ft4", "FT4", /游离甲状腺素|FT4/],
+    ["ＦＴ４", "thyroid-function", "#metric-ft4", "FT4", /游离甲状腺素|FT4/],
+    ["游离甲状腺素", "thyroid-function", "#metric-ft4", "FT4", /游离甲状腺素|FT4/],
+    ["游离三碘甲状腺原氨酸", "thyroid-function", "#metric-ft3", "FT3", /游离三碘甲状腺原氨酸|FT3/],
+    ["TPOAb", "thyroid-function", "#metric-tpoab", "TPOAb", /抗甲状腺过氧化物酶抗体|TPOAb/],
+    ["抗甲状腺过氧化物酶抗体", "thyroid-function", "#metric-tpoab", "TPOAb", /抗甲状腺过氧化物酶抗体|TPOAb/],
+    ["TgAb", "thyroid-function", "#metric-tgab", "TgAb", /抗甲状腺球蛋白抗体|TgAb/],
+    ["ｔｇａｂ", "thyroid-function", "#metric-tgab", "TgAb", /抗甲状腺球蛋白抗体|TgAb/],
+    ["抗甲状腺球蛋白抗体", "thyroid-function", "#metric-tgab", "TgAb", /抗甲状腺球蛋白抗体|TgAb/],
+    ["T3", "thyroid-function", "#metric-ft3", "T3", /TT3|T3/],
+    ["T4", "thyroid-function", "#metric-ft4", "T4", /TT4|甲状腺素/],
+    ["总甲状腺素", "thyroid-function", "#metric-ft4", "T4", /TT4|甲状腺素/],
+    ["tPSA", "prostate-check", "#metric-tpsa", "tPSA", /总前列腺特异性抗原|tPSA/],
+    ["fPSA", "prostate-check", "#metric-fpsa", "fPSA", /游离 PSA|fPSA/],
+    ["游离PSA", "prostate-check", "#metric-fpsa", "fPSA", /游离 PSA|fPSA/],
+  ];
+
+  for (const [query, articleId, expectedHash, expectedLabel, expectedCardRe] of exactCases) {
+    const res = searchReportTerms(query, { publishedIds: allPublished, catalogState: "ready" });
+    assert.ok(res.terms.length > 0, `No term match for "${query}"`);
+    const top = res.terms[0];
+    assert.equal(top.articleId, articleId, `Query "${query}" routed to wrong article ${top.articleId}`);
+    assert.equal(top.hash, expectedHash, `Query "${query}" routed to ${top.hash}, expected ${expectedHash}`);
+    assert.equal(top.targetLabel, expectedLabel, `Query "${query}" targetLabel mismatch`);
+    assert.equal(top.targets.length, 1, `Query "${query}" should narrow to 1 exact target`);
+
+    const art = articles.get(articleId);
+    const ids = buildMetricAnchorIds(art.metrics);
+    const cardIdx = ids.indexOf(expectedHash.slice(1));
+    assert.ok(cardIdx >= 0, `${expectedHash} missing from real HTML IDs of ${articleId}`);
+    assert.match(
+      art.metrics[cardIdx].name,
+      expectedCardRe,
+      `Query "${query}" landed on "${art.metrics[cardIdx].name}" which does not match ${expectedCardRe}`,
+    );
+  }
+
+  // Querying a whole merged code offers BOTH verified sub-item targets rather than misdirecting to only the first
+  const wholePair = searchReportTerms("FT3 / FT4", { publishedIds: allPublished, catalogState: "ready" });
+  assert.deepEqual(
+    wholePair.terms[0].targets.map((t) => t.hash),
+    ["#metric-ft3", "#metric-ft4"],
+  );
+  const antibodyPair = searchReportTerms("TPOAb / TgAb", { publishedIds: allPublished, catalogState: "ready" });
+  assert.deepEqual(
+    antibodyPair.terms[0].targets.map((t) => t.hash),
+    ["#metric-tpoab", "#metric-tgab"],
+  );
+});
+
+test("all ambiguous abbreviation contexts point to exact real HTML id anchors (including Urinalysis RBC/WBC)", async () => {
   const articles = await loadAllIndicatorArticles();
   const allPublished = new Set(articles.keys());
 
@@ -90,8 +182,11 @@ test("all ambiguous abbreviation contexts point to verified anchors (including U
       assert.equal(ctx.available, true);
       if (ctx.hash) {
         const art = articles.get(ctx.articleId);
-        const idx = findMetricIndexForHash(art.metrics || [], ctx.hash);
-        assert.ok(idx >= 0, `Ambiguous ${amb.code} [${ctx.context}] hash ${ctx.hash} unresolved in ${ctx.articleId}`);
+        const realIds = buildMetricAnchorIds(art.metrics || []);
+        assert.ok(
+          realIds.includes(ctx.hash.slice(1)),
+          `Ambiguous ${amb.code} [${ctx.context}] hash ${ctx.hash} is not a real HTML id in ${ctx.articleId}`,
+        );
       }
     }
   }
@@ -124,7 +219,6 @@ test("exact abbreviations, fullwidth inputs and Chinese report conclusion phrase
 });
 
 test("fail-closed catalog filtering blocks jumps during loading, 503 error, and article withdrawal", () => {
-  // Loading (publishedIds=null) -> fail closed
   const loading = searchReportTerms("MCV", { publishedIds: null, catalogState: "loading" });
   assert.equal(loading.terms[0].code, "MCV");
   assert.equal(loading.terms[0].available, false);
@@ -132,7 +226,6 @@ test("fail-closed catalog filtering blocks jumps during loading, 503 error, and 
   assert.equal(loading.terms[0].articleId, "");
   assert.equal(loading.terms[0].hash, "");
 
-  // 503 / transport error -> fail closed
   const errored = searchReportTerms("MCV", { publishedIds: null, catalogState: "error" });
   assert.equal(errored.terms[0].available, false);
   assert.equal(errored.terms[0].linkState, "error");
@@ -143,7 +236,6 @@ test("fail-closed catalog filtering blocks jumps during loading, 503 error, and 
   assert.equal(erroredPct.ambiguous[0].contexts[0].linkState, "error");
   assert.equal(erroredPct.ambiguous[0].contexts[0].href, "");
 
-  // Confirmed catalog without cbc -> withdrawn
   const withdrawn = searchReportTerms("MCV", { publishedIds: new Set(["glucose"]), catalogState: "ready" });
   assert.equal(withdrawn.terms[0].available, false);
   assert.equal(withdrawn.terms[0].linkState, "withdrawn");

@@ -52,7 +52,11 @@ function TopicIndex() {
           <section className="persona-hubs" id="topic-scenarios" aria-label="四大人群体检专场">
             {personas.map(persona => (
               <article className="persona-card" key={persona.id} id={`persona-${persona.id}`}>
-                <RouteLink page="article" id={persona.leadStory.id} className="persona-editorial-hero">
+                <RouteLink
+                  page="article"
+                  id={persona.leadStory.id}
+                  className={`persona-editorial-hero${persona.leadStory.leadFigure?.src ? " has-thumb" : ""}`}
+                >
                   <div className="persona-hero-copy">
                     <span className="bundle-kicker">{persona.badge}</span>
                     <h2>{persona.title}</h2>
@@ -95,7 +99,12 @@ function TopicIndex() {
                   </span>
                   <div className="persona-companion-grid">
                     {persona.companions.map(item => (
-                      <RouteLink key={item.id} page="article" id={item.id} className="persona-companion-item">
+                      <RouteLink
+                        key={item.id}
+                        page="article"
+                        id={item.id}
+                        className={`persona-companion-item${item.leadFigure?.src ? " has-thumb" : ""}`}
+                      >
                         {item.leadFigure?.src && (
                           <span className="persona-companion-thumb">
                             <img

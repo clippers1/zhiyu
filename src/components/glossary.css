@@ -290,6 +290,13 @@
   font-size: 13px;
 }
 
+.glossary-link-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  align-items: center;
+}
+
 .glossary-link-muted {
   align-self: flex-start;
   font-size: 12.5px;

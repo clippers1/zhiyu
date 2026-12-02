@@ -112,7 +112,8 @@
   transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
 }
 
-.report-panel-card.highlighted {
+.report-panel-card.highlighted,
+.report-panel-card:target {
   border-color: var(--accent);
   background: var(--accent-wash);
   box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.14);

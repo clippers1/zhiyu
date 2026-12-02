@@ -34,8 +34,63 @@ export const WHOLE_TOPIC_GLOSSARY_CODES = new Set([
   "QRS",
 ]);
 
-// Explicit, test-verified sub-item anchor targets for glossary abbreviations whose
-// code differs from the metric card's first ASCII token or points to a Chinese-named card.
+// Merged glossary entries whose sub-items live on DIFFERENT metric cards in the article.
+// Each target hash MUST match a real HTML id emitted by buildMetricAnchorIds() so both
+// exact search and zero-JS native fragment links land on the intended card.
+export const SPLIT_CARD_GLOSSARY_TARGETS = {
+  "FT3 / FT4": [
+    {
+      label: "FT3",
+      hash: "#metric-ft3",
+      matchTokens: ["ft3", "tt3", "游离t3", "游离三碘甲状腺原氨酸", "三碘甲状腺原氨酸"],
+    },
+    {
+      label: "FT4",
+      hash: "#metric-ft4",
+      matchTokens: ["ft4", "tt4", "游离t4", "游离甲状腺素", "甲状腺素"],
+    },
+  ],
+  "T3 / T4": [
+    {
+      label: "T3",
+      hash: "#metric-ft3",
+      matchTokens: ["t3", "tt3", "总t3", "总三碘甲状腺原氨酸", "三碘甲状腺原氨酸"],
+    },
+    {
+      label: "T4",
+      hash: "#metric-ft4",
+      matchTokens: ["t4", "tt4", "总t4", "总甲状腺素", "甲状腺素"],
+    },
+  ],
+  "TPOAb / TgAb": [
+    {
+      label: "TPOAb",
+      hash: "#metric-tpoab",
+      matchTokens: ["tpoab", "tpo", "抗甲状腺过氧化物酶抗体", "抗过氧化物酶抗体", "过氧化物酶抗体"],
+    },
+    {
+      label: "TgAb",
+      hash: "#metric-tgab",
+      matchTokens: ["tgab", "抗甲状腺球蛋白抗体", "抗球蛋白抗体", "球蛋白抗体"],
+    },
+  ],
+  "tPSA / fPSA": [
+    {
+      label: "tPSA",
+      hash: "#metric-tpsa",
+      matchTokens: ["tpsa", "总psa", "总前列腺特异性抗原"],
+    },
+    {
+      label: "fPSA",
+      hash: "#metric-fpsa",
+      matchTokens: ["fpsa", "游离psa", "游离前列腺特异性抗原"],
+    },
+  ],
+};
+
+// Explicit, test-verified real HTML anchor targets emitted by buildMetricAnchorIds().
+// Every single hash here MUST match an exact id={anchorId} in SSR HTML so links work
+// identically with or without JavaScript.
 export const EXPLICIT_GLOSSARY_ANCHORS = {
   "FEV1/FVC": "#metric-fev1-fvc",
   "FEF25-75%": "#metric-pef",
@@ -53,6 +108,22 @@ export const EXPLICIT_GLOSSARY_ANCHORS = {
   RBBB: "#metric-row-4",
   "ASC-US": "#metric-tct",
   NILM: "#metric-tct",
+  "ApoB / ApoA1": "#metric-non-hdl-c",
+  "BASO%": "#metric-eos",
+  "BI-RADS": "#metric-row-3",
+  "CA72-4": "#metric-ca15-3",
+  "CYFRA21-1": "#metric-nse",
+  "Ferritin / SF": "#metric-sf",
+  FOBT: "#metric-gfobt",
+  GLO: "#metric-tp",
+  HBeAb: "#metric-hbeag",
+  HPV: "#metric-row-2",
+  IBIL: "#metric-dbil",
+  "Lp(a)": "#metric-row-6",
+  "MPV / PCT": "#metric-plt",
+  NIT: "#metric-leu",
+  PSA: "#metric-scc",
+  "ST-T": "#metric-row-5",
 };
 
 // Base deterministic anchor ID for a single metric card inside ReportPanelTable.
@@ -106,20 +177,55 @@ export function buildMetricAnchorIds(metrics = []) {
   });
 }
 
-// Returns the verified sub-item hash for a glossary code, or "" if the code represents a whole topic.
-export function glossaryMetricHash(code) {
+// Resolves one or more verified real HTML anchor targets for a glossary code,
+// optionally narrowed by the user's actual search query when a merged entry spans
+// multiple independent cards (e.g. FT3/FT4, T3/T4, TPOAb/TgAb, tPSA/fPSA).
+export function resolveGlossaryTargets(code, rawQuery = "") {
   const key = String(code || "").trim();
-  if (!key || WHOLE_TOPIC_GLOSSARY_CODES.has(key)) return "";
+  if (!key || WHOLE_TOPIC_GLOSSARY_CODES.has(key)) return [];
+
+  const splitTargets = SPLIT_CARD_GLOSSARY_TARGETS[key];
+  if (splitTargets) {
+    const compact = compactToken(rawQuery);
+    if (compact) {
+      const exactMatches = splitTargets.filter((target) =>
+        target.matchTokens.some((tok) => compactToken(tok) === compact),
+      );
+      if (exactMatches.length === 1) {
+        return [{ label: exactMatches[0].label, hash: exactMatches[0].hash }];
+      }
+      if (compact.length >= 2) {
+        const fuzzyMatches = splitTargets.filter((target) =>
+          target.matchTokens.some((tok) => {
+            const ct = compactToken(tok);
+            return ct.includes(compact) || compact.includes(ct);
+          }),
+        );
+        if (fuzzyMatches.length === 1) {
+          return [{ label: fuzzyMatches[0].label, hash: fuzzyMatches[0].hash }];
+        }
+      }
+    }
+    return splitTargets.map(({ label, hash }) => ({ label, hash }));
+  }
+
   if (Object.prototype.hasOwnProperty.call(EXPLICIT_GLOSSARY_ANCHORS, key)) {
-    return EXPLICIT_GLOSSARY_ANCHORS[key];
+    return [{ label: key, hash: EXPLICIT_GLOSSARY_ANCHORS[key] }];
   }
   const ratioMatch = key.match(RATIO_PATTERN);
   if (ratioMatch) {
     const slug = slugifyAscii(ratioMatch[1]);
-    return slug ? `#metric-${slug}` : "";
+    return slug ? [{ label: key, hash: `#metric-${slug}` }] : [];
   }
   const slug = slugifyAscii(key.split("/")[0]);
-  return slug ? `#metric-${slug}` : "";
+  return slug ? [{ label: key, hash: `#metric-${slug}` }] : [];
+}
+
+// Returns the single verified sub-item hash for a glossary code (narrowed by optional query),
+// or "" if the code represents a whole topic or resolves ambiguously to multiple independent cards.
+export function glossaryMetricHash(code, rawQuery = "") {
+  const targets = resolveGlossaryTargets(code, rawQuery);
+  return targets.length === 1 ? targets[0].hash : "";
 }
 
 // Resolves a #metric-... hash to a metric index inside a ReportPanelTable list.
@@ -243,9 +349,10 @@ export function searchReportTerms(rawQuery, { publishedIds = null, catalogState,
         publishedIds,
         catalogState: effectiveState,
       });
-      const rawHash = glossaryMetricHash(item.code);
-      const hash = available ? rawHash : "";
-      const isSubItem = Boolean(available && hash);
+      const resolvedTargets = available ? resolveGlossaryTargets(item.code, rawQuery) : [];
+      const hash = resolvedTargets.length === 1 ? resolvedTargets[0].hash : "";
+      const targetLabel = resolvedTargets.length === 1 ? resolvedTargets[0].label : item.code;
+      const isSubItem = Boolean(available && resolvedTargets.length > 0);
       scored.push({
         score,
         kind: "glossary",
@@ -258,6 +365,8 @@ export function searchReportTerms(rawQuery, { publishedIds = null, catalogState,
         matchReason,
         articleId: available ? item.articleId : "",
         hash,
+        targetLabel,
+        targets: resolvedTargets,
         isSubItem,
         available,
         linkState,

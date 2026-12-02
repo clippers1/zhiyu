@@ -42,7 +42,36 @@ try {
   await expect(page.getByRole('dialog').locator('.search-term-jump').first()).toHaveAttribute('href', '/article/cbc');
   await page.keyboard.press('Escape');
 
+  // 3b. B02: Split-card merged glossary targets (FT4, TgAb, fPSA) land on exact distinct cards + Glossary real HTML IDs (MPV -> #metric-plt, BASO% -> #metric-eos)
+  await page.goto(`${base}/`, { waitUntil: 'networkidle' });
+  await page.getByRole('button', { name: '搜索体检项目或器官', exact: true }).click();
+  await page.getByRole('dialog').getByRole('textbox').fill('FT4');
+  await expect(page.getByRole('dialog').locator('.search-term-jump').first()).toHaveAttribute('href', '/article/thyroid-function#metric-ft4');
+  await page.getByRole('dialog').locator('.search-term-jump').first().click();
+  await expect(page).toHaveURL(/\/article\/thyroid-function#metric-ft4$/);
+  await expect(page.locator('#metric-ft4')).toHaveClass(/highlighted/);
+  await expect(page.locator('#metric-ft4')).toContainText('游离甲状腺素');
+  await expect(page.locator('#metric-ft3')).not.toHaveClass(/highlighted/);
+
+  await page.goto(`${base}/`, { waitUntil: 'networkidle' });
+  await page.getByRole('button', { name: '搜索体检项目或器官', exact: true }).click();
+  await page.getByRole('dialog').getByRole('textbox').fill('TgAb');
+  await expect(page.getByRole('dialog').locator('.search-term-jump').first()).toHaveAttribute('href', '/article/thyroid-function#metric-tgab');
+  await page.getByRole('dialog').locator('.search-term-jump').first().click();
+  await expect(page).toHaveURL(/\/article\/thyroid-function#metric-tgab$/);
+  await expect(page.locator('#metric-tgab')).toHaveClass(/highlighted/);
+  await expect(page.locator('#metric-tgab')).toContainText('抗甲状腺球蛋白抗体');
+
+  await page.goto(`${base}/glossary`, { waitUntil: 'networkidle' });
+  await page.locator('#glossary-search').fill('MPV');
+  await expect(page.locator('.glossary-card').first().locator('a.glossary-link')).toHaveAttribute('href', '/article/cbc#metric-plt');
+  await page.locator('#glossary-search').fill('BASO%');
+  await expect(page.locator('.glossary-card').first().locator('a.glossary-link')).toHaveAttribute('href', '/article/cbc#metric-eos');
+  await page.locator('#glossary-search').fill('甲状腺自身抗体');
+  await expect(page.locator('.glossary-card').first().locator('a.glossary-link')).toHaveCount(2);
+
   // 4. B02: Multi-meaning disambiguation (PCT & Urinalysis RBC sub-item jump)
+  await page.goto(`${base}/`, { waitUntil: 'networkidle' });
   await page.getByRole('button', { name: '搜索体检项目或器官', exact: true }).click();
   await page.getByRole('dialog').getByRole('textbox').fill('PCT');
   await expect(page.locator('.search-ambiguous-card')).toContainText('多义缩写提示 · PCT');
@@ -122,8 +151,60 @@ try {
   await expect(page.getByRole('dialog').locator('.search-term-jump').first()).toHaveAttribute('href', '/article/cbc#metric-mcv');
   await page.unroute('**/content/index.json');
 
+  // 10. B04/B07: Missing leadFigure or diagram-only summary must NOT collapse companion card text into fixed thumb column
+  const noThumbCatalog = {
+    ...catalog,
+    items: catalog.items.map((item, idx) => (
+      idx % 2 === 0
+        ? { ...item, leadFigure: undefined }
+        : { ...item, leadFigure: { diagram: 'concept', caption: '示意图' } }
+    )),
+  };
+  await page.route('**/content/index.json', route => route.fulfill({ json: noThumbCatalog }));
+  for (const width of [320, 390]) {
+    await page.setViewportSize({ width, height: 844 });
+    await page.goto(`${base}/topics`, { waitUntil: 'networkidle' });
+    const topicWidthCheck = await page.evaluate(() => {
+      const card = document.querySelector('.persona-companion-item');
+      const copy = card?.querySelector('.persona-companion-copy');
+      return {
+        cardW: card?.getBoundingClientRect().width || 0,
+        copyW: copy?.getBoundingClientRect().width || 0,
+        hasThumbClass: card?.classList.contains('has-thumb') || false,
+        overflow: document.documentElement.scrollWidth - innerWidth,
+      };
+    });
+    assert.equal(topicWidthCheck.hasThumbClass, false, 'Expected no .has-thumb when leadFigure.src missing on /topics');
+    assert.ok(topicWidthCheck.copyW >= topicWidthCheck.cardW * 0.78, `Topic companion text crushed at ${width}px: ${JSON.stringify(topicWidthCheck)}`);
+    assert.ok(topicWidthCheck.overflow <= 0, `Topics overflow at ${width}px without thumbs`);
+
+    await page.goto(`${base}/article/parents-report`, { waitUntil: 'networkidle' });
+    if (width === 390) {
+      await page.evaluate(() => localStorage.setItem('zhiyu-reading', JSON.stringify({ large: true })));
+      await page.reload({ waitUntil: 'networkidle' });
+      await expect(page.locator('.app')).toHaveClass(/reading-large/);
+    }
+    const guideWidthCheck = await page.evaluate(() => {
+      const card = document.querySelector('#article-persona-companions .related-indicator-card');
+      const copy = card?.querySelector('.related-indicator-copy');
+      return {
+        cardW: card?.getBoundingClientRect().width || 0,
+        copyW: copy?.getBoundingClientRect().width || 0,
+        hasThumbClass: card?.classList.contains('has-thumb') || false,
+        overflow: document.documentElement.scrollWidth - innerWidth,
+      };
+    });
+    assert.equal(guideWidthCheck.hasThumbClass, false, 'Expected no .has-thumb when leadFigure.src missing on guide');
+    assert.ok(guideWidthCheck.copyW >= guideWidthCheck.cardW * 0.78, `Guide companion text crushed at ${width}px: ${JSON.stringify(guideWidthCheck)}`);
+    assert.ok(guideWidthCheck.overflow <= 0, `Guide overflow at ${width}px without thumbs`);
+    if (width === 390) {
+      await page.evaluate(() => localStorage.removeItem('zhiyu-reading'));
+    }
+  }
+  await page.unroute('**/content/index.json');
+
   assert.deepEqual(errors, []);
-  console.log('PASS Stage A+B smoke: MCV/FEV1-FVC/RBC sub-item anchors, CBC topic fallback, /indicators?q=, Lightbox focus, clear-data reset, withdrawn & 503 fail-closed catalog retry');
+  console.log('PASS Stage A+B smoke: MCV/FEV1-FVC/FT4/TgAb/RBC real HTML anchors, CBC topic fallback, /indicators?q=, Lightbox focus, clear-data reset, withdrawn & 503 fail-closed retry, and no-thumb full-width fallback');
 } finally {
   await browser.close();
 }

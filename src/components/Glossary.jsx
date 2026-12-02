@@ -12,7 +12,7 @@ import {
   GLOSSARY_LETTERS,
   GLOSSARY_META,
 } from "../services/glossary";
-import { glossaryMetricHash, resolveLinkAvailability } from "../services/unified-search";
+import { resolveGlossaryTargets, resolveLinkAvailability } from "../services/unified-search";
 import "./glossary.css";
 
 const ALL_LETTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
@@ -39,7 +39,28 @@ export default function Glossary({ go, onOpen }) {
       catalogState,
     });
     if (available) {
-      const hash = code ? glossaryMetricHash(code) : "";
+      const targets = code ? resolveGlossaryTargets(code, query) : [];
+      if (targets.length > 1) {
+        return (
+          <div className="glossary-link-group">
+            {targets.map((target) => (
+              <RouteLink
+                key={target.hash}
+                page="article"
+                id={articleId}
+                hash={target.hash}
+                className="text-link glossary-link"
+                onNavigate={() => onOpen?.(articleId, target.hash)}
+              >
+                定位 {target.label} <ArrowRight size={14} aria-hidden="true" />
+              </RouteLink>
+            ))}
+          </div>
+        );
+      }
+      const single = targets[0] || null;
+      const hash = single?.hash || "";
+      const label = single?.label || code;
       return (
         <RouteLink
           page="article"
@@ -48,7 +69,7 @@ export default function Glossary({ go, onOpen }) {
           className="text-link glossary-link"
           onNavigate={() => onOpen?.(articleId, hash)}
         >
-          {hash ? `定位专题中的 ${code}` : "查看对应专题详解"} <ArrowRight size={14} aria-hidden="true" />
+          {hash ? `定位专题中的 ${label}` : "查看对应专题详解"} <ArrowRight size={14} aria-hidden="true" />
         </RouteLink>
       );
     }

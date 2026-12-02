@@ -345,7 +345,7 @@ export const GLOSSARY_ITEMS = [
     group: "imaging-endo",
     summary: "血液里未与蛋白结合、能直接进入细胞发挥代谢调节作用的活跃甲状腺激素，常与 TSH 搭配解读。",
     articleId: "thyroid-function",
-    aliases: "游离T3 游离T4 甲功 甲状腺功能",
+    aliases: "游离T3 游离T4 游离三碘甲状腺原氨酸 游离甲状腺素 甲功 甲状腺功能",
   },
   {
     code: "GGO / GGN",
@@ -555,7 +555,7 @@ export const GLOSSARY_ITEMS = [
     group: "imaging-endo",
     summary: "甲状腺分泌的两种核心代谢调节激素，控制全身能量消耗、体温与心跳节奏，通常与 TSH 一起判读。",
     articleId: "thyroid-function",
-    aliases: "甲功 甲状腺激素",
+    aliases: "总T3 总T4 TT3 TT4 三碘甲状腺原氨酸 总三碘甲状腺原氨酸 甲状腺素 总甲状腺素 甲功 甲状腺激素",
   },
   {
     code: "TBIL",
@@ -775,7 +775,7 @@ export const GLOSSARY_ITEMS = [
     group: "imaging-endo",
     summary: "前列腺组织分泌的血液蛋白指标，易受增生、炎症、骑车或导尿影响；联合总/游离比值与历年趋势比单次箭头更有参考价值。",
     articleId: "prostate-check",
-    aliases: "总PSA 游离PSA 前列腺超声 前列腺",
+    aliases: "总PSA 游离PSA 总前列腺特异性抗原 游离前列腺特异性抗原 前列腺超声 前列腺",
   },
   {
     code: "VD / 25-OH-D",
@@ -1115,7 +1115,7 @@ export const GLOSSARY_ITEMS = [
     group: "imaging-endo",
     summary: "体检甲功五项/七项常见抗体；单项升高提示可能存在自身免疫性甲状腺背景（如桥本倾向），需与 TSH 和 FT4 同看。",
     articleId: "thyroid-function",
-    aliases: "TPOAb TgAb 甲状腺抗体 桥本 桥本甲状腺炎",
+    aliases: "TPOAb TgAb 抗甲状腺过氧化物酶抗体 抗过氧化物酶抗体 抗甲状腺球蛋白抗体 抗球蛋白抗体 甲状腺抗体 桥本 桥本甲状腺炎",
   },
   {
     code: "UBG",
