@@ -1,6 +1,6 @@
 # 生成图片的注意事项
 
-这份文档回答「用 gpt-image-2.6 生成图片要注意什么」。服务本身的启动、接口与错误码见 [image-service/README.md](../image-service/README.md)。
+这份文档回答「用 gpt-image-2.6 生成图片要注意什么」。服务本身的启动、接口与错误码见 [image-service/README.md](../../image-service/README.md)。
 
 以下结论来自 2026-11-03 通过 `clippers.anron.fun` 代理的实际调用，不是模型文档的转述；代理参数随时可能变化，以响应里回显的值和本机重新验证为准。
 

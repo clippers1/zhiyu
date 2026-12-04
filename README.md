@@ -1,6 +1,6 @@
 # 知愈 · 让健康变得好懂
 
-> 以下描述的是**当前已上线的 Beta 能力**，不是下一轮产品需求。当前唯一产品方案见 [产品蓝图](docs/product-blueprint-2026.md)；文档入口见 [docs/README.md](docs/README.md)；插图与 3D 解剖模型署名见 [媒体与模型署名](docs/media-attribution.md)。旧版方案已从仓库移除，需要追溯时查 Git 历史。
+> 以下描述的是**当前已上线的 Beta 能力**，不是下一轮产品需求。现行主站方案见 [产品蓝图](docs/product-blueprint-2026.md)，下一阶段新增能力方案见 [体检词共读：首版业务方案](docs/family-brief-plan-2026-12.md)；文档导航见 [docs/README.md](docs/README.md)；插图与 3D 解剖模型署名见 [媒体与模型署名](docs/reference/media-attribution.md)。旧版方案已从仓库移除，需要追溯时查 Git 历史。
 
 知愈是一个面向普通读者的中文健康科普与体检报告读懂工具站。通过体检指标图文解读、交互式原理图解、真实解剖 3D 模型与可追溯的权威参考资料，帮助读者认识身体、看懂体检单上的专业术语。
 
@@ -29,12 +29,12 @@
 - **分享卡片与每篇专属复诊贴士**：指标、长文与器官支持生成**「简洁入口卡（1080×1440）」与「发给家人 · 大字一图读懂长图（1080×1920，嵌入专题插图 + 三段白话重点 + 二维码）」双模式 PNG**；29 项指标详情页均配备针对该项目的轻量**「复诊实用贴士」**（常见对应科室参考、复查时机与避开干扰、建议携带影像/旧单清单）；支持文章目录直达、大字号本地偏好记忆与三项底部导航的移动端阅读。
 - **公开页面服务端渲染、JSON-LD 结构化数据与内容平台**：完整部署直接返回正文 HTML、独立标题、OpenGraph 配图摘要、正式频道 `sitemap.xml` 与 Schema.org `JSON-LD` 结构化数据（`WebSite`、`MedicalWebPage`、`FAQPage`、`DefinedTermSet`、`BreadcrumbList`）；未知或撤回内容返回 404，待核对演示保持 `noindex` 且不输出 SEO 结构化数据。后台采用 Payload CMS 3 + PostgreSQL 16，支持来源管理、知识编辑、来源整理发布、批量知识包发布、版本记录、回滚和撤回；未提供读者账号、收藏同步、App 或小程序客户端。
 
-正式内容 API（`/api/v1`）与待核对演示 API（`/api/demo`）相互独立。基础解剖、生理和术语在逐项核对具体来源、许可、中文表达与示意边界后即可发布，并明确显示“依据来源整理”，不要求独立专业审校。疾病诊疗、个人数值标准、特殊人群与用药方案不在当前产品范围。后台使用及部署见 [内容平台说明](docs/content-platform.md)。
+正式内容 API（`/api/v1`）与待核对演示 API（`/api/demo`）相互独立。基础解剖、生理和术语在逐项核对具体来源、许可、中文表达与示意边界后即可发布，并明确显示“依据来源整理”，不要求独立专业审校。疾病诊疗、个人数值标准、特殊人群与用药方案不在当前产品范围。后台使用及部署见 [内容平台说明](docs/reference/content-platform.md)。
 
 ## 内容与素材说明
 
 - **参考来源**：专题包含内容版本、更新时间、来源整理状态和参考资料，来源包括 WHO、NIDDK、NHLBI、NLM / MedlinePlus 等公开权威机构。“依据来源整理”不表示来源机构为知愈背书；各篇状态以页面当前发布版本为准。
-- **3D 模型与插图署名**：3D 解剖器官与躯干网格源自 [NIH HuBMAP Human Reference Atlas](https://humanatlas.io/)（CC BY 4.0），经本地离线流水线减面与 Meshopt 压缩后嵌入静态资源；其余插图与图解署名详情见 [媒体与模型署名](docs/media-attribution.md)。
+- **3D 模型与插图署名**：3D 解剖器官与躯干网格源自 [NIH HuBMAP Human Reference Atlas](https://humanatlas.io/)（CC BY 4.0），经本地离线流水线减面与 Meshopt 压缩后嵌入静态资源；其余插图与图解署名详情见 [媒体与模型署名](docs/reference/media-attribution.md)。
 - **医学边界**：内容用于健康科普，不替代医生诊断与个体化建议。当前不提供个人体检报告上传、OCR 或个体化治疗建议；「单子怎么读」与「专项交互图解」仅用于理解报告版面、缩写含义与生理/检查原理，不对任何人的具体数值作医学判断。
 
 ## 快速开始
@@ -88,10 +88,10 @@ image-service/                内部图片生成服务（gpt-image-2.6，只绑�
 backend/                      Next.js 16 + Payload CMS 3 内容后台、公开 SSR、API 与迁移
 compose.yaml                  PostgreSQL、CMS 与内部生图服务编排
 deploy/                       通用静态与 SSR Nginx 配置示例
-docs/                         产品蓝图、架构说明、媒体与模型署名及运维指南
+docs/                         产品蓝图、体检词共读方案、竞品调研及 reference/ 运维与媒体规范
 ```
 
-默认使用项目内的静态内容，无需配置环境变量或启动后端。启用内容平台后，可参考 `.env.example` 设置 `VITE_CONTENT_API_BASE_URL=/api/demo` 使用待核对演示集合，或设置为 `/api/v1` 使用正式发布集合。后端启动、账号和迁移说明见 [内容平台说明](docs/content-platform.md)。
+默认使用项目内的静态内容，无需配置环境变量或启动后端。启用内容平台后，可参考 `.env.example` 设置 `VITE_CONTENT_API_BASE_URL=/api/demo` 使用待核对演示集合，或设置为 `/api/v1` 使用正式发布集合。后端启动、账号和迁移说明见 [内容平台说明](docs/reference/content-platform.md)。
 
 ## 测试
 
@@ -141,11 +141,11 @@ node scripts/topics-smoke.mjs
 
 ## 部署
 
-完整站点：从根目录使用 Compose 构建 Next.js + CMS 服务，按 [服务端渲染说明](docs/public-rendering.md) 配置发布集合与反向代理。HTML 不缓存，保证发布、回滚和撤回在下次请求生效；只有正式集合进入 `sitemap.xml`，演示集合保持 `noindex`。
+完整站点：从根目录使用 Compose 构建 Next.js + CMS 服务，按 [服务端渲染说明](docs/reference/public-rendering.md) 配置发布集合与反向代理。HTML 不缓存，保证发布、回滚和撤回在下次请求生效；只有正式集合进入 `sitemap.xml`，演示集合保持 `noindex`。
 
 离线演示：将 `npm run build` 生成的 `dist/` 发布到静态托管即可，无需 Node.js 常驻服务，但不具备服务端正文和内容级 404。使用 [静态 Nginx 示例](deploy/nginx.conf.example) 的 History 页面回退；完整站点则使用 [SSR 代理示例](deploy/nginx-ssr.conf.example)，不能继续把公开页面回退到 `index.html`。两种方式均保留旧 Hash 链接兼容，目前按域名根路径部署。
 
-内部图片生成：`compose.yaml` 里的 `imagegen` 服务只绑定 `127.0.0.1`，用 Bearer token 鉴权，生成结果写到 `artifacts/imagegen`；它不进入反向代理，页面上也没有任何调用入口。启用方式与注意事项见 [生成图片](docs/image-generation.md)。
+内部图片生成：`compose.yaml` 里的 `imagegen` 服务只绑定 `127.0.0.1`，用 Bearer token 鉴权，生成结果写到 `artifacts/imagegen`；它不进入反向代理，页面上也没有任何调用入口。启用方式与注意事项见 [生成图片](docs/reference/image-generation.md)。
 
 ## 参与与后续方向
 
@@ -154,5 +154,5 @@ node scripts/topics-smoke.mjs
 项目尚未选定开源许可证；当前版本不声明 MIT、Apache 等开源授权。
 
 - [当前产品蓝图与文档索引](docs/README.md)
-- [媒体与 3D 模型署名](docs/media-attribution.md)
+- [媒体与 3D 模型署名](docs/reference/media-attribution.md)
 - [版本记录](CHANGELOG.md)

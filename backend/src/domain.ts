@@ -45,7 +45,7 @@ function visualLearning(value: any, sourceKeys: Set<string>) {
 }
 
 // Indicators may carry one verified static diagram. It must reference an
-// existing attribution record registered in docs/media-attribution.md, cite
+// existing attribution record registered in docs/reference/media-attribution.md, cite
 // only sources already present in this article, and explain its simplification.
 // Unverified media never reaches the published snapshot: absent field means no
 // figure, so pages keep a text-only reading path.
