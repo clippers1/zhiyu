@@ -1,6 +1,7 @@
 import React from "react";
 import { Type, Trash2 } from "lucide-react";
 import Modal from "./Modal";
+import { clearCoReadingDraft } from "../services/co-reading";
 
 export default function ToolsModal({ reading, onClose }) {
   return <Modal className="tools-modal" onClose={onClose}>
@@ -28,6 +29,11 @@ export default function ToolsModal({ reading, onClose }) {
         className="tools-row tools-row-action"
         onClick={() => {
           try { localStorage.clear(); } catch { /* ignore */ }
+          try { sessionStorage.clear(); } catch { /* ignore */ }
+          clearCoReadingDraft();
+          if (typeof window !== "undefined") {
+            window.dispatchEvent(new Event("zhiyu:storage-cleared"));
+          }
           reading.reset?.();
           onClose();
         }}

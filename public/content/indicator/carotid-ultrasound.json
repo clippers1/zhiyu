@@ -214,6 +214,7 @@
       "name": "内中膜厚度（IMT）",
       "text": "测量颈动脉管壁内膜与中层的整体厚度，用于观察早期血管壁增厚趋势。",
       "sourceIds": [
+        "mannheim-imt",
         "athero-diag",
         "doppler"
       ]
@@ -363,6 +364,18 @@
       "language": "en",
       "type": "机构健康科普",
       "publicationDate": null
+    },
+    {
+      "id": "mannheim-imt",
+      "publisher": "欧洲卒中会议共识工作组（PubMed Central 公开全文）",
+      "title": "Mannheim Carotid Intima-Media Thickness and Plaque Consensus (2004–2006–2011)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3760791/",
+      "scope": "超声颈动脉内中膜厚度（IMT）与局限性动脉粥样硬化斑块的定义区分及测量部位规范",
+      "locator": "Definition of CIMT and Plaque; Recommendations for CIMT Measurement",
+      "accessedAt": "2026-12-04",
+      "language": "en",
+      "type": "同行评议共识文献",
+      "publicationDate": "2012"
     }
   ],
   "descriptionSourceIds": [

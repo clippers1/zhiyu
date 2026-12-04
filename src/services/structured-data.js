@@ -200,6 +200,30 @@ export function buildStructuredData(page, origin) {
     };
   }
 
+  if (pageName === "coread") {
+    // Personalized ?terms= links are private-by-context and must not emit JSON-LD.
+    const search = String(page.route?.search || "");
+    if (search.includes("terms=")) return null;
+    return {
+      "@context": "https://schema.org",
+      "@graph": [
+        org,
+        breadcrumbNode(baseOrigin, [
+          { name: "读体检单", path: "/" },
+          { name: "体检词共读与概念对照", path: "/coread" },
+        ]),
+        {
+          "@type": "CollectionPage",
+          url: canonical,
+          name: "体检词共读与概念对照 · 知愈",
+          description: "用直观概念图解与中文报告边界说明，讲清易混体检词的含义与区别，方便单题分享或按需合并给家人共读。",
+          inLanguage: "zh-CN",
+          publisher: { "@id": `${baseOrigin}/#organization` },
+        },
+      ],
+    };
+  }
+
   if (pageName === "indicators" || pageName === "topics") {
     const label = pageName === "indicators" ? "体检项目" : "从体检单开始";
     const path = pageName === "indicators" ? "/indicators" : `/topics${page.route.id ? `/${page.route.id}` : ""}`;

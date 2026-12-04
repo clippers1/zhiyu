@@ -5,6 +5,7 @@ import config from './payload.config';
 import { publicContent } from './public-api';
 import { parseRoute, routePath } from '../reader/services/routes.js';
 import { buildStructuredData, serializeJsonLd } from '../reader/services/structured-data.js';
+import { CO_READING_TERMS, parseCoReadingParams, requiredTopicIdsForTerms } from '../reader/services/co-reading.js';
 
 export function siteChannel(): 'official' | 'demo' {
   const value = process.env.SITE_CONTENT_CHANNEL || 'official';
@@ -15,13 +16,20 @@ export const siteOrigin = () => new URL(process.env.SERVER_URL || 'http://localh
 
 // No HTTP round trip or persistent cache: page HTML, metadata and hydration share
 // this request's published snapshot. Drafts and private source fields never enter it.
-export async function buildPage(pathname: string, options: { query?: string } = {}) {
+export async function buildPage(pathname: string, options: { query?: string; search?: string } = {}) {
   const parsed = parseRoute(pathname);
   if (parsed.page === 'not-found') return null;
   const initialQuery = parsed.page === 'indicators' && typeof options.query === 'string'
     ? options.query.trim().slice(0, 200)
     : '';
-  const route = parsed.page === 'indicators' ? { ...parsed, query: initialQuery } : parsed;
+  const initialSearch = parsed.page === 'coread' && typeof options.search === 'string'
+    ? options.search.slice(0, 500)
+    : '';
+  const route = parsed.page === 'indicators'
+    ? { ...parsed, query: initialQuery }
+    : parsed.page === 'coread'
+      ? { ...parsed, search: initialSearch }
+      : parsed;
   const channel = siteChannel();
   if (channel === 'demo' && process.env.ENABLE_DEMO_API !== 'true') return null;
   const preloaded: Record<string, any> = {};
@@ -77,6 +85,15 @@ export async function buildPage(pathname: string, options: { query?: string } = 
     ]);
   } else if (route.page === 'glossary') {
     await load('list', [{ kind: 'indicator', limit: 48 }]);
+  } else if (route.page === 'coread') {
+    const coreadParams = parseCoReadingParams(initialSearch);
+    const topicIds = coreadParams.mode === 'builder'
+      ? requiredTopicIdsForTerms(CO_READING_TERMS.map((item: any) => item.id))
+      : requiredTopicIdsForTerms(coreadParams.termIds);
+    await Promise.all([
+      load('list', [{ kind: 'indicator', limit: 48 }]),
+      ...topicIds.map((topicId: string) => load('get', ['indicator', topicId])),
+    ]);
   }
   // Saved IDs only exist in the browser. Never pre-render another reader's collection.
   return { route, detail, preloaded, channel, canonical: `${siteOrigin()}${routePath(route.page, route.id)}`,
@@ -94,14 +111,32 @@ export function pageMetadata(page: Awaited<ReturnType<typeof buildPage>>): Metad
     saved: '读体检单 · 知愈',
     guide: '单子怎么读 · 知愈',
     glossary: '体检缩写与结论词速查 · 知愈',
+    coread: '体检词共读与概念对照 · 知愈',
   };
-  const title = page.route.page === 'topics' && page.route.id ? `认识${page.detail.title}的阅读路线 · 知愈` : page.detail ? `${page.detail.title || page.detail.name}：${page.detail.subtitle || page.detail.headline} · 知愈` : titles[page.route.page];
-  const description = page.route.page === 'guide'
-    ? `${page.channel === 'demo' ? 'Beta 科普内容，来源与表达待完整核对。' : ''}检验报告单上的项目名、结果、单位与参考区间分别是什么意思；不解读个人数值。`
-    : page.route.page === 'glossary'
-      ? `${page.channel === 'demo' ? 'Beta 科普内容，来源与表达待完整核对。' : ''}体检报告常见 110 条英文缩写（ALT、NEUT%、MCV、eGFR、TSH、TPOAb、LVEF、IOP、FEV1、hs-CRP 等）与 26 条总检高频结论词（钙化灶、囊肿、轻度反流、眼压偏高、窦性心律不齐等）速查词典。`
-      : `${page.channel === 'demo' ? 'Beta 科普内容，来源与表达待完整核对。' : ''}${page.detail?.subtitle || page.detail?.headline || '用有来源的图文和互动认识体检指标、器官与身体之间的联系。'}内容用于健康科普，不替代医生诊断。`;
-  const index = page.channel === 'official' && page.route.page !== 'saved';
+  const coreadParsed = page.route.page === 'coread' ? parseCoReadingParams('search' in page.route ? page.route.search : '') : null;
+  const isPrivateCoReadShare = coreadParsed?.mode === 'share';
+  const title = isPrivateCoReadShare
+    // Neutral title & preview: never expose disease terms or family labels in chat link previews (§7).
+    ? '体检词共读 · 知愈'
+    : coreadParsed?.mode === 'sample' && coreadParsed.sample
+      ? `${coreadParsed.sample.title}（科普示例） · 知愈`
+      : page.route.page === 'topics' && page.route.id
+        ? `认识${page.detail.title}的阅读路线 · 知愈`
+        : page.detail
+          ? `${page.detail.title || page.detail.name}：${page.detail.subtitle || page.detail.headline} · 知愈`
+          : titles[page.route.page];
+  const description = isPrivateCoReadShare
+    ? `${page.channel === 'demo' ? 'Beta 科普内容，来源与表达待完整核对。' : ''}按所选体检报告原词整理的共读解释与概念边界说明；内容用于健康科普，不替代医生诊断。`
+    : coreadParsed?.mode === 'sample' && coreadParsed.sample
+      ? `${page.channel === 'demo' ? 'Beta 科普内容，来源与表达待完整核对。' : ''}科普示例，不对应任何人的报告。${coreadParsed.sample.subtitle}`
+      : page.route.page === 'coread'
+        ? `${page.channel === 'demo' ? 'Beta 科普内容，来源与表达待完整核对。' : ''}报告里的词，查清意思，也方便讲给家人听。用直观概念图解与中文报告边界说明，讲清易混体检词的含义与区别。`
+        : page.route.page === 'guide'
+          ? `${page.channel === 'demo' ? 'Beta 科普内容，来源与表达待完整核对。' : ''}检验报告单上的项目名、结果、单位与参考区间分别是什么意思；不解读个人数值。`
+          : page.route.page === 'glossary'
+            ? `${page.channel === 'demo' ? 'Beta 科普内容，来源与表达待完整核对。' : ''}体检报告常见 110 条英文缩写（ALT、NEUT%、MCV、eGFR、TSH、TPOAb、LVEF、IOP、FEV1、hs-CRP 等）与 26 条总检高频结论词（钙化灶、囊肿、轻度反流、眼压偏高、窦性心律不齐等）速查词典。`
+            : `${page.channel === 'demo' ? 'Beta 科普内容，来源与表达待完整核对。' : ''}${page.detail?.subtitle || page.detail?.headline || '用有来源的图文和互动认识体检指标、器官与身体之间的联系。'}内容用于健康科普，不替代医生诊断。`;
+  const index = page.channel === 'official' && page.route.page !== 'saved' && !isPrivateCoReadShare;
   const openingFigure = Array.isArray(page.detail?.figures) ? page.detail.figures.find((fig: any) => fig?.src) : page.detail?.figure;
   const ogImage = page.route.page === 'guide'
     ? `${siteOrigin()}/media/fig-report-guide.webp`
@@ -134,7 +169,7 @@ export async function sitemapXML() {
       where: { and: [{ channel: { equals: 'official' } }, { withdrawn: { equals: false } }] },
       select: { kind: true, slug: true, updatedAt: true }, sort: 'id',
     });
-    entries.push({ url: `${siteOrigin()}/` }, { url: `${siteOrigin()}/indicators` }, { url: `${siteOrigin()}/guide` }, { url: `${siteOrigin()}/glossary` });
+    entries.push({ url: `${siteOrigin()}/` }, { url: `${siteOrigin()}/indicators` }, { url: `${siteOrigin()}/guide` }, { url: `${siteOrigin()}/glossary` }, { url: `${siteOrigin()}/coread` });
     for (const doc of publications.docs) {
       entries.push({ url: `${siteOrigin()}${doc.kind === 'organ' ? '/organs/' : '/article/'}${doc.slug}`, modified: typeof doc.updatedAt === 'string' ? doc.updatedAt : undefined });
       if (doc.kind === 'indicator') entries.push({ url: `${siteOrigin()}/topics/${doc.slug}`, modified: typeof doc.updatedAt === 'string' ? doc.updatedAt : undefined });

@@ -7,8 +7,9 @@ import { useSearchInput } from "../useSearchInput";
 import SearchSuggestions from "./SearchSuggestions";
 import ReportTermMatches from "./ReportTermMatches";
 import { searchReportTerms } from "../services/unified-search";
+import { buildCoReadingPath, searchCoReadingTerms } from "../services/co-reading";
 
-export default function SearchDialog({ onOpen, onOrgan }) {
+export default function SearchDialog({ onOpen, onOrgan, onCoRead }) {
   const { query, setQuery, effective, pending, inputProps } = useSearchInput();
   const [cursor, setCursor] = useState("0");
   const changeQuery = (value) => {
@@ -31,6 +32,12 @@ export default function SearchDialog({ onOpen, onOrgan }) {
     if (pending || !effective.trim()) return { ambiguous: [], terms: [] };
     return searchReportTerms(effective, { publishedIds, catalogState, limit: 3 });
   }, [effective, pending, publishedIds, catalogState]);
+
+  const coReadMatches = useMemo(() => {
+    if (pending || !effective.trim() || catalogState !== "ready" || !publishedIds) return [];
+    const res = searchCoReadingTerms(effective);
+    return res.matches.filter((item) => publishedIds.has(item.topicId)).slice(0, 2);
+  }, [effective, pending, catalogState, publishedIds]);
 
   const hasTermMatches = termMatches.ambiguous.length > 0 || termMatches.terms.length > 0;
 
@@ -69,6 +76,27 @@ export default function SearchDialog({ onOpen, onOrgan }) {
               onRetryCatalog={publishedIndicators.retry}
               onOpen={onOpen}
             />
+          )}
+          {coReadMatches.length > 0 && (
+            <div className="search-coread-strip" aria-label="体检词共读直达">
+              <span>已支持「体检词共读」单题图解与家人分享：</span>
+              <div className="search-coread-links">
+                {coReadMatches.map((item) => {
+                  const path = buildCoReadingPath({ termIds: [item.id] });
+                  return (
+                    <RouteLink
+                      key={item.id}
+                      href={path}
+                      className="search-coread-pill"
+                      onNavigate={() => onCoRead?.(path)}
+                    >
+                      {item.term}
+                      <ArrowUpRight size={13} aria-hidden="true" />
+                    </RouteLink>
+                  );
+                })}
+              </div>
+            </div>
           )}
           <p className="search-hint">
             {effective.trim()

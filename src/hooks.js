@@ -55,13 +55,17 @@ function readRoute() {
     window.history.replaceState(window.history.state, "", legacyPath + window.location.search);
   }
   const parsed = parseRoute(window.location.pathname);
-  return parsed.page === "indicators"
-    ? { ...parsed, query: readSearchQuery(parsed.page) }
-    : parsed;
+  if (parsed.page === "indicators") {
+    return { ...parsed, query: readSearchQuery(parsed.page) };
+  }
+  if (parsed.page === "coread") {
+    return { ...parsed, search: window.location.search || "" };
+  }
+  return parsed;
 }
 export function useRoute(initialRoute, serverRendered = false) {
   const [route, setRoute] = useState(() => initialRoute || (typeof window === "undefined" ? { page: "map", id: "" } : readRoute()));
-  const routeKey = useRef(`${route.page}:${route.id}:${route.query || ""}`);
+  const routeKey = useRef(`${route.page}:${route.id}:${route.query || ""}:${route.search || ""}`);
   useEffect(() => {
     if (serverRendered) {
       const legacyPath = legacyRoutePath(window.location.hash);
@@ -72,7 +76,7 @@ export function useRoute(initialRoute, serverRendered = false) {
     }
     const update = () => {
       const next = readRoute();
-      const key = `${next.page}:${next.id}:${next.query || ""}`;
+      const key = `${next.page}:${next.id}:${next.query || ""}:${next.search || ""}`;
       // Ordinary section anchors are native document navigation, not new pages.
       if (routeKey.current === key) return;
       routeKey.current = key;
@@ -88,11 +92,12 @@ export function useRoute(initialRoute, serverRendered = false) {
       window.removeEventListener("popstate", update);
     };
   }, [serverRendered]);
-  function navigate(page, id = "", hash = "") {
+  function navigate(page, id = "", hash = "", search = "") {
     const path = routePath(page, id);
+    const cleanSearch = search ? (search.startsWith("?") ? search : `?${search}`) : "";
     const cleanHash = hash ? (hash.startsWith("#") ? hash : `#${hash}`) : "";
-    const target = `${path}${cleanHash}`;
-    if (window.location.pathname === path && !window.location.search && window.location.hash === cleanHash) return;
+    const target = `${path}${cleanSearch}${cleanHash}`;
+    if (window.location.pathname === path && window.location.search === cleanSearch && window.location.hash === cleanHash) return;
     if (serverRendered) { window.location.assign(target); return; }
     window.history.pushState({ zhiyu: true }, "", target);
     window.dispatchEvent(new PopStateEvent("popstate"));

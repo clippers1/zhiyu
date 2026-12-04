@@ -37,6 +37,7 @@ import { personaByStoryId, resolvePersonas } from "../services/personas";
 import FigureLightbox from "./FigureLightbox";
 import ReportPanelTable from "./ReportPanelTable";
 import VisitPrepNote from "./VisitPrepNote";
+import ArticleCoReadingEntry from "./ArticleCoReadingEntry";
 
 function FigureBlock({ figure, id = "article-figure", onZoom }) {
   const [imageFailed, setImageFailed] = useState(false);
@@ -623,7 +624,10 @@ export default function Article({
               </section>
             )}
             {!isStory && !isOrgan && (
-              <VisitPrepNote detail={detail} />
+              <>
+                <ArticleCoReadingEntry topicId={detail.id} go={go} />
+                <VisitPrepNote detail={detail} />
+              </>
             )}
             <SourceReferences content={detail} prefix="article-source" />
             <FeedbackBox content={detail} />

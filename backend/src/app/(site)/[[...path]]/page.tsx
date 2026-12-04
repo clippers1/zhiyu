@@ -15,15 +15,32 @@ const readQuery = async (props: Props) => {
   return typeof first === 'string' ? first.trim().slice(0, 200) : '';
 };
 
+const readCoReadSearch = async (props: Props) => {
+  const sp = props.searchParams ? await props.searchParams : undefined;
+  if (!sp) return '';
+  const params = new URLSearchParams();
+  for (const key of ['terms', 'compare', 'q', 'sample']) {
+    const raw = sp[key];
+    const first = Array.isArray(raw) ? raw[0] : raw;
+    if (typeof first === 'string') params.set(key, first.slice(0, 300));
+  }
+  const str = params.toString();
+  return str ? `?${str}` : '';
+};
+
 export async function generateMetadata(props: Props) {
-  return pageMetadata(await loadPage(await pathname(props)));
+  const path = await pathname(props);
+  const search = path === '/coread' ? await readCoReadSearch(props) : '';
+  return pageMetadata(await loadPage(path, search ? { search } : undefined));
 }
 export default async function Page(props: Props) {
   const path = await pathname(props);
   if (path === '/map') permanentRedirect('/');
   if (path === '/organs') permanentRedirect('/organs/heart');
   const query = path === '/indicators' ? await readQuery(props) : '';
-  const page = await loadPage(path, query ? { query } : undefined);
+  const search = path === '/coread' ? await readCoReadSearch(props) : '';
+  const options = query ? { query } : search ? { search } : undefined;
+  const page = await loadPage(path, options);
   if (!page) notFound();
   const jsonLd = pageJsonLd(page);
   return <>

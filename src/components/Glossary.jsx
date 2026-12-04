@@ -135,6 +135,14 @@ export default function Glossary({ go, onOpen }) {
         <p className="lede">
           收录 {GLOSSARY_ITEMS.length} 个常见英文缩写（如 ALT、NEUT%、MCV、eGFR、TPOAb、LVEF、hs-CRP）与 {FINDING_ITEMS.length} 个总检高频结论词（如钙化灶、单纯性囊肿、轻度反流、窦性心律不齐），先看白话含义，再直达专题详解。
         </p>
+        <RouteLink
+          page="coread"
+          className="glossary-coread-link"
+          onNavigate={() => go?.("coread")}
+        >
+          需要把几个报告词整理给家人一起看？试试「体检词共读与概念对照」
+          <ArrowRight size={14} aria-hidden="true" />
+        </RouteLink>
       </header>
 
       <div className="glossary-mode-switch" role="group" aria-label="切换速查词典分类">

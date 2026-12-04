@@ -221,6 +221,8 @@
       "name": "黏膜形态描述（充血 / 糜烂 / 萎缩）",
       "text": "记录食管、胃或肠道内壁表层的色泽、平整度与腺体透见情况，区分常见浅表炎症与慢性背景改变。",
       "sourceIds": [
+        "msd-gastritis-home",
+        "msd-gastritis-pro",
         "gastritis",
         "upper-gi"
       ]
@@ -352,6 +354,30 @@
       "accessedAt": "2026-11-26",
       "language": "en",
       "type": "机构健康科普",
+      "publicationDate": null
+    },
+    {
+      "id": "msd-gastritis-home",
+      "publisher": "《默沙东诊疗手册大众版》（中文版）",
+      "title": "胃炎",
+      "url": "https://www.msdmanuals.cn/home/digestive-disorders/gastritis-and-peptic-ulcer-disease/gastritis",
+      "scope": "胃黏膜炎症分类、非萎缩性与萎缩性胃炎的通俗概念以及胃镜检查与活检的作用",
+      "locator": "胃炎类型与诊断",
+      "accessedAt": "2026-12-04",
+      "language": "zh",
+      "type": "权威中文大众医学参考",
+      "publicationDate": null
+    },
+    {
+      "id": "msd-gastritis-pro",
+      "publisher": "《MSD诊疗手册专业版》（中文版）",
+      "title": "胃炎概述",
+      "url": "https://www.msdmanuals.cn/professional/gastrointestinal-disorders/gastritis-and-peptic-ulcer-disease/overview-of-gastritis",
+      "scope": "慢性非萎缩性与萎缩性胃炎的组织学腺体特征差异及内镜观察与活检病理核实的关系",
+      "locator": "分类与诊断评估",
+      "accessedAt": "2026-12-04",
+      "language": "zh",
+      "type": "权威中文医学参考",
       "publicationDate": null
     }
   ],
