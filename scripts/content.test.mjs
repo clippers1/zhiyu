@@ -97,6 +97,12 @@ test("all published demo content has valid references, related records and index
       assert.ok(
         source.publisher && source.title && source.scope && source.accessedAt,
       );
+      if (source.type) {
+        assert.ok(
+          ["机构健康科普", "指南/共识", "系统综述", "其他"].includes(source.type),
+          `${entry.id}/${source.id}: invalid CMS sourceType "${source.type}"`,
+        );
+      }
     }
     for (const id of [
       ...(entry.descriptionSourceIds || []),
