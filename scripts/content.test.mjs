@@ -103,6 +103,13 @@ test("all published demo content has valid references, related records and index
           `${entry.id}/${source.id}: invalid CMS sourceType "${source.type}"`,
         );
       }
+      if (source.publicationDate != null) {
+        assert.match(
+          String(source.publicationDate),
+          /^\d{4}-\d{2}-\d{2}/,
+          `${entry.id}/${source.id}: publicationDate must be ISO YYYY-MM-DD or null`,
+        );
+      }
     }
     for (const id of [
       ...(entry.descriptionSourceIds || []),
