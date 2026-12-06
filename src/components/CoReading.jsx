@@ -631,12 +631,13 @@ export default function CoReading({ route, go, onOpen }) {
         ? "loading"
         : "ready";
 
-  // Builder state (session-only via sessionStorage, cleared on tab close or "清除本地数据")
-  const [draft, setDraft] = useState(() => loadCoReadingDraft());
+  // Builder state (session-only via sessionStorage, hydrated post-mount to keep SSR HTML identical)
+  const [draft, setDraft] = useState({ termIds: [], compareIds: [], questionIds: [] });
   const [filterQuery, setFilterQuery] = useState("");
   const [limitNotice, setLimitNotice] = useState("");
 
   useEffect(() => {
+    setDraft(loadCoReadingDraft());
     const onClear = () => {
       clearCoReadingDraft();
       setDraft({ termIds: [], compareIds: [], questionIds: [] });

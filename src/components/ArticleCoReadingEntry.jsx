@@ -14,11 +14,12 @@ import {
 // terms of a topic when multiple terms exist, per §3.1 item 3).
 export default function ArticleCoReadingEntry({ topicId, go }) {
   const terms = coReadingTermsByTopic(topicId);
-  const [draft, setDraft] = useState(() => loadCoReadingDraft());
+  const [draft, setDraft] = useState({ termIds: [], compareIds: [], questionIds: [] });
   const [notice, setNotice] = useState("");
 
   useEffect(() => {
     const sync = () => setDraft(loadCoReadingDraft());
+    sync();
     window.addEventListener("zhiyu:storage-cleared", sync);
     return () => window.removeEventListener("zhiyu:storage-cleared", sync);
   }, []);
