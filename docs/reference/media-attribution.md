@@ -45,7 +45,7 @@
 
 ## 3D 解剖网格模型（Three.js 互动视图）
 
-3D 透明人体位置透视（`BodyMap3D`）及心脏、肺、肾脏、甲状腺 3D 互动沙盘（`OrganScene3D`）使用的真实成人参考解剖三维网格来自美国国立卫生研究院 [NIH HuBMAP Human Reference Atlas (HRA)](https://humanatlas.io/)，依据 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 使用。原始科研 `.glb` 资产通过 `scripts/prepare-3d-models.mjs` 进行网格合并、减面、平滑法线重建及 Meshopt 几何压缩后存于 `public/media/models/`，页面在 3D 视口下方直接展示来源与授权链接。
+人体器官位置图（`BodyMap3D`）使用的真实成人参考解剖三维网格来自美国国立卫生研究院 [NIH HuBMAP Human Reference Atlas (HRA)](https://humanatlas.io/)，依据 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 使用。原始科研 `.glb` 资产通过 `scripts/prepare-3d-models.mjs` 进行网格合并、减面、平滑法线重建及 Meshopt 几何压缩后存于 `public/media/models/`，页面在 3D 视口下方直接展示来源与授权链接。
 
 | 本地文件 | 解剖内容 | 官方来源（NIH HuBMAP HRA） |
 | --- | --- | --- |
@@ -57,4 +57,28 @@
 | `public/media/models/kidneys.glb` | 腹膜后双侧肾脏 | [kidney-male-left v1.3](https://cdn.humanatlas.io/digital-objects/ref-organ/kidney-male-left/v1.3/assets/3d-vh-m-kidney-l.glb) · [kidney-male-right v1.3](https://cdn.humanatlas.io/digital-objects/ref-organ/kidney-male-right/v1.3/assets/3d-vh-m-kidney-r.glb) |
 | `public/media/models/trachea.glb` | 气管与喉软骨（甲状腺与气道位置锚点） | [trachea-male v1.1](https://cdn.humanatlas.io/digital-objects/ref-organ/trachea-male/v1.1/assets/3d-vh-m-trachea.glb) · [larynx-male v1.1](https://cdn.humanatlas.io/digital-objects/ref-organ/larynx-male/v1.1/assets/3d-vh-m-larynx.glb) |
 
-注：甲状腺腺体及文章内概念微结构切片（肺结节磨玻璃密度、骨小梁微结构、颈动脉管壁剖面）为知愈基于 Three.js 自行构建的程序化科普三维模型，不涉及第三方版权素材。
+甲状腺为知愈结合气管位置绘制的简化三维示意。
+
+## 文章对照图解与原理图解
+
+12 个专题使用 11 组自制立体图素材，共 26 张。甲状腺和乳腺专题共用结节成分图，各自保留独立的文字说明、来源和适用范围。骨密度另有一组 HTML 分支图说明 T 值与 Z 值的参照人群，和骨小梁的结构图分开展示。
+
+| 文件前缀 | 示意内容 | 张数 |
+| --- | --- | ---: |
+| `nodule` | 肺结节密度对血管纹理的遮挡 | 3 |
+| `artery` | 颈动脉平滑管壁、内中膜增厚和局部斑块 | 3 |
+| `inclusion` | 甲状腺、乳腺结节的囊性、囊实性和实性成分 | 3 |
+| `bile` | 胆囊息肉和结石的位置 | 2 |
+| `renal` | 肾囊肿、肾结石和肾盂分离 | 3 |
+| `liver` | 肝细胞内的脂滴 | 2 |
+| `mucosa` | 胃黏膜腺体的疏密 | 2 |
+| `valve` | 心脏瓣膜开放与反流时的血流方向 | 2 |
+| `glucose` | 胰岛素信号与细胞摄取葡萄糖 | 2 |
+| `lipid` | 胆固醇在血液中的运输与管壁内沉积 | 2 |
+| `bone` | 骨小梁疏密 | 2 |
+
+知愈使用 `scripts/render-comparisons.py` 构建几何模型，以 Blender Cycles 离线渲染，用 Pillow 合成标注并导出 960 × 564 WebP，存于 `public/media/comparisons/`。同组保持相同镜头和比例，未使用外部模型和患者影像。颜色、大小、数量与箭头仅供示意。图例、来源和图示局限随正文提供。
+
+平面版由 `src/components/ComparisonDiagrams.jsx` 绘制内联 SVG。图中含义与立体版一致。切换整组时保留相同顺序、比例、文字说明与引用。
+
+在仓库根目录可运行 `uv run --python 3.13 --with bpy==5.2.5 --with pillow scripts/render-comparisons.py` 重新渲染。追加文件前缀可只生成指定组，如 `renal bone`。加上 `--preview` 可在 `artifacts/article-depth/` 下生成半尺寸预览。站点构建和浏览器不依赖 Blender。

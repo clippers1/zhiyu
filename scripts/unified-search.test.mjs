@@ -9,10 +9,59 @@ import {
   buildMetricAnchorIds,
   findMetricIndexForHash,
   glossaryMetricHash,
+  reportRowAnchor,
   resolveGlossaryTargets,
   searchReportTerms,
   WHOLE_TOPIC_GLOSSARY_CODES,
 } from "../src/services/unified-search.js";
+
+test("a related finding is never marked as a direct report result", () => {
+  const terms = query => searchReportTerms(query).terms;
+  assert.equal(terms("肾囊肿")[0].title, "单纯性囊肿");
+  assert.equal(terms("肾囊肿")[0].exact, false);
+  assert.equal(terms("单纯性囊肿")[0].exact, true);
+  assert.equal(terms("尿隐血").some(item => item.exact), false);
+  assert.equal(terms("尿隐血（± / +）")[0].exact, true);
+  assert.equal(terms("ＨｂＡ１ｃ")[0].exact, true);
+  assert.equal(terms("血糖").some(item => item.exact), false);
+  assert.equal(terms("FEV1").find(item => item.code === "FEV1/FVC").exact, false);
+  assert.equal(terms("肌酐")[0].code, "CREA / Cr");
+});
+
+test("questions distinguish named metrics, general topics and ambiguous specimens", () => {
+  const publishedIds = new Set(["thyroid-function", "cbc", "liver-function", "lung-nodule"]);
+  const search = query => searchReportTerms(query, { publishedIds });
+  for (const [query, hash] of [
+    ["ALT 偏高怎么办", "#metric-alt"], ["谷丙转氨酶偏高", "#metric-alt"],
+    ["血红蛋白偏低", "#metric-hgb"], ["FT4偏高是什么意思", "#metric-ft4"],
+  ]) {
+    const [metric] = search(query).terms;
+    assert.equal(metric.testName, true, query);
+    assert.equal(metric.exact, false, query);
+    assert.equal(metric.hash, hash, query);
+  }
+  for (const query of ["肺结节严重吗", "血糖高怎么办", "转氨酶高"]) {
+    assert.ok(!search(query).terms.some(t => t.testName || t.exact), query);
+  }
+  for (const query of ["OB弱阳性", "GLU正常吗", "PCT偏高怎么办"]) {
+    const result = search(query);
+    assert.equal(result.ambiguous[0]?.contexts.length, 2, query);
+    assert.deepEqual(result.terms, [], query);
+  }
+  for (const query of ["尿隐血（-）", "未见颈动脉斑块", "便潜血阴性"]) {
+    assert.ok(!search(query).terms.some(term => term.kind === "finding"), query);
+  }
+});
+
+test("printed names only link to uniquely matching report cards", async () => {
+  const articles = await loadAllIndicatorArticles();
+  assert.equal(reportRowAnchor("白细胞（WBC）", articles.get("cbc").metrics), "metric-wbc");
+  assert.equal(reportRowAnchor("血小板（PLT / MPV）", articles.get("cbc").metrics), "metric-plt");
+  assert.equal(reportRowAnchor("C 反应蛋白（CRP）", articles.get("hcy-crp").metrics), "metric-crp");
+  assert.equal(reportRowAnchor("一秒率（FEV1/FVC）", articles.get("spirometry").metrics), "metric-fev1-fvc");
+  assert.equal(reportRowAnchor("尿沉渣镜检", articles.get("urinalysis").metrics), null);
+  assert.equal(reportRowAnchor("白细胞（WBC）", [{ name: "A（WBC）" }, { name: "B（WBC）" }]), null);
+});
 
 async function loadAllIndicatorArticles() {
   const map = new Map();

@@ -1,0 +1,198 @@
+.comparison-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+.comparison-modes {
+  display: flex;
+  align-items: center;
+  padding: 3px;
+  background: var(--surface);
+  border-radius: var(--r-pill);
+  box-shadow: inset 0 0 0 1px var(--rule);
+}
+.comparison-modes button {
+  min-height: 36px;
+  padding: 0 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  border-radius: var(--r-pill);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+.comparison-modes button:hover {
+  color: var(--accent-deep);
+}
+.comparison-modes button[aria-pressed="true"] {
+  color: white;
+  background: var(--accent);
+}
+.comparison-fallback {
+  display: grid;
+  align-items: center;
+  min-height: 42px;
+  font-size: 13px;
+  color: var(--ink-2);
+}
+.report-comparison .diagram-title {
+  margin-bottom: 16px;
+}
+.comparison-items {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 16px;
+  list-style: none;
+}
+.comparison-plate {
+  position: relative;
+  aspect-ratio: 160 / 94;
+  margin-bottom: 10px;
+  border-radius: var(--r-input);
+}
+.comparison-plate > svg,
+.comparison-plate img,
+.comparison-plate button {
+  display: block;
+  width: 100%;
+  border-radius: inherit;
+}
+.comparison-plate button {
+  position: absolute;
+  inset: 0;
+  cursor: zoom-in;
+}
+.comparison-plate button:disabled {
+  visibility: hidden;
+}
+.comparison-plate button svg {
+  box-sizing: content-box;
+  position: absolute;
+  right: 6px;
+  bottom: 6px;
+  padding: 4px;
+  border-radius: 50%;
+  background: rgba(255,255,255,.9);
+  color: var(--accent-deep);
+}
+.comparison-plate button:is(:hover, :focus-visible) svg {
+  background: var(--accent);
+  color: white;
+}
+.comparison-items h3 {
+  font-size: 16px;
+  line-height: 1.5;
+}
+.comparison-items p {
+  text-wrap: balance;
+}
+.comparison-items p,
+.comparison-takeaway {
+  margin-top: 4px;
+  color: var(--ink-2);
+  font-size: 14px;
+  line-height: 1.7;
+}
+.comparison-common {
+  padding: 8px;
+  text-align: center;
+  background: var(--accent-wash);
+  color: var(--accent-deep);
+  border-radius: var(--r-input);
+  font-size: 14px;
+  font-weight: 600;
+}
+.comparison-common + .comparison-items {
+  position: relative;
+  padding-top: 24px;
+  gap: 0;
+  text-align: center;
+}
+.comparison-common + .comparison-items::before,
+.comparison-common + .comparison-items::after {
+  content: "";
+  position: absolute;
+  border: solid #7bb4ae;
+  border-width: 0 0 0 1.5px;
+  top: 0;
+  left: 50%;
+  height: 12px;
+}
+.comparison-common + .comparison-items::after {
+  top: 12px;
+  left: 25%;
+  width: 50%;
+  border-width: 1.5px 1.5px 0;
+  border-radius: 6px 6px 0 0;
+}
+.comparison-common + .comparison-items li {
+  padding: 4px 10px;
+}
+.comparison-items strong {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--accent-deep);
+  font-size: 22px;
+}
+.comparison-takeaway {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--rule);
+  color: var(--ink);
+  font-size: 15px;
+}
+.comparison-takeaway .citations {
+  display: inline-block;
+  white-space: nowrap;
+}
+.comparison-note {
+  margin-top: 8px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--ink-3);
+}
+.reading-large .report-comparison :is(h3, .comparison-takeaway, .comparison-items p, .comparison-common) {
+  font-size: 18px;
+}
+.reading-large .comparison-note {
+  font-size: 16px;
+}
+.reading-large .comparison-modes button {
+  font-size: 15px;
+}
+@media (max-width: 600px) {
+  .report-comparison h2 + .comparison-items {
+    grid-auto-flow: row;
+  }
+  .report-comparison h2 + .comparison-items li {
+    display: grid;
+    grid-template-columns: minmax(0, 34%) 1fr;
+    align-items: center;
+    gap: 12px;
+  }
+  .comparison-plate {
+    border-radius: 8px;
+    margin-bottom: 0;
+  }
+  .comparison-plate button svg {
+    width: 12px;
+    height: 12px;
+    padding: 2px;
+    right: 2px;
+    bottom: 2px;
+  }
+  .comparison-modes button {
+    padding: 0 9px;
+  }
+  .comparison-items h3 {
+    font-size: 15px;
+  }
+  .comparison-common + .comparison-items li {
+    padding-inline: 5px;
+  }
+}

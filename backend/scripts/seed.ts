@@ -52,6 +52,7 @@ try {
       })),
       faq: (body.faq || []).map((item: any) => ({ question: item.question, answer: item.answer, sourceKeys: (item.sourceIds || []).join(',') })),
       figures: body.figures || null,
+      coReading: body.coReading || null,
       description: body.desc || body.text,
       descriptionSourceKeys: (body.descriptionSourceIds || body.references.map((r: any) => r.id)).join(','),
       metrics: (body.metrics || []).map((m: any) => ({ name: m.name, text: m.text, sourceKeys: m.sourceIds.join(',') })),

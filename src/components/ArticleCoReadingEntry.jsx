@@ -7,13 +7,14 @@ import {
   coReadingTermsByTopic,
   loadCoReadingDraft,
   saveCoReadingDraft,
+  normalizeCoReadingDraft,
 } from "../services/co-reading";
 
 // Secondary co-reading entry rendered on supported indicator articles.
 // Strictly requires users to pick the exact report wording (never auto-adds all
 // terms of a topic when multiple terms exist, per §3.1 item 3).
-export default function ArticleCoReadingEntry({ topicId, go }) {
-  const terms = coReadingTermsByTopic(topicId);
+export default function ArticleCoReadingEntry({ topic, go }) {
+  const terms = coReadingTermsByTopic(topic);
   const [draft, setDraft] = useState({ termIds: [], compareIds: [], questionIds: [] });
   const [notice, setNotice] = useState("");
 
@@ -30,7 +31,7 @@ export default function ArticleCoReadingEntry({ topicId, go }) {
     setNotice("");
     const current = loadCoReadingDraft();
     if (current.termIds.includes(termId)) {
-      const next = { ...current, termIds: current.termIds.filter((id) => id !== termId) };
+      const next = normalizeCoReadingDraft({ ...current, termIds: current.termIds.filter((id) => id !== termId) });
       saveCoReadingDraft(next);
       setDraft(next);
       return;
@@ -56,12 +57,13 @@ export default function ArticleCoReadingEntry({ topicId, go }) {
       aria-labelledby="article-coread-title"
     >
       <div className="article-coread-head">
-        <h2 id="article-coread-title">体检词共读 · 整理给家人一起看</h2>
+        <h2 id="article-coread-title">选词发给家人</h2>
         {draft.termIds.length > 0 && (
           <RouteLink
             page="coread"
+              hash="#coread-workspace"
             className="text-link"
-            onNavigate={() => go?.("coread")}
+              onNavigate={() => go?.("coread", "", "#coread-workspace")}
           >
             去整理已选（{draft.termIds.length} 项）
             <ArrowRight size={14} aria-hidden="true" />
@@ -70,8 +72,8 @@ export default function ArticleCoReadingEntry({ topicId, go }) {
       </div>
       <p className="article-coread-note">
         {terms.length > 1
-          ? "本专题包含多个易混报告原词，请按原报告实际写到的表述单独选择（不会自动全选），可直接单题分享或合并最多 6 项。"
-          : "可直接打开以下报告原词的单题共读页发给家人，或先加入本次共读清单与其他原词合并。"}
+          ? "按报告原文选词。只讲一个词，直接打开单题共读。要合在一页，可以逐个加入。"
+          : "先核对报告中的完整表述。可以单独分享，也可以和其他词一起整理。"}
       </p>
       {notice && (
         <p className="coread-limit-notice" role="status">
@@ -86,7 +88,7 @@ export default function ArticleCoReadingEntry({ topicId, go }) {
             <div className="article-coread-row" key={term.id}>
               <div>
                 <b>{term.term}</b>
-                <small>{term.observing}</small>
+                <small>{term.exactScopeNote}</small>
               </div>
               <div className="article-coread-btns">
                 <button

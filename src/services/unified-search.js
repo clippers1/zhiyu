@@ -1,4 +1,5 @@
-import { normalizeSearch } from "./search.js";
+import { hasNonPositiveResult } from "./search-intent.js";
+import { normalizeSearch, topicSearch } from "./search.js";
 import {
   AMBIGUOUS_GLOSSARY_TERMS,
   FINDING_ITEMS,
@@ -177,6 +178,24 @@ export function buildMetricAnchorIds(metrics = []) {
   });
 }
 
+// Match only within the current article. Printed labels can be shorter than
+// a metric heading, e.g. 白细胞（WBC） and 白细胞总数（WBC）.
+export function reportRowAnchor(row, metrics, anchors = buildMetricAnchorIds(metrics)) {
+  const label = row.split("（")[0].trim();
+  const codes = row.match(/（(.+)）$/)?.[1] || row;
+  const tokens = codes.split(/\s+\/\s+/);
+  const hasCodes = tokens.every(token => /^[a-z][a-z0-9()#%\-/]+$/i.test(token));
+  const indices = [];
+  metrics.forEach(({ name }, index) => {
+    const heading = name.split("（")[0].trim();
+    const metricCodes = name.split(/[\s（）、，与]+/);
+    if (heading === label || (hasCodes && tokens.every(code => metricCodes.includes(code)))) {
+      indices.push(index);
+    }
+  });
+  return indices.length === 1 ? anchors[indices[0]] : null;
+}
+
 // Resolves one or more verified real HTML anchor targets for a glossary code,
 // optionally narrowed by the user's actual search query when a merged entry spans
 // multiple independent cards (e.g. FT3/FT4, T3/T4, TPOAb/TgAb, tPSA/fPSA).
@@ -281,13 +300,15 @@ export function searchReportTerms(rawQuery, { publishedIds = null, catalogState,
   const compact = compactToken(rawQuery);
   if (!norm || !compact) return { ambiguous: [], terms: [] };
 
+  const { needle, expanded, test } = topicSearch(rawQuery);
+  const lookup = expanded && needle.length >= 2 ? needle : compact;
   const effectiveState = catalogState || (publishedIds instanceof Set ? "ready" : "loading");
 
   // 1. Multi-meaning disambiguation check
   const ambiguous = AMBIGUOUS_GLOSSARY_TERMS.filter((entry) => {
     const codeNorm = compactToken(entry.code);
-    if (compact === codeNorm) return true;
-    return entry.aliases.some((alias) => compact === compactToken(alias));
+    if (lookup === codeNorm) return true;
+    return entry.aliases.some((alias) => lookup === compactToken(alias));
   }).map((entry) => ({
     ...entry,
     contexts: entry.contexts.map((ctx) => {
@@ -308,7 +329,8 @@ export function searchReportTerms(rawQuery, { publishedIds = null, catalogState,
     }),
   }));
 
-  const ambiguousCodes = new Set(ambiguous.map((a) => compactToken(a.code)));
+  // Never let an alias (e.g. GLU → FPG) compete with a specimen choice.
+  if (ambiguous.length) return { ambiguous, terms: [] };
 
   // 2. Glossary abbreviations + Report conclusion phrases ranked by exactness
   const scored = [];
@@ -320,19 +342,22 @@ export function searchReportTerms(rawQuery, { publishedIds = null, catalogState,
     const enCompact = compactToken(item.en);
     const aliasTokens = (item.aliases || "").split(/\s+/).map(compactToken).filter(Boolean);
 
-    // Skip single-context duplicate if an ambiguous disambiguation card already covers this exact code
-    if (ambiguousCodes.has(compact) && (codeCompact === compact || codeParts.includes(compact))) {
-      continue;
-    }
-
     let score = 0;
     let matchReason = "";
-    if (codeCompact === compact || (!RATIO_PATTERN.test(item.code) && codeParts.includes(compact))) {
+    const exactCode = codeCompact === compact || (!RATIO_PATTERN.test(item.code) && codeParts.includes(compact));
+    const testName = test === item && !exactCode && zhCompact !== compact;
+    if (exactCode) {
       score = 100;
       matchReason = "精确缩写";
-    } else if (zhCompact === compact || aliasTokens.includes(compact)) {
+    } else if (zhCompact === compact) {
       score = 92;
       matchReason = "精确中文名";
+    } else if (testName || (lookup !== compact && aliasTokens.includes(lookup))) {
+      score = testName ? 91 : 74;
+      matchReason = "相关检查，未判断结果";
+    } else if (aliasTokens.includes(compact)) {
+      score = zhCompact.includes(compact) ? 91 : 90;
+      matchReason = "相关别名";
     } else if (compact.length >= 2 && (codeCompact.startsWith(compact) || codeParts.some((p) => p.startsWith(compact)))) {
       score = 78;
       matchReason = "缩写匹配";
@@ -349,12 +374,14 @@ export function searchReportTerms(rawQuery, { publishedIds = null, catalogState,
         publishedIds,
         catalogState: effectiveState,
       });
-      const resolvedTargets = available ? resolveGlossaryTargets(item.code, rawQuery) : [];
+      const resolvedTargets = available ? resolveGlossaryTargets(item.code, lookup) : [];
       const hash = resolvedTargets.length === 1 ? resolvedTargets[0].hash : "";
       const targetLabel = resolvedTargets.length === 1 ? resolvedTargets[0].label : item.code;
       const isSubItem = Boolean(available && resolvedTargets.length > 0);
       scored.push({
         score,
+        exact: exactCode || zhCompact === compact,
+        testName,
         kind: "glossary",
         key: `glossary:${item.code}`,
         code: item.code,
@@ -374,16 +401,23 @@ export function searchReportTerms(rawQuery, { publishedIds = null, catalogState,
     }
   }
 
-  for (const finding of FINDING_ITEMS) {
+  // Symbols such as ± and + are part of the published finding.
+  const findingQuery = String(rawQuery).normalize("NFKC").replace(/\s/g, "").toLowerCase();
+  const negative = hasNonPositiveResult(rawQuery);
+  for (const finding of negative ? [] : FINDING_ITEMS) {
     const termCompact = compactToken(finding.term);
     const aliasTokens = (finding.aliases || "").split(/\s+/).map(compactToken).filter(Boolean);
     const summaryCompact = compactToken(`${finding.summary} ${finding.note || ""}`);
 
     let score = 0;
     let matchReason = "";
-    if (termCompact === compact || aliasTokens.includes(compact)) {
+    const exact = finding.term.normalize("NFKC").replace(/\s/g, "").toLowerCase() === findingQuery;
+    if (exact) {
       score = 98;
       matchReason = "精确结论词";
+    } else if (aliasTokens.includes(compact)) {
+      score = 88;
+      matchReason = "相关词，需核对原文";
     } else if (compact.length >= 2 && (termCompact.includes(compact) || aliasTokens.some((t) => t.includes(compact)))) {
       score = 84;
       matchReason = "高频结论词";
@@ -399,6 +433,7 @@ export function searchReportTerms(rawQuery, { publishedIds = null, catalogState,
       });
       scored.push({
         score,
+        exact,
         kind: "finding",
         key: `finding:${finding.id}`,
         code: finding.tag,

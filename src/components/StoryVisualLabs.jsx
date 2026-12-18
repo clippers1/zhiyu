@@ -636,62 +636,79 @@ const STAIRS_STATES = [
 export function StairsHeartLab({ detail }) {
   const [stateId, setStateId] = useState("climb");
   const cur = STAIRS_STATES.find((s) => s.id === stateId) || STAIRS_STATES[1];
+  const lungScale = stateId === "climb" ? 1.07 : stateId === "recover" ? 1.03 : 1;
 
   return (
     <div className="vlab-body">
-      <div className="vlab-pills" role="group" aria-label="选择活动阶段">
-        {STAIRS_STATES.map((s) => (
+      <div className="vlab-stepper" role="group" aria-label="选择活动阶段">
+        {STAIRS_STATES.map((s, idx) => (
           <button
             key={s.id}
             type="button"
             aria-pressed={stateId === s.id}
-            className={stateId === s.id ? "active" : ""}
+            className={`vlab-step-btn${stateId === s.id ? " active" : ""}`}
             onClick={() => setStateId(s.id)}
           >
-            {s.label}
+            <span className="vlab-step-num">0{idx + 1}</span>
+            <span>{s.label}</span>
           </button>
         ))}
       </div>
 
       <div className="vlab-canvas-card">
-        <div className="vlab-subhead">心肺供氧联动示意：肌肉先发出「要用氧」信号 → 呼吸加深 + 心跳加速响应</div>
-        <svg className="vlab-svg" viewBox="0 0 600 198" role="img" aria-label="爬楼梯时肺部摄氧、心脏加速泵血与腿部肌肉耗氧联动示意图">
-          <rect x="0" y="0" width="600" height="198" rx="12" fill="#f7fbfb" />
+        <div className="vlab-subhead">心肺供氧闭环示意：肌肉发出用氧需求 → 双肺加深换气 + 心脏提速泵血</div>
+        <svg className="vlab-svg" viewBox="0 0 600 206" role="img" aria-label="爬楼梯时肺部摄氧、心脏加速泵血与腿部肌肉耗氧联动示意图">
+          <rect x="0" y="0" width="600" height="206" rx="12" fill="#f7fbfb" />
 
-          {/* 3 linked organ/system cards */}
-          <rect x="20" y="26" width="154" height="96" rx="14" fill="#eef8f7" stroke="#0f766e" strokeWidth="1.8" />
-          <text x="97" y="54" textAnchor="middle" className="vlab-box-title">1. 双肺换气</text>
-          <text x="97" y="76" textAnchor="middle" className="vlab-mini-tag">吸入更多新鲜氧气</text>
-          <text x="97" y="102" textAnchor="middle" className="vlab-mini-tag active">
+          {/* Node 1: Stylized Lungs */}
+          <g transform={`translate(98, 72) scale(${lungScale}) translate(-98, -72)`}>
+            <path d="M98 34 L98 54" stroke="#0f766e" strokeWidth="3" strokeLinecap="round" />
+            <path d="M94 52 C74 44 58 64 60 88 C62 104 78 108 92 98 Z" fill="#ccfbf1" stroke="#0f766e" strokeWidth="1.8" />
+            <path d="M102 52 C122 44 138 64 136 88 C134 104 118 108 104 98 Z" fill="#ccfbf1" stroke="#0f766e" strokeWidth="1.8" />
+          </g>
+          <text x="98" y="122" textAnchor="middle" className="vlab-box-title" style={{ fontSize: "13.5px" }}>双肺换气</text>
+          <text x="98" y="139" textAnchor="middle" className="vlab-mini-tag active">
             {stateId === "rest" ? "呼吸轻而平缓" : stateId === "climb" ? "呼吸加深加快" : "延续换气补氧"}
           </text>
 
-          <line x1="176" y1="74" x2="218" y2="74" stroke={cur.flowColor} strokeWidth="2.8" strokeDasharray="6 4" className="vlab-dash-right" />
-          <path d="M212 68 L222 74 L212 80" fill="none" stroke={cur.flowColor} strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+          {/* Flow arrow 1 -> 2 */}
+          <path d="M156 76 L230 76" stroke={cur.flowColor} strokeWidth="2.6" strokeDasharray="6 4" className="vlab-dash-right" />
+          <path d="M224 70 L234 76 L224 82" fill="none" stroke={cur.flowColor} strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+          <text x="194" y="66" textAnchor="middle" className="vlab-mini-tag">富氧血</text>
 
-          <rect x="224" y="26" width="154" height="96" rx="14" fill="#ffffff" stroke={cur.flowColor} strokeWidth="2.2" />
-          <text x="301" y="54" textAnchor="middle" className="vlab-box-title">2. 心脏泵血</text>
-          <text x="301" y="76" textAnchor="middle" className="vlab-mini-tag">心输出量 = 频率 × 每次量</text>
-          <text x="301" y="102" textAnchor="middle" style={{ fontSize: "12px", fontWeight: 700, fill: cur.flowColor }}>
+          {/* Node 2: Stylized Pulsing Heart */}
+          <circle cx="300" cy="76" r={stateId === "climb" ? 36 : 31} fill={cur.flowColor} fillOpacity="0.1" />
+          <path
+            d="M300 96 C276 80 268 62 280 52 C290 44 298 52 300 58 C302 52 310 44 320 52 C332 62 324 80 300 96 Z"
+            fill="#ffffff"
+            stroke={cur.flowColor}
+            strokeWidth="2.4"
+          />
+          <path d="M284 74 L292 74 L296 64 L302 82 L306 74 L316 74" fill="none" stroke={cur.flowColor} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+          <text x="300" y="122" textAnchor="middle" className="vlab-box-title" style={{ fontSize: "13.5px" }}>心脏泵血</text>
+          <text x="300" y="139" textAnchor="middle" style={{ fontSize: "11.5px", fontWeight: 700, fill: cur.flowColor }}>
             {cur.bpmLabel}
           </text>
 
-          <line x1="380" y1="74" x2="422" y2="74" stroke={cur.flowColor} strokeWidth="2.8" strokeDasharray="6 4" className="vlab-dash-right" />
-          <path d="M416 68 L426 74 L416 80" fill="none" stroke={cur.flowColor} strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+          {/* Flow arrow 2 -> 3 */}
+          <path d="M366 76 L440 76" stroke={cur.flowColor} strokeWidth="2.6" strokeDasharray="6 4" className="vlab-dash-right" />
+          <path d="M434 70 L444 76 L434 82" fill="none" stroke={cur.flowColor} strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+          <text x="404" y="66" textAnchor="middle" className="vlab-mini-tag">加速输送</text>
 
-          <rect x="428" y="26" width="152" height="96" rx="14" fill="#fff8f1" stroke="#e3b685" strokeWidth="1.8" />
-          <text x="504" y="54" textAnchor="middle" className="vlab-box-title">3. 腿部肌肉</text>
-          <text x="504" y="76" textAnchor="middle" className="vlab-mini-tag">抬升体重 · 迅速耗氧</text>
-          <text x="504" y="102" textAnchor="middle" className="vlab-mini-tag" style={{ fill: "#b45309", fontWeight: 700 }}>
+          {/* Node 3: Stylized Muscle Fibers */}
+          <path d="M466 76 Q502 46 538 76 Q502 106 466 76 Z" fill="#fff7ed" stroke="#d97706" strokeWidth="2" />
+          <path d="M476 76 Q502 62 528 76 M476 76 Q502 90 528 76" fill="none" stroke="#f59e0b" strokeWidth="1.5" />
+          <text x="502" y="122" textAnchor="middle" className="vlab-box-title" style={{ fontSize: "13.5px" }}>腿部肌肉</text>
+          <text x="502" y="139" textAnchor="middle" style={{ fontSize: "11.5px", fontWeight: 700, fill: "#b45309" }}>
             {stateId === "rest" ? "低耗氧待机" : stateId === "climb" ? "高负荷急需氧气" : "偿还代谢氧债"}
           </text>
 
           {/* Oxygen demand meter bar */}
-          <rect x="20" y="140" width="560" height="40" rx="10" fill="#ffffff" stroke="#dce7ea" />
-          <text x="36" y="164" className="vlab-mini-tag active">当前全身供氧需求水平：</text>
-          <rect x="196" y="152" width="240" height="16" rx="8" fill="#e6eff1" />
-          <rect x="196" y="152" width={cur.demandW} height="16" rx="8" fill={cur.flowColor} />
-          <text x="452" y="164" className="vlab-mini-tag" style={{ fill: cur.flowColor, fontWeight: 700 }}>
+          <rect x="20" y="156" width="560" height="36" rx="10" fill="#ffffff" stroke="#dce7ea" />
+          <text x="36" y="178" className="vlab-mini-tag active">全身供氧需求：</text>
+          <rect x="136" y="167" width="290" height="14" rx="7" fill="#e6eff1" />
+          <rect x="136" y="167" width={Math.round(cur.demandW * 1.25)} height="14" rx="7" fill={cur.flowColor} />
+          <text x="442" y="178" className="vlab-mini-tag" style={{ fill: cur.flowColor, fontWeight: 700 }}>
             {cur.label}
           </text>
         </svg>

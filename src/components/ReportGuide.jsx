@@ -1,9 +1,11 @@
 import React, { useState } from "react";
+import DiagramLabel from "./DiagramLabel";
 import { ArrowRight, ZoomIn } from "lucide-react";
 import { BoundaryNote, Citation, RunHead, SourceReferences } from "./ContentUI";
 import { RouteLink } from "./RouteLink";
 import { REPORT_ROWS, GUIDE_CONTENT, GUIDE_FAQ, GUIDE_SECTIONS } from "../services/report-guide";
 import FigureLightbox from "./FigureLightbox";
+import { buildMetricAnchorIds, reportRowAnchor } from "../services/unified-search";
 import "./indicator-flowchart.css";
 
 const GUIDE_FLOW_STEPS = [
@@ -41,9 +43,9 @@ function GuideReadingFlowchart() {
   const [active, setActive] = useState(0);
   const current = GUIDE_FLOW_STEPS[active];
   return (
-    <section className="guide-flowchart" id="guide-flowchart" aria-labelledby="guide-flowchart-title">
-      <span className="flowchart-kicker">可视化阅读流程图</span>
-      <h2 id="guide-flowchart-title">拿到一份体检报告，建议按这四步看</h2>
+    <section className="guide-flowchart diagram-card" id="guide-flowchart" aria-labelledby="guide-flowchart-title">
+      <DiagramLabel>看单流程图</DiagramLabel>
+      <h2 className="diagram-title" id="guide-flowchart-title">拿到一份体检报告，建议按这四步看</h2>
       <p className="guide-flowchart-sub">点击每一步查看要点；这套顺序适用于大多数血检、尿检与常见影像报告。</p>
       <div className="flowchart-panel">
         <svg className="flowchart-rail-svg" viewBox="0 0 800 36" preserveAspectRatio="none" aria-hidden="true">
@@ -217,25 +219,25 @@ function ReportRowsIndex({ go }) {
   );
 }
 
-// The strip inside an indicator article. It only lists the printed names and
-// points at the guide; the explanation and its sources stay on one page, so no
-// article gains extra citation numbers or a second source list.
-export function ReportRowStrip({ id, go }) {
+// Keep unmatched printed labels as text. All explanations stay in the report panel.
+export function ReportRowStrip({ id, go, metrics = [] }) {
   const entry = REPORT_ROWS[id];
   if (!entry) return null;
+  const anchors = buildMetricAnchorIds(metrics);
   return (
     <section className="report-rows" id="article-report-rows" aria-labelledby="article-report-rows-title">
-      <h2 id="article-report-rows-title">单子上的位置</h2>
-      <ul>
-        {entry.rows.map(row => <li key={row}>{row}</li>)}
-      </ul>
-      <p>
-        不同机构的名称与缩写可能不同。看不懂某一列是什么意思，可以看
+      <div className="report-rows-head">
+        <h2 id="article-report-rows-title">报告原词速查</h2>
         <RouteLink page="guide" className="text-link" onNavigate={() => go && go("guide")}>
           单子怎么读 <ArrowRight size={13} aria-hidden="true" />
         </RouteLink>
-        。
-      </p>
+      </div>
+      <ul>
+        {entry.rows.map(row => {
+          const target = reportRowAnchor(row, metrics, anchors);
+          return <li key={row}>{target ? <a href={`#${target}`}>{row}</a> : row}</li>;
+        })}
+      </ul>
     </section>
   );
 }

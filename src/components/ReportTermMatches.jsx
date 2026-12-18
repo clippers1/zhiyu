@@ -1,5 +1,5 @@
 import React from "react";
-import { AlertCircle, ArrowUpRight, BookMarked, RefreshCw } from "lucide-react";
+import { AlertCircle, ArrowUpRight, RefreshCw } from "lucide-react";
 import { RouteLink } from "./RouteLink";
 
 function UnavailableHint({ linkState, hasArticleId, onRetryCatalog }) {
@@ -25,8 +25,7 @@ function UnavailableHint({ linkState, hasArticleId, onRetryCatalog }) {
   return <span className="search-term-muted">关联专题暂未在当前频道开放</span>;
 }
 
-// Renders exact report-term quick matches (abbreviations, conclusion phrases,
-// and multi-meaning context disambiguation) above general article/organ search results.
+// Keep related report terms labelled separately from direct matches.
 // Strictly fail-closed: only renders jumps when catalog verification succeeds.
 export default function ReportTermMatches({ matches, catalogState, onRetryCatalog, onOpen }) {
   const ambiguous = matches?.ambiguous || [];
@@ -34,12 +33,7 @@ export default function ReportTermMatches({ matches, catalogState, onRetryCatalo
   if (!ambiguous.length && !terms.length) return null;
 
   return (
-    <section className="search-term-matches" aria-label="报告原词精确速查">
-      <div className="search-term-matches-head">
-        <BookMarked size={14} aria-hidden="true" />
-        <span>报告原词速查与专题入口</span>
-      </div>
-
+    <section className="search-term-matches" aria-label="报告词释义">
       {catalogState === "error" && (
         <div className="search-catalog-warning" role="alert">
           <span>当前无法连接公开目录核对专题状态，以下保留术语基础释义，暂不开放专题跳转。</span>
@@ -95,13 +89,13 @@ export default function ReportTermMatches({ matches, catalogState, onRetryCatalo
             <article className="search-term-card" key={item.key}>
               <div className="search-term-card-top">
                 <span className={`search-term-pill kind-${item.kind}`}>{item.badge}</span>
-                <span className="search-term-code">{item.code}</span>
-                <span className="search-term-reason">{item.matchReason}</span>
+                {!item.exact && <span className="search-term-reason">{item.matchReason}</span>}
               </div>
               <div className="search-term-card-body">
-                <b>{item.title}</b>
-                {item.subtitle && <small className="search-term-sub">{item.subtitle}</small>}
+                <b>{item.title}{item.kind === "glossary" && `（${item.code}）`}</b>
+                {item.kind === "glossary" && item.subtitle && <small className="search-term-sub">{item.subtitle}</small>}
                 <p>{item.summary}</p>
+                {item.kind === "finding" && item.subtitle && <p>{item.subtitle}</p>}
               </div>
               {item.available ? (
                 item.targets?.length > 1 ? (

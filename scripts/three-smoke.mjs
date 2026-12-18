@@ -11,11 +11,15 @@ const errors = [];
 
 try {
   const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
-  const loadedScripts = [];
+  const modelRequests = [];
+  if (screenshotDir) await mkdir(screenshotDir, { recursive: true });
   const failedModels = [];
   page.on("pageerror", error => errors.push(error.message));
   page.on("request", req => {
-    if (req.resourceType() === "script") loadedScripts.push(req.url());
+    const path = new URL(req.url()).pathname;
+    if (/\.glb$|\/(three[.-].*\.js$|three_examples|GLTFLoader|OrbitControls|RoomEnvironment|meshopt_decoder)/i.test(path)) {
+      modelRequests.push(path);
+    }
   });
   page.on("response", res => {
     if (/\/media\/models\/.+\.glb/i.test(res.url()) && res.status() >= 400) {
@@ -23,90 +27,143 @@ try {
     }
   });
 
-  // 1. Homepage must NOT load Three.js on initial paint.
+  // Reading, the one-minute tour and the six learning diagrams require no WebGL.
   await page.goto(base, { waitUntil: "networkidle" });
-  assert.ok(
-    !loadedScripts.some(url => /three/i.test(url)),
-    `Homepage should not load three chunk eagerly: ${loadedScripts.join(", ")}`,
-  );
+  await page.getByRole("button", { name: /1 分钟认识身体/ }).click();
+  await expect(page.getByRole("dialog").locator(".tour-art")).toBeVisible();
+  await expect(page.getByRole("dialog").getByText(/3D/)).toHaveCount(0);
+  await page.keyboard.press("Escape");
 
-  // 2. Organ 3D sandbox switch on ALL 6 organs!
-  for (const [slug, shotName] of [
-    ["heart", "three-heart-3d.png"],
-    ["kidney", "three-kidney-3d.png"],
-    ["lung", "three-lung-3d.png"],
-    ["thyroid", "three-thyroid-3d.png"],
-    ["liver", "three-liver-3d.png"],
-    ["pancreas", "three-pancreas-3d.png"],
-  ]) {
+  for (const slug of ["heart", "kidney", "lung", "liver", "pancreas", "thyroid"]) {
     await page.goto(`${base}/organs/${slug}`, { waitUntil: "networkidle" });
     const learning = page.locator("#organ-learning");
-    await learning.scrollIntoViewIfNeeded();
-    await learning.getByRole("button", { name: /3D 互动沙盘/ }).click();
-    const canvas = learning.locator(".three-stage-canvas");
-    await expect(canvas).toBeVisible({ timeout: 15000 });
-    await expect(learning.locator(".three-stage-loading")).toHaveCount(0, { timeout: 15000 });
-    await expect(learning.locator(".three-stage-attribution")).toContainText("NIH HuBMAP");
-    const box = await canvas.boundingBox();
-    assert.ok(box && box.width >= 240 && box.height >= 240, `${slug}: 3D canvas has invalid size`);
+    await expect(learning.locator("svg[role=img]")).toBeVisible();
+    await expect(learning.getByRole("button", { name: /3D|2D/ })).toHaveCount(0);
     await learning.getByRole("button", { name: "下一步" }).click();
-    await learning.getByRole("button", { name: "重置 3D 视角" }).click();
-    if (screenshotDir) {
-      await mkdir(screenshotDir, { recursive: true });
-      await page.waitForTimeout(550);
-      await learning.screenshot({ path: `${screenshotDir}/${shotName}` });
-    }
-    await learning.getByRole("button", { name: /2D 原理图/ }).click();
-    await expect(learning.locator(".three-stage-canvas")).toHaveCount(0);
+    await expect(learning.locator(".learning-current")).toContainText("第 2 /");
+    await expect(page.locator("#organ-body-map > p")).not.toBeEmpty();
+    await expect(page.locator("canvas")).toHaveCount(0);
   }
+  assert.deepEqual(modelRequests, [], "3D resources should wait for the position button");
 
-  // 3. 3D Body Map on organ page (real NIH HuBMAP torso + 6 organs + callout pin)
-  await page.goto(`${base}/organs/thyroid`, { waitUntil: "networkidle" });
-  const bodyMap = page.locator("#organ-body-map");
-  await bodyMap.scrollIntoViewIfNeeded();
-  await bodyMap.getByRole("button", { name: /展开 3D 人体位置图/ }).click();
-  await expect(bodyMap.locator(".three-stage-canvas")).toBeVisible({ timeout: 15000 });
-  await expect(bodyMap.locator(".three-stage-loading")).toHaveCount(0, { timeout: 15000 });
-  await expect(bodyMap.locator(".three-stage-attribution")).toContainText("NIH HuBMAP");
-  await expect(bodyMap.locator(".three-pin")).toBeVisible({ timeout: 10000 });
-  if (screenshotDir) {
-    await page.waitForTimeout(600);
-    await bodyMap.screenshot({ path: `${screenshotDir}/three-body-map-overview.png` });
+  const trigger = page.getByRole("button", { name: "查看人体位置" });
+  await trigger.click();
+  const bodyMap = page.getByRole("dialog", { name: "器官在身体的哪里？" });
+  const ready = async () => {
+    await expect(bodyMap.locator(".three-stage-canvas")).toBeVisible({ timeout: 15000 });
+    await expect(bodyMap.locator(".three-stage-loading")).toHaveCount(0, { timeout: 15000 });
+    await expect(bodyMap.locator(".three-stage-attribution")).toContainText("NIH HuBMAP");
+    await expect(bodyMap.locator(".three-pin")).toBeVisible();
+  };
+  await ready();
+  await expect(bodyMap.locator(".three-pin-card")).toHaveText("甲状腺");
+  assert.ok(modelRequests.some(path => path.endsWith("/torso.glb")));
+  if (screenshotDir) await bodyMap.screenshot({ path: `${screenshotDir}/three-body-map-overview.png` });
+  for (const name of ["肺", "心脏", "肝脏", "胰腺", "甲状腺", "肾脏"]) {
+    const button = bodyMap.getByRole("button", { name, exact: true });
+    await button.click();
+    await expect(button).toHaveAttribute("aria-pressed", "true");
+    await expect(bodyMap.locator(".body-map-info h3")).toHaveText(name);
+    await expect(bodyMap.locator(".three-pin-card")).toHaveText(name);
   }
+  await expect(bodyMap.locator(".three-stage-badge")).toHaveText("背面");
+  await bodyMap.getByRole("button", { name: "重置 3D 视角" }).click();
+  await expect(bodyMap.locator(".three-stage-badge")).toHaveText("正面");
+  await page.keyboard.press("Escape");
+  await expect(page.locator("canvas")).toHaveCount(0);
+  await expect(trigger).toBeFocused();
+  await trigger.click();
+  await ready();
+  await expect(bodyMap.locator(".body-map-info h3")).toHaveText("甲状腺");
   await bodyMap.getByRole("button", { name: "肝脏", exact: true }).click();
-  await expect(bodyMap.locator(".body-map-info h3")).toHaveText("肝脏");
-  if (screenshotDir) {
-    await page.waitForTimeout(750);
-    await bodyMap.screenshot({ path: `${screenshotDir}/three-body-map.png` });
-  }
+  await bodyMap.getByRole("link", { name: "进入肝脏专题" }).click();
+  await expect(page).toHaveURL(/\/organs\/liver$/);
+  await expect(bodyMap).toHaveCount(0);
 
-  // 4. Three high-spatial concept slices + interactive indicator flowchart on articles
-  for (const [slug, secondMode, shotName] of [
-    ["lung-nodule", "部分实性（混合型）", "three-lung-nodule.png"],
-    ["bone-density", "稀疏多孔支架", "three-bone-density.png"],
-    ["carotid-ultrasound", "局部斑块隆起", "three-carotid-plaque.png"],
-  ]) {
-    await page.goto(`${base}/article/${slug}`, { waitUntil: "networkidle" });
+  // Users without WebGL can still read locations and switch organs.
+  const plain = await browser.newPage({ viewport: { width: 320, height: 700 } });
+  await plain.addInitScript(() => {
+    const getContext = HTMLCanvasElement.prototype.getContext;
+    HTMLCanvasElement.prototype.getContext = function (type, ...args) {
+      return type.startsWith("webgl") ? null : getContext.call(this, type, ...args);
+    };
+  });
+  await plain.goto(`${base}/organs/kidney`, { waitUntil: "networkidle" });
+  await plain.locator(".body-map-toggle").click();
+  await expect(plain.locator(".three-stage-fallback")).toBeVisible();
+  await plain.locator(".body-map-pills").getByRole("button", { name: "心脏" }).click();
+  await expect(plain.locator(".body-map-region")).toContainText("两肺之间");
+  await plain.close();
+
+  // Old slice bookmarks and the new TOC both land on directly readable comparisons.
+  modelRequests.length = 0;
+  const comparisons = [
+    ["lung-nodule", ["纯磨玻璃结节", "部分实性结节", "实性结节"]],
+    ["bone-density", ["T 值", "Z 值"]],
+    ["carotid-ultrasound", ["平滑管壁", "内中膜增厚", "颈动脉斑块"]],
+  ];
+  for (const [slug, labels] of comparisons) {
+    await page.goto(`${base}/article/${slug}#article-concept-3d`, { waitUntil: "networkidle" });
+    const box = page.locator("#article-comparison");
+    await expect(box).toBeInViewport();
+    await expect(box.getByRole("listitem")).toHaveCount(labels.length);
+    for (const label of labels) await expect(box.getByText(label, { exact: true })).toBeVisible();
+    await expect(page.locator("canvas")).toHaveCount(0);
+    await expect(page.locator(".reading-toc a[href='#article-comparison']")).toHaveText("对照图解");
+    await expect(box.locator(".citations a").first()).toBeVisible();
+    assert.ok(await box.locator(".citations a").evaluateAll(links =>
+      links.every(link => document.getElementById(link.hash.slice(1)))));
+    const modes = box.getByRole("group", { name: "图解视图" });
+    if (slug === "bone-density") {
+      await expect(modes).toHaveCount(0);
+      await expect(box.locator("img")).toHaveCount(0);
+    } else {
+      const depth = modes.getByRole("button", { name: "立体图" });
+      const flat = modes.getByRole("button", { name: "平面图" });
+      const zoom = box.getByRole("button", { name: /放大查看/ });
+      await expect(depth).toBeVisible();
+      await expect(depth).toHaveAttribute("aria-pressed", "true");
+      await expect(zoom).toHaveCount(3);
+      assert.ok(await box.locator("img").evaluateAll(images =>
+        images.length === 3 && images.every(img => img.complete && img.naturalWidth === 960 && img.naturalHeight === 564)));
+      const last = zoom.last();
+      const src = await last.locator("img").getAttribute("src");
+      await last.click();
+      const preview = page.getByRole("dialog", { name: labels.at(-1), exact: true });
+      await expect(preview.locator("img")).toHaveAttribute("src", src);
+      await page.keyboard.press("Escape");
+      await expect(last).toBeFocused();
+      const before = await box.boundingBox();
+      await flat.click();
+      await expect(flat).toHaveAttribute("aria-pressed", "true");
+      await expect(zoom).toHaveCount(0);
+      await expect(box.locator(".comparison-plate > svg:visible")).toHaveCount(3);
+      assert.equal((await box.boundingBox()).height, before.height);
+      await depth.click();
+      await expect(zoom).toHaveCount(3);
+    }
+    if (screenshotDir) await box.screenshot({ path: `${screenshotDir}/comparison-${slug}.png` });
     const flowchart = page.locator("#article-flowchart");
     await expect(flowchart).toBeVisible();
     await flowchart.getByRole("tab", { name: /看单四步路径/ }).click();
     await expect(flowchart.locator(".flowchart-detail")).toContainText("看单第 01 步");
     await flowchart.getByRole("tab", { name: /原理与检测流程/ }).click();
-
-    const box = page.locator("#article-concept-3d");
-    await box.scrollIntoViewIfNeeded();
-    await expect(box.locator(".three-stage-canvas")).toHaveCount(0);
-    await box.getByRole("button", { name: /打开 3D 观察/ }).click();
-    await expect(box.locator(".three-stage-canvas")).toBeVisible({ timeout: 15000 });
-    await expect(box.locator(".three-stage-loading")).toHaveCount(0, { timeout: 15000 });
-    await box.getByRole("button", { name: secondMode, exact: true }).click();
-    if (screenshotDir) {
-      await page.waitForTimeout(550);
-      await box.screenshot({ path: `${screenshotDir}/${shotName}` });
-    }
   }
+  assert.deepEqual(modelRequests, [], "Article comparisons must not load the 3D engine or meshes");
 
-  // 5. Specialized Interactive Visual Labs across ALL 17 indicator labs + ALL 7 story labs (24 total!)
+  // A missing plate must not leave an empty slot or mix two perspectives.
+  const missing = await browser.newPage({ viewport: { width: 320, height: 740 } });
+  await missing.route("**/comparisons/artery-thick.webp", route => route.abort());
+  await missing.goto(`${base}/article/carotid-ultrasound#article-comparison`, { waitUntil: "networkidle" });
+  const fallback = missing.locator("#article-comparison");
+  await expect(fallback.locator("img")).toHaveCount(3);
+  await expect.poll(() => fallback.locator("img").evaluateAll(images =>
+    images.map(img => img.complete && img.naturalWidth > 0))).toEqual([true, false, true]);
+  await expect(fallback.locator(".comparison-plate > svg:visible")).toHaveCount(3);
+  await expect(fallback.getByRole("button")).toHaveCount(0);
+  await missing.close();
+
+  // Remaining interactive indicator and story diagrams.
   for (const [slug, btnRegex, shotName] of [
     ["ecg", /P 波/, "vlab-ecg.png"],
     ["pressure", /舒张压/, "vlab-pressure.png"],
@@ -202,7 +259,7 @@ try {
   await page.locator("#glossary-search").fill("eGFR");
   await expect(page.locator(".glossary-card").first()).toContainText("eGFR");
   await expect(page.locator(".glossary-card").first()).toContainText("估算肾小球滤过率");
-  await page.locator(".glossary-clear-input").click();
+  await page.getByRole("button", { name: "清空搜索" }).click();
   await page.locator(".glossary-alpha").getByRole("button", { name: "T", exact: true }).click();
   await expect(page.locator(".glossary-letter-heading span")).toHaveText("T");
   await page.locator(".glossary-mode-switch").getByRole("button", { name: /体检结论高频词/ }).click();
@@ -265,18 +322,36 @@ try {
       `Inline glossary popover overflow at ${width}px`,
     );
     await page.keyboard.press("Escape");
-    await page.goto(`${base}/article/lung-nodule`, { waitUntil: "networkidle" });
-    await page.locator("#article-concept-3d").getByRole("button", { name: /打开 3D 观察/ }).click();
-    await expect(page.locator("#article-concept-3d .three-stage-canvas")).toBeVisible({ timeout: 15000 });
-    assert.ok(
-      await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
-      `3D slice + flowchart overflow at ${width}px`,
-    );
+    for (const [slug] of comparisons) {
+      await page.goto(`${base}/article/${slug}`, { waitUntil: "networkidle" });
+      await page.getByRole("button", { name: "章节目录" }).click();
+      await page.locator("#article-toc-drawer").getByRole("link", { name: "对照图解", exact: true }).click();
+      const box = page.locator("#article-comparison");
+      await expect(box).toBeInViewport();
+      if (slug !== "bone-density") {
+        await expect(box.getByRole("button", { name: /放大查看/ })).toHaveCount(3);
+        await box.getByRole("button", { name: "平面图" }).click();
+        await expect(box.locator(".comparison-plate img:visible")).toHaveCount(0);
+        await box.getByRole("button", { name: "立体图", exact: true }).click();
+        await expect(box.locator(".comparison-plate img:visible")).toHaveCount(3);
+      }
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
+        `${slug} comparison overflow at ${width}px`);
+      if (screenshotDir) await box.screenshot({ path: `${screenshotDir}/comparison-${slug}-${width}.png` });
+    }
+    await page.goto(`${base}/organs/kidney`, { waitUntil: "networkidle" });
+    await trigger.click();
+    await ready();
+    await expect(bodyMap.locator(".three-pin-card")).toBeInViewport({ ratio: 1 });
+    assert.ok(await bodyMap.evaluate(el => el.scrollWidth <= el.clientWidth && document.documentElement.scrollWidth <= innerWidth));
+    if (screenshotDir) await page.screenshot({ path: `${screenshotDir}/body-map-${width}.png` });
+    await bodyMap.getByRole("button", { name: "返回肾脏专题" }).click();
+    await expect(trigger).toBeFocused();
   }
 
   assert.deepEqual(failedModels, [], `Failed GLB model requests: ${failedModels.join(", ")}`);
   assert.deepEqual(errors, []);
-  console.log("PASS NIH HuBMAP GLB models, lazy loading, 6/6 organ 3D sandboxes, 3D body map, 3 article concept slices, 23 indicator + 7 story visual labs, inline glossary popover, figure lightbox, chapter drawer, A-Z glossary, indicator flowcharts and 320px responsive layout.");
+  console.log("PASS NIH HuBMAP GLB models, lazy loading, 6 organ diagrams, optional 3D body map and fallback, 3 report comparisons, 28 indicator + 11 story visual labs, inline glossary popover, figure lightbox, chapter drawer, A-Z glossary, indicator flowcharts and 320px responsive layout.");
 } finally {
   await browser.close();
 }

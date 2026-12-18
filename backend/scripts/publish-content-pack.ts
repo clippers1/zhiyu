@@ -4,6 +4,7 @@ import path from 'node:path';
 import { createLocalReq, getPayload } from 'payload';
 import config from '../src/payload.config';
 import { relationID, snapshotArticle } from '../src/domain';
+import { validateCoReadingContent } from '../reader/services/co-reading-content.js';
 
 const args = process.argv.slice(2);
 const confirmSourceCheck = args.includes('--confirm-source-check');
@@ -38,6 +39,7 @@ function keys(value: any) {
 }
 
 function validatePack({ kind, body }: Pack) {
+  validateCoReadingContent(body.coReading, body.id, body.references);
   if (!body.publicationReady) throw new Error(`${body.id}: publicationReady must be true.`);
   if (body.contentRisk !== 'foundational') throw new Error(`${body.id}: batch source publication only accepts foundational content.`);
   for (const field of ['id', 'category', 'applicability', 'limitations']) {
@@ -171,6 +173,7 @@ try {
       })),
       faq: (body.faq || []).map((item: any) => ({ question: item.question, answer: item.answer, sourceKeys: keys(item.sourceIds) })),
       figures: body.figures || null,
+      coReading: body.coReading || null,
       description: body.desc || body.text,
       descriptionSourceKeys: keys(body.descriptionSourceIds || body.references.map((source: any) => source.id)),
       metrics: (body.metrics || []).map((item: any) => ({ name: item.name, text: item.text, sourceKeys: keys(item.sourceIds) })),

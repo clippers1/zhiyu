@@ -163,14 +163,14 @@
   .modal h2 {
     font-size: var(--t-20);
   }
-  .search-modal {
-    padding-top: var(--s-6);
+  .modal-backdrop:has(.search-modal) {
+    padding: 0;
   }
-  .search-results > a {
-    min-height: 60px;
-  }
-  .search-results small {
-    font-size: var(--t-13);
+  .modal.search-modal {
+    height: calc(100dvh - max(28px, env(safe-area-inset-top, 0px)));
+    max-height: none;
+    padding-top: 18px;
+    border-radius: 20px 20px 0 0;
   }
 
   .empty-state {
@@ -235,14 +235,18 @@
 }
 
 @media (max-width: 360px) {
+  .pagination {
+    gap: var(--s-1);
+  }
+  .pagination button {
+    padding: 0 9px;
+    gap: 3px;
+  }
+  .pagination > span {
+    min-width: 3em;
+  }
   .feature-title {
     font-size: 20px;
-  }
-  .home-statement {
-    font-size: 24px;
-  }
-  .question-row-main > p {
-    display: none;
   }
   .reading-bar {
     gap: 4px;

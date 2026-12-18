@@ -230,89 +230,58 @@
 /* ---------- strip inside an indicator article ---------- */
 .report-rows {
   margin-top: 14px;
-  padding: 14px 16px;
-  border: 1px solid var(--rule);
-  border-radius: var(--r-card);
-  background: var(--surface);
+}
+.report-rows-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
 }
 .report-rows h2 {
-  font-size: 12px;
+  font-size: 15px;
   font-weight: 700;
   letter-spacing: 0.06em;
-  color: var(--ink-3);
+  color: var(--ink);
 }
 .report-rows ul {
   display: flex;
   flex-wrap: wrap;
   gap: 6px 8px;
-  margin-top: 10px;
+  margin-top: 4px;
 }
 .report-rows li {
-  padding: 3px 11px;
-  border: 1px solid var(--rule);
-  border-radius: var(--r-pill);
-  background: var(--card);
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  overflow-wrap: anywhere;
   list-style: none;
   font-size: var(--t-13);
   font-weight: 500;
   line-height: 1.6;
-  color: var(--ink);
+  color: var(--ink-2);
 }
-.report-rows p {
-  margin-top: 10px;
-  font-size: var(--t-13);
-  line-height: 1.7;
-  color: var(--ink-3);
+.report-rows li a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 6px 10px;
+  background: var(--accent-wash);
+  border-radius: 9px;
+  color: var(--accent-deep);
+}
+.report-rows li a:hover {
+  text-decoration: underline;
 }
 .report-rows .text-link {
   display: inline-flex;
   gap: 2px;
   align-items: center;
-  min-height: auto;
+  min-height: 40px;
   font-size: var(--t-13);
   color: var(--accent);
 }
 
-/* ---------- home entry ---------- */
-.home-report-guide {
-  display: inline-flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 4px 10px;
-  min-height: 44px;
-  margin-top: 10px;
-  padding: 6px 14px;
-  border: 1px solid var(--accent-border);
-  border-radius: var(--r-pill);
-  background: var(--accent-wash);
-  color: var(--ink-2);
-  font-size: var(--t-13);
-  line-height: 1.5;
-  transition: background 0.16s ease, border-color 0.16s ease;
-}
-.home-report-guide b {
-  font-weight: 700;
-  color: var(--accent-deep);
-}
-.home-report-guide svg {
-  color: var(--accent);
-}
-.home-report-guide span {
-  white-space: nowrap;
-}
-.home-report-guide:hover {
-  background: var(--accent-border);
-}
 @media (max-width: 540px) {
-  .home-report-guide {
-    display: flex;
-    width: 100%;
-    padding: 8px 14px;
-    border-radius: 14px;
-  }
-  .home-report-guide svg {
-    margin-left: auto;
-  }
   .guide-page {
     padding-top: var(--s-4);
   }
@@ -342,6 +311,6 @@
   font-size: 16px;
 }
 .reading-large .report-rows li,
-.reading-large .report-rows p {
+.reading-large .report-rows .text-link {
   font-size: 15px;
 }

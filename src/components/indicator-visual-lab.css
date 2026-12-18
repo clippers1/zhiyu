@@ -1,54 +1,5 @@
 /* 专项交互式体检图解（心电图 / 血压 / 血脂 / 肝功 / 血糖 / 超声分级） */
 
-.indicator-vlab {
-  margin-top: var(--s-6);
-  padding: 20px;
-  border: 1px solid var(--accent-border);
-  border-radius: 20px;
-  background: linear-gradient(180deg, #ffffff 0%, #f6fbfb 100%);
-  box-shadow: var(--shadow-sm);
-  scroll-margin-top: calc(var(--header-h) + 18px);
-}
-
-.vlab-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 10px;
-}
-
-.vlab-kicker {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  color: var(--accent);
-}
-
-.vlab-head h2 {
-  margin-top: 4px;
-  font-size: 18px;
-  font-weight: 700;
-  line-height: 1.35;
-  color: var(--ink);
-}
-
-.vlab-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  padding: 4px 10px;
-  border-radius: var(--r-pill);
-  border: 1px solid var(--accent-border);
-  background: var(--accent-wash);
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--accent-deep);
-}
-
 .vlab-body {
   margin-top: 16px;
   display: flex;
@@ -158,27 +109,46 @@
   to { stroke-dashoffset: 280; }
 }
 
-/* Selector pills */
+/* Selector pills & equal-width segmented steppers */
 .vlab-pills {
-  margin-top: 10px;
+  margin-top: 8px;
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
 }
 
+.vlab-pills.vlab-pills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+  gap: 8px;
+}
+
 .vlab-pills button {
   display: inline-flex;
-  align-items: baseline;
-  gap: 6px;
-  min-height: 36px;
-  padding: 6px 12px;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 4px 6px;
+  min-height: 38px;
+  padding: 7px 14px;
   border: 1px solid var(--rule);
-  border-radius: 12px;
+  border-radius: 10px;
   background: var(--surface);
   color: var(--ink-2);
   font-size: 13px;
+  font-weight: 600;
+  line-height: 1.35;
+  text-align: center;
   cursor: pointer;
-  transition: border-color 0.16s ease, background 0.16s ease, color 0.16s ease;
+  transition: border-color 0.16s ease, background 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.vlab-pills.vlab-pills-grid button {
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  text-align: left;
+  padding: 9px 12px;
 }
 
 .vlab-pills button b {
@@ -188,17 +158,354 @@
 
 .vlab-pills button span {
   font-size: 11.5px;
+  font-weight: 500;
   opacity: 0.78;
 }
 
 .vlab-pills button:hover {
   border-color: var(--accent);
+  color: var(--ink);
 }
 
 .vlab-pills button.active {
   border-color: var(--accent);
   background: var(--accent);
   color: #ffffff;
+  box-shadow: 0 3px 10px rgba(15, 118, 110, 0.2);
+}
+
+/* Equal-width single-row step rail (replaces wrapping verbose pills) */
+.vlab-stepper {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  padding: 5px;
+  border-radius: 14px;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+}
+
+.vlab-stepper.cols-4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.vlab-step-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 40px;
+  padding: 7px 10px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--ink-2);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.3;
+  cursor: pointer;
+  transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.vlab-step-btn:hover {
+  color: var(--ink);
+  background: rgba(255, 255, 255, 0.7);
+}
+
+.vlab-step-btn.active {
+  background: #ffffff;
+  color: var(--accent-deep);
+  border-color: var(--accent-border);
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+}
+
+.vlab-step-num {
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 7px;
+  background: #e9eff2;
+  color: var(--ink-2);
+  font-size: 11px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+}
+
+.vlab-step-btn.active .vlab-step-num {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+/* Split visual mechanism stage: crisp SVG on left + structured editorial card on right */
+.vlab-mech-stage {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  padding: 16px;
+  border-radius: 16px;
+  background: #ffffff;
+  border: 1px solid var(--rule);
+}
+
+.vlab-mech-visual {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border-radius: 12px;
+  background: #f7fbfb;
+  border: 1px solid #e4efef;
+  padding: 10px;
+}
+
+.vlab-mech-info {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.vlab-mech-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.vlab-mech-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--accent-wash);
+  border: 1px solid var(--accent-border);
+  color: var(--accent-deep);
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+.vlab-mech-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.35;
+}
+
+.vlab-mech-desc {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.72;
+  color: var(--ink-2);
+}
+
+.vlab-chip-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.vlab-chip-label {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--ink-3);
+  letter-spacing: 0.02em;
+}
+
+.vlab-chip-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.vlab-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.vlab-chip.tone-warn {
+  background: #fffbeb;
+  border-color: #fde68a;
+  color: #92400e;
+}
+
+.vlab-chip.tone-accent {
+  background: var(--accent-wash);
+  border-color: var(--accent-border);
+  color: var(--accent-deep);
+}
+
+.vlab-caution-strip {
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  border-left: 3px solid #b45309;
+  font-size: 12.5px;
+  line-height: 1.62;
+  color: #78350f;
+}
+
+.vlab-caution-strip b {
+  color: #92400e;
+}
+
+/* Native HTML editorial comparison grid (replaces crude SVG text boxes) */
+.vlab-compare-stage {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  border-radius: 16px;
+  background: #f8fbfb;
+  border: 1px solid var(--rule);
+}
+
+.vlab-compare-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+.vlab-compare-grid.cols-4 {
+  grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+}
+
+.vlab-compare-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px 15px;
+  border-radius: 13px;
+  background: #ffffff;
+  border: 1px solid var(--rule);
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.vlab-compare-card.tone-teal {
+  background: #f4fbfa;
+  border-color: #a7d9d3;
+}
+
+.vlab-compare-card.tone-amber {
+  background: #fffbf4;
+  border-color: #f3d2a2;
+}
+
+.vlab-compare-card.tone-coral {
+  background: #fff7f6;
+  border-color: #f0b9b4;
+}
+
+.vlab-compare-card.tone-blue {
+  background: #f4f8fc;
+  border-color: #bfd6ec;
+}
+
+.vlab-compare-card.is-dimmed {
+  opacity: 0.62;
+}
+
+.vlab-compare-card.is-focused {
+  box-shadow: 0 4px 14px rgba(15, 118, 110, 0.08);
+}
+
+.vlab-compare-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--ink-3);
+}
+
+.vlab-compare-card.tone-teal .vlab-compare-kicker {
+  color: var(--accent);
+}
+
+.vlab-compare-card.tone-amber .vlab-compare-kicker {
+  color: #b45309;
+}
+
+.vlab-compare-card.tone-coral .vlab-compare-kicker {
+  color: #c1453e;
+}
+
+.vlab-compare-card.tone-blue .vlab-compare-kicker {
+  color: #295c84;
+}
+
+.vlab-compare-card h3 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--ink);
+}
+
+.vlab-compare-card p {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: var(--ink-2);
+}
+
+.vlab-status-pill {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 11px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  background: #ffffff;
+  border: 1px solid var(--rule);
+  color: var(--ink);
+}
+
+.vlab-status-pill.tone-teal {
+  background: var(--accent-wash);
+  border-color: var(--accent-border);
+  color: var(--accent-deep);
+}
+
+.vlab-status-pill.tone-amber {
+  background: #fffbeb;
+  border-color: #fde68a;
+  color: #92400e;
+}
+
+.vlab-status-pill.tone-coral {
+  background: #fef2f2;
+  border-color: #fecaca;
+  color: #b91c1c;
+}
+
+.vlab-takeaway-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px;
+  padding: 10px 13px;
+  border-radius: 10px;
+  background: #ffffff;
+  border: 1px solid #dce7ea;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--ink-2);
+}
+
+.vlab-takeaway-bar b {
+  color: var(--accent-deep);
+  flex-shrink: 0;
 }
 
 /* Explanation callout */
@@ -331,33 +638,11 @@
   color: var(--ink-2);
 }
 
-.vlab-boundary {
-  margin-top: 14px;
-  padding-top: 10px;
-  border-top: 1px solid var(--rule);
-  font-size: 12px;
-  line-height: 1.68;
-  color: var(--ink-3);
-}
-
-.vlab-boundary b {
-  color: var(--ink-2);
-}
-
 @media (max-width: 640px) {
-  .indicator-vlab {
-    padding: 16px 14px;
-    border-radius: 16px;
-  }
-  .vlab-head h2 {
-    font-size: 17px;
-  }
-  .vlab-badge {
-    padding: 3px 9px;
-    font-size: 11px;
-  }
   .vlab-canvas-card,
-  .vlab-strip-box {
+  .vlab-strip-box,
+  .vlab-mech-stage,
+  .vlab-compare-stage {
     padding: 12px;
     border-radius: 12px;
   }
@@ -369,8 +654,25 @@
     padding: 6px 11px;
     font-size: 12.5px;
   }
+  .vlab-stepper,
+  .vlab-stepper.cols-4 {
+    grid-template-columns: 1fr;
+  }
+  .vlab-step-btn {
+    justify-content: flex-start;
+  }
   .vlab-mode-tabs button {
     min-height: 36px;
+  }
+}
+
+@media (min-width: 680px) {
+  .vlab-mech-stage {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    align-items: center;
+  }
+  .vlab-compare-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 

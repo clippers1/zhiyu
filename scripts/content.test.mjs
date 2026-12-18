@@ -314,3 +314,46 @@ test("a transport error still surfaces as a retryable failure", async () => {
   });
   await assert.rejects(() => failing.get("article", "glucose"), /加载失败/);
 });
+
+test("published article diagrams have stable destinations, sources, glossary mappings and local assets", async () => {
+  const { comparisons, articleComparisons, diagramDiscovery } = await import("../src/services/report-comparisons.js");
+  const { GLOSSARY_ITEMS, FINDING_ITEMS } = await import("../src/services/glossary.js");
+  const { articleDiagram, namedTopic, normalizeSearch } = await import("../src/services/search.js");
+  const catalog = JSON.parse(await fs.readFile("public/content/index.json", "utf8"));
+  const terms = new Map([...GLOSSARY_ITEMS, ...FINDING_ITEMS].map(t => [t.code || t.id, t.articleId]));
+  const files = new Set();
+  for (const id of Object.keys(comparisons)) {
+    const body = JSON.parse(await fs.readFile(`public/content/indicator/${id}.json`, "utf8"));
+    const item = catalog.items.find(entry => entry.id === id);
+    const diagrams = articleComparisons(body);
+    assert.equal(diagrams.length, id === "bone-density" ? 2 : 1, id);
+    assert.equal(new Set(diagrams.map(d => d.anchor)).size, diagrams.length);
+    assert.deepEqual(item.diagramLinks, diagramDiscovery(body).diagramLinks);
+    assert.deepEqual(diagramDiscovery({ ...body, references: [] }), {});
+    const old = articleComparisons({ ...body, releaseID: 1 });
+    assert.equal(old.length, ["lung-nodule", "bone-density", "carotid-ultrasound"].includes(id) ? 1 : 0);
+    assert.equal(articleDiagram({ id }), undefined, "legacy summaries should have no shortcut");
+    for (const spec of diagrams) {
+      if (spec.section) assert.ok(spec.sectionIndex >= 0, `${id}: missing section ${spec.section}`);
+      for (const term of spec.terms) {
+        assert.equal(terms.get(term), id, term);
+        assert.equal(articleDiagram(item, term)?.anchor, spec.anchor, term);
+      }
+      for (const name of [spec.title, ...(spec.keywords || [])]) {
+        const hits = selectPage(catalog, { query: name, kind: "indicator" }).items;
+        const needle = normalizeSearch(name);
+        assert.equal(namedTopic(hits, needle)?.id, id, name);
+        assert.equal(articleDiagram(item, null, needle)?.anchor, spec.anchor, name);
+      }
+      const reduced = { ...body, references: body.references.filter(r => r.id !== spec.sourceIds[0]) };
+      assert.ok(!diagramDiscovery(reduced).diagramLinks?.some(link => link.anchor === spec.anchor));
+      if (spec.plate) for (const [type] of spec.items) files.add(`${spec.plate}-${type}.webp`);
+    }
+  }
+  const dir = "public/media/comparisons";
+  assert.deepEqual(new Set((await fs.readdir(dir)).filter(f => f.endsWith(".webp"))), files);
+  for (const filename of files) {
+    const data = await fs.readFile(`${dir}/${filename}`);
+    assert.equal(data.toString("ascii", 8, 12), "WEBP", filename);
+  }
+});

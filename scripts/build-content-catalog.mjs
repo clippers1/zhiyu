@@ -2,6 +2,8 @@ import assert from "node:assert/strict";
 import { readdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { validateCoReadingContent, coReadingDiscovery } from "../src/services/co-reading-content.js";
+import { diagramDiscovery, diagramSearchText } from "../src/services/report-comparisons.js";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const contentDir = path.join(root, "public/content");
@@ -24,6 +26,8 @@ function faqText(body) {
 }
 
 function summary(kind, body) {
+  const coReading = validateCoReadingContent(body.coReading, body.id, body.references);
+  const diagrams = diagramDiscovery(body);
   const title = clean(body.title || body.name);
   const subtitle = clean(body.subtitle || body.headline);
   const english = clean(body.english || body.en);
@@ -41,7 +45,7 @@ function summary(kind, body) {
     ...(body.metrics || []).flatMap(item => [item.name, item.text]),
     ...sectionText(body), ...faqText(body),
     body.organ || body.connection,
-    ...learningText,
+    ...learningText, ...diagramSearchText(diagrams),
   ]).join(" ");
   // The home page introduces the lead article with its opening visual.
   // Self-made diagrams and AI-generated editorial illustrations travel in the
@@ -84,6 +88,8 @@ function summary(kind, body) {
     searchText,
     sourceLabel: body.references?.[0]?.publisher || "",
     referenceCount: body.references?.length || 0,
+    ...coReadingDiscovery(coReading),
+    ...diagrams,
   };
 }
 

@@ -271,6 +271,30 @@ main {
   align-items: center;
   gap: var(--s-2);
 }
+.header-glossary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  margin-right: 8px;
+  white-space: nowrap;
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 600;
+}
+.header-glossary:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+@media (min-width: 769px) and (max-width: 960px) {
+  .header .search-trigger {
+    width: 44px;
+    justify-content: center;
+  }
+  .header .search-trigger > :is(span, kbd) {
+    display: none;
+  }
+}
 @media (max-width: 1100px) {
   .header-inner {
     gap: var(--s-4);
@@ -310,6 +334,7 @@ main {
 }
 .search-trigger kbd {
   margin-left: auto;
+  white-space: nowrap;
   font-family: var(--sans);
   font-size: var(--t-11);
   color: var(--ink-3);
@@ -789,14 +814,17 @@ a:hover .lucide-arrow-up-right {
 .pagination {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: var(--s-3);
+  justify-content: center;
+  gap: var(--s-2);
   margin-top: var(--s-4);
   padding-top: var(--s-4);
 }
 .pagination button {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  white-space: nowrap;
   gap: 6px;
   min-height: 44px;
   padding: 0 var(--s-4);
@@ -807,13 +835,21 @@ a:hover .lucide-arrow-up-right {
   color: var(--ink-2);
   background: var(--card);
 }
+.pagination button.pagination-first {
+  padding: 0;
+  border: 0;
+  color: var(--accent);
+}
 .pagination button:not(:disabled):hover {
   border-color: var(--accent);
   color: var(--accent);
 }
 .pagination > span {
-  font-size: var(--t-11);
-  color: var(--ink-3);
+  min-width: 4em;
+  font-size: var(--t-13);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-2);
+  white-space: nowrap;
   text-align: center;
 }
 
@@ -983,6 +1019,91 @@ a:hover .lucide-arrow-up-right {
 .search-modal h2 {
   margin-right: var(--s-8);
 }
+.modal.search-modal {
+  height: min(760px, 88dvh);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding-bottom: 0;
+}
+.search-examples {
+  margin: 10px 0;
+}
+.search-examples b {
+  font-size: 15px;
+}
+.search-examples > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 10px 0 22px;
+}
+.search-examples button {
+  padding: 0 14px;
+  min-height: 40px;
+  background: var(--surface);
+  border-radius: var(--r-pill);
+  color: var(--ink-2);
+  font-size: 14px;
+  font-weight: 500;
+}
+.search-examples button:hover {
+  background: var(--accent-wash);
+  color: var(--accent);
+}
+.reading-large .search-term-card-body p,
+.reading-large .search-ambiguous-ctx p,
+.reading-large .search-results small,
+.reading-large .glossary-summary,
+.reading-large .finding-note,
+.reading-large .question-row-main > p,
+.reading-large .feature-sub {
+  font-size: 18px;
+  line-height: 1.8;
+}
+.reading-large .coread-match-item small,
+.reading-large .search-coread-strip,
+.reading-large .search-coread-pill {
+  font-size: 16px;
+}
+.search-clear-input {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex: none;
+  margin-right: -10px;
+  border-radius: 50%;
+  color: var(--ink-3);
+  cursor: pointer;
+}
+
+.search-clear-input:hover {
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.search-scroll {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0 4px calc(20px + env(safe-area-inset-bottom, 0px));
+  margin: 0 -4px;
+  overflow-wrap: anywhere;
+}
+.search-modal .search-input-wrap {
+  margin-top: 0;
+  flex: none;
+}
+.search-more {
+  margin-top: 16px;
+  border-top: 1px solid var(--rule);
+}
+.search-more summary {
+  padding: 12px 0;
+  cursor: pointer;
+  font-size: 15px;
+  color: var(--accent);
+}
 .search-input-wrap {
   display: flex;
   align-items: center;
@@ -1015,29 +1136,16 @@ a:hover .lucide-arrow-up-right {
 }
 .search-safety,
 .search-hint {
-  margin-top: var(--s-2);
-  font-size: 12px;
-  line-height: 1.7;
+  margin: 10px 0;
+  font-size: 13px;
+  line-height: 1.55;
   color: var(--ink-3);
 }
-
-/* Unified report-term exact lookup & multi-meaning disambiguation cards */
 .search-term-matches {
-  margin-top: var(--s-4);
-  padding: 14px;
-  border: 1px solid var(--accent-border);
-  border-radius: 14px;
-  background: var(--accent-wash);
+  margin: 12px 0 18px;
   display: grid;
-  gap: 10px;
-}
-.search-term-matches-head {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 12px;
-  font-weight: 700;
-  color: var(--accent-deep);
+  gap: 12px;
+  overflow-wrap: anywhere;
 }
 .search-ambiguous-card {
   padding: 13px 14px;
@@ -1065,6 +1173,7 @@ a:hover .lucide-arrow-up-right {
   gap: 8px;
 }
 .search-ambiguous-ctx {
+  align-items: flex-start;
   padding: 11px 12px;
   border-radius: 10px;
   border: 1px solid var(--rule);
@@ -1084,95 +1193,76 @@ a:hover .lucide-arrow-up-right {
   color: var(--accent-deep);
 }
 .search-ambiguous-ctx strong {
-  font-size: 14px;
+  font-size: 16px;
   color: var(--ink);
 }
 .search-ambiguous-ctx p {
-  font-size: 12.5px;
+  font-size: 14px;
   line-height: 1.6;
   color: var(--ink-2);
   flex: 1;
 }
 .search-term-list {
   display: grid;
-  gap: 8px;
+  gap: 16px;
 }
 .search-term-card {
-  padding: 12px 14px;
-  border-radius: 12px;
-  border: 1px solid var(--rule);
-  background: var(--card);
+  min-width: 0;
   display: grid;
   gap: 6px;
+}
+.search-term-card + .search-term-card {
+  padding-top: 16px;
+  border-top: 1px solid var(--rule);
 }
 .search-term-card-top {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 6px 8px;
-}
-.search-term-pill {
-  padding: 1px 8px;
-  border-radius: var(--r-pill);
-  font-size: 11px;
-  font-weight: 700;
-  background: var(--accent-wash);
-  border: 1px solid var(--accent-border);
-  color: var(--accent-deep);
-}
-.search-term-pill.kind-finding {
-  background: var(--clay-wash);
-  border-color: var(--clay-border);
-  color: var(--clay);
-}
-.search-term-code {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-size: 12.5px;
-  font-weight: 700;
-  color: var(--ink);
+  gap: 4px 10px;
+  font-size: 13px;
+  color: var(--accent);
+  font-weight: 600;
 }
 .search-term-reason {
-  margin-left: auto;
-  font-size: 11px;
-  color: var(--ink-3);
+  font-weight: 500;
+  color: var(--ink-2);
 }
 .search-term-card-body b {
   display: block;
-  font-size: 14.5px;
-  line-height: 1.4;
+  font-size: 19px;
+  line-height: 1.45;
   color: var(--ink);
 }
 .search-term-sub {
   display: block;
-  margin-top: 2px;
-  font-size: 11.5px;
+  font-size: 13px;
   color: var(--ink-3);
-  line-height: 1.45;
+  line-height: 1.5;
 }
 .search-term-card-body p {
-  margin-top: 4px;
-  font-size: 13px;
-  line-height: 1.65;
+  margin-top: 6px;
+  font-size: 15px;
+  line-height: 1.7;
   color: var(--ink-2);
 }
 .search-term-jump {
   justify-self: start;
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  min-height: 34px;
-  padding: 0 11px;
-  border-radius: var(--r-pill);
-  border: 1px solid var(--accent-border);
-  background: var(--accent-wash);
-  font-size: 12.5px;
+  gap: 5px;
+  min-height: 44px;
+  margin-top: 4px;
+  padding: 6px 14px;
+  border-radius: 10px;
+  background: var(--accent);
+  font-size: 14px;
+  line-height: 1.5;
   font-weight: 600;
-  color: var(--accent-deep);
+  color: white;
 }
 .search-term-jump:hover {
-  border-color: var(--accent);
-  background: var(--accent);
-  color: #ffffff;
+  background: var(--accent-deep);
 }
 .search-term-muted {
   font-size: 12px;
@@ -1223,47 +1313,44 @@ a:hover .lucide-arrow-up-right {
   color: var(--clay);
 }
 .search-results {
-  margin-top: var(--s-3);
   display: grid;
-  gap: 8px;
 }
 .search-results > a {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: var(--s-3);
-  padding: 12px 14px;
-  border: 1px solid var(--rule);
-  border-radius: var(--r-input);
-  background: var(--card);
+  padding: 14px 0;
+  border-top: 1px solid var(--rule);
 }
-.search-results > a:hover {
-  border-color: var(--accent);
-  background: var(--accent-wash);
+.search-results > a:hover b {
+  color: var(--accent);
+}
+.search-results > a > svg {
+  flex: none;
+  color: var(--accent);
 }
 .search-results > a > span {
   display: grid;
-  gap: 2px;
+  gap: 5px;
   min-width: 0;
 }
 .search-type {
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 600;
-  letter-spacing: 0.08em;
   color: var(--accent);
 }
 .search-results b {
-  font-size: 15px;
+  font-size: 17px;
   line-height: 1.45;
-  overflow-wrap: anywhere;
 }
 .search-results small {
-  font-size: var(--t-13);
-  line-height: 1.6;
-  color: var(--ink-3);
-  overflow-wrap: anywhere;
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--ink-2);
 }
 .search-results .search-match {
+  font-size: 13px;
   color: var(--accent);
 }
 .search-empty {

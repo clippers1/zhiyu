@@ -309,8 +309,8 @@
   ],
   "kind": "indicator",
   "category": "urinary",
-  "version": 1,
-  "updatedAt": "2026-12-01",
+  "version": 2,
+  "updatedAt": "2026-12-11",
   "reviewStatus": "pending",
   "contentRisk": "foundational",
   "publicationReady": true,
@@ -385,5 +385,436 @@
   "tipSourceIds": [
     "kidney-cysts-niddk",
     "hydronephrosis-medline"
-  ]
+  ],
+  "coReading": {
+    "schemaVersion": 1,
+    "terms": [
+      {
+        "id": "simple-renal-cyst",
+        "term": "单纯性肾囊肿",
+        "topicId": "urinary-ultrasound",
+        "examType": "腹部 / 泌尿系超声",
+        "organ": "肾脏",
+        "observing": "观察肾脏表面或内部呈现壁薄、边界光滑、内含清亮液体的圆形无回声小囊泡结构。",
+        "aliases": [
+          "单纯性肾囊肿",
+          "左肾单纯性囊肿",
+          "右肾单纯性囊肿",
+          "双肾单纯性囊肿"
+        ],
+        "exactScopeNote": "「单纯性」是关键超声限定；如果报告只写「肾囊肿」或写明「复杂性囊肿」「伴分隔/钙化/实性成分」，不能直接归入本词。",
+        "diagramKey": "renal-cyst",
+        "paragraphs": [
+          "在超声检查中，单纯性肾囊肿指的是肾脏上壁薄光滑、内部透声良好、装着清亮液体的圆球状液性小泡，而非实心肿块。它与具有家族遗传背景、双肾布满大量囊肿的「多囊肾病」是不同的概念。",
+          "读这类超声描述时，限定词「单纯性」本身很关键——它说明超声下未见明显厚壁、分隔或实性结节等复杂结构线索；此外，报告里通常还会记录囊肿的大小、数量与所在位置。"
+        ],
+        "cannotConclude": "单凭「单纯性肾囊肿」这一表述，不能自动覆盖未写明「单纯性」的其他肾囊性描述，也不能单靠名称判断其尺寸变化、是否压迫周围结构或复查间隔。",
+        "doctorContext": "医生作个体判断通常还需结合原超声报告的具体尺寸与形态细节、既往历年超声对比、尿常规及血肌酐等肾功能项目综合说明，请结合原报告建议向医生咨询。",
+        "comparisonId": null,
+        "sourceIds": [
+          "kidney-cysts-niddk",
+          "ultrasound-medline"
+        ],
+        "questionIds": [
+          "q-cyst-detail",
+          "q-general-past"
+        ],
+        "exactAliases": [
+          "左肾单纯性囊肿",
+          "右肾单纯性囊肿",
+          "双肾单纯性囊肿"
+        ]
+      }
+    ],
+    "comparisons": [],
+    "questions": [
+      {
+        "id": "q-cyst-detail",
+        "text": "如果有往年的超声记录，本次肾囊肿的形态描述和尺寸是否发生变化？",
+        "termIds": [
+          "simple-renal-cyst"
+        ],
+        "sourceIds": [
+          "kidney-cysts-niddk",
+          "ultrasound-medline"
+        ]
+      },
+      {
+        "id": "q-general-past",
+        "text": "如果已有往年的检查报告，哪些记录能帮助理解这次的结果？",
+        "termIds": [
+          "simple-renal-cyst"
+        ],
+        "sourceIds": [
+          "kidney-cysts-niddk",
+          "ultrasound-medline"
+        ]
+      }
+    ],
+    "samples": [],
+    "hints": [
+      {
+        "triggers": [
+          "肾囊肿",
+          "囊肿"
+        ],
+        "excludeExact": [
+          "单纯性肾囊肿",
+          "左肾单纯性囊肿",
+          "右肾单纯性囊肿",
+          "双肾单纯性囊肿"
+        ],
+        "title": "请核对报告原文是否写明「单纯性」",
+        "message": "如果报告只写「肾囊肿」或写有「复杂性囊肿 / 伴分隔 / 实性成分」，不能直接当作「单纯性肾囊肿」加入共读。请先回看原报告用词再决定是否勾选。",
+        "candidateIds": [
+          "simple-renal-cyst"
+        ]
+      }
+    ],
+    "materials": [
+      {
+        "id": "original-report",
+        "title": "完整原报告",
+        "detail": "带上本次完整体检报告或检查图文单，避免只转述单个结论词而缺少参考区间与附注。"
+      },
+      {
+        "id": "past-reports",
+        "title": "已有的相关既往报告",
+        "detail": "若手头有往年同项目报告或病理单，可一并带上方便医生对比变化趋势。"
+      },
+      {
+        "id": "medication-list",
+        "title": "可自行准备的常用药清单",
+        "detail": "记录目前长期服用的处方药、止痛药或补充剂名称，便于医生排除检查干扰或整体评估。"
+      }
+    ],
+    "diagrams": [
+      {
+        "id": "renal-cyst",
+        "title": "肾脏超声概念示意：单纯性肾囊肿的薄壁液性结构与限定边界",
+        "caption": "“单纯性”强调壁薄光滑、内含清亮液体的无回声小泡，不能自动等同于未限定或复杂囊肿。",
+        "simplification": "图为超声回声形态的概念示意，未按真实器官与毫米尺寸比例绘制，不含尺寸处理阈值。",
+        "legend": [
+          {
+            "label": "单纯性肾囊肿",
+            "text": "边界规整光滑、壁薄、内部为均匀清亮液体的圆泡结构，与遗传性多囊肾病不同。"
+          },
+          {
+            "label": "须核对限定词",
+            "text": "若报告未写“单纯性”，或写有厚壁、分隔、实性成分，不能自动套用本词解释。"
+          }
+        ],
+        "svg": {
+          "tag": "svg",
+          "attrs": {
+            "viewBox": "0 0 640 210",
+            "role": "img",
+            "aria-label": "肾脏超声概念示意：单纯性肾囊肿的薄壁液性结构与限定边界",
+            "className": "coread-svg"
+          },
+          "children": [
+            {
+              "tag": "title",
+              "attrs": {},
+              "children": [
+                "肾脏超声概念示意：单纯性肾囊肿的薄壁液性结构与限定边界"
+              ]
+            },
+            {
+              "tag": "desc",
+              "attrs": {},
+              "children": [
+                "左图展示单纯性肾囊肿的薄壁光滑液性圆泡特征；右图提示若报告未写单纯性或有分隔、厚壁、实性成分时须单独核对，不自动套用。"
+              ]
+            },
+            {
+              "tag": "rect",
+              "attrs": {
+                "x": "0",
+                "y": "0",
+                "width": "640",
+                "height": "210",
+                "rx": "12",
+                "fill": "#F8FAFC"
+              },
+              "children": []
+            },
+            {
+              "tag": "g",
+              "attrs": {
+                "transform": "translate(24, 20)"
+              },
+              "children": [
+                {
+                  "tag": "rect",
+                  "attrs": {
+                    "x": "0",
+                    "y": "0",
+                    "width": "284",
+                    "height": "170",
+                    "rx": "10",
+                    "fill": "#FFFFFF",
+                    "stroke": "#0F766E",
+                    "strokeWidth": "1.5"
+                  },
+                  "children": []
+                },
+                {
+                  "tag": "text",
+                  "attrs": {
+                    "x": "142",
+                    "y": "26",
+                    "textAnchor": "middle",
+                    "fill": "#0F766E",
+                    "fontSize": "13.5",
+                    "fontWeight": "700"
+                  },
+                  "children": [
+                    "单纯性肾囊肿（本词适用）"
+                  ]
+                },
+                {
+                  "tag": "path",
+                  "attrs": {
+                    "d": "M84 54 C46 54 44 134 86 134 C106 134 114 118 114 106 C114 96 106 94 106 86 C106 76 116 54 84 54 Z",
+                    "fill": "#E2E8F0",
+                    "stroke": "#64748B",
+                    "strokeWidth": "1.5"
+                  },
+                  "children": []
+                },
+                {
+                  "tag": "circle",
+                  "attrs": {
+                    "cx": "116",
+                    "cy": "78",
+                    "r": "24",
+                    "fill": "#CCFBF1",
+                    "stroke": "#0F766E",
+                    "strokeWidth": "2"
+                  },
+                  "children": []
+                },
+                {
+                  "tag": "text",
+                  "attrs": {
+                    "x": "188",
+                    "y": "72",
+                    "fill": "#0F172A",
+                    "fontSize": "12",
+                    "fontWeight": "600"
+                  },
+                  "children": [
+                    "壁薄、边界光滑"
+                  ]
+                },
+                {
+                  "tag": "text",
+                  "attrs": {
+                    "x": "188",
+                    "y": "92",
+                    "fill": "#475569",
+                    "fontSize": "11.5"
+                  },
+                  "children": [
+                    "内含清亮液体"
+                  ]
+                },
+                {
+                  "tag": "text",
+                  "attrs": {
+                    "x": "188",
+                    "y": "112",
+                    "fill": "#475569",
+                    "fontSize": "11.5"
+                  },
+                  "children": [
+                    "超声呈无回声圆泡"
+                  ]
+                },
+                {
+                  "tag": "text",
+                  "attrs": {
+                    "x": "142",
+                    "y": "154",
+                    "textAnchor": "middle",
+                    "fill": "#64748B",
+                    "fontSize": "11.5"
+                  },
+                  "children": [
+                    "非实心占位，不同于遗传性多囊肾病"
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "g",
+              "attrs": {
+                "transform": "translate(332, 20)"
+              },
+              "children": [
+                {
+                  "tag": "rect",
+                  "attrs": {
+                    "x": "0",
+                    "y": "0",
+                    "width": "284",
+                    "height": "170",
+                    "rx": "10",
+                    "fill": "#FFFFFF",
+                    "stroke": "#CBD5E1",
+                    "strokeDasharray": "5 4"
+                  },
+                  "children": []
+                },
+                {
+                  "tag": "text",
+                  "attrs": {
+                    "x": "142",
+                    "y": "26",
+                    "textAnchor": "middle",
+                    "fill": "#B45309",
+                    "fontSize": "13.5",
+                    "fontWeight": "700"
+                  },
+                  "children": [
+                    "以下表述不自动归入本词"
+                  ]
+                },
+                {
+                  "tag": "rect",
+                  "attrs": {
+                    "x": "24",
+                    "y": "48",
+                    "width": "236",
+                    "height": "32",
+                    "rx": "6",
+                    "fill": "#FFFBEB",
+                    "stroke": "#FDE68A"
+                  },
+                  "children": []
+                },
+                {
+                  "tag": "text",
+                  "attrs": {
+                    "x": "142",
+                    "y": "68",
+                    "textAnchor": "middle",
+                    "fill": "#92400E",
+                    "fontSize": "12"
+                  },
+                  "children": [
+                    "仅写「肾囊肿」（未注明单纯性）"
+                  ]
+                },
+                {
+                  "tag": "rect",
+                  "attrs": {
+                    "x": "24",
+                    "y": "90",
+                    "width": "236",
+                    "height": "32",
+                    "rx": "6",
+                    "fill": "#FFFBEB",
+                    "stroke": "#FDE68A"
+                  },
+                  "children": []
+                },
+                {
+                  "tag": "text",
+                  "attrs": {
+                    "x": "142",
+                    "y": "110",
+                    "textAnchor": "middle",
+                    "fill": "#92400E",
+                    "fontSize": "12"
+                  },
+                  "children": [
+                    "写明「复杂性 / 伴分隔 / 钙化 / 实性」"
+                  ]
+                },
+                {
+                  "tag": "text",
+                  "attrs": {
+                    "x": "142",
+                    "y": "152",
+                    "textAnchor": "middle",
+                    "fill": "#475569",
+                    "fontSize": "11.5"
+                  },
+                  "children": [
+                    "请按原报告完整用词请医生核实"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "sourceIds": [
+          "kidney-cysts-niddk",
+          "ultrasound-medline"
+        ],
+        "panels": [
+          {
+            "title": "单纯性肾囊肿",
+            "notes": [
+              "壁薄、边界光滑；内部为清亮液体，超声呈无回声圆泡。"
+            ],
+            "svg": {
+              "tag": "svg",
+              "attrs": {
+                "viewBox": "25 30 155 115",
+                "role": "img",
+                "aria-label": "单纯性肾囊肿",
+                "className": "coread-svg"
+              },
+              "children": [
+                {
+                  "tag": "title",
+                  "attrs": {},
+                  "children": [
+                    "单纯性肾囊肿"
+                  ]
+                },
+                {
+                  "tag": "g",
+                  "attrs": {},
+                  "children": [
+                    {
+                      "tag": "path",
+                      "attrs": {
+                        "d": "M84 54 C46 54 44 134 86 134 C106 134 114 118 114 106 C114 96 106 94 106 86 C106 76 116 54 84 54 Z",
+                        "fill": "#E2E8F0",
+                        "stroke": "#64748B",
+                        "strokeWidth": "1.5"
+                      },
+                      "children": []
+                    },
+                    {
+                      "tag": "circle",
+                      "attrs": {
+                        "cx": "116",
+                        "cy": "78",
+                        "r": "24",
+                        "fill": "#CCFBF1",
+                        "stroke": "#0F766E",
+                        "strokeWidth": "2"
+                      },
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "title": "先核对“单纯性”限定",
+            "notes": [
+              "报告只写“肾囊肿”，或另有厚壁、分隔、实性成分等描述时，不能自动套用本词。"
+            ]
+          }
+        ]
+      }
+    ]
+  }
 }

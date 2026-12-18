@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import fs from "node:fs/promises";
 import path from "node:path";
-import { chromium } from "@playwright/test";
+import { chromium, expect } from "@playwright/test";
 
 const BASE_URL = (process.env.PLAYWRIGHT_BASE_URL || "http://127.0.0.1:5173").replace(/\/$/, "");
 const OUT_DIR = process.env.COREAD_SCREENSHOT_DIR || "artifacts/coread-smoke";
@@ -38,6 +38,9 @@ async function run() {
     await page.goto(`${BASE_URL}/article/glucose`, { waitUntil: "networkidle" });
     const entry = page.locator("#article-coread-entry");
     await entry.waitFor({ state: "visible" });
+    const firstFAQ = page.locator('#article-questions details').first();
+    await firstFAQ.locator('summary').click();
+    assert.ok((await firstFAQ.locator('p').textContent())?.trim(), 'published FAQ answer must be visible');
     assert.equal(await entry.locator(".article-coread-row").count(), 2, "glucose article should expose 2 distinct terms");
     await entry.locator(".article-coread-row").first().getByRole("button", { name: "加入共读" }).click();
 
@@ -51,7 +54,9 @@ async function run() {
 
     // 2. Navigate to /coread organizer
     await entry.getByRole("link", { name: /去整理已选/ }).click();
-    await page.locator(".coread-workspace").waitFor({ state: "visible" });
+    await expect(page.locator("#coread-workspace-title")).toBeInViewport();
+    await page.getByRole("link", { name: "返回选词" }).click();
+    await expect(page.locator("#coread-picker-title")).toBeInViewport();
     await page.screenshot({ path: path.join(OUT_DIR, "01-builder-desktop.png"), fullPage: true });
 
     // Exact-wording guards in builder search
@@ -94,6 +99,7 @@ async function run() {
     await page.goto(`${BASE_URL}/coread?terms=carotid-plaque`, { waitUntil: "networkidle" });
     assert.equal(await page.locator(".coread-overview").count(), 0, "single-term share must skip redundant overview");
     assert.equal(await page.locator(".coread-comparison-card").count(), 0, "single term must not auto-inject partner");
+    assert.ok(!(await page.locator('.coread-diagram').textContent()).includes('内中膜增厚'), 'single-term figure must exclude the unselected partner');
     await page.getByRole("link", { name: /查看这项对照/ }).click();
     await page.locator("[data-comparison-id='carotid-wall']").waitFor({ state: "visible" });
     const h1Text = await page.locator("h1").textContent();
@@ -131,9 +137,73 @@ async function run() {
     await mobilePage.screenshot({ path: path.join(OUT_DIR, "06-mobile-320-large.png"), fullPage: true });
     await mobileCtx.close();
 
+    // 10. Removing a term from the article frees its hidden question slots.
+    await page.evaluate(() => sessionStorage.setItem('zhiyu_coread_draft_v1', JSON.stringify({
+      termIds: ['fasting-glucose-high', 'simple-renal-cyst'], compareIds: ['glucose-window'],
+      questionIds: ['q-glucose-diff', 'q-glucose-bg', 'q-general-past'],
+    })));
+    await page.goto(`${BASE_URL}/article/glucose`, { waitUntil: 'networkidle' });
+    await page.locator('#article-coread-entry').getByRole('button', { name: '已加入', exact: true }).click();
+    await page.locator('#article-coread-entry').getByRole('link', { name: /去整理已选/ }).click();
+    await page.locator('.coread-q-picker').waitFor({ state: 'visible' });
+    assert.equal(await page.getByRole('heading', { name: /已选 1 \/ 3/ }).count(), 1);
+    await page.locator('.coread-q-picker input:not(:checked)').first().check();
+    const cleanedDraft = await page.evaluate(() => JSON.parse(sessionStorage.getItem('zhiyu_coread_draft_v1')));
+    assert.deepEqual(cleanedDraft.compareIds, []);
+    assert.ok(cleanedDraft.questionIds.includes('q-cyst-detail'));
+
+    // 11–12. Intercept bundled publications, without changing files or a database.
+    const catalog = JSON.parse(await fs.readFile(new URL('../public/content/index.json', import.meta.url), 'utf8'));
+    const carotid = JSON.parse(await fs.readFile(new URL('../public/content/indicator/carotid-ultrasound.json', import.meta.url), 'utf8'));
+    let publicationState = 'empty';
+    await page.route('**/content/index.json', route => route.fulfill({ json: {
+      ...catalog, items: catalog.items.filter(item => {
+        if (publicationState === 'empty') return !item.coReadingTerms;
+        return publicationState !== 'withdrawn' || item.id !== carotid.id;
+      }),
+    } }));
+    await page.goto(`${BASE_URL}/glossary`, { waitUntil: 'networkidle' });
+    await expect(page.locator('.glossary-coread-link')).toHaveCount(0);
+    await page.goto(`${BASE_URL}/coread`, { waitUntil: 'networkidle' });
+    await expect(page.getByRole('link', { name: '浏览体检项目' })).toBeVisible();
+    await expect(page.locator('.coread-picker, .coread-preview-bar')).toHaveCount(0);
+    await page.route('**/content/indicator/carotid-ultrasound.json', route => {
+      const body = structuredClone(carotid);
+      if (publicationState === 'legacy') delete body.coReading;
+      if (publicationState === 'revised') body.coReading.terms.find(term => term.id === 'carotid-plaque').paragraphs[0] = 'SYNTHETIC_PUBLISHED_REVISION';
+      Object.assign(body, { demo: false, publicationBasis: 'source-curated', sourceCheck: { checkedAt: '2026-12-11' } });
+      return route.fulfill({ json: body });
+    });
+    for (const state of ['withdrawn', 'legacy']) {
+      publicationState = state;
+      await page.goto(`${BASE_URL}/coread`, { waitUntil: 'networkidle' });
+      assert.equal(await page.locator('.coread-pick-card', { hasText: '颈动脉斑块' }).count(), 0, `${state}: picker must hide medical copy`);
+      assert.equal(await page.locator('.comparison-link[href*="carotid-wall"]').count(), 0);
+      await page.goto(`${BASE_URL}/coread?terms=carotid-plaque`, { waitUntil: 'networkidle' });
+      assert.equal(await page.locator('.coread-term-card').count(), 0);
+      assert.equal(await page.locator('.coread-integrity-alert').count(), 1);
+      const topicLink = page.locator('.coread-empty-box a[href="/article/carotid-ultrasound"]');
+      await expect(topicLink).toHaveCount(state === 'legacy' ? 1 : 0);
+      await page.goto(`${BASE_URL}/coread?sample=carotid-wall`, { waitUntil: 'networkidle' });
+      await expect(topicLink).toHaveCount(state === 'legacy' ? 1 : 0);
+      await expect(page.locator('.coread-comparison-card, .coread-reader-share')).toHaveCount(0);
+      if (state === 'legacy') {
+        await topicLink.click();
+        await expect(page).toHaveURL(`${BASE_URL}/article/carotid-ultrasound`);
+        assert.equal(await page.locator('#article-coread-entry').count(), 0);
+      }
+    }
+    for (const state of ['revised', 'restored']) {
+      publicationState = state;
+      await page.goto(`${BASE_URL}/coread?terms=carotid-plaque`, { waitUntil: 'networkidle' });
+      const term = await page.locator('.coread-term-card').textContent();
+      assert.equal(term.includes('SYNTHETIC_PUBLISHED_REVISION'), state === 'revised');
+      assert.ok(term.includes('依据具体来源整理'), 'formal source publication must retain its trust label');
+    }
+
     assert.equal(consoleErrors.length, 0, `Console errors: ${consoleErrors.join("; ")}`);
     assert.equal(pageErrors.length, 0, `Page errors: ${pageErrors.join("; ")}`);
-    console.log("Co-reading Playwright smoke passed across all 9 checks (desktop + 320px large-text).");
+    console.log("Co-reading Playwright smoke passed across all 12 checks (desktop + 320px large-text, removal, withdrawal and publication revisions).");
   } finally {
     await browser.close();
   }

@@ -300,8 +300,8 @@
   ],
   "kind": "indicator",
   "category": "digestive",
-  "version": 1,
-  "updatedAt": "2026-11-26",
+  "version": 2,
+  "updatedAt": "2026-12-11",
   "reviewStatus": "pending",
   "contentRisk": "foundational",
   "publicationReady": true,
@@ -388,5 +388,1615 @@
   "tipSourceIds": [
     "gastritis",
     "colon-polyps"
-  ]
+  ],
+  "coReading": {
+    "schemaVersion": 1,
+    "terms": [
+      {
+        "id": "chronic-non-atrophic-gastritis",
+        "term": "慢性非萎缩性胃炎",
+        "topicId": "gi-endoscopy",
+        "examType": "胃镜 / 病理报告",
+        "organ": "胃黏膜表层",
+        "observing": "描述胃黏膜表层存在慢性炎症表现，但深层负责分泌胃液的固有腺体未见减少或萎缩。",
+        "aliases": [
+          "非萎缩性胃炎",
+          "慢性非萎缩性胃炎",
+          "浅表性胃炎",
+          "慢性浅表性胃炎"
+        ],
+        "exactScopeNote": "保留「非萎缩性」限定（旧称浅表性胃炎）；不自动包含糜烂、溃疡、伴胆汁反流或其他胃炎修饰词。",
+        "diagramKey": "single-chronic-non-atrophic-gastritis",
+        "paragraphs": [
+          "慢性非萎缩性胃炎（旧称慢性浅表性胃炎）指炎症主要停留在胃黏膜浅表层，胃镜下常见黏膜充血、水肿或红白相间（以红为主），而深层的固有腺体数量和结构保持完整，没有发生腺体萎缩。",
+          "内镜初步报告记录的是医生肉眼直视黏膜表面的形态印象；如果同时取了胃黏膜活检送病理检查，显微镜下对炎症程度与深层腺体状态的观察才是区分非萎缩性与萎缩性的最终核实依据。"
+        ],
+        "cannotConclude": "单凭「慢性非萎缩性胃炎」不能确定是否存在幽门螺杆菌感染、是否合并其他胃部问题，也不能代替正式病理报告或决定是否需要长期服药。",
+        "doctorContext": "医生作个体判断通常还需结合是否伴有上腹不适等症状、幽门螺杆菌检测结果、报告中的伴随描述以及正式病理单综合说明，请结合原报告建议向医生咨询。",
+        "comparisonId": "gastritis-layer",
+        "sourceIds": [
+          "msd-gastritis-home",
+          "msd-gastritis-pro",
+          "gastritis",
+          "upper-gi"
+        ],
+        "questionIds": [
+          "q-gastritis-biopsy",
+          "q-gastritis-hp",
+          "q-general-past"
+        ],
+        "exactAliases": [
+          "非萎缩性胃炎",
+          "浅表性胃炎",
+          "慢性浅表性胃炎"
+        ]
+      },
+      {
+        "id": "chronic-atrophic-gastritis",
+        "term": "慢性萎缩性胃炎",
+        "topicId": "gi-endoscopy",
+        "examType": "胃镜 / 病理报告",
+        "organ": "胃黏膜固有腺体",
+        "observing": "描述胃黏膜不仅有慢性炎症，还伴有深层固有腺体数量减少或变薄（并非指整个胃袋缩小）。",
+        "aliases": [
+          "萎缩性胃炎",
+          "慢性萎缩性胃炎",
+          "胃黏膜萎缩"
+        ],
+        "exactScopeNote": "特指胃黏膜固有腺体减少/萎缩的病理或内镜描述，不能与「慢性非萎缩性胃炎」混用，具体范围与程度须核对病理报告。",
+        "diagramKey": "single-chronic-atrophic-gastritis",
+        "paragraphs": [
+          "「慢性萎缩性胃炎」中的“萎缩”不是指整个胃的体积变小，而是指胃黏膜里原本负责分泌胃液的固有腺体数量减少、黏膜层变薄，部分情况下显微镜下还可能记录到肠上皮化生等伴随改变。",
+          "胃镜下黏膜变薄、色泽偏淡或血管透见可提示萎缩可能，但由于肉眼判断与显微镜表现并不总是完全一致，医学上通常需要结合胃镜下活检的正式病理报告来核实是否存在萎缩、累及部位以及伴随特征。"
+        ],
+        "cannotConclude": "单凭报告里的「慢性萎缩性胃炎」这一名称，既不能直接等同于胃癌，也不能在缺乏病理分级和病因信息的情况下自行确定随访周期或用药方案。",
+        "doctorContext": "医生作个体判断通常还需核对正式病理切片报告（是否伴肠化或异型增生）、萎缩分布部位、幽门螺杆菌状态以及个人与家族病史，请结合原报告建议向医生咨询。",
+        "comparisonId": "gastritis-layer",
+        "sourceIds": [
+          "msd-gastritis-home",
+          "msd-gastritis-pro",
+          "gastritis",
+          "upper-gi"
+        ],
+        "questionIds": [
+          "q-gastritis-biopsy",
+          "q-gastritis-hp",
+          "q-general-past"
+        ],
+        "exactAliases": [
+          "萎缩性胃炎",
+          "胃黏膜萎缩"
+        ]
+      }
+    ],
+    "comparisons": [
+      {
+        "id": "gastritis-layer",
+        "title": "概念对照：慢性非萎缩性胃炎 vs 慢性萎缩性胃炎",
+        "termIds": [
+          "chronic-non-atrophic-gastritis",
+          "chronic-atrophic-gastritis"
+        ],
+        "diagramKey": "gastritis-layer",
+        "summary": "关键要看胃黏膜里的固有腺体。非萎缩性胃炎保留了这些腺体，萎缩性胃炎则有腺体减少。区分两者通常还要看胃镜活检的病理报告。",
+        "rows": [
+          {
+            "dimension": "黏膜深浅与腺体状态",
+            "left": "炎症停留在黏膜表层，深层固有腺体数量和结构完整（旧称浅表性胃炎）。",
+            "right": "除慢性炎症外，还伴有深层固有腺体数量减少或黏膜变薄（不是整个胃变小）。"
+          },
+          {
+            "dimension": "胃镜肉眼 vs 病理活检",
+            "left": "胃镜下多见充血水肿等表层改变；若取了活检，需看病理确认无深层萎缩。",
+            "right": "胃镜下可见黏膜变薄、色淡或血管透见，但确诊萎缩及是否伴肠化需以正式病理报告为准。"
+          },
+          {
+            "dimension": "不可混用的原因",
+            "left": "不能自动归并糜烂、溃疡或其他胃炎限定词。",
+            "right": "关注重点与随访沟通内容不同于单纯表层炎症，不能沿用非萎缩性胃炎的说法。"
+          }
+        ],
+        "boundaryNote": "本对照用于理清两类常见报告名称的定义边界与活检作用，不代替消化科医生结合病理单作出的个体评估。",
+        "topicId": "gi-endoscopy",
+        "sourceIds": [
+          "msd-gastritis-home",
+          "msd-gastritis-pro",
+          "gastritis",
+          "upper-gi"
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "id": "q-gastritis-biopsy",
+        "text": "这份报告属于内镜初步印象还是已经结合了病理活检，还需不需要等病理单核实？",
+        "termIds": [
+          "chronic-non-atrophic-gastritis",
+          "chronic-atrophic-gastritis"
+        ],
+        "sourceIds": [
+          "msd-gastritis-home",
+          "msd-gastritis-pro",
+          "gastritis",
+          "upper-gi"
+        ]
+      },
+      {
+        "id": "q-gastritis-hp",
+        "text": "结合我的胃镜描述，是否需要对照幽门螺杆菌检测或明确下一次复查安排？",
+        "termIds": [
+          "chronic-non-atrophic-gastritis",
+          "chronic-atrophic-gastritis"
+        ],
+        "sourceIds": [
+          "msd-gastritis-home",
+          "msd-gastritis-pro",
+          "gastritis",
+          "upper-gi"
+        ]
+      },
+      {
+        "id": "q-general-past",
+        "text": "如果已有往年的检查报告，哪些记录能帮助理解这次的结果？",
+        "termIds": [
+          "chronic-non-atrophic-gastritis",
+          "chronic-atrophic-gastritis"
+        ],
+        "sourceIds": [
+          "msd-gastritis-home",
+          "msd-gastritis-pro",
+          "gastritis",
+          "upper-gi"
+        ]
+      }
+    ],
+    "samples": [
+      {
+        "id": "gastritis-layer",
+        "comparisonId": "gastritis-layer",
+        "title": "胃镜常见词对照：慢性非萎缩性胃炎 vs 慢性萎缩性胃炎",
+        "subtitle": "非萎缩性胃炎和萎缩性胃炎，差在哪儿？",
+        "termIds": [
+          "chronic-non-atrophic-gastritis",
+          "chronic-atrophic-gastritis"
+        ],
+        "questionIds": [
+          "q-gastritis-biopsy",
+          "q-gastritis-hp"
+        ]
+      }
+    ],
+    "hints": [
+      {
+        "triggers": [
+          "胃炎",
+          "慢性胃炎",
+          "胃镜"
+        ],
+        "excludeExact": [
+          "慢性非萎缩性胃炎",
+          "慢性萎缩性胃炎"
+        ],
+        "title": "请核对报告写的是「非萎缩性」还是「萎缩性」",
+        "message": "两类胃炎的黏膜深浅和后续沟通重点不同，不能混用。若报告写「浅表性胃炎」，旧称对应「慢性非萎缩性胃炎」；若写有糜烂、溃疡或伴其他修饰，请结合原专题阅读。",
+        "candidateIds": [
+          "chronic-non-atrophic-gastritis",
+          "chronic-atrophic-gastritis"
+        ]
+      }
+    ],
+    "materials": [
+      {
+        "id": "original-report",
+        "title": "完整原报告",
+        "detail": "带上本次完整体检报告或检查图文单，避免只转述单个结论词而缺少参考区间与附注。"
+      },
+      {
+        "id": "past-reports",
+        "title": "已有的相关既往报告",
+        "detail": "若手头有往年同项目报告或病理单，可一并带上方便医生对比变化趋势。"
+      },
+      {
+        "id": "medication-list",
+        "title": "可自行准备的常用药清单",
+        "detail": "记录目前长期服用的处方药、止痛药或补充剂名称，便于医生排除检查干扰或整体评估。"
+      }
+    ],
+    "diagrams": [
+      {
+        "id": "gastritis-layer",
+        "title": "胃黏膜分层与核实示意：慢性非萎缩性胃炎与慢性萎缩性胃炎的区别",
+        "caption": "关键差别在深层固有腺体是否减少；“萎缩”不是整个胃变小，确诊通常依赖病理活检。",
+        "simplification": "图为胃黏膜表层与固有腺体分层概念示意，不替代内镜图像或病理分级报告。",
+        "legend": [
+          {
+            "label": "慢性非萎缩性胃炎",
+            "text": "炎症主要在黏膜浅表层，深层固有腺体数量与形态保持完整（旧称浅表性胃炎）。"
+          },
+          {
+            "label": "慢性萎缩性胃炎",
+            "text": "深层固有腺体数量减少、黏膜层变薄，常需病理活检核实范围及是否伴肠化。"
+          }
+        ],
+        "svg": {
+          "tag": "svg",
+          "attrs": {
+            "viewBox": "0 0 640 240",
+            "role": "img",
+            "aria-label": "胃黏膜分层与核实示意：慢性非萎缩性胃炎与慢性萎缩性胃炎的区别",
+            "className": "coread-svg"
+          },
+          "children": [
+            {
+              "tag": "title",
+              "attrs": {},
+              "children": [
+                "胃黏膜分层与核实示意：慢性非萎缩性胃炎与慢性萎缩性胃炎的区别"
+              ]
+            },
+            {
+              "tag": "desc",
+              "attrs": {},
+              "children": [
+                "左右对比图：左为慢性非萎缩性胃炎，浅表层充血但深层固有腺体整齐完整；右为慢性萎缩性胃炎，黏膜变薄且深层固有腺体数量减少；底部注明肉眼胃镜与病理活检分工。"
+              ]
+            },
+            {
+              "tag": "rect",
+              "attrs": {
+                "x": "0",
+                "y": "0",
+                "width": "640",
+                "height": "240",
+                "rx": "12",
+                "fill": "#F8FAFC"
+              },
+              "children": []
+            },
+            {
+              "tag": "g",
+              "attrs": {
+                "transform": "translate(22, 16)"
+              },
+              "children": [
+                {
+                  "tag": "rect",
+                  "attrs": {
+                    "x": "0",
+                    "y": "0",
+                    "width": "286",
+                    "height": "160",
+                    "rx": "10",
+                    "fill": "#FFFFFF",
+                    "stroke": "#0F766E",
+                    "strokeWidth": "1.5"
+                  },
+                  "children": []
+                },
+                {
+                  "tag": "text",
+                  "attrs": {
+                    "x": "143",
+                    "y": "24",
+                    "textAnchor": "middle",
+                    "fill": "#0F766E",
+                    "fontSize": "13.5",
+                    "fontWeight": "700"
+                  },
+                  "children": [
+                    "慢性非萎缩性胃炎（旧称浅表性）"
+                  ]
+                },
+                {
+                  "tag": "rect",
+                  "attrs": {
+                    "x": "20",
+                    "y": "38",
+                    "width": "246",
+                    "height": "24",
+                    "rx": "4",
+                    "fill": "#FEF3C7",
+                    "stroke": "#D97706",
+                    "strokeWidth": "1.2"
+                  },
+                  "children": []
+                },
+                {
+                  "tag": "text",
+                  "attrs": {
+                    "x": "143",
+                    "y": "54",
+                    "textAnchor": "middle",
+                    "fill": "#92400E",
+                    "fontSize": "11.5",
+                    "fontWeight": "600"
+                  },
+                  "children": [
+                    "表层黏膜：轻度充血 / 炎症"
+                  ]
+                },
+                {
+                  "tag": "rect",
+                  "attrs": {
+                    "x": "20",
+                    "y": "68",
+                    "width": "246",
+                    "height": "58",
+                    "rx": "4",
+                    "fill": "#F0FDFA",
+                    "stroke": "#0F766E",
+                    "strokeWidth": "1.2"
+                  },
+                  "children": []
+                },
+                {
+                  "tag": "rect",
+                  "attrs": {
+                    "x": 38,
+                    "y": "76",
+                    "width": "14",
+                    "height": "42",
+                    "rx": "6",
+                    "fill": "#5EEAD4",
+                    "stroke": "#0F766E",
+                    "strokeWidth": "1"
+                  },
+                  "children": []
+                },
+                {
+                  "tag": "rect",
+                  "attrs": {
+                    "x": 68,
+                    "y": "76",
+                    "width": "14",
+                    "height": "42",
+                    "rx": "6",
+                    "fill": "#5EEAD4",
+                    "stroke": "#0F766E",
+                    "strokeWidth": "1"
+                  },
+                  "children": []
+                },
+                {
+                  "tag": "rect",
+                  "attrs": {
+                    "x": 98,
+                    "y": "76",
+                    "width": "14",
+                    "height": "42",
+                    "rx": "6",
+                    "fill": "#5EEAD4",
+                    "stroke": "#0F766E",
+                    "strokeWidth": "1"
+                  },
+                  "children": []
+                },
+                {
+                  "tag": "rect",
+                  "attrs": {
+                    "x": 128,
+                    "y": "76",
+                    "width": "14",
+                    "height": "42",
+                    "rx": "6",
+                    "fill": "#5EEAD4",
+                    "stroke": "#0F766E",
+                    "strokeWidth": "1"
+                  },
+                  "children": []
+                },
+                {
+                  "tag": "rect",
+                  "attrs": {
+                    "x": 158,
+                    "y": "76",
+                    "width": "14",
+                    "height": "42",
+                    "rx": "6",
+                    "fill": "#5EEAD4",
+                    "stroke": "#0F766E",
+                    "strokeWidth": "1"
+                  },
+                  "children": []
+                },
+                {
+                  "tag": "rect",
+                  "attrs": {
+                    "x": 188,
+                    "y": "76",
+                    "width": "14",
+                    "height": "42",
+                    "rx": "6",
+                    "fill": "#5EEAD4",
+                    "stroke": "#0F766E",
+                    "strokeWidth": "1"
+                  },
+                  "children": []
+                },
+                {
+                  "tag": "rect",
+                  "attrs": {
+                    "x": 218,
+                    "y": "76",
+                    "width": "14",
+                    "height": "42",
+                    "rx": "6",
+                    "fill": "#5EEAD4",
+                    "stroke": "#0F766E",
+                    "strokeWidth": "1"
+                  },
+                  "children": []
+                },
+                {
+                  "tag": "rect",
+                  "attrs": {
+                    "x": 244,
+                    "y": "76",
+                    "width": "14",
+                    "height": "42",
+                    "rx": "6",
+                    "fill": "#5EEAD4",
+                    "stroke": "#0F766E",
+                    "strokeWidth": "1"
+                  },
+                  "children": []
+                },
+                {
+                  "tag": "text",
+                  "attrs": {
+                    "x": "143",
+                    "y": "146",
+                    "textAnchor": "middle",
+                    "fill": "#0F172A",
+                    "fontSize": "11.5"
+                  },
+                  "children": [
+                    "深层固有腺体数量完整，未见萎缩"
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "g",
+              "attrs": {
+                "transform": "translate(332, 16)"
+              },
+              "children": [
+                {
+                  "tag": "rect",
+                  "attrs": {
+                    "x": "0",
+                    "y": "0",
+                    "width": "286",
+                    "height": "160",
+                    "rx": "10",
+                    "fill": "#FFFFFF",
+                    "stroke": "#B45309",
+                    "strokeWidth": "1.5"
+                  },
+                  "children": []
+                },
+                {
+                  "tag": "text",
+                  "attrs": {
+                    "x": "143",
+                    "y": "24",
+                    "textAnchor": "middle",
+                    "fill": "#B45309",
+                    "fontSize": "13.5",
+                    "fontWeight": "700"
+                  },
+                  "children": [
+                    "慢性萎缩性胃炎（腺体减少）"
+                  ]
+                },
+                {
+                  "tag": "rect",
+                  "attrs": {
+                    "x": "20",
+                    "y": "42",
+                    "width": "246",
+                    "height": "20",
+                    "rx": "4",
+                    "fill": "#FDE68A",
+                    "stroke": "#B45309",
+                    "strokeWidth": "1.2"
+                  },
+                  "children": []
+                },
+                {
+                  "tag": "text",
+                  "attrs": {
+                    "x": "143",
+                    "y": "56",
+                    "textAnchor": "middle",
+                    "fill": "#92400E",
+                    "fontSize": "11.5",
+                    "fontWeight": "600"
+                  },
+                  "children": [
+                    "黏膜层变薄，表面色泽偏淡"
+                  ]
+                },
+                {
+                  "tag": "rect",
+                  "attrs": {
+                    "x": "20",
+                    "y": "68",
+                    "width": "246",
+                    "height": "58",
+                    "rx": "4",
+                    "fill": "#FFFBEB",
+                    "stroke": "#B45309",
+                    "strokeWidth": "1.2"
+                  },
+                  "children": []
+                },
+                {
+                  "tag": "rect",
+                  "attrs": {
+                    "x": 46,
+                    "y": "84",
+                    "width": "14",
+                    "height": "32",
+                    "rx": "6",
+                    "fill": "#FCD34D",
+                    "stroke": "#B45309",
+                    "strokeWidth": "1"
+                  },
+                  "children": []
+                },
+                {
+                  "tag": "rect",
+                  "attrs": {
+                    "x": 118,
+                    "y": "84",
+                    "width": "14",
+                    "height": "32",
+                    "rx": "6",
+                    "fill": "#FCD34D",
+                    "stroke": "#B45309",
+                    "strokeWidth": "1"
+                  },
+                  "children": []
+                },
+                {
+                  "tag": "rect",
+                  "attrs": {
+                    "x": 206,
+                    "y": "84",
+                    "width": "14",
+                    "height": "32",
+                    "rx": "6",
+                    "fill": "#FCD34D",
+                    "stroke": "#B45309",
+                    "strokeWidth": "1"
+                  },
+                  "children": []
+                },
+                {
+                  "tag": "text",
+                  "attrs": {
+                    "x": "143",
+                    "y": "146",
+                    "textAnchor": "middle",
+                    "fill": "#0F172A",
+                    "fontSize": "11.5"
+                  },
+                  "children": [
+                    "深层固有腺体减少（不是整个胃变小）"
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "rect",
+              "attrs": {
+                "x": "22",
+                "y": "186",
+                "width": "596",
+                "height": "38",
+                "rx": "8",
+                "fill": "#FFFFFF",
+                "stroke": "#CBD5E1"
+              },
+              "children": []
+            },
+            {
+              "tag": "text",
+              "attrs": {
+                "x": "320",
+                "y": "209",
+                "textAnchor": "middle",
+                "fill": "#0F172A",
+                "fontSize": "12.5",
+                "fontWeight": "600"
+              },
+              "children": [
+                "核实分工：胃镜肉眼看表面印象 → 取活检送病理在显微镜下确认腺体状态"
+              ]
+            }
+          ]
+        },
+        "sourceIds": [
+          "msd-gastritis-home",
+          "msd-gastritis-pro",
+          "gastritis",
+          "upper-gi"
+        ],
+        "panels": [
+          {
+            "title": "慢性非萎缩性胃炎（旧称浅表性）",
+            "notes": [
+              "表层黏膜：轻度充血 / 炎症",
+              "深层固有腺体数量完整，未见萎缩"
+            ],
+            "svg": {
+              "tag": "svg",
+              "attrs": {
+                "viewBox": "0 32 286 100",
+                "role": "img",
+                "aria-label": "慢性非萎缩性胃炎（旧称浅表性）",
+                "className": "coread-svg"
+              },
+              "children": [
+                {
+                  "tag": "title",
+                  "attrs": {},
+                  "children": [
+                    "慢性非萎缩性胃炎（旧称浅表性）"
+                  ]
+                },
+                {
+                  "tag": "g",
+                  "attrs": {},
+                  "children": [
+                    {
+                      "tag": "rect",
+                      "attrs": {
+                        "x": "20",
+                        "y": "38",
+                        "width": "246",
+                        "height": "24",
+                        "rx": "4",
+                        "fill": "#FEF3C7",
+                        "stroke": "#D97706",
+                        "strokeWidth": "1.2"
+                      },
+                      "children": []
+                    },
+                    {
+                      "tag": "rect",
+                      "attrs": {
+                        "x": "20",
+                        "y": "68",
+                        "width": "246",
+                        "height": "58",
+                        "rx": "4",
+                        "fill": "#F0FDFA",
+                        "stroke": "#0F766E",
+                        "strokeWidth": "1.2"
+                      },
+                      "children": []
+                    },
+                    {
+                      "tag": "rect",
+                      "attrs": {
+                        "x": 38,
+                        "y": "76",
+                        "width": "14",
+                        "height": "42",
+                        "rx": "6",
+                        "fill": "#5EEAD4",
+                        "stroke": "#0F766E",
+                        "strokeWidth": "1"
+                      },
+                      "children": []
+                    },
+                    {
+                      "tag": "rect",
+                      "attrs": {
+                        "x": 68,
+                        "y": "76",
+                        "width": "14",
+                        "height": "42",
+                        "rx": "6",
+                        "fill": "#5EEAD4",
+                        "stroke": "#0F766E",
+                        "strokeWidth": "1"
+                      },
+                      "children": []
+                    },
+                    {
+                      "tag": "rect",
+                      "attrs": {
+                        "x": 98,
+                        "y": "76",
+                        "width": "14",
+                        "height": "42",
+                        "rx": "6",
+                        "fill": "#5EEAD4",
+                        "stroke": "#0F766E",
+                        "strokeWidth": "1"
+                      },
+                      "children": []
+                    },
+                    {
+                      "tag": "rect",
+                      "attrs": {
+                        "x": 128,
+                        "y": "76",
+                        "width": "14",
+                        "height": "42",
+                        "rx": "6",
+                        "fill": "#5EEAD4",
+                        "stroke": "#0F766E",
+                        "strokeWidth": "1"
+                      },
+                      "children": []
+                    },
+                    {
+                      "tag": "rect",
+                      "attrs": {
+                        "x": 158,
+                        "y": "76",
+                        "width": "14",
+                        "height": "42",
+                        "rx": "6",
+                        "fill": "#5EEAD4",
+                        "stroke": "#0F766E",
+                        "strokeWidth": "1"
+                      },
+                      "children": []
+                    },
+                    {
+                      "tag": "rect",
+                      "attrs": {
+                        "x": 188,
+                        "y": "76",
+                        "width": "14",
+                        "height": "42",
+                        "rx": "6",
+                        "fill": "#5EEAD4",
+                        "stroke": "#0F766E",
+                        "strokeWidth": "1"
+                      },
+                      "children": []
+                    },
+                    {
+                      "tag": "rect",
+                      "attrs": {
+                        "x": 218,
+                        "y": "76",
+                        "width": "14",
+                        "height": "42",
+                        "rx": "6",
+                        "fill": "#5EEAD4",
+                        "stroke": "#0F766E",
+                        "strokeWidth": "1"
+                      },
+                      "children": []
+                    },
+                    {
+                      "tag": "rect",
+                      "attrs": {
+                        "x": 244,
+                        "y": "76",
+                        "width": "14",
+                        "height": "42",
+                        "rx": "6",
+                        "fill": "#5EEAD4",
+                        "stroke": "#0F766E",
+                        "strokeWidth": "1"
+                      },
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "title": "慢性萎缩性胃炎（腺体减少）",
+            "notes": [
+              "黏膜层变薄，表面色泽偏淡",
+              "深层固有腺体减少（不是整个胃变小）"
+            ],
+            "svg": {
+              "tag": "svg",
+              "attrs": {
+                "viewBox": "0 32 286 100",
+                "role": "img",
+                "aria-label": "慢性萎缩性胃炎（腺体减少）",
+                "className": "coread-svg"
+              },
+              "children": [
+                {
+                  "tag": "title",
+                  "attrs": {},
+                  "children": [
+                    "慢性萎缩性胃炎（腺体减少）"
+                  ]
+                },
+                {
+                  "tag": "g",
+                  "attrs": {},
+                  "children": [
+                    {
+                      "tag": "rect",
+                      "attrs": {
+                        "x": "20",
+                        "y": "42",
+                        "width": "246",
+                        "height": "20",
+                        "rx": "4",
+                        "fill": "#FDE68A",
+                        "stroke": "#B45309",
+                        "strokeWidth": "1.2"
+                      },
+                      "children": []
+                    },
+                    {
+                      "tag": "rect",
+                      "attrs": {
+                        "x": "20",
+                        "y": "68",
+                        "width": "246",
+                        "height": "58",
+                        "rx": "4",
+                        "fill": "#FFFBEB",
+                        "stroke": "#B45309",
+                        "strokeWidth": "1.2"
+                      },
+                      "children": []
+                    },
+                    {
+                      "tag": "rect",
+                      "attrs": {
+                        "x": 46,
+                        "y": "84",
+                        "width": "14",
+                        "height": "32",
+                        "rx": "6",
+                        "fill": "#FCD34D",
+                        "stroke": "#B45309",
+                        "strokeWidth": "1"
+                      },
+                      "children": []
+                    },
+                    {
+                      "tag": "rect",
+                      "attrs": {
+                        "x": 118,
+                        "y": "84",
+                        "width": "14",
+                        "height": "32",
+                        "rx": "6",
+                        "fill": "#FCD34D",
+                        "stroke": "#B45309",
+                        "strokeWidth": "1"
+                      },
+                      "children": []
+                    },
+                    {
+                      "tag": "rect",
+                      "attrs": {
+                        "x": 206,
+                        "y": "84",
+                        "width": "14",
+                        "height": "32",
+                        "rx": "6",
+                        "fill": "#FCD34D",
+                        "stroke": "#B45309",
+                        "strokeWidth": "1"
+                      },
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "single-chronic-non-atrophic-gastritis",
+        "title": "慢性非萎缩性胃炎：概念示意",
+        "caption": "描述胃黏膜表层存在慢性炎症表现，但深层负责分泌胃液的固有腺体未见减少或萎缩。",
+        "simplification": "图为胃黏膜表层与固有腺体分层概念示意，不替代内镜图像或病理分级报告。",
+        "legend": [
+          {
+            "label": "慢性非萎缩性胃炎",
+            "text": "炎症主要在黏膜浅表层，深层固有腺体数量与形态保持完整（旧称浅表性胃炎）。"
+          }
+        ],
+        "svg": {
+          "tag": "svg",
+          "attrs": {
+            "viewBox": "0 0 318 192",
+            "role": "img",
+            "aria-label": "慢性非萎缩性胃炎：概念示意",
+            "className": "coread-svg"
+          },
+          "children": [
+            {
+              "tag": "title",
+              "attrs": {},
+              "children": [
+                "慢性非萎缩性胃炎：概念示意"
+              ]
+            },
+            {
+              "tag": "desc",
+              "attrs": {},
+              "children": [
+                "描述胃黏膜表层存在慢性炎症表现，但深层负责分泌胃液的固有腺体未见减少或萎缩。"
+              ]
+            },
+            {
+              "tag": "g",
+              "attrs": {
+                "transform": "translate(16, 16)"
+              },
+              "children": [
+                {
+                  "tag": "rect",
+                  "attrs": {
+                    "x": "0",
+                    "y": "0",
+                    "width": "286",
+                    "height": "160",
+                    "rx": "10",
+                    "fill": "#FFFFFF",
+                    "stroke": "#0F766E",
+                    "strokeWidth": "1.5"
+                  },
+                  "children": []
+                },
+                {
+                  "tag": "text",
+                  "attrs": {
+                    "x": "143",
+                    "y": "24",
+                    "textAnchor": "middle",
+                    "fill": "#0F766E",
+                    "fontSize": "13.5",
+                    "fontWeight": "700"
+                  },
+                  "children": [
+                    "慢性非萎缩性胃炎（旧称浅表性）"
+                  ]
+                },
+                {
+                  "tag": "rect",
+                  "attrs": {
+                    "x": "20",
+                    "y": "38",
+                    "width": "246",
+                    "height": "24",
+                    "rx": "4",
+                    "fill": "#FEF3C7",
+                    "stroke": "#D97706",
+                    "strokeWidth": "1.2"
+                  },
+                  "children": []
+                },
+                {
+                  "tag": "text",
+                  "attrs": {
+                    "x": "143",
+                    "y": "54",
+                    "textAnchor": "middle",
+                    "fill": "#92400E",
+                    "fontSize": "11.5",
+                    "fontWeight": "600"
+                  },
+                  "children": [
+                    "表层黏膜：轻度充血 / 炎症"
+                  ]
+                },
+                {
+                  "tag": "rect",
+                  "attrs": {
+                    "x": "20",
+                    "y": "68",
+                    "width": "246",
+                    "height": "58",
+                    "rx": "4",
+                    "fill": "#F0FDFA",
+                    "stroke": "#0F766E",
+                    "strokeWidth": "1.2"
+                  },
+                  "children": []
+                },
+                {
+                  "tag": "rect",
+                  "attrs": {
+                    "x": 38,
+                    "y": "76",
+                    "width": "14",
+                    "height": "42",
+                    "rx": "6",
+                    "fill": "#5EEAD4",
+                    "stroke": "#0F766E",
+                    "strokeWidth": "1"
+                  },
+                  "children": []
+                },
+                {
+                  "tag": "rect",
+                  "attrs": {
+                    "x": 68,
+                    "y": "76",
+                    "width": "14",
+                    "height": "42",
+                    "rx": "6",
+                    "fill": "#5EEAD4",
+                    "stroke": "#0F766E",
+                    "strokeWidth": "1"
+                  },
+                  "children": []
+                },
+                {
+                  "tag": "rect",
+                  "attrs": {
+                    "x": 98,
+                    "y": "76",
+                    "width": "14",
+                    "height": "42",
+                    "rx": "6",
+                    "fill": "#5EEAD4",
+                    "stroke": "#0F766E",
+                    "strokeWidth": "1"
+                  },
+                  "children": []
+                },
+                {
+                  "tag": "rect",
+                  "attrs": {
+                    "x": 128,
+                    "y": "76",
+                    "width": "14",
+                    "height": "42",
+                    "rx": "6",
+                    "fill": "#5EEAD4",
+                    "stroke": "#0F766E",
+                    "strokeWidth": "1"
+                  },
+                  "children": []
+                },
+                {
+                  "tag": "rect",
+                  "attrs": {
+                    "x": 158,
+                    "y": "76",
+                    "width": "14",
+                    "height": "42",
+                    "rx": "6",
+                    "fill": "#5EEAD4",
+                    "stroke": "#0F766E",
+                    "strokeWidth": "1"
+                  },
+                  "children": []
+                },
+                {
+                  "tag": "rect",
+                  "attrs": {
+                    "x": 188,
+                    "y": "76",
+                    "width": "14",
+                    "height": "42",
+                    "rx": "6",
+                    "fill": "#5EEAD4",
+                    "stroke": "#0F766E",
+                    "strokeWidth": "1"
+                  },
+                  "children": []
+                },
+                {
+                  "tag": "rect",
+                  "attrs": {
+                    "x": 218,
+                    "y": "76",
+                    "width": "14",
+                    "height": "42",
+                    "rx": "6",
+                    "fill": "#5EEAD4",
+                    "stroke": "#0F766E",
+                    "strokeWidth": "1"
+                  },
+                  "children": []
+                },
+                {
+                  "tag": "rect",
+                  "attrs": {
+                    "x": 244,
+                    "y": "76",
+                    "width": "14",
+                    "height": "42",
+                    "rx": "6",
+                    "fill": "#5EEAD4",
+                    "stroke": "#0F766E",
+                    "strokeWidth": "1"
+                  },
+                  "children": []
+                },
+                {
+                  "tag": "text",
+                  "attrs": {
+                    "x": "143",
+                    "y": "146",
+                    "textAnchor": "middle",
+                    "fill": "#0F172A",
+                    "fontSize": "11.5"
+                  },
+                  "children": [
+                    "深层固有腺体数量完整，未见萎缩"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "sourceIds": [
+          "msd-gastritis-home",
+          "msd-gastritis-pro",
+          "gastritis",
+          "upper-gi"
+        ],
+        "panels": [
+          {
+            "title": "慢性非萎缩性胃炎（旧称浅表性）",
+            "notes": [
+              "表层黏膜：轻度充血 / 炎症",
+              "深层固有腺体数量完整，未见萎缩"
+            ],
+            "svg": {
+              "tag": "svg",
+              "attrs": {
+                "viewBox": "0 32 286 100",
+                "role": "img",
+                "aria-label": "慢性非萎缩性胃炎（旧称浅表性）",
+                "className": "coread-svg"
+              },
+              "children": [
+                {
+                  "tag": "title",
+                  "attrs": {},
+                  "children": [
+                    "慢性非萎缩性胃炎（旧称浅表性）"
+                  ]
+                },
+                {
+                  "tag": "g",
+                  "attrs": {},
+                  "children": [
+                    {
+                      "tag": "rect",
+                      "attrs": {
+                        "x": "20",
+                        "y": "38",
+                        "width": "246",
+                        "height": "24",
+                        "rx": "4",
+                        "fill": "#FEF3C7",
+                        "stroke": "#D97706",
+                        "strokeWidth": "1.2"
+                      },
+                      "children": []
+                    },
+                    {
+                      "tag": "rect",
+                      "attrs": {
+                        "x": "20",
+                        "y": "68",
+                        "width": "246",
+                        "height": "58",
+                        "rx": "4",
+                        "fill": "#F0FDFA",
+                        "stroke": "#0F766E",
+                        "strokeWidth": "1.2"
+                      },
+                      "children": []
+                    },
+                    {
+                      "tag": "rect",
+                      "attrs": {
+                        "x": 38,
+                        "y": "76",
+                        "width": "14",
+                        "height": "42",
+                        "rx": "6",
+                        "fill": "#5EEAD4",
+                        "stroke": "#0F766E",
+                        "strokeWidth": "1"
+                      },
+                      "children": []
+                    },
+                    {
+                      "tag": "rect",
+                      "attrs": {
+                        "x": 68,
+                        "y": "76",
+                        "width": "14",
+                        "height": "42",
+                        "rx": "6",
+                        "fill": "#5EEAD4",
+                        "stroke": "#0F766E",
+                        "strokeWidth": "1"
+                      },
+                      "children": []
+                    },
+                    {
+                      "tag": "rect",
+                      "attrs": {
+                        "x": 98,
+                        "y": "76",
+                        "width": "14",
+                        "height": "42",
+                        "rx": "6",
+                        "fill": "#5EEAD4",
+                        "stroke": "#0F766E",
+                        "strokeWidth": "1"
+                      },
+                      "children": []
+                    },
+                    {
+                      "tag": "rect",
+                      "attrs": {
+                        "x": 128,
+                        "y": "76",
+                        "width": "14",
+                        "height": "42",
+                        "rx": "6",
+                        "fill": "#5EEAD4",
+                        "stroke": "#0F766E",
+                        "strokeWidth": "1"
+                      },
+                      "children": []
+                    },
+                    {
+                      "tag": "rect",
+                      "attrs": {
+                        "x": 158,
+                        "y": "76",
+                        "width": "14",
+                        "height": "42",
+                        "rx": "6",
+                        "fill": "#5EEAD4",
+                        "stroke": "#0F766E",
+                        "strokeWidth": "1"
+                      },
+                      "children": []
+                    },
+                    {
+                      "tag": "rect",
+                      "attrs": {
+                        "x": 188,
+                        "y": "76",
+                        "width": "14",
+                        "height": "42",
+                        "rx": "6",
+                        "fill": "#5EEAD4",
+                        "stroke": "#0F766E",
+                        "strokeWidth": "1"
+                      },
+                      "children": []
+                    },
+                    {
+                      "tag": "rect",
+                      "attrs": {
+                        "x": 218,
+                        "y": "76",
+                        "width": "14",
+                        "height": "42",
+                        "rx": "6",
+                        "fill": "#5EEAD4",
+                        "stroke": "#0F766E",
+                        "strokeWidth": "1"
+                      },
+                      "children": []
+                    },
+                    {
+                      "tag": "rect",
+                      "attrs": {
+                        "x": 244,
+                        "y": "76",
+                        "width": "14",
+                        "height": "42",
+                        "rx": "6",
+                        "fill": "#5EEAD4",
+                        "stroke": "#0F766E",
+                        "strokeWidth": "1"
+                      },
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "single-chronic-atrophic-gastritis",
+        "title": "慢性萎缩性胃炎：概念示意",
+        "caption": "描述胃黏膜不仅有慢性炎症，还伴有深层固有腺体数量减少或变薄（并非指整个胃袋缩小）。",
+        "simplification": "图为胃黏膜表层与固有腺体分层概念示意，不替代内镜图像或病理分级报告。",
+        "legend": [
+          {
+            "label": "慢性萎缩性胃炎",
+            "text": "深层固有腺体数量减少、黏膜层变薄，常需病理活检核实范围及是否伴肠化。"
+          }
+        ],
+        "svg": {
+          "tag": "svg",
+          "attrs": {
+            "viewBox": "0 0 318 192",
+            "role": "img",
+            "aria-label": "慢性萎缩性胃炎：概念示意",
+            "className": "coread-svg"
+          },
+          "children": [
+            {
+              "tag": "title",
+              "attrs": {},
+              "children": [
+                "慢性萎缩性胃炎：概念示意"
+              ]
+            },
+            {
+              "tag": "desc",
+              "attrs": {},
+              "children": [
+                "描述胃黏膜不仅有慢性炎症，还伴有深层固有腺体数量减少或变薄（并非指整个胃袋缩小）。"
+              ]
+            },
+            {
+              "tag": "g",
+              "attrs": {
+                "transform": "translate(16, 16)"
+              },
+              "children": [
+                {
+                  "tag": "rect",
+                  "attrs": {
+                    "x": "0",
+                    "y": "0",
+                    "width": "286",
+                    "height": "160",
+                    "rx": "10",
+                    "fill": "#FFFFFF",
+                    "stroke": "#B45309",
+                    "strokeWidth": "1.5"
+                  },
+                  "children": []
+                },
+                {
+                  "tag": "text",
+                  "attrs": {
+                    "x": "143",
+                    "y": "24",
+                    "textAnchor": "middle",
+                    "fill": "#B45309",
+                    "fontSize": "13.5",
+                    "fontWeight": "700"
+                  },
+                  "children": [
+                    "慢性萎缩性胃炎（腺体减少）"
+                  ]
+                },
+                {
+                  "tag": "rect",
+                  "attrs": {
+                    "x": "20",
+                    "y": "42",
+                    "width": "246",
+                    "height": "20",
+                    "rx": "4",
+                    "fill": "#FDE68A",
+                    "stroke": "#B45309",
+                    "strokeWidth": "1.2"
+                  },
+                  "children": []
+                },
+                {
+                  "tag": "text",
+                  "attrs": {
+                    "x": "143",
+                    "y": "56",
+                    "textAnchor": "middle",
+                    "fill": "#92400E",
+                    "fontSize": "11.5",
+                    "fontWeight": "600"
+                  },
+                  "children": [
+                    "黏膜层变薄，表面色泽偏淡"
+                  ]
+                },
+                {
+                  "tag": "rect",
+                  "attrs": {
+                    "x": "20",
+                    "y": "68",
+                    "width": "246",
+                    "height": "58",
+                    "rx": "4",
+                    "fill": "#FFFBEB",
+                    "stroke": "#B45309",
+                    "strokeWidth": "1.2"
+                  },
+                  "children": []
+                },
+                {
+                  "tag": "rect",
+                  "attrs": {
+                    "x": 46,
+                    "y": "84",
+                    "width": "14",
+                    "height": "32",
+                    "rx": "6",
+                    "fill": "#FCD34D",
+                    "stroke": "#B45309",
+                    "strokeWidth": "1"
+                  },
+                  "children": []
+                },
+                {
+                  "tag": "rect",
+                  "attrs": {
+                    "x": 118,
+                    "y": "84",
+                    "width": "14",
+                    "height": "32",
+                    "rx": "6",
+                    "fill": "#FCD34D",
+                    "stroke": "#B45309",
+                    "strokeWidth": "1"
+                  },
+                  "children": []
+                },
+                {
+                  "tag": "rect",
+                  "attrs": {
+                    "x": 206,
+                    "y": "84",
+                    "width": "14",
+                    "height": "32",
+                    "rx": "6",
+                    "fill": "#FCD34D",
+                    "stroke": "#B45309",
+                    "strokeWidth": "1"
+                  },
+                  "children": []
+                },
+                {
+                  "tag": "text",
+                  "attrs": {
+                    "x": "143",
+                    "y": "146",
+                    "textAnchor": "middle",
+                    "fill": "#0F172A",
+                    "fontSize": "11.5"
+                  },
+                  "children": [
+                    "深层固有腺体减少（不是整个胃变小）"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "sourceIds": [
+          "msd-gastritis-home",
+          "msd-gastritis-pro",
+          "gastritis",
+          "upper-gi"
+        ],
+        "panels": [
+          {
+            "title": "慢性萎缩性胃炎（腺体减少）",
+            "notes": [
+              "黏膜层变薄，表面色泽偏淡",
+              "深层固有腺体减少（不是整个胃变小）"
+            ],
+            "svg": {
+              "tag": "svg",
+              "attrs": {
+                "viewBox": "0 32 286 100",
+                "role": "img",
+                "aria-label": "慢性萎缩性胃炎（腺体减少）",
+                "className": "coread-svg"
+              },
+              "children": [
+                {
+                  "tag": "title",
+                  "attrs": {},
+                  "children": [
+                    "慢性萎缩性胃炎（腺体减少）"
+                  ]
+                },
+                {
+                  "tag": "g",
+                  "attrs": {},
+                  "children": [
+                    {
+                      "tag": "rect",
+                      "attrs": {
+                        "x": "20",
+                        "y": "42",
+                        "width": "246",
+                        "height": "20",
+                        "rx": "4",
+                        "fill": "#FDE68A",
+                        "stroke": "#B45309",
+                        "strokeWidth": "1.2"
+                      },
+                      "children": []
+                    },
+                    {
+                      "tag": "rect",
+                      "attrs": {
+                        "x": "20",
+                        "y": "68",
+                        "width": "246",
+                        "height": "58",
+                        "rx": "4",
+                        "fill": "#FFFBEB",
+                        "stroke": "#B45309",
+                        "strokeWidth": "1.2"
+                      },
+                      "children": []
+                    },
+                    {
+                      "tag": "rect",
+                      "attrs": {
+                        "x": 46,
+                        "y": "84",
+                        "width": "14",
+                        "height": "32",
+                        "rx": "6",
+                        "fill": "#FCD34D",
+                        "stroke": "#B45309",
+                        "strokeWidth": "1"
+                      },
+                      "children": []
+                    },
+                    {
+                      "tag": "rect",
+                      "attrs": {
+                        "x": 118,
+                        "y": "84",
+                        "width": "14",
+                        "height": "32",
+                        "rx": "6",
+                        "fill": "#FCD34D",
+                        "stroke": "#B45309",
+                        "strokeWidth": "1"
+                      },
+                      "children": []
+                    },
+                    {
+                      "tag": "rect",
+                      "attrs": {
+                        "x": 206,
+                        "y": "84",
+                        "width": "14",
+                        "height": "32",
+                        "rx": "6",
+                        "fill": "#FCD34D",
+                        "stroke": "#B45309",
+                        "strokeWidth": "1"
+                      },
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  }
 }

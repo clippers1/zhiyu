@@ -14,9 +14,10 @@
 
 .reading-progress-bar {
   height: 100%;
-  width: 0;
+  transform-origin: left;
+  transform: scaleX(0);
   background: linear-gradient(90deg, #0f766e 0%, #2dd4bf 100%);
-  transition: width 0.12s linear;
+  transition: transform 0.12s linear;
 }
 
 /* ---------- 2. Quick TOC drawer in reading bar ---------- */
@@ -42,11 +43,16 @@
 }
 
 .reading-toc-drawer-head {
+  position: sticky;
+  top: -12px;
+  z-index: 1;
+  background: var(--card);
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  padding-bottom: 8px;
+  margin-top: -12px;
+  padding: 8px 0;
   margin-bottom: 8px;
   border-bottom: 1px solid var(--rule);
 }
@@ -62,8 +68,8 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 36px;
-  height: 36px;
+  width: 44px;
+  height: 44px;
   border-radius: 10px;
   color: var(--ink-3);
   cursor: pointer;
@@ -81,6 +87,7 @@
 }
 
 .reading-toc-drawer-list a {
+  scroll-margin-top: 64px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -417,5 +424,69 @@
 @media (prefers-reduced-motion: reduce) {
   .reading-progress-bar {
     transition: none;
+  }
+}
+
+.figure-gallery {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  align-items: center;
+  font-size: 14px;
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}
+.figure-gallery button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  gap: 4px;
+  padding: 0 10px;
+  color: var(--accent);
+  background: var(--accent-wash);
+  border-radius: var(--r-input);
+  font-weight: 600;
+}
+.figure-gallery button:hover {
+  background: var(--accent-border);
+}
+.figure-gallery + .figure-lightbox-credit {
+  color: var(--ink-2);
+  font-size: 14px;
+  line-height: 1.7;
+}
+.reading-large .figure-lightbox-credit {
+  font-size: 17px;
+}
+.has-gallery .figure-lightbox-media {
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+}
+.has-gallery .figure-lightbox-media img {
+  max-height: 100%;
+}
+.reading-large .has-gallery :is(.figure-lightbox-title, .figure-gallery) {
+  font-size: 16px;
+}
+
+/* In landscape, leave the entire left column for the diagram. */
+@media (orientation: landscape) and (max-height: 610px) {
+  .figure-lightbox-sheet.has-gallery {
+    display: grid;
+    height: calc(100dvh - 32px);
+    grid-template-columns: minmax(0, 1fr) minmax(230px, 40%);
+    grid-template-rows: auto minmax(0, 1fr) auto;
+  }
+  .has-gallery .figure-lightbox-media {
+    grid-area: 1 / 1 / -1 / 2;
+    padding: 4px;
+  }
+  .has-gallery .figure-gallery {
+    grid-area: 3 / 2;
+    gap: 6px;
+  }
+  .has-gallery .figure-lightbox-credit {
+    overflow: auto;
+    text-align: start;
   }
 }

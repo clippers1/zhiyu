@@ -284,7 +284,7 @@ let totalBytes = 0;
   totalBytes += await optimizeAndWrite(doc, "torso.glb", { ratio: 0.035, error: 0.01 });
 }
 
-// 2. Heart (4 individually named real chambers so OrganScene3D can highlight each chamber!)
+// 2. Heart (four individually named chambers)
 {
   const src = await readIO.read(path.join(RAW_DIR, "heart.glb"));
   const doc = new Document();
@@ -344,7 +344,7 @@ let totalBytes = 0;
   totalBytes += await optimizeAndWrite(doc, "pancreas.glb", { ratio: 0.08, error: 0.08, weldTolerance: 0.004 });
 }
 
-// 6. Paired Kidneys (left + right outer capsules & cortex, named separately so OrganScene3D can pick one!)
+// 6. Paired Kidneys (left and right outer capsules and cortex, named separately)
 {
   const srcL = await readIO.read(path.join(RAW_DIR, "kidney-l.glb"));
   const srcR = await readIO.read(path.join(RAW_DIR, "kidney-r.glb"));

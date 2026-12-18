@@ -297,8 +297,8 @@
   ],
   "kind": "indicator",
   "category": "circulation",
-  "version": 1,
-  "updatedAt": "2026-11-25",
+  "version": 2,
+  "updatedAt": "2026-12-11",
   "reviewStatus": "pending",
   "contentRisk": "foundational",
   "publicationReady": true,
@@ -385,5 +385,1428 @@
   "tipSourceIds": [
     "carotid",
     "athero"
-  ]
+  ],
+  "coReading": {
+    "schemaVersion": 1,
+    "terms": [
+      {
+        "id": "carotid-imt-thickening",
+        "term": "颈动脉内中膜增厚",
+        "topicId": "carotid-ultrasound",
+        "examType": "血管多普勒超声",
+        "organ": "颈部大动脉管壁",
+        "observing": "超声测量颈动脉管壁最内层（内膜）与中间层（中膜）合并后的整体厚度（IMT）是否较常见薄壁状态增厚。",
+        "aliases": [
+          "内中膜增厚",
+          "IMT",
+          "CIMT",
+          "IMT增厚",
+          "颈动脉内中膜增厚",
+          "颈动脉内膜增厚"
+        ],
+        "exactScopeNote": "仅指管壁层厚整体的弥漫性增厚测量表述，不包含局限性向管腔凸起的颈动脉斑块，也不等同于血管狭窄。",
+        "diagramKey": "single-carotid-imt-thickening",
+        "paragraphs": [
+          "颈动脉管壁分为内膜、中膜和外膜三层。在颈动脉超声中，内中膜厚度（IMT）测量的是无斑块平滑段上内膜与中膜合并后的层厚，报告写「内中膜增厚」表示这一段管壁整体变厚，尚不代表局部形成了突入管腔的斑块。",
+          "管壁层厚随年龄增长可能出现生理性变化，也与长期血压、血脂、血糖、吸烟等血管负荷背景相关；它提供的是管壁早期结构的无创观察线索。"
+        ],
+        "cannotConclude": "单凭「颈动脉内中膜增厚」不能判断已经发生血管堵塞、管腔狭窄或中风风险高低，也不直接说明是否需要服药。",
+        "doctorContext": "医生作个体判断通常还需结合超声报告中的血流速度、是否存在伴随斑块，以及血压、血脂（如 LDL-C）、血糖和既往病史整体评估，请结合原报告建议向医生咨询。",
+        "comparisonId": "carotid-wall",
+        "sourceIds": [
+          "mannheim-imt",
+          "doppler",
+          "athero-diag"
+        ],
+        "questionIds": [
+          "q-carotid-flow",
+          "q-carotid-factors",
+          "q-general-past"
+        ],
+        "exactAliases": [
+          "颈动脉内膜中层增厚",
+          "颈动脉IMT增厚"
+        ]
+      },
+      {
+        "id": "carotid-plaque",
+        "term": "颈动脉斑块",
+        "topicId": "carotid-ultrasound",
+        "examType": "血管多普勒超声",
+        "organ": "颈部大动脉管壁",
+        "observing": "观察颈动脉管壁局部是否有脂质、纤维组织或钙质沉积并向管腔局限性隆起。",
+        "aliases": [
+          "颈动脉斑块",
+          "颈动脉粥样硬化斑块",
+          "动脉斑块",
+          "低回声斑块",
+          "强回声斑块"
+        ],
+        "exactScopeNote": "仅指管壁局部隆起结构，与整体层厚变化的「内中膜增厚」不同；有斑块本身不等于管腔已经明显变窄。",
+        "diagramKey": "single-carotid-plaque",
+        "paragraphs": [
+          "当脂质、纤维组织或钙质在颈动脉管壁局部聚积、形成局限性增厚或向管腔内隆起时，超声报告会记录为「颈动脉斑块」。它与管壁整体平滑变厚的「内中膜增厚」是不同的超声描述对象。",
+          "超声报告通常还会写到斑块的位置、大小、回声特点（如强回声、等回声、低回声或混合回声）以及彩色多普勒测得的血流速度。不同斑块占管腔的比例和内部成分差异很大，单看「斑块」二字无法判断血流是否受阻。"
+        ],
+        "cannotConclude": "单凭「颈动脉斑块」四个字，不能判断血管是否已经明显狭窄、斑块是否稳定，也不能据此自行推断个人卒中风险或决定用药。",
+        "doctorContext": "医生作个体判断通常还需结合报告中管腔狭窄与血流速度描述、斑块回声与表面形态，以及同一份报告里的血压、血脂、血糖和既往病史综合分析，请结合原报告建议向医生咨询。",
+        "comparisonId": "carotid-wall",
+        "sourceIds": [
+          "mannheim-imt",
+          "carotid",
+          "carotid-ency",
+          "athero"
+        ],
+        "questionIds": [
+          "q-carotid-flow",
+          "q-carotid-factors",
+          "q-general-past"
+        ],
+        "exactAliases": [
+          "颈动脉粥样硬化斑块"
+        ]
+      }
+    ],
+    "comparisons": [
+      {
+        "id": "carotid-wall",
+        "title": "概念对照：颈动脉内中膜增厚 vs 颈动脉斑块",
+        "termIds": [
+          "carotid-imt-thickening",
+          "carotid-plaque"
+        ],
+        "diagramKey": "carotid-wall",
+        "summary": "内中膜增厚描述颈动脉管壁的厚度变化。斑块描述管壁局部向管腔内隆起。仅凭这两个词看不出管腔变窄了多少。",
+        "rows": [
+          {
+            "dimension": "超声观察形态",
+            "left": "在无斑块的平滑管壁段测量内膜与中膜合并厚度（IMT），表现为整体层厚增宽。",
+            "right": "管壁局部形成局限性增厚或向管腔内隆起的结构，可伴不同回声特征。"
+          },
+          {
+            "dimension": "是否等同于血管狭窄",
+            "left": "不等同。仅描述管壁层厚，不直接表示血流通道变窄。",
+            "right": "不等同。是否存在管腔狭窄及狭窄程度，需另看管腔比例与多普勒血流速度。"
+          },
+          {
+            "dimension": "读报告时的关注重点",
+            "left": "关注是否为早期管壁变化，并结合血压、血脂、血糖等整体代谢背景。",
+            "right": "除代谢背景外，还需结合报告里斑块的位置、大小、回声特点与血流是否通畅。"
+          }
+        ],
+        "boundaryNote": "本对照仅解释超声术语的形态区别，不代表个人风险分层，也不作为是否需要服药的依据。",
+        "topicId": "carotid-ultrasound",
+        "sourceIds": [
+          "mannheim-imt",
+          "doppler",
+          "carotid",
+          "athero"
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "id": "q-carotid-flow",
+        "text": "这份颈动脉超声里，管腔是否通畅、血流速度和形态描述具体提示什么？",
+        "termIds": [
+          "carotid-imt-thickening",
+          "carotid-plaque"
+        ],
+        "sourceIds": [
+          "mannheim-imt",
+          "doppler",
+          "athero-diag",
+          "carotid",
+          "carotid-ency",
+          "athero"
+        ]
+      },
+      {
+        "id": "q-carotid-factors",
+        "text": "如果已有血压、血脂或血糖记录，这些资料如何帮助理解本次超声结果？",
+        "termIds": [
+          "carotid-imt-thickening",
+          "carotid-plaque"
+        ],
+        "sourceIds": [
+          "mannheim-imt",
+          "doppler",
+          "athero-diag",
+          "carotid",
+          "carotid-ency",
+          "athero"
+        ]
+      },
+      {
+        "id": "q-general-past",
+        "text": "如果已有往年的检查报告，哪些记录能帮助理解这次的结果？",
+        "termIds": [
+          "carotid-imt-thickening",
+          "carotid-plaque"
+        ],
+        "sourceIds": [
+          "mannheim-imt",
+          "doppler",
+          "athero-diag",
+          "carotid",
+          "carotid-ency",
+          "athero"
+        ]
+      }
+    ],
+    "samples": [
+      {
+        "id": "carotid-wall",
+        "comparisonId": "carotid-wall",
+        "title": "颈动脉管壁对照：内中膜增厚 vs 颈动脉斑块",
+        "subtitle": "颈动脉内中膜增厚和斑块有什么区别？",
+        "termIds": [
+          "carotid-imt-thickening",
+          "carotid-plaque"
+        ],
+        "questionIds": [
+          "q-carotid-flow",
+          "q-carotid-factors"
+        ]
+      }
+    ],
+    "hints": [
+      {
+        "triggers": [
+          "颈动脉",
+          "动脉硬化",
+          "颈部超声"
+        ],
+        "excludeExact": [
+          "颈动脉内中膜增厚",
+          "颈动脉斑块"
+        ],
+        "title": "请核对报告写的是「内中膜增厚」还是「斑块」",
+        "message": "「内中膜增厚」指管壁整体层厚变宽，「颈动脉斑块」指局部向管腔隆起，不能默认合并为一个选项。请按原报告逐项勾选。",
+        "candidateIds": [
+          "carotid-imt-thickening",
+          "carotid-plaque"
+        ]
+      }
+    ],
+    "materials": [
+      {
+        "id": "original-report",
+        "title": "完整原报告",
+        "detail": "带上本次完整体检报告或检查图文单，避免只转述单个结论词而缺少参考区间与附注。"
+      },
+      {
+        "id": "past-reports",
+        "title": "已有的相关既往报告",
+        "detail": "若手头有往年同项目报告或病理单，可一并带上方便医生对比变化趋势。"
+      },
+      {
+        "id": "medication-list",
+        "title": "可自行准备的常用药清单",
+        "detail": "记录目前长期服用的处方药、止痛药或补充剂名称，便于医生排除检查干扰或整体评估。"
+      }
+    ],
+    "diagrams": [
+      {
+        "id": "carotid-wall",
+        "title": "颈动脉管壁概念示意：正常三层管壁、内中膜整体增厚与局部斑块隆起",
+        "caption": "内中膜增厚描述管壁层厚整体变宽，斑块描述局部沉积向管腔隆起，两者均不等同于管腔明显狭窄。",
+        "simplification": "图为超声管壁结构概念剖面，未按真实毫米比例绘制，不含狭窄百分比分级标准。",
+        "legend": [
+          {
+            "label": "内中膜增厚（IMT）",
+            "text": "在无斑块的平滑段测量内膜 + 中膜整体厚度，属于层厚变化，未形成局限凸起。"
+          },
+          {
+            "label": "颈动脉斑块",
+            "text": "管壁局部脂质/钙质等沉积并向管腔隆起；血流是否受阻需另看狭窄与流速描述。"
+          }
+        ],
+        "svg": {
+          "tag": "svg",
+          "attrs": {
+            "viewBox": "0 0 640 230",
+            "role": "img",
+            "aria-label": "颈动脉管壁概念示意：正常三层管壁、内中膜整体增厚与局部斑块隆起",
+            "className": "coread-svg"
+          },
+          "children": [
+            {
+              "tag": "title",
+              "attrs": {},
+              "children": [
+                "颈动脉管壁概念示意：正常三层管壁、内中膜整体增厚与局部斑块隆起"
+              ]
+            },
+            {
+              "tag": "desc",
+              "attrs": {},
+              "children": [
+                "三幅并列纵切面概念图：左为正常光滑三层管壁，中为内中膜均匀变厚但无局部凸起，右为局部斑块向管腔隆起且血流通道仍需另看狭窄与流速。"
+              ]
+            },
+            {
+              "tag": "rect",
+              "attrs": {
+                "x": "0",
+                "y": "0",
+                "width": "640",
+                "height": "230",
+                "rx": "12",
+                "fill": "#F8FAFC"
+              },
+              "children": []
+            },
+            {
+              "tag": "g",
+              "attrs": {
+                "transform": "translate(20, 20)"
+              },
+              "children": [
+                {
+                  "tag": "rect",
+                  "attrs": {
+                    "x": "0",
+                    "y": "0",
+                    "width": "186",
+                    "height": "190",
+                    "rx": "10",
+                    "fill": "#FFFFFF",
+                    "stroke": "#E2E8F0"
+                  },
+                  "children": []
+                },
+                {
+                  "tag": "text",
+                  "attrs": {
+                    "x": "93",
+                    "y": "26",
+                    "textAnchor": "middle",
+                    "fill": "#475569",
+                    "fontSize": "13",
+                    "fontWeight": "700"
+                  },
+                  "children": [
+                    "1. 平滑管壁参照"
+                  ]
+                },
+                {
+                  "tag": "rect",
+                  "attrs": {
+                    "x": "18",
+                    "y": "48",
+                    "width": "150",
+                    "height": "14",
+                    "fill": "#CBD5E1",
+                    "rx": "2"
+                  },
+                  "children": []
+                },
+                {
+                  "tag": "rect",
+                  "attrs": {
+                    "x": "18",
+                    "y": "62",
+                    "width": "150",
+                    "height": "72",
+                    "fill": "#F0FDFA"
+                  },
+                  "children": []
+                },
+                {
+                  "tag": "rect",
+                  "attrs": {
+                    "x": "18",
+                    "y": "134",
+                    "width": "150",
+                    "height": "14",
+                    "fill": "#CBD5E1",
+                    "rx": "2"
+                  },
+                  "children": []
+                },
+                {
+                  "tag": "line",
+                  "attrs": {
+                    "x1": "34",
+                    "y1": "98",
+                    "x2": "152",
+                    "y2": "98",
+                    "stroke": "#0F766E",
+                    "strokeWidth": "2.2"
+                  },
+                  "children": []
+                },
+                {
+                  "tag": "polygon",
+                  "attrs": {
+                    "points": "152,93 162,98 152,103",
+                    "fill": "#0F766E"
+                  },
+                  "children": []
+                },
+                {
+                  "tag": "text",
+                  "attrs": {
+                    "x": "93",
+                    "y": "88",
+                    "textAnchor": "middle",
+                    "fill": "#0F766E",
+                    "fontSize": "11.5"
+                  },
+                  "children": [
+                    "管腔血流通道"
+                  ]
+                },
+                {
+                  "tag": "text",
+                  "attrs": {
+                    "x": "93",
+                    "y": "172",
+                    "textAnchor": "middle",
+                    "fill": "#64748B",
+                    "fontSize": "11.5"
+                  },
+                  "children": [
+                    "内膜+中膜平整较薄"
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "g",
+              "attrs": {
+                "transform": "translate(227, 20)"
+              },
+              "children": [
+                {
+                  "tag": "rect",
+                  "attrs": {
+                    "x": "0",
+                    "y": "0",
+                    "width": "186",
+                    "height": "190",
+                    "rx": "10",
+                    "fill": "#FFFFFF",
+                    "stroke": "#0F766E",
+                    "strokeWidth": "1.5"
+                  },
+                  "children": []
+                },
+                {
+                  "tag": "text",
+                  "attrs": {
+                    "x": "93",
+                    "y": "26",
+                    "textAnchor": "middle",
+                    "fill": "#0F766E",
+                    "fontSize": "13",
+                    "fontWeight": "700"
+                  },
+                  "children": [
+                    "2. 内中膜增厚（IMT）"
+                  ]
+                },
+                {
+                  "tag": "rect",
+                  "attrs": {
+                    "x": "18",
+                    "y": "48",
+                    "width": "150",
+                    "height": "24",
+                    "fill": "#99F6E4",
+                    "rx": "2"
+                  },
+                  "children": []
+                },
+                {
+                  "tag": "rect",
+                  "attrs": {
+                    "x": "18",
+                    "y": "72",
+                    "width": "150",
+                    "height": "52",
+                    "fill": "#F0FDFA"
+                  },
+                  "children": []
+                },
+                {
+                  "tag": "rect",
+                  "attrs": {
+                    "x": "18",
+                    "y": "124",
+                    "width": "150",
+                    "height": "24",
+                    "fill": "#99F6E4",
+                    "rx": "2"
+                  },
+                  "children": []
+                },
+                {
+                  "tag": "line",
+                  "attrs": {
+                    "x1": "34",
+                    "y1": "98",
+                    "x2": "152",
+                    "y2": "98",
+                    "stroke": "#0F766E",
+                    "strokeWidth": "2.2"
+                  },
+                  "children": []
+                },
+                {
+                  "tag": "polygon",
+                  "attrs": {
+                    "points": "152,93 162,98 152,103",
+                    "fill": "#0F766E"
+                  },
+                  "children": []
+                },
+                {
+                  "tag": "text",
+                  "attrs": {
+                    "x": "93",
+                    "y": "64",
+                    "textAnchor": "middle",
+                    "fill": "#115E59",
+                    "fontSize": "11"
+                  },
+                  "children": [
+                    "管壁整体层厚增宽"
+                  ]
+                },
+                {
+                  "tag": "text",
+                  "attrs": {
+                    "x": "93",
+                    "y": "172",
+                    "textAnchor": "middle",
+                    "fill": "#0F172A",
+                    "fontSize": "11.5"
+                  },
+                  "children": [
+                    "弥漫均匀变厚，无局部凸起"
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "g",
+              "attrs": {
+                "transform": "translate(434, 20)"
+              },
+              "children": [
+                {
+                  "tag": "rect",
+                  "attrs": {
+                    "x": "0",
+                    "y": "0",
+                    "width": "186",
+                    "height": "190",
+                    "rx": "10",
+                    "fill": "#FFFFFF",
+                    "stroke": "#B45309",
+                    "strokeWidth": "1.5"
+                  },
+                  "children": []
+                },
+                {
+                  "tag": "text",
+                  "attrs": {
+                    "x": "93",
+                    "y": "26",
+                    "textAnchor": "middle",
+                    "fill": "#B45309",
+                    "fontSize": "13",
+                    "fontWeight": "700"
+                  },
+                  "children": [
+                    "3. 颈动脉斑块"
+                  ]
+                },
+                {
+                  "tag": "rect",
+                  "attrs": {
+                    "x": "18",
+                    "y": "48",
+                    "width": "150",
+                    "height": "16",
+                    "fill": "#CBD5E1",
+                    "rx": "2"
+                  },
+                  "children": []
+                },
+                {
+                  "tag": "rect",
+                  "attrs": {
+                    "x": "18",
+                    "y": "64",
+                    "width": "150",
+                    "height": "68",
+                    "fill": "#F0FDFA"
+                  },
+                  "children": []
+                },
+                {
+                  "tag": "rect",
+                  "attrs": {
+                    "x": "18",
+                    "y": "132",
+                    "width": "150",
+                    "height": "16",
+                    "fill": "#CBD5E1",
+                    "rx": "2"
+                  },
+                  "children": []
+                },
+                {
+                  "tag": "path",
+                  "attrs": {
+                    "d": "M50 132 Q93 92 136 132 Z",
+                    "fill": "#FDE68A",
+                    "stroke": "#B45309",
+                    "strokeWidth": "1.8"
+                  },
+                  "children": []
+                },
+                {
+                  "tag": "path",
+                  "attrs": {
+                    "d": "M30 88 Q93 80 152 88",
+                    "fill": "none",
+                    "stroke": "#0F766E",
+                    "strokeWidth": "2.2"
+                  },
+                  "children": []
+                },
+                {
+                  "tag": "polygon",
+                  "attrs": {
+                    "points": "152,83 162,88 152,93",
+                    "fill": "#0F766E"
+                  },
+                  "children": []
+                },
+                {
+                  "tag": "text",
+                  "attrs": {
+                    "x": "93",
+                    "y": "124",
+                    "textAnchor": "middle",
+                    "fill": "#92400E",
+                    "fontSize": "11",
+                    "fontWeight": "700"
+                  },
+                  "children": [
+                    "局部隆起"
+                  ]
+                },
+                {
+                  "tag": "text",
+                  "attrs": {
+                    "x": "93",
+                    "y": "172",
+                    "textAnchor": "middle",
+                    "fill": "#0F172A",
+                    "fontSize": "11.5"
+                  },
+                  "children": [
+                    "局限凸入，需另看狭窄与流速"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "sourceIds": [
+          "mannheim-imt",
+          "doppler",
+          "athero-diag",
+          "carotid",
+          "carotid-ency",
+          "athero"
+        ],
+        "panels": [
+          {
+            "title": "1. 平滑管壁参照",
+            "notes": [
+              "管腔血流通道",
+              "内膜+中膜平整较薄"
+            ],
+            "svg": {
+              "tag": "svg",
+              "attrs": {
+                "viewBox": "0 0 186 156",
+                "role": "img",
+                "aria-label": "1. 平滑管壁参照",
+                "className": "coread-svg"
+              },
+              "children": [
+                {
+                  "tag": "title",
+                  "attrs": {},
+                  "children": [
+                    "1. 平滑管壁参照"
+                  ]
+                },
+                {
+                  "tag": "g",
+                  "attrs": {},
+                  "children": [
+                    {
+                      "tag": "rect",
+                      "attrs": {
+                        "x": "18",
+                        "y": "48",
+                        "width": "150",
+                        "height": "14",
+                        "fill": "#CBD5E1",
+                        "rx": "2"
+                      },
+                      "children": []
+                    },
+                    {
+                      "tag": "rect",
+                      "attrs": {
+                        "x": "18",
+                        "y": "62",
+                        "width": "150",
+                        "height": "72",
+                        "fill": "#F0FDFA"
+                      },
+                      "children": []
+                    },
+                    {
+                      "tag": "rect",
+                      "attrs": {
+                        "x": "18",
+                        "y": "134",
+                        "width": "150",
+                        "height": "14",
+                        "fill": "#CBD5E1",
+                        "rx": "2"
+                      },
+                      "children": []
+                    },
+                    {
+                      "tag": "line",
+                      "attrs": {
+                        "x1": "34",
+                        "y1": "98",
+                        "x2": "152",
+                        "y2": "98",
+                        "stroke": "#0F766E",
+                        "strokeWidth": "2.2"
+                      },
+                      "children": []
+                    },
+                    {
+                      "tag": "polygon",
+                      "attrs": {
+                        "points": "152,93 162,98 152,103",
+                        "fill": "#0F766E"
+                      },
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "title": "2. 内中膜增厚（IMT）",
+            "notes": [
+              "管壁整体层厚增宽",
+              "弥漫均匀变厚，无局部凸起"
+            ],
+            "svg": {
+              "tag": "svg",
+              "attrs": {
+                "viewBox": "0 0 186 156",
+                "role": "img",
+                "aria-label": "2. 内中膜增厚（IMT）",
+                "className": "coread-svg"
+              },
+              "children": [
+                {
+                  "tag": "title",
+                  "attrs": {},
+                  "children": [
+                    "2. 内中膜增厚（IMT）"
+                  ]
+                },
+                {
+                  "tag": "g",
+                  "attrs": {},
+                  "children": [
+                    {
+                      "tag": "rect",
+                      "attrs": {
+                        "x": "18",
+                        "y": "48",
+                        "width": "150",
+                        "height": "24",
+                        "fill": "#99F6E4",
+                        "rx": "2"
+                      },
+                      "children": []
+                    },
+                    {
+                      "tag": "rect",
+                      "attrs": {
+                        "x": "18",
+                        "y": "72",
+                        "width": "150",
+                        "height": "52",
+                        "fill": "#F0FDFA"
+                      },
+                      "children": []
+                    },
+                    {
+                      "tag": "rect",
+                      "attrs": {
+                        "x": "18",
+                        "y": "124",
+                        "width": "150",
+                        "height": "24",
+                        "fill": "#99F6E4",
+                        "rx": "2"
+                      },
+                      "children": []
+                    },
+                    {
+                      "tag": "line",
+                      "attrs": {
+                        "x1": "34",
+                        "y1": "98",
+                        "x2": "152",
+                        "y2": "98",
+                        "stroke": "#0F766E",
+                        "strokeWidth": "2.2"
+                      },
+                      "children": []
+                    },
+                    {
+                      "tag": "polygon",
+                      "attrs": {
+                        "points": "152,93 162,98 152,103",
+                        "fill": "#0F766E"
+                      },
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "title": "3. 颈动脉斑块",
+            "notes": [
+              "局部隆起",
+              "局限凸入，需另看狭窄与流速"
+            ],
+            "svg": {
+              "tag": "svg",
+              "attrs": {
+                "viewBox": "0 0 186 156",
+                "role": "img",
+                "aria-label": "3. 颈动脉斑块",
+                "className": "coread-svg"
+              },
+              "children": [
+                {
+                  "tag": "title",
+                  "attrs": {},
+                  "children": [
+                    "3. 颈动脉斑块"
+                  ]
+                },
+                {
+                  "tag": "g",
+                  "attrs": {},
+                  "children": [
+                    {
+                      "tag": "rect",
+                      "attrs": {
+                        "x": "18",
+                        "y": "48",
+                        "width": "150",
+                        "height": "16",
+                        "fill": "#CBD5E1",
+                        "rx": "2"
+                      },
+                      "children": []
+                    },
+                    {
+                      "tag": "rect",
+                      "attrs": {
+                        "x": "18",
+                        "y": "64",
+                        "width": "150",
+                        "height": "68",
+                        "fill": "#F0FDFA"
+                      },
+                      "children": []
+                    },
+                    {
+                      "tag": "rect",
+                      "attrs": {
+                        "x": "18",
+                        "y": "132",
+                        "width": "150",
+                        "height": "16",
+                        "fill": "#CBD5E1",
+                        "rx": "2"
+                      },
+                      "children": []
+                    },
+                    {
+                      "tag": "path",
+                      "attrs": {
+                        "d": "M50 132 Q93 92 136 132 Z",
+                        "fill": "#FDE68A",
+                        "stroke": "#B45309",
+                        "strokeWidth": "1.8"
+                      },
+                      "children": []
+                    },
+                    {
+                      "tag": "path",
+                      "attrs": {
+                        "d": "M30 88 Q93 80 152 88",
+                        "fill": "none",
+                        "stroke": "#0F766E",
+                        "strokeWidth": "2.2"
+                      },
+                      "children": []
+                    },
+                    {
+                      "tag": "polygon",
+                      "attrs": {
+                        "points": "152,83 162,88 152,93",
+                        "fill": "#0F766E"
+                      },
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "single-carotid-imt-thickening",
+        "title": "颈动脉内中膜增厚：概念示意",
+        "caption": "超声测量颈动脉管壁最内层（内膜）与中间层（中膜）合并后的整体厚度（IMT）是否较常见薄壁状态增厚。",
+        "simplification": "图为超声管壁结构概念剖面，未按真实毫米比例绘制，不含狭窄百分比分级标准。",
+        "legend": [
+          {
+            "label": "内中膜增厚（IMT）",
+            "text": "在无斑块的平滑段测量内膜 + 中膜整体厚度，属于层厚变化，未形成局限凸起。"
+          }
+        ],
+        "svg": {
+          "tag": "svg",
+          "attrs": {
+            "viewBox": "0 0 218 222",
+            "role": "img",
+            "aria-label": "颈动脉内中膜增厚：概念示意",
+            "className": "coread-svg"
+          },
+          "children": [
+            {
+              "tag": "title",
+              "attrs": {},
+              "children": [
+                "颈动脉内中膜增厚：概念示意"
+              ]
+            },
+            {
+              "tag": "desc",
+              "attrs": {},
+              "children": [
+                "超声测量颈动脉管壁最内层（内膜）与中间层（中膜）合并后的整体厚度（IMT）是否较常见薄壁状态增厚。"
+              ]
+            },
+            {
+              "tag": "g",
+              "attrs": {
+                "transform": "translate(16, 16)"
+              },
+              "children": [
+                {
+                  "tag": "rect",
+                  "attrs": {
+                    "x": "0",
+                    "y": "0",
+                    "width": "186",
+                    "height": "190",
+                    "rx": "10",
+                    "fill": "#FFFFFF",
+                    "stroke": "#0F766E",
+                    "strokeWidth": "1.5"
+                  },
+                  "children": []
+                },
+                {
+                  "tag": "text",
+                  "attrs": {
+                    "x": "93",
+                    "y": "26",
+                    "textAnchor": "middle",
+                    "fill": "#0F766E",
+                    "fontSize": "13",
+                    "fontWeight": "700"
+                  },
+                  "children": [
+                    "2. 内中膜增厚（IMT）"
+                  ]
+                },
+                {
+                  "tag": "rect",
+                  "attrs": {
+                    "x": "18",
+                    "y": "48",
+                    "width": "150",
+                    "height": "24",
+                    "fill": "#99F6E4",
+                    "rx": "2"
+                  },
+                  "children": []
+                },
+                {
+                  "tag": "rect",
+                  "attrs": {
+                    "x": "18",
+                    "y": "72",
+                    "width": "150",
+                    "height": "52",
+                    "fill": "#F0FDFA"
+                  },
+                  "children": []
+                },
+                {
+                  "tag": "rect",
+                  "attrs": {
+                    "x": "18",
+                    "y": "124",
+                    "width": "150",
+                    "height": "24",
+                    "fill": "#99F6E4",
+                    "rx": "2"
+                  },
+                  "children": []
+                },
+                {
+                  "tag": "line",
+                  "attrs": {
+                    "x1": "34",
+                    "y1": "98",
+                    "x2": "152",
+                    "y2": "98",
+                    "stroke": "#0F766E",
+                    "strokeWidth": "2.2"
+                  },
+                  "children": []
+                },
+                {
+                  "tag": "polygon",
+                  "attrs": {
+                    "points": "152,93 162,98 152,103",
+                    "fill": "#0F766E"
+                  },
+                  "children": []
+                },
+                {
+                  "tag": "text",
+                  "attrs": {
+                    "x": "93",
+                    "y": "64",
+                    "textAnchor": "middle",
+                    "fill": "#115E59",
+                    "fontSize": "11"
+                  },
+                  "children": [
+                    "管壁整体层厚增宽"
+                  ]
+                },
+                {
+                  "tag": "text",
+                  "attrs": {
+                    "x": "93",
+                    "y": "172",
+                    "textAnchor": "middle",
+                    "fill": "#0F172A",
+                    "fontSize": "11.5"
+                  },
+                  "children": [
+                    "弥漫均匀变厚，无局部凸起"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "sourceIds": [
+          "mannheim-imt",
+          "doppler",
+          "athero-diag"
+        ],
+        "panels": [
+          {
+            "title": "2. 内中膜增厚（IMT）",
+            "notes": [
+              "管壁整体层厚增宽",
+              "弥漫均匀变厚，无局部凸起"
+            ],
+            "svg": {
+              "tag": "svg",
+              "attrs": {
+                "viewBox": "0 0 186 156",
+                "role": "img",
+                "aria-label": "2. 内中膜增厚（IMT）",
+                "className": "coread-svg"
+              },
+              "children": [
+                {
+                  "tag": "title",
+                  "attrs": {},
+                  "children": [
+                    "2. 内中膜增厚（IMT）"
+                  ]
+                },
+                {
+                  "tag": "g",
+                  "attrs": {},
+                  "children": [
+                    {
+                      "tag": "rect",
+                      "attrs": {
+                        "x": "18",
+                        "y": "48",
+                        "width": "150",
+                        "height": "24",
+                        "fill": "#99F6E4",
+                        "rx": "2"
+                      },
+                      "children": []
+                    },
+                    {
+                      "tag": "rect",
+                      "attrs": {
+                        "x": "18",
+                        "y": "72",
+                        "width": "150",
+                        "height": "52",
+                        "fill": "#F0FDFA"
+                      },
+                      "children": []
+                    },
+                    {
+                      "tag": "rect",
+                      "attrs": {
+                        "x": "18",
+                        "y": "124",
+                        "width": "150",
+                        "height": "24",
+                        "fill": "#99F6E4",
+                        "rx": "2"
+                      },
+                      "children": []
+                    },
+                    {
+                      "tag": "line",
+                      "attrs": {
+                        "x1": "34",
+                        "y1": "98",
+                        "x2": "152",
+                        "y2": "98",
+                        "stroke": "#0F766E",
+                        "strokeWidth": "2.2"
+                      },
+                      "children": []
+                    },
+                    {
+                      "tag": "polygon",
+                      "attrs": {
+                        "points": "152,93 162,98 152,103",
+                        "fill": "#0F766E"
+                      },
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "single-carotid-plaque",
+        "title": "颈动脉斑块：概念示意",
+        "caption": "观察颈动脉管壁局部是否有脂质、纤维组织或钙质沉积并向管腔局限性隆起。",
+        "simplification": "图为超声管壁结构概念剖面，未按真实毫米比例绘制，不含狭窄百分比分级标准。",
+        "legend": [
+          {
+            "label": "颈动脉斑块",
+            "text": "管壁局部脂质/钙质等沉积并向管腔隆起；血流是否受阻需另看狭窄与流速描述。"
+          }
+        ],
+        "svg": {
+          "tag": "svg",
+          "attrs": {
+            "viewBox": "0 0 218 222",
+            "role": "img",
+            "aria-label": "颈动脉斑块：概念示意",
+            "className": "coread-svg"
+          },
+          "children": [
+            {
+              "tag": "title",
+              "attrs": {},
+              "children": [
+                "颈动脉斑块：概念示意"
+              ]
+            },
+            {
+              "tag": "desc",
+              "attrs": {},
+              "children": [
+                "观察颈动脉管壁局部是否有脂质、纤维组织或钙质沉积并向管腔局限性隆起。"
+              ]
+            },
+            {
+              "tag": "g",
+              "attrs": {
+                "transform": "translate(16, 16)"
+              },
+              "children": [
+                {
+                  "tag": "rect",
+                  "attrs": {
+                    "x": "0",
+                    "y": "0",
+                    "width": "186",
+                    "height": "190",
+                    "rx": "10",
+                    "fill": "#FFFFFF",
+                    "stroke": "#B45309",
+                    "strokeWidth": "1.5"
+                  },
+                  "children": []
+                },
+                {
+                  "tag": "text",
+                  "attrs": {
+                    "x": "93",
+                    "y": "26",
+                    "textAnchor": "middle",
+                    "fill": "#B45309",
+                    "fontSize": "13",
+                    "fontWeight": "700"
+                  },
+                  "children": [
+                    "3. 颈动脉斑块"
+                  ]
+                },
+                {
+                  "tag": "rect",
+                  "attrs": {
+                    "x": "18",
+                    "y": "48",
+                    "width": "150",
+                    "height": "16",
+                    "fill": "#CBD5E1",
+                    "rx": "2"
+                  },
+                  "children": []
+                },
+                {
+                  "tag": "rect",
+                  "attrs": {
+                    "x": "18",
+                    "y": "64",
+                    "width": "150",
+                    "height": "68",
+                    "fill": "#F0FDFA"
+                  },
+                  "children": []
+                },
+                {
+                  "tag": "rect",
+                  "attrs": {
+                    "x": "18",
+                    "y": "132",
+                    "width": "150",
+                    "height": "16",
+                    "fill": "#CBD5E1",
+                    "rx": "2"
+                  },
+                  "children": []
+                },
+                {
+                  "tag": "path",
+                  "attrs": {
+                    "d": "M50 132 Q93 92 136 132 Z",
+                    "fill": "#FDE68A",
+                    "stroke": "#B45309",
+                    "strokeWidth": "1.8"
+                  },
+                  "children": []
+                },
+                {
+                  "tag": "path",
+                  "attrs": {
+                    "d": "M30 88 Q93 80 152 88",
+                    "fill": "none",
+                    "stroke": "#0F766E",
+                    "strokeWidth": "2.2"
+                  },
+                  "children": []
+                },
+                {
+                  "tag": "polygon",
+                  "attrs": {
+                    "points": "152,83 162,88 152,93",
+                    "fill": "#0F766E"
+                  },
+                  "children": []
+                },
+                {
+                  "tag": "text",
+                  "attrs": {
+                    "x": "93",
+                    "y": "124",
+                    "textAnchor": "middle",
+                    "fill": "#92400E",
+                    "fontSize": "11",
+                    "fontWeight": "700"
+                  },
+                  "children": [
+                    "局部隆起"
+                  ]
+                },
+                {
+                  "tag": "text",
+                  "attrs": {
+                    "x": "93",
+                    "y": "172",
+                    "textAnchor": "middle",
+                    "fill": "#0F172A",
+                    "fontSize": "11.5"
+                  },
+                  "children": [
+                    "局限凸入，需另看狭窄与流速"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "sourceIds": [
+          "mannheim-imt",
+          "carotid",
+          "carotid-ency",
+          "athero"
+        ],
+        "panels": [
+          {
+            "title": "3. 颈动脉斑块",
+            "notes": [
+              "局部隆起",
+              "局限凸入，需另看狭窄与流速"
+            ],
+            "svg": {
+              "tag": "svg",
+              "attrs": {
+                "viewBox": "0 0 186 156",
+                "role": "img",
+                "aria-label": "3. 颈动脉斑块",
+                "className": "coread-svg"
+              },
+              "children": [
+                {
+                  "tag": "title",
+                  "attrs": {},
+                  "children": [
+                    "3. 颈动脉斑块"
+                  ]
+                },
+                {
+                  "tag": "g",
+                  "attrs": {},
+                  "children": [
+                    {
+                      "tag": "rect",
+                      "attrs": {
+                        "x": "18",
+                        "y": "48",
+                        "width": "150",
+                        "height": "16",
+                        "fill": "#CBD5E1",
+                        "rx": "2"
+                      },
+                      "children": []
+                    },
+                    {
+                      "tag": "rect",
+                      "attrs": {
+                        "x": "18",
+                        "y": "64",
+                        "width": "150",
+                        "height": "68",
+                        "fill": "#F0FDFA"
+                      },
+                      "children": []
+                    },
+                    {
+                      "tag": "rect",
+                      "attrs": {
+                        "x": "18",
+                        "y": "132",
+                        "width": "150",
+                        "height": "16",
+                        "fill": "#CBD5E1",
+                        "rx": "2"
+                      },
+                      "children": []
+                    },
+                    {
+                      "tag": "path",
+                      "attrs": {
+                        "d": "M50 132 Q93 92 136 132 Z",
+                        "fill": "#FDE68A",
+                        "stroke": "#B45309",
+                        "strokeWidth": "1.8"
+                      },
+                      "children": []
+                    },
+                    {
+                      "tag": "path",
+                      "attrs": {
+                        "d": "M30 88 Q93 80 152 88",
+                        "fill": "none",
+                        "stroke": "#0F766E",
+                        "strokeWidth": "2.2"
+                      },
+                      "children": []
+                    },
+                    {
+                      "tag": "polygon",
+                      "attrs": {
+                        "points": "152,83 162,88 152,93",
+                        "fill": "#0F766E"
+                      },
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  }
 }

@@ -19,10 +19,15 @@ const readCoReadSearch = async (props: Props) => {
   const sp = props.searchParams ? await props.searchParams : undefined;
   if (!sp) return '';
   const params = new URLSearchParams();
-  for (const key of ['terms', 'compare', 'q', 'sample']) {
-    const raw = sp[key];
+  for (const [key, raw] of Object.entries(sp)) {
+    if (!['terms', 'compare', 'q', 'sample', 'check'].includes(key)) {
+      params.set('invalid', '1');
+      continue;
+    }
     const first = Array.isArray(raw) ? raw[0] : raw;
-    if (typeof first === 'string') params.set(key, first.slice(0, 300));
+    if (typeof first !== 'string') continue;
+    if (Array.isArray(raw) || first.length > 300) params.set('invalid', '1');
+    params.set(key, first.slice(0, 300));
   }
   const str = params.toString();
   return str ? `?${str}` : '';

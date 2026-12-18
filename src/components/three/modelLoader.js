@@ -44,29 +44,6 @@ export async function loadAnatomicalGLB(url) {
 }
 
 /**
- * Computes bounding box of an object and returns a wrapper group normalized
- * so the object is centered at origin and scaled to fit `targetSize` max dimension.
- */
-export function normalizeModelToUnit(THREE, obj, targetSize = 2.6) {
-  obj.updateMatrixWorld(true);
-  const box = new THREE.Box3().setFromObject(obj);
-  const center = new THREE.Vector3();
-  const size = new THREE.Vector3();
-  box.getCenter(center);
-  box.getSize(size);
-  const maxDim = Math.max(size.x, size.y, size.z) || 1;
-  const scale = targetSize / maxDim;
-
-  const wrapper = new THREE.Group();
-  obj.position.sub(center);
-  const inner = new THREE.Group();
-  inner.add(obj);
-  inner.scale.setScalar(scale);
-  wrapper.add(inner);
-  return { wrapper, inner, center, size, scale };
-}
-
-/**
  * Sculpts a smooth, anatomically curved butterfly thyroid gland (two tapered
  * teardrop lobes hugging the anterolateral trachea + curved ventral isthmus)
  * positioned in the shared HuBMAP anatomical coordinate frame.

@@ -161,6 +161,7 @@ export const Articles: CollectionConfig = {
       condition: (_: any, sibling: any) => sibling.kind !== 'organ',
       description: '每项需要 key、alt、图注、简化说明、来源编号和素材权利。自制示意图填写 attribution.kind=self-made 与 diagram 标识；第三方图片使用 /media/ 下已登记权利的 PNG。',
     } },
+    { name: 'coReading', label: '共读内容（JSON，可选）', type: 'json', admin: { condition: indicatorOnly, description: '词义、概念对照、问题、图示与来源随专题共同核对、审校和发布。修改任何共读内容都会改变审校指纹；旧发布版本不会自动获得新内容。' } },
     { name: 'learning', label: '互动学习脚本（JSON）', type: 'json', admin: { condition: (_: any, sibling: any) => sibling.kind === 'organ', description: '支持已登记的心脏循环与肺部气体交换类型；结构和步骤都必须使用本文已有来源编号。' } },
     { name: 'figure', label: '图解（JSON，可选）', type: 'json', admin: { condition: indicatorOnly, description: '仅接受 /media/ 下已登记权利的静态图（PNG）；必须填写替代文本、图注、简化说明和素材权利，并引用本文已有来源编号。未核对素材时不填写，页面保持纯文字。' } },
     { name: 'relatedOrgans', label: '关联器官', type: 'relationship', relationTo: 'articles', hasMany: true, filterOptions: { kind: { equals: 'organ' } } },

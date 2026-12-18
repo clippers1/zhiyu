@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Activity, Layers, SlidersHorizontal } from "lucide-react";
+import DiagramLabel from "./DiagramLabel";
 import { Citation } from "./ContentUI";
 import { KidneyFilterLab, ThyroidAxisLab, StoolFobtLab } from "./ExtraVisualLabs";
 import {
@@ -385,7 +385,7 @@ function PressurePulseLab({ detail }) {
 
   return (
     <div className="vlab-body">
-      <div className="vlab-pills" role="group" aria-label="切换血压机制观察点">
+      <div className="vlab-pills vlab-pills-grid" role="group" aria-label="切换血压机制观察点">
         {BP_MODES.map((m) => (
           <button
             key={m.id}
@@ -504,7 +504,7 @@ function LipidsTransportLab({ detail }) {
 
   return (
     <div className="vlab-body">
-      <div className="vlab-pills" role="group" aria-label="选择脂蛋白运输类型">
+      <div className="vlab-pills vlab-pills-grid" role="group" aria-label="选择脂蛋白运输类型">
         {LIPID_MODES.map((m) => (
           <button
             key={m.id}
@@ -608,7 +608,7 @@ function LiverPanelLab({ detail }) {
 
   return (
     <div className="vlab-body">
-      <div className="vlab-pills" role="group" aria-label="选择肝功能项目组">
+      <div className="vlab-pills vlab-pills-grid" role="group" aria-label="选择肝功能项目组">
         {LIVER_FAMILIES.map((f) => (
           <button
             key={f.id}
@@ -715,7 +715,7 @@ function GlucoseWindowsLab({ detail }) {
 
   return (
     <div className="vlab-body">
-      <div className="vlab-pills" role="group" aria-label="切换血糖时间窗">
+      <div className="vlab-pills vlab-pills-grid" role="group" aria-label="切换血糖时间窗">
         {GLUCOSE_WINDOWS.map((w) => (
           <button
             key={w.id}
@@ -841,7 +841,7 @@ function UltrasoundTierLab({ detail, isBreast }) {
 
   return (
     <div className="vlab-body">
-      <div className="vlab-pills" role="group" aria-label="切换超声形态描述词">
+      <div className="vlab-pills vlab-pills-grid" role="group" aria-label="切换超声形态描述词">
         {ECHO_FEATURES.map((f) => (
           <button
             key={f.id}
@@ -975,7 +975,7 @@ function CbcCellsLab({ detail }) {
 
   return (
     <div className="vlab-body">
-      <div className="vlab-pills" role="group" aria-label="选择血细胞类型">
+      <div className="vlab-pills vlab-pills-grid" role="group" aria-label="选择血细胞类型">
         {CBC_CELLS.map((c) => (
           <button
             key={c.id}
@@ -1077,22 +1077,34 @@ function CbcCellsLab({ detail }) {
 const URINE_LAYERS = [
   {
     id: "visual",
-    label: "第一层：外观观察",
+    num: "01",
+    shortLabel: "外观观察",
+    label: "第一层：外观物理观察",
     tag: "颜色与清澈度",
+    reportItems: ["颜色（COL）", "透明度 / 浊度", "尿比重（SG）"],
+    caution: "喝水少、晨尿浓缩、吃火龙果/甜菜或补维生素 B 族都可让尿色明显加深，单看颜色深黄不等于肾脏病变。",
     summary: "最直观的一层，看尿液颜色深浅和是否浑浊。喝水少、晨尿浓缩、吃特定食物或补充维生素 B 族都会让尿液明显偏黄，外观改变不一定等于肾脏生病。",
     sourceIds: ["urinalysis", "urine-color"],
   },
   {
     id: "dipstick",
-    label: "第二层：试纸化学检查",
-    tag: "尿蛋白 / 尿糖 / 尿潜血 / 酸碱度",
+    num: "02",
+    shortLabel: "试纸化学",
+    label: "第二层：试纸化学初筛",
+    tag: "色块快速反应",
+    reportItems: ["尿蛋白（PRO）", "尿潜血（BLD）", "尿糖（GLU）", "白细胞酯酶（LEU）", "酸碱度（pH）"],
+    caution: "试纸靠化学显色快速初筛：剧烈运动、发热、维生素 C 或经期污染都可能造成单次加号，潜血阳性不直接等同于镜下真有完整红细胞。",
     summary: "把化学试纸浸入尿样，通过色块反应快速筛查蛋白质、葡萄糖、潜血、白细胞酯酶和比重。剧烈运动、发热、留取不规范或经期污染都可能导致单次试纸出现加号。",
     sourceIds: ["urinalysis", "protein"],
   },
   {
     id: "microscope",
-    label: "第三层：显微镜沉渣检查",
-    tag: "直接辨认红白细胞与管型",
+    num: "03",
+    shortLabel: "显微镜沉渣",
+    label: "第三层：显微镜沉渣核实",
+    tag: "直接看清细胞与管型",
+    reportItems: ["镜检红细胞（RBC/HP）", "镜检白细胞（WBC/HP）", "管型（CAST）", "结晶 / 细菌"],
+    caution: "当试纸潜血出现加号但镜检红细胞为 0 时，往往提示游离血红蛋白或干扰物显色；沉渣镜检是帮医生分辨真假异常的关键复核。",
     summary: "试纸只是初筛；显微镜检查会把尿液离心后放大观察，直接确认有没有真正的红细胞、白细胞、细菌、结晶或管型，帮助医生区分是假阳性干扰还是需要进一步评估。",
     sourceIds: ["urinalysis", "kidney"],
   },
@@ -1100,80 +1112,156 @@ const URINE_LAYERS = [
 
 function UrinalysisLayersLab({ detail }) {
   const [layerId, setLayerId] = useState("dipstick");
-  const layer = URINE_LAYERS.find((l) => l.id === layerId) || URINE_LAYERS[0];
+  const layer = URINE_LAYERS.find((l) => l.id === layerId) || URINE_LAYERS[1];
 
   return (
     <div className="vlab-body">
-      <div className="vlab-pills" role="group" aria-label="选择尿常规检查层面">
+      <div className="vlab-stepper" role="group" aria-label="选择尿常规检查层面">
         {URINE_LAYERS.map((l) => (
           <button
             key={l.id}
             type="button"
-            className={layerId === l.id ? "active" : ""}
+            className={`vlab-step-btn${layerId === l.id ? " active" : ""}`}
             aria-pressed={layerId === l.id}
             onClick={() => setLayerId(l.id)}
           >
-            <b>{l.label}</b>
-            <span>{l.tag}</span>
+            <span className="vlab-step-num">{l.num}</span>
+            <span>{l.shortLabel}</span>
           </button>
         ))}
       </div>
 
-      <svg className="vlab-svg" viewBox="0 0 640 198" role="img" aria-label="尿常规外观、试纸化学与显微镜检查三层递进图">
-        <rect x="0" y="0" width="640" height="198" rx="12" fill="#f7fbfb" />
-        {[
-          { id: "visual", x: 18, num: "01", title: "外观物理观察", sub: "颜色 · 透明度 · 浓缩度", note: "易受饮水与食物影响", stroke: "#cf7f32", fill: "#fcf4e6" },
-          { id: "dipstick", x: 232, num: "02", title: "试纸化学初筛", sub: "蛋白 · 潜血 · 尿糖 · pH", note: "色块快速筛查，可有干扰", stroke: "#0f766e", fill: "#e8f5f3" },
-          { id: "microscope", x: 446, num: "03", title: "显微镜沉渣核实", sub: "红白细胞 · 管型 · 结晶", note: "直接看清微观有形成分", stroke: "#3b76a3", fill: "#ecf4fa" },
-        ].map((step, idx) => {
-          const active = layerId === step.id;
-          return (
-            <g key={step.id}>
-              {idx < 2 && (
-                <path
-                  d={`M${step.x + 182} 98 L${step.x + 206} 98 M${step.x + 200} 92 L${step.x + 207} 98 L${step.x + 200} 104`}
-                  fill="none"
-                  stroke="#0f766e"
-                  strokeWidth="2.4"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              )}
-              <g
-                className="vlab-click-group"
-                role="button"
-                tabIndex="0"
-                aria-pressed={active}
-                onClick={() => setLayerId(step.id)}
-                onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setLayerId(step.id); } }}
-              >
-                <rect
-                  x={step.x}
-                  y="24"
-                  width="176"
-                  height="146"
-                  rx="14"
-                  fill={active ? step.fill : "#ffffff"}
-                  stroke={active ? step.stroke : "#d3e2e6"}
-                  strokeWidth={active ? "2.6" : "1.5"}
-                />
-                <rect x={step.x + 14} y="38" width="32" height="22" rx="6" fill={active ? step.stroke : "#eef4f6"} />
-                <text x={step.x + 30} y="53" textAnchor="middle" fill={active ? "#ffffff" : "#4f6b70"} fontSize="11.5" fontWeight="700">{step.num}</text>
-                <text x={step.x + 88} y="88" textAnchor="middle" className="vlab-box-title">{step.title}</text>
-                <text x={step.x + 88} y="114" textAnchor="middle" className="vlab-mini-tag active">{step.sub}</text>
-                <text x={step.x + 88} y="142" textAnchor="middle" className="vlab-mini-tag">{step.note}</text>
-              </g>
-            </g>
-          );
-        })}
-      </svg>
+      <div className="vlab-mech-stage">
+        <div className="vlab-mech-visual">
+          <svg className="vlab-svg" viewBox="0 0 320 218" role="img" aria-label={`尿常规三层机制图：${layer.label}`}>
+            <rect x="0" y="0" width="320" height="218" rx="10" fill="#f7fbfb" />
 
-      <div className="vlab-explain" aria-live="polite">
-        <span className="vlab-explain-kicker">{layer.label} · {layer.tag}</span>
-        <p>
-          {layer.summary}
-          <Citation ids={layer.sourceIds} references={detail.references} prefix="article-source" />
-        </p>
+            {layerId === "visual" && (
+              <g>
+                {/* Left tube: well-hydrated pale yellow */}
+                <rect x="44" y="28" width="44" height="122" rx="22" fill="#ffffff" stroke="#94a3b8" strokeWidth="2" />
+                <rect x="48" y="64" width="36" height="82" rx="18" fill="#fef9c3" />
+                <ellipse cx="66" cy="64" rx="18" ry="4" fill="#fde047" fillOpacity="0.65" />
+                <text x="66" y="170" textAnchor="middle" className="vlab-mini-tag active">饮水充足</text>
+                <text x="66" y="186" textAnchor="middle" className="vlab-mini-tag">淡黄清澈</text>
+
+                {/* Subtle spectrum arrow */}
+                <line x1="106" y1="98" x2="146" y2="98" stroke="#94a3b8" strokeWidth="1.8" strokeDasharray="4 3" />
+                <path d="M140 93 L148 98 L140 103" fill="none" stroke="#94a3b8" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+
+                {/* Middle tube: concentrated morning urine */}
+                <rect x="164" y="28" width="44" height="122" rx="22" fill="#ffffff" stroke="#d97706" strokeWidth="2.2" />
+                <rect x="168" y="64" width="36" height="82" rx="18" fill="#fcd34d" />
+                <ellipse cx="186" cy="64" rx="18" ry="4" fill="#f59e0b" fillOpacity="0.7" />
+                <text x="186" y="170" textAnchor="middle" style={{ fontSize: "11.5px", fontWeight: 700, fill: "#b45309" }}>晨尿 / 缺水</text>
+                <text x="186" y="186" textAnchor="middle" className="vlab-mini-tag">浓缩偏深黄</text>
+
+                {/* Right tube: turbid / sediment cue */}
+                <rect x="234" y="28" width="44" height="122" rx="22" fill="#ffffff" stroke="#64748b" strokeWidth="2" />
+                <rect x="238" y="64" width="36" height="82" rx="18" fill="#fde68a" fillOpacity="0.75" />
+                <circle cx="250" cy="108" r="3" fill="#b45309" fillOpacity="0.45" />
+                <circle cx="262" cy="122" r="2.5" fill="#b45309" fillOpacity="0.45" />
+                <circle cx="254" cy="132" r="3.2" fill="#b45309" fillOpacity="0.4" />
+                <text x="256" y="170" textAnchor="middle" className="vlab-mini-tag">略显浑浊</text>
+                <text x="256" y="186" textAnchor="middle" className="vlab-mini-tag">需看镜检结晶</text>
+                <text x="160" y="208" textAnchor="middle" className="vlab-mini-tag">受饮水、食物与维生素影响大</text>
+              </g>
+            )}
+
+            {layerId === "dipstick" && (
+              <g>
+                {/* Sample cup at bottom left */}
+                <path d="M26 116 L40 184 Q42 192 50 192 L114 192 Q122 192 124 184 L138 116 Z" fill="#fef9c3" fillOpacity="0.7" stroke="#94a3b8" strokeWidth="1.8" />
+                <ellipse cx="82" cy="116" rx="56" ry="9" fill="#fef08a" fillOpacity="0.55" stroke="#94a3b8" strokeWidth="1.6" />
+                <text x="82" y="164" textAnchor="middle" className="vlab-mini-tag">同一份中段尿样</text>
+
+                {/* Dipstick strip with 4 reagent color pads */}
+                <rect x="164" y="20" width="28" height="176" rx="6" fill="#ffffff" stroke="#0f766e" strokeWidth="2" />
+                {[
+                  { y: 34, fill: "#bbf7d0", stroke: "#0f766e", code: "PRO", name: "尿蛋白色块" },
+                  { y: 72, fill: "#fde68a", stroke: "#d97706", code: "BLD", name: "尿潜血色块" },
+                  { y: 110, fill: "#bfdbfe", stroke: "#2563eb", code: "GLU", name: "尿糖色块" },
+                  { y: 148, fill: "#e2e8f0", stroke: "#64748b", code: "pH", name: "酸碱度色块" },
+                ].map((pad) => (
+                  <g key={pad.code}>
+                    <rect x="169" y={pad.y} width="18" height="22" rx="4" fill={pad.fill} stroke={pad.stroke} strokeWidth="1.4" />
+                    <line x1="196" y1={pad.y + 11} x2="210" y2={pad.y + 11} stroke="#cbd5e1" strokeWidth="1.4" />
+                    <text x="216" y={pad.y + 15} className="vlab-mini-tag" style={{ fill: "#0f172a", fontWeight: 700 }}>{pad.code}</text>
+                    <text x="248" y={pad.y + 15} className="vlab-mini-tag">{pad.name}</text>
+                  </g>
+                ))}
+                {/* Curved dip motion arrow */}
+                <path d="M98 104 Q124 62 158 78" fill="none" stroke="#0f766e" strokeWidth="2" strokeDasharray="4 3" />
+                <path d="M152 73 L160 79 L151 83" fill="none" stroke="#0f766e" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                <text x="160" y="210" textAnchor="middle" className="vlab-mini-tag active">化学显色快筛 · 阳性线索需对照镜检</text>
+              </g>
+            )}
+
+            {layerId === "microscope" && (
+              <g>
+                {/* Microscope circular optical field */}
+                <circle cx="110" cy="104" r="78" fill="#ffffff" stroke="#0f766e" strokeWidth="2.4" />
+                <circle cx="110" cy="104" r="72" fill="#f0fdfa" stroke="#99f6e4" strokeWidth="1" />
+                {/* Fine crosshair grid */}
+                <line x1="38" y1="104" x2="182" y2="104" stroke="#cbd5e1" strokeWidth="0.9" strokeDasharray="3 3" />
+                <line x1="110" y1="32" x2="110" y2="176" stroke="#cbd5e1" strokeWidth="0.9" strokeDasharray="3 3" />
+
+                {/* RBC biconcave rings */}
+                <circle cx="76" cy="76" r="11" fill="#fecaca" stroke="#dc2626" strokeWidth="2" />
+                <circle cx="76" cy="76" r="4.5" fill="#fef2f2" />
+                <circle cx="98" cy="64" r="9.5" fill="#fecaca" stroke="#dc2626" strokeWidth="1.8" />
+                <circle cx="98" cy="64" r="3.8" fill="#fef2f2" />
+
+                {/* WBC nucleated cell */}
+                <circle cx="142" cy="84" r="13" fill="#dbeafe" stroke="#2563eb" strokeWidth="1.8" />
+                <path d="M136 82 Q142 76 147 84 Q143 91 136 88 Z" fill="#3b82f6" fillOpacity="0.7" />
+
+                {/* Cylindrical cast */}
+                <rect x="64" y="122" width="44" height="16" rx="8" fill="#fde68a" stroke="#b45309" strokeWidth="1.6" transform="rotate(-14 86 130)" />
+
+                {/* Crystal diamond */}
+                <polygon points="146,120 158,132 146,144 134,132" fill="#e2e8f0" stroke="#475569" strokeWidth="1.5" />
+
+                {/* Clean right-hand optical legend */}
+                {[
+                  { y: 58, fill: "#fecaca", stroke: "#dc2626", text: "红细胞（RBC）" },
+                  { y: 92, fill: "#dbeafe", stroke: "#2563eb", text: "白细胞（WBC）" },
+                  { y: 126, fill: "#fde68a", stroke: "#b45309", text: "管型（CAST）" },
+                  { y: 160, fill: "#e2e8f0", stroke: "#475569", text: "尿结晶" },
+                ].map((item) => (
+                  <g key={item.text}>
+                    <circle cx="210" cy={item.y - 4} r="6" fill={item.fill} stroke={item.stroke} strokeWidth="1.6" />
+                    <text x="224" y={item.y} className="vlab-mini-tag" style={{ fill: "#0f172a", fontWeight: 600 }}>{item.text}</text>
+                  </g>
+                ))}
+                <text x="160" y="206" textAnchor="middle" className="vlab-mini-tag active">离心放大直接辨认有形成分</text>
+              </g>
+            )}
+          </svg>
+        </div>
+
+        <div className="vlab-mech-info" aria-live="polite">
+          <div className="vlab-mech-head">
+            <span className="vlab-mech-badge">{layer.tag}</span>
+            <h3 className="vlab-mech-title">{layer.label}</h3>
+          </div>
+          <p className="vlab-mech-desc">
+            {layer.summary}
+            <Citation ids={layer.sourceIds} references={detail.references} prefix="article-source" />
+          </p>
+          <div className="vlab-chip-group">
+            <span className="vlab-chip-label">对应报告单常见项</span>
+            <div className="vlab-chip-list">
+              {layer.reportItems.map((item) => (
+                <span key={item} className="vlab-chip">{item}</span>
+              ))}
+            </div>
+          </div>
+          <div className="vlab-caution-strip">
+            <b>常见误解边界：</b>
+            {layer.caution}
+          </div>
+        </div>
       </div>
     </div>
   );
@@ -1215,7 +1303,7 @@ function UricAcidBalanceLab({ detail }) {
 
   return (
     <div className="vlab-body">
-      <div className="vlab-pills" role="group" aria-label="切换尿酸平衡状态">
+      <div className="vlab-pills vlab-pills-grid" role="group" aria-label="切换尿酸平衡状态">
         {UA_STATES.map((s) => (
           <button
             key={s.id}
@@ -1292,6 +1380,8 @@ function UricAcidBalanceLab({ detail }) {
 const HP_MODES = [
   {
     id: "breath",
+    num: "01",
+    shortLabel: "呼气试验原理",
     label: "呼气试验原理（C13 / C14）",
     tag: "查现症活跃感染",
     summary: "吞服安全标记的尿素胶囊后，如果胃内存在活跃的幽门螺杆菌，细菌分泌的尿素酶会迅速分解尿素并释放带标记的二氧化碳，经血液和肺呼出到集气袋里，仪器对比服药前后吹气即可判断。",
@@ -1299,6 +1389,8 @@ const HP_MODES = [
   },
   {
     id: "meds",
+    num: "02",
+    shortLabel: "近期服药假阴性",
     label: "为什么近期服药易「假阴性」",
     tag: "抑酸药与抗生素干扰",
     summary: "检查前如果近期服过质子泵抑制剂（拉唑类抑酸药）、铋剂或抗生素，会把胃内细菌活性暂时压低，导致吹气信号变弱而测不出——务必按检查机构说明核对停药时间窗。",
@@ -1306,6 +1398,8 @@ const HP_MODES = [
   },
   {
     id: "compare",
+    num: "03",
+    shortLabel: "四种查法分工",
     label: "呼气 / 粪便 / 抽血 / 胃镜分工",
     tag: "不同查法回答不同问题",
     summary: "呼气试验与粪便抗原反映「此刻是不是正在感染」；抽血查抗体只能提示「曾经接触过」，杀菌后抗体仍可能长期存在；胃镜活检则能在检查的同时直接观察胃黏膜有没有炎症或溃疡。",
@@ -1316,80 +1410,132 @@ const HP_MODES = [
 function HPyloriBreathLab({ detail }) {
   const [modeId, setModeId] = useState("breath");
   const mode = HP_MODES.find((m) => m.id === modeId) || HP_MODES[0];
+  const isMeds = modeId === "meds";
 
   return (
     <div className="vlab-body">
-      <div className="vlab-pills" role="group" aria-label="选择幽门螺杆菌原理视角">
+      <div className="vlab-stepper" role="group" aria-label="选择幽门螺杆菌原理视角">
         {HP_MODES.map((m) => (
           <button
             key={m.id}
             type="button"
-            className={modeId === m.id ? "active" : ""}
+            className={`vlab-step-btn${modeId === m.id ? " active" : ""}`}
             aria-pressed={modeId === m.id}
             onClick={() => setModeId(m.id)}
           >
-            <b>{m.label}</b>
-            <span>{m.tag}</span>
+            <span className="vlab-step-num">{m.num}</span>
+            <span>{m.shortLabel}</span>
           </button>
         ))}
       </div>
 
-      <svg className="vlab-svg" viewBox="0 0 640 192" role="img" aria-label="幽门螺杆菌呼气试验原理与干扰因素示意图">
-        <rect x="0" y="0" width="640" height="192" rx="12" fill="#f7fbfb" />
-        {modeId === "compare" ? (
-          <>
-            {[
-              { x: 20, title: "C13 / C14 呼气", sub: "无创 · 查现症感染", badge: "体检常用", stroke: "#0f766e", fill: "#e8f5f3" },
-              { x: 176, title: "粪便抗原检测", sub: "无创 · 查现症感染", badge: "可替代呼气", stroke: "#3b76a3", fill: "#ecf4fa" },
-              { x: 332, title: "抽血查抗体", sub: "区分不了既往/现症", badge: "不用于复查", stroke: "#cf7f32", fill: "#fcf4e6" },
-              { x: 488, title: "胃镜下活检", sub: "同步直视胃黏膜", badge: "看有无溃疡", stroke: "#cf564e", fill: "#fdf0ee" },
-            ].map((item) => (
-              <g key={item.title}>
-                <rect x={item.x} y="28" width="136" height="136" rx="14" fill={item.fill} stroke={item.stroke} strokeWidth="2" />
-                <text x={item.x + 68} y="62" textAnchor="middle" className="vlab-box-title" fontSize="13.5">{item.title}</text>
-                <text x={item.x + 68} y="92" textAnchor="middle" className="vlab-mini-tag">{item.sub}</text>
-                <rect x={item.x + 26} y="114" width="84" height="24" rx="12" fill="#ffffff" stroke={item.stroke} strokeWidth="1.2" />
-                <text x={item.x + 68} y="130" textAnchor="middle" className="vlab-mini-tag active">{item.badge}</text>
-              </g>
-            ))}
-          </>
-        ) : (
-          <>
-            {[
-              { x: 20, title: "1. 吞服标记尿素", sub: "空腹服下安全试剂" },
-              { x: 178, title: modeId === "meds" ? "2. 细菌被药物压低" : "2. 胃内活跃菌分解", sub: modeId === "meds" ? "抑酸药 / 抗生素干扰" : "尿素酶裂解产生气体" },
-              { x: 336, title: "3. 经血与肺呼出", sub: modeId === "meds" ? "呼出标记气体偏少" : "标记 CO₂ 随呼吸排出" },
-              { x: 494, title: modeId === "meds" ? "4. 易致假阴性" : "4. 集气袋前后对照", sub: modeId === "meds" ? "请先核对停药时间" : "评估是否存在现症感染" },
-            ].map((box, idx) => (
-              <g key={box.title}>
-                {idx < 3 && (
-                  <path d={`M${box.x + 132} 96 L${box.x + 154} 96 M${box.x + 148} 90 L${box.x + 155} 96 L${box.x + 148} 102`} fill="none" stroke={modeId === "meds" ? "#cf7f32" : "#0f766e"} strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
-                )}
-                <rect
-                  x={box.x}
-                  y="36"
-                  width="130"
-                  height="120"
-                  rx="14"
-                  fill={modeId === "meds" && (idx === 1 || idx === 3) ? "#fcf4e6" : "#ffffff"}
-                  stroke={modeId === "meds" && (idx === 1 || idx === 3) ? "#cf7f32" : "#0f766e"}
-                  strokeWidth="2"
-                />
-                <text x={box.x + 65} y="82" textAnchor="middle" className="vlab-box-title" fontSize="13">{box.title}</text>
-                <text x={box.x + 65} y="112" textAnchor="middle" className="vlab-mini-tag">{box.sub}</text>
-              </g>
-            ))}
-          </>
-        )}
-      </svg>
+      {modeId === "compare" ? (
+        <div className="vlab-compare-stage">
+          <div className="vlab-subhead">四种幽门螺杆菌检查的分工对照（杀菌复查一般不看抽血抗体）</div>
+          <div className="vlab-compare-grid cols-4">
+            <div className="vlab-compare-card tone-teal">
+              <span className="vlab-compare-kicker">无创 · 体检常用</span>
+              <h3>C13 / C14 呼气</h3>
+              <p>检测当下胃内活跃细菌信号，常用于初筛与规范停药后的复查。</p>
+            </div>
+            <div className="vlab-compare-card tone-blue">
+              <span className="vlab-compare-kicker">无创 · 可替代呼气</span>
+              <h3>粪便抗原检测</h3>
+              <p>同样反映「此刻是否现症感染」，适合不便做呼气的人群。</p>
+            </div>
+            <div className="vlab-compare-card tone-amber">
+              <span className="vlab-compare-kicker">不用于杀菌后复查</span>
+              <h3>抽血查抗体</h3>
+              <p>只提示「曾经接触过」，即使细菌已清除，抗体仍可能长期阳性。</p>
+            </div>
+            <div className="vlab-compare-card">
+              <span className="vlab-compare-kicker">同步直视胃黏膜</span>
+              <h3>胃镜下活检</h3>
+              <p>在直视胃黏膜炎症或溃疡的同时取样核实感染状态。</p>
+            </div>
+          </div>
+        </div>
+      ) : (
+        <div className="vlab-mech-stage">
+          <div className="vlab-mech-visual">
+            <svg className="vlab-svg" viewBox="0 0 320 212" role="img" aria-label={`幽门螺杆菌吹气机制：${mode.label}`}>
+              <rect x="0" y="0" width="320" height="212" rx="10" fill="#f7fbfb" />
+              {/* Simplified stomach silhouette */}
+              <path
+                d="M78 36 C78 62 50 76 46 112 C42 152 74 178 116 172 C152 167 166 138 158 112 C152 94 126 92 112 76 C100 62 102 46 102 36"
+                fill={isMeds ? "#fffbeb" : "#eef8f7"}
+                stroke={isMeds ? "#d97706" : "#0f766e"}
+                strokeWidth="2.4"
+                strokeLinecap="round"
+              />
+              {/* Labeled urea capsule */}
+              <rect x="78" y="114" width="34" height="16" rx="8" fill="#ffffff" stroke="#0f766e" strokeWidth="1.8" />
+              <rect x="95" y="114" width="17" height="16" rx="6" fill="#0f766e" />
+              <text x="95" y="148" textAnchor="middle" className="vlab-mini-tag">标记尿素胶囊</text>
 
-      <div className="vlab-explain" aria-live="polite">
-        <span className="vlab-explain-kicker">{mode.label} · {mode.tag}</span>
-        <p>
-          {mode.summary}
-          <Citation ids={mode.sourceIds} references={detail.references} prefix="article-source" />
-        </p>
-      </div>
+              {/* Active or suppressed CO2 bubbles */}
+              <g opacity={isMeds ? 0.35 : 1}>
+                <circle cx="116" cy="96" r="5" fill={isMeds ? "#d97706" : "#0f766e"} />
+                <circle cx="132" cy="84" r="6.5" fill={isMeds ? "#d97706" : "#0f766e"} fillOpacity="0.8" />
+                <circle cx="148" cy="70" r="5" fill={isMeds ? "#d97706" : "#0f766e"} fillOpacity="0.65" />
+              </g>
+              {isMeds && (
+                <text x="104" y="96" textAnchor="middle" style={{ fontSize: "11px", fontWeight: 700, fill: "#b45309" }}>
+                  抑酸/抗生素压低活性
+                </text>
+              )}
+
+              {/* Flow to breath bag */}
+              <path d="M164 78 Q194 74 214 96" fill="none" stroke={isMeds ? "#d97706" : "#0f766e"} strokeWidth="2.2" strokeDasharray="5 3" />
+              <path d="M208 96 L216 98 L214 90" fill="none" stroke={isMeds ? "#d97706" : "#0f766e"} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+
+              {/* Breath collection bag */}
+              <rect x="218" y="68" width="84" height="76" rx="12" fill="#ffffff" stroke={isMeds ? "#d97706" : "#0f766e"} strokeWidth="2" />
+              <rect x="248" y="54" width="24" height="14" rx="4" fill={isMeds ? "#fde68a" : "#ccfbf1"} stroke={isMeds ? "#d97706" : "#0f766e"} strokeWidth="1.5" />
+              <text x="260" y="96" textAnchor="middle" className="vlab-box-title" style={{ fontSize: "13px" }}>集气袋</text>
+              <text x="260" y="116" textAnchor="middle" style={{ fontSize: "11.5px", fontWeight: 700, fill: isMeds ? "#b45309" : "#0f766e" }}>
+                {isMeds ? "信号偏弱" : "检出标记 CO₂"}
+              </text>
+              <text x="260" y="133" textAnchor="middle" className="vlab-mini-tag">
+                {isMeds ? "易现假阴性" : "服药前后对照"}
+              </text>
+              <text x="160" y="198" textAnchor="middle" className="vlab-mini-tag active">
+                {isMeds ? "拉唑类抑酸药、铋剂或抗生素会暂时压低细菌活性" : "尿素酶裂解标记尿素 → 经血与肺呼入集气袋"}
+              </text>
+            </svg>
+          </div>
+
+          <div className="vlab-mech-info" aria-live="polite">
+            <div className="vlab-mech-head">
+              <span className="vlab-mech-badge">{mode.tag}</span>
+              <h3 className="vlab-mech-title">{mode.label}</h3>
+            </div>
+            <p className="vlab-mech-desc">
+              {mode.summary}
+              <Citation ids={mode.sourceIds} references={detail.references} prefix="article-source" />
+            </p>
+            <div className="vlab-caution-strip">
+              <b>核对提醒：</b>
+              {isMeds
+                ? "具体停药时间窗以检查机构与医生说明为准，切勿自行擅停其他基础慢病处方药。"
+                : "呼气试验需按机构要求保持空腹，并对照检查前是否服用过可能干扰的胃药或抗生素。"}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {modeId === "compare" && (
+        <div className="vlab-explain" aria-live="polite">
+          <div className="vlab-explain-head">
+            <b>{mode.label}</b>
+            <span>{mode.tag}</span>
+          </div>
+          <p>
+            {mode.summary}
+            <Citation ids={mode.sourceIds} references={detail.references} prefix="article-source" />
+          </p>
+        </div>
+      )}
     </div>
   );
 }
@@ -1427,7 +1573,7 @@ function FattyLiverEchoLab({ detail }) {
 
   return (
     <div className="vlab-body">
-      <div className="vlab-pills" role="group" aria-label="切换脂肪肝评估视角">
+      <div className="vlab-pills vlab-pills-grid" role="group" aria-label="切换脂肪肝评估视角">
         {FL_MODES.map((m) => (
           <button
             key={m.id}
@@ -1544,7 +1690,7 @@ function GallbladderPostureLab({ detail }) {
 
   return (
     <div className="vlab-body">
-      <div className="vlab-pills" role="group" aria-label="选择胆囊超声观察项">
+      <div className="vlab-pills vlab-pills-grid" role="group" aria-label="选择胆囊超声观察项">
         {GB_MODES.map((m) => (
           <button
             key={m.id}
@@ -1657,22 +1803,34 @@ function GallbladderPostureLab({ detail }) {
 const TM_STAGES = [
   {
     id: "benign",
+    num: "01",
+    shortLabel: "非肿瘤干扰",
     label: "非肿瘤原因也会升高",
     tag: "炎症 / 吸烟 / 良性囊肿 / 生理期",
+    chips: ["CEA · 吸烟/胃炎", "AFP · 良性肝病/孕期", "CA125 · 生理期/囊肿"],
+    caution: "良性因素引起的轻度波动在常规体检中十分常见，单次箭头不能直接与癌症画等号。",
     summary: "许多肿瘤标志物原本就是正常细胞也会分泌的蛋白质。长期吸烟可让 CEA 轻度升高，良性肝病或孕期可能影响 AFP，炎症或生理期也会干扰 CA125——单看一次箭头绝不能等同于癌症。",
     sourceIds: ["nci-markers", "medline-markers", "cea", "afp"],
   },
   {
     id: "trend",
+    num: "02",
+    shortLabel: "动态趋势对比",
     label: "动态趋势比单次值更关键",
     tag: "同院复查观察走向",
+    chips: ["同家医院", "同一检测方法", "连续观察走向"],
+    caution: "跨医院对比易受试剂盒和参考区间差异干扰；看懂走势需由医生安排合理复查节奏。",
     summary: "医生通常更关注同家医院、同一套检测方法下连续几次的变化趋势：是短暂波动后回落、长期低幅稳定，还是持续阶梯式上升。跨医院对比往往会受试剂盒差异影响。",
     sourceIds: ["medline-markers", "nci-markers"],
   },
   {
     id: "confirm",
+    num: "03",
+    shortLabel: "影像与病理核实",
     label: "确诊必须靠影像与病理",
     tag: "标志物只是线索之一",
+    chips: ["超声 / 低剂量 CT", "胃肠镜直视", "病理活检定性"],
+    caution: "标志物升高不等于确诊，同样标志物正常也不能替代胃肠镜、薄层 CT 等针对性规范筛查。",
     summary: "肿瘤标志物不能单独用来确诊癌症，正常也不能百分百排除癌症。真正的明确评估需要由医生结合症状、高危因素，安排针对性的 CT/超声/胃肠镜，必要时以病理活检为金标准。",
     sourceIds: ["nci-markers", "medline-markers"],
   },
@@ -1684,336 +1842,311 @@ function TumorMarkersFunnelLab({ detail }) {
 
   return (
     <div className="vlab-body">
-      <div className="vlab-pills" role="group" aria-label="选择肿瘤标志物阅读环节">
+      <div className="vlab-stepper" role="group" aria-label="选择肿瘤标志物阅读环节">
         {TM_STAGES.map((s) => (
           <button
             key={s.id}
             type="button"
-            className={stageId === s.id ? "active" : ""}
+            className={`vlab-step-btn${stageId === s.id ? " active" : ""}`}
             aria-pressed={stageId === s.id}
             onClick={() => setStageId(s.id)}
           >
-            <b>{s.label}</b>
-            <span>{s.tag}</span>
+            <span className="vlab-step-num">{s.num}</span>
+            <span>{s.shortLabel}</span>
           </button>
         ))}
       </div>
 
-      <svg className="vlab-svg" viewBox="0 0 640 202" role="img" aria-label="肿瘤标志物多重影响因素与分层核实路径图">
-        <rect x="0" y="0" width="640" height="202" rx="12" fill="#f7fbfb" />
-        {/* Left: Multiple inputs converging into one blood marker reading */}
-        <g opacity={stageId === "benign" ? 1 : 0.45}>
-          {[
-            { y: 24, text: "吸烟 / 熬夜 / 生理期" },
-            { y: 74, text: "良性炎症 / 息肉 / 慢性肝病" },
-            { y: 124, text: "不同医院检测体系差异" },
-          ].map((src) => (
-            <g key={src.text}>
-              <rect x="18" y={src.y} width="176" height="36" rx="10" fill="#fcf4e6" stroke="#cf7f32" strokeWidth="1.8" />
-              <text x="106" y={src.y + 22} textAnchor="middle" className="vlab-mini-tag">{src.text}</text>
-              <path d={`M194 ${src.y + 18} L228 96`} stroke="#cf7f32" strokeWidth="1.6" strokeDasharray="4 3" />
-            </g>
-          ))}
-        </g>
+      <div className="vlab-mech-stage">
+        <div className="vlab-mech-visual">
+          <svg className="vlab-svg" viewBox="0 0 320 210" role="img" aria-label={`肿瘤标志物核实逻辑示意：${st.label}`}>
+            <rect x="0" y="0" width="320" height="210" rx="10" fill="#f7fbfb" />
 
-        {/* Middle: Single blood reading -> Trend check */}
-        <g
-          className="vlab-click-group"
-          role="button"
-          tabIndex="0"
-          onClick={() => setStageId("trend")}
-          onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setStageId("trend"); } }}
-        >
-          <rect
-            x="228"
-            y="48"
-            width="172"
-            height="100"
-            rx="14"
-            fill={stageId === "trend" ? "#e8f5f3" : "#ffffff"}
-            stroke={stageId === "trend" ? "#0f766e" : "#b9d0d6"}
-            strokeWidth={stageId === "trend" ? "2.6" : "1.6"}
-          />
-          <text x="314" y="84" textAnchor="middle" className="vlab-box-title" fontSize="13.5">单次偏高 ≠ 确诊</text>
-          <text x="314" y="108" textAnchor="middle" className="vlab-mini-tag active">排查干扰 · 同院复查趋势</text>
-          <text x="314" y="128" textAnchor="middle" className="vlab-mini-tag">看是回落、平稳还是持续升</text>
-        </g>
+            {stageId === "benign" && (
+              <g>
+                {/* Converging benign causes into a single elevated blood arrow */}
+                {[
+                  { y: 24, t: "吸烟 / 熬夜 / 饮酒" },
+                  { y: 68, t: "良性炎症 / 息肉 / 肝炎" },
+                  { y: 112, t: "生理期 / 良性囊肿" },
+                  { y: 156, t: "不同医院试剂体系差异" },
+                ].map((row) => (
+                  <g key={row.t}>
+                    <rect x="14" y={row.y} width="144" height="28" rx="8" fill="#fffbeb" stroke="#f59e0b" strokeWidth="1.4" />
+                    <text x="86" y={row.y + 18} textAnchor="middle" style={{ fontSize: "11px", fontWeight: 600, fill: "#92400e" }}>{row.t}</text>
+                    <path d={`M158 ${row.y + 14} Q188 ${row.y + 14} 206 104`} fill="none" stroke="#d97706" strokeWidth="1.5" strokeDasharray="3 3" />
+                  </g>
+                ))}
+                <circle cx="256" cy="104" r="44" fill="#ffffff" stroke="#0f766e" strokeWidth="2.2" />
+                <text x="256" y="98" textAnchor="middle" className="vlab-box-title" style={{ fontSize: "13px" }}>单次箭头</text>
+                <text x="256" y="118" textAnchor="middle" className="vlab-mini-tag active">非唯一指向</text>
+              </g>
+            )}
 
-        <path d="M402 98 L434 98 M428 92 L435 98 L428 104" fill="none" stroke="#0f766e" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+            {stageId === "trend" && (
+              <g>
+                {/* Dual trend-line chart comparing transient spike vs sustained climb */}
+                <line x1="34" y1="168" x2="296" y2="168" stroke="#cbd5e1" strokeWidth="1.6" />
+                <line x1="34" y1="26" x2="34" y2="168" stroke="#cbd5e1" strokeWidth="1.6" />
+                <rect x="34" y="128" width="262" height="40" fill="#0f766e" fillOpacity="0.08" />
+                <text x="42" y="158" className="vlab-mini-tag active">参考区间范围</text>
 
-        {/* Right: Imaging & Pathology confirmation */}
-        <g
-          className="vlab-click-group"
-          role="button"
-          tabIndex="0"
-          onClick={() => setStageId("confirm")}
-          onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setStageId("confirm"); } }}
-        >
-          <rect
-            x="438"
-            y="48"
-            width="184"
-            height="100"
-            rx="14"
-            fill={stageId === "confirm" ? "#ecf4fa" : "#ffffff"}
-            stroke={stageId === "confirm" ? "#3b76a3" : "#b9d0d6"}
-            strokeWidth={stageId === "confirm" ? "2.6" : "1.6"}
-          />
-          <text x="530" y="84" textAnchor="middle" className="vlab-box-title" fontSize="13.5">影像 / 内镜与病理</text>
-          <text x="530" y="108" textAnchor="middle" className="vlab-mini-tag active">超声 · CT · 胃肠镜核实</text>
-          <text x="530" y="128" textAnchor="middle" className="vlab-mini-tag">最终定性以病理为准</text>
-        </g>
+                {/* Sustained upward slope (needs focused evaluation) */}
+                <path d="M56 122 L126 102 L196 74 L268 42" fill="none" stroke="#c1453e" strokeWidth="2.6" strokeLinecap="round" />
+                {[ [56,122], [126,102], [196,74], [268,42] ].map(([cx, cy]) => (
+                  <circle key={`u-${cx}`} cx={cx} cy={cy} r="4.5" fill="#c1453e" />
+                ))}
+                <text x="218" y="36" style={{ fontSize: "11px", fontWeight: 700, fill: "#c1453e" }}>持续阶梯爬升（重点排查）</text>
 
-        <text x="320" y="186" textAnchor="middle" className="vlab-mini-tag active">
-          提示：良性因素引起的轻度波动远比恶性肿瘤更常见，请带着完整报告由医生综合评估
-        </text>
-      </svg>
+                {/* Transient fluctuation returning/flat */}
+                <path d="M56 112 L126 138 L196 136 L268 140" fill="none" stroke="#0f766e" strokeWidth="2.6" strokeLinecap="round" strokeDasharray="6 4" />
+                {[ [56,112], [126,138], [196,136], [268,140] ].map(([cx, cy]) => (
+                  <circle key={`d-${cx}`} cx={cx} cy={cy} r="4.5" fill="#0f766e" />
+                ))}
+                <text x="192" y="124" style={{ fontSize: "11px", fontWeight: 700, fill: "#0f766e" }}>短暂波动后回落 / 平稳</text>
 
-      <div className="vlab-explain" aria-live="polite">
-        <span className="vlab-explain-kicker">{st.label} · {st.tag}</span>
-        <p>
-          {st.summary}
-          <Citation ids={st.sourceIds} references={detail.references} prefix="article-source" />
-        </p>
+                <text x="165" y="194" textAnchor="middle" className="vlab-mini-tag">示意曲线，不含真实数值刻度</text>
+              </g>
+            )}
+
+            {stageId === "confirm" && (
+              <g>
+                {/* 3-tier verification pyramid */}
+                <polygon points="160,22 222,74 98,74" fill="#0f766e" />
+                <text x="160" y="61" textAnchor="middle" fill="#ffffff" fontSize="11.5" fontWeight="700">病理活检定性</text>
+
+                <polygon points="94,82 226,82 258,130 62,130" fill="#ccfbf1" stroke="#0f766e" strokeWidth="1.6" />
+                <text x="160" y="111" textAnchor="middle" fill="#115E59" fontSize="12" fontWeight="700">影像 / 胃肠镜（定位形态）</text>
+
+                <polygon points="56,138 264,138 294,184 26,184" fill="#ffffff" stroke="#cbd5e1" strokeWidth="1.6" />
+                <text x="160" y="166" textAnchor="middle" fill="#475569" fontSize="12" fontWeight="600">抽血肿瘤标志物（仅作辅助线索）</text>
+              </g>
+            )}
+          </svg>
+        </div>
+
+        <div className="vlab-mech-info" aria-live="polite">
+          <div className="vlab-mech-head">
+            <span className="vlab-mech-badge">{st.tag}</span>
+            <h3 className="vlab-mech-title">{st.label}</h3>
+          </div>
+          <p className="vlab-mech-desc">
+            {st.summary}
+            <Citation ids={st.sourceIds} references={detail.references} prefix="article-source" />
+          </p>
+          <div className="vlab-chip-group">
+            <span className="vlab-chip-label">本环节关注要点</span>
+            <div className="vlab-chip-list">
+              {st.chips.map((c) => (
+                <span key={c} className="vlab-chip">{c}</span>
+              ))}
+            </div>
+          </div>
+          <div className="vlab-caution-strip">
+            <b>边界提醒：</b>
+            {st.caution}
+          </div>
+        </div>
       </div>
     </div>
   );
 }
 
 /* -------------------------------------------------------------------------- */
-/* Unified Dispatcher (14 Specialized Interactive Visual Labs)                */
+/* Interactive diagrams for indicators and stories                */
 /* -------------------------------------------------------------------------- */
 const LABS = {
   ecg: {
-    kicker: "专项交互图解 · 心电图",
     title: "点一点波形：看懂 P-QRS-T 与常见节律词",
     boundary: "本图仅演示心电图各波段对应的心脏电传导顺序与常见节律术语概念，不按真实毫伏电压或毫秒时间网格绘制，不用于对照个人心电图纸诊断。",
     render: (detail) => <EcgWaveformLab detail={detail} />,
   },
   pressure: {
-    kicker: "专项交互图解 · 血压",
     title: "看清收缩压与舒张压：同一拍里的峰与谷",
     boundary: "本图仅演示心动周期中动脉压力起伏与血管阻力的生理概念，不含血压分级标准或具体数值门槛。",
     render: (detail) => <PressurePulseLab detail={detail} />,
   },
   lipids: {
-    kicker: "专项交互图解 · 血脂",
-    title: "脂蛋白车队分工：LDL、HDL 与甘油三酯怎么跑",
+    title: "LDL、HDL 和甘油三酯各有什么作用？",
     boundary: "本图仅展示主要脂蛋白的运输方向分工概念，省略多种载脂蛋白亚类与酶代谢细节，不含个人降脂目标值。",
     render: (detail) => <LipidsTransportLab detail={detail} />,
   },
   "liver-function": {
-    kicker: "专项交互图解 · 肝功能",
     title: "一管血查三个侧面：酶、胆红素与白蛋白分工图",
     boundary: "本图仅用于区分肝功能检验组合中三类常见项目的观察侧面，不涵盖全部肝功指标，不用于推断单一指标升高的具体病因。",
     render: (detail) => <LiverPanelLab detail={detail} />,
   },
   glucose: {
-    kicker: "专项交互图解 · 血糖",
     title: "同一人的血糖，为什么三个项目数字不一样？",
     boundary: "本图为时间窗概念示意，纵轴与横轴不按真实数值比例绘制，不含糖尿病诊断切点或控糖目标。",
     render: (detail) => <GlucoseWindowsLab detail={detail} />,
   },
   "thyroid-nodule": {
-    kicker: "专项交互图解 · 甲状腺超声",
-    title: "看懂超声形态词与 TI-RADS 风险沟通逻辑",
+    title: "甲状腺超声报告里，TI-RADS 分级怎么看？",
     boundary: "本图仅用于帮助理解囊实性、边界等常见超声描述词及 TI-RADS 分层沟通逻辑，不含任何恶性概率数字或穿刺毫米门槛。",
     render: (detail) => <UltrasoundTierLab detail={detail} isBreast={false} />,
   },
   "breast-ultrasound": {
-    kicker: "专项交互图解 · 乳腺超声",
-    title: "看懂超声形态词与 BI-RADS 行动分类逻辑",
+    title: "乳腺超声报告里，BI-RADS 分类怎么看？",
     boundary: "本图仅用于帮助理解乳腺超声常见描述词及 BI-RADS 行动分类含义，不含恶性概率数字、穿刺门槛或筛查年龄处方。",
     render: (detail) => <UltrasoundTierLab detail={detail} isBreast={true} />,
   },
   cbc: {
-    kicker: "专项交互图解 · 血常规",
     title: "一滴血里的三支队伍：红细胞、白细胞与血小板",
     boundary: "本图为血细胞三系分工的简化显微概念示意，不按真实细胞比例或计数参考区间绘制。",
     render: (detail) => <CbcCellsLab detail={detail} />,
   },
   urinalysis: {
-    kicker: "专项交互图解 · 尿常规",
     title: "同一份尿样怎么查？外观、试纸与显微镜三层分工",
     boundary: "本图仅说明尿常规三个检测层面的递进关系，不替代规范中段尿留取要求或临床解读。",
     render: (detail) => <UrinalysisLayersLab detail={detail} />,
   },
   "uric-acid": {
-    kicker: "专项交互图解 · 尿酸",
     title: "尿酸动态天平：为什么不只和「吃了什么」有关？",
     boundary: "本图仅演示尿酸生成与排泄两端动态平衡概念，不含血尿酸数值门槛、痛风诊断或饮食/降尿酸用药方案。",
     render: (detail) => <UricAcidBalanceLab detail={detail} />,
   },
   "h-pylori": {
-    kicker: "专项交互图解 · 幽门螺杆菌",
     title: "吹气试验怎么查感染？为什么近期吃药容易测不准？",
     boundary: "本图仅演示幽门螺杆菌检测原理与常见查法分工，不构成根除治疗或停药处方，具体停药时长以检查机构和医生说明为准。",
     render: (detail) => <HPyloriBreathLab detail={detail} />,
   },
   "fatty-liver": {
-    kicker: "专项交互图解 · 脂肪肝",
     title: "B 超为什么能看见脂肪肝？为什么不能只看超声轻重？",
     boundary: "本图仅示意肝细胞脂滴对超声回声的影响及多检查互补关系，不展示脂肪肝临床分期或治疗标准。",
     render: (detail) => <FattyLiverEchoLab detail={detail} />,
   },
   gallbladder: {
-    kicker: "专项交互图解 · 胆囊超声",
-    title: "翻个身就分清：结石会滚落，附壁息肉原地不动",
+    title: "做胆囊超声时，医生为什么让人翻身？",
     boundary: "本图仅演示空腹状态下胆囊结石与附壁息肉在体位变化时的典型影像概念差异，不替代专业超声诊断或手术/随访门槛。",
     render: (detail) => <GallbladderPostureLab detail={detail} />,
   },
   "tumor-markers": {
-    kicker: "专项交互图解 · 肿瘤标志物",
     title: "单次箭头为什么不等于确诊癌症？看懂三步核实逻辑",
     boundary: "本图仅解释肿瘤标志物的多种非肿瘤来源与临床核实路径，不提供任何标志物数值解读、肿瘤排除承诺或筛查处方。",
     render: (detail) => <TumorMarkersFunnelLab detail={detail} />,
   },
   "kidney-function": {
-    kicker: "专项交互图解 · 肾功能",
     title: "看懂肾功「铁三角」：血肌酐、eGFR 与尿白蛋白各有分工",
     boundary: "本图仅演示肾小球滤过概念与血、尿三项指标的互补关系，不含肌酐或 eGFR 分期数值门槛。",
     render: (detail) => <KidneyFilterLab detail={detail} />,
   },
   "thyroid-function": {
-    kicker: "专项交互图解 · 甲状腺功能",
     title: "为什么「激素偏低」反而是 TSH 升高？看懂垂体—甲状腺跷跷板",
     boundary: "本图仅示意垂体 TSH 与甲状腺激素之间的负反馈调节方向，不含甲功数值切点或临床诊断结论。",
     render: (detail) => <ThyroidAxisLab detail={detail} />,
   },
   "stool-fobt": {
-    kicker: "专项交互图解 · 便常规与便潜血",
     title: "化学法 vs 免疫法（FIT）：为什么有的怕吃肉，阳性又为何不等于肠癌？",
     boundary: "本图仅演示便潜血两类常见检测原理的抗干扰差异与常见出血排查方向，不替代规范筛查流程或肠镜评估。",
     render: (detail) => <StoolFobtLab detail={detail} />,
   },
   "hepatitis-b": {
-    kicker: "专项交互图解 · 乙肝两对半",
     title: "点选五项常见组合：分清「疫苗抗体」「大三阳」「小三阳」与既往恢复",
     boundary: "本图仅演示乙肝血清学五项（两对半）的常见组合概念，不含病毒载量门槛、抗病毒指征或接种剂量方案。",
     render: (detail) => <HepatitisBPanelLab detail={detail} />,
   },
   "gi-endoscopy": {
-    kicker: "专项交互图解 · 胃肠镜检查",
-    title: "读懂胃肠镜高频词：浅表性胃炎、萎缩、息肉与「取活检待病理」",
+    title: "从胃炎到息肉，哪些发现还要等病理结果？",
     boundary: "本图仅解释胃肠镜报告常见形态词与活检流程概念，不替代消化科医生结合病理切片给出的个体化随访间隔。",
     render: (detail) => <GiEndoscopyLab detail={detail} />,
   },
   "cervical-screening": {
-    kicker: "专项交互图解 · 宫颈筛查",
     title: "TCT 看细胞 + HPV 查病毒：为什么检出 HPV 阳性不等于宫颈癌？",
     boundary: "本图仅说明 TCT 与 HPV 联合筛查的互补原理与一过性感染概念，不含筛查起始年龄处方或阴道镜处理标准。",
     render: (detail) => <CervicalScreeningLab detail={detail} />,
   },
   "gynecologic-ultrasound": {
-    kicker: "专项交互图解 · 妇科超声",
     title: "看清常见良性词：经腹/经阴对比、生理性囊肿、肌瘤与少量盆腔积液",
     boundary: "本图仅解释妇科超声检查路径及高频良性发现概念，不含囊肿或肌瘤手术毫米门槛及妇科用药建议。",
     render: (detail) => <GynecologicUltrasoundLab detail={detail} />,
   },
   "prostate-check": {
-    kicker: "专项交互图解 · 前列腺超声与 PSA",
     title: "超声增生钙化 & 单次 PSA 升高：为什么不能直接画上等号？",
     boundary: "本图仅说明前列腺超声与 PSA 血检的互补视角及常见良性干扰因素，不含 PSA 数值切点或穿刺指征。",
     render: (detail) => <ProstateCheckLab detail={detail} />,
   },
   "vitamin-d-ferritin": {
-    kicker: "专项交互图解 · 维生素 D 与铁蛋白",
     title: "为什么血红蛋白正常也可能缺铁？看清「铁仓库」与「维生素 D 钙吸收」",
     boundary: "本图仅演示铁蛋白储备与维生素 D 生理协作概念，不含缺乏数值切点或补充剂剂量处方。",
     render: (detail) => <VitaminDFerritinLab detail={detail} />,
   },
   "echocardiography": {
-    kicker: "专项交互图解 · 心脏彩超",
     title: "瓣膜轻度反流、射血分数（LVEF）与左室舒张功能减退分别在看什么？",
     boundary: "本图仅解释经胸心脏彩超常见报告术语的生理与结构概念，不含心腔毫米参考值、射血分数诊断切点或治疗建议。",
     render: (detail) => <EchoVisualLab detail={detail} />,
   },
   "urinary-ultrasound": {
-    kicker: "专项交互图解 · 泌尿系超声",
-    title: "一眼区分单纯性肾囊肿、肾结石强回声与「憋尿引起的一过性肾盂分离」",
+    title: "泌尿系超声有哪些常见描述？憋尿会影响什么？",
     boundary: "本图仅解释泌尿系超声常见发现的影像特点与复查思路，不含结石或囊肿干预毫米阈值与药物方案。",
     render: (detail) => <UrinaryUltrasoundLab detail={detail} />,
   },
   "hcy-crp": {
-    kicker: "专项交互图解 · 同型半胱氨酸与超敏 CRP",
     title: "为什么感冒牙炎会让 hs-CRP 假警报？Hcy 和 B 族维生素是什么关系？",
     boundary: "本图仅说明 Hcy 代谢通路与 hs-CRP 非特异性炎症波动概念，不含心血管危险分层切点或营养剂补充剂量。",
     render: (detail) => <HcyCrpLab detail={detail} />,
   },
   "eye-exam": {
-    kicker: "专项交互图解 · 眼科与眼底检查",
     title: "一眼分清气冲眼压假性偏高、眼底动脉硬化与稳定/急症飞蚊症",
     boundary: "本图仅说明常规体检眼科高频描述的解剖背景与初筛局限，不含眼压毫米汞柱切点或眼科治疗方案。",
     render: (detail) => <EyeExamLab detail={detail} />,
   },
   "spirometry": {
-    kicker: "专项交互图解 · 肺功能检查",
     title: "切换流量-容积曲线：为什么「没吹满」和「气道变窄」长得不一样？",
     boundary: "本图为肺量计呼气曲线形态概念示意，不含预计值百分比切点、慢阻肺分级标准或用药建议。",
     render: (detail) => <SpirometryLab detail={detail} />,
   },
   "parents-report": {
-    kicker: "互动原理图解 · 帮父母看体检单",
     title: "20 页中老年体检报告三叠分拣器：先宽心 · 管日常 · 快复核",
     boundary: "本图仅提供家庭阅读归类与陪诊准备框架，不构成个人病情轻重判断或急诊分流；有新发不适症状请及时就医。",
     render: (detail) => <ParentsReportLab detail={detail} />,
   },
   "women-checkup-guide": {
-    kicker: "互动原理图解 · 女性体检时间窗",
     title: "月经周期三个阶段，哪些体检项目最建议错开或集中安排？",
     boundary: "本图适用于常规规律周期的一般参考，个体周期差异或有明显不适症状时请以妇科与乳腺外科医生安排为准。",
     render: (detail) => <WomenCheckupLab detail={detail} />,
   },
   "checkup-addons-guide": {
-    kicker: "互动原理图解 · 体检加项分工",
     title: "按最关心的器官切换：哪些才是更有循证依据的「直接观察窗口」？",
     boundary: "本图仅对比常见检查手段的循证分工与局限，不构成个体体检套餐推荐或具体起筛年龄数值规定。",
     render: (detail) => <CheckupAddonsLab detail={detail} />,
   },
   "pre-employment-pitfalls": {
-    kicker: "互动原理图解 · 检前 72 小时避坑",
     title: "点选体检前常见生活行为，提前看清它会牵连哪几行指标",
     boundary: "本图仅说明符合规范的检前准备原则，不涉及任何入职录用标准，切勿擅自停用必需慢病处方药。",
     render: (detail) => <PreEmploymentLab detail={detail} />,
   },
   "imaging-guide": {
-    kicker: "互动原理图解 · 影像检查分工",
     title: "B 超、X 光、CT 与核磁共振（MRI）怎么分工？",
     boundary: "本图仅概括四类常见影像检查的成像原理与适用侧重，具体检查选择须由医生结合个人症状与禁忌证决定。",
     render: (detail) => <ImagingGuideLab detail={detail} />,
   },
   "lab-range": {
-    kicker: "互动原理图解 · 参考区间",
     title: "为什么两家医院区间不一样？看清「约 95% 健康人群分布」",
     boundary: "本图为统计学分布与方法偏移概念示意，不含真实检验数值或临床判定阈值。",
     render: (detail) => <LabRangeLab detail={detail} />,
   },
   "pre-test-factors": {
-    kicker: "互动原理图解 · 体检前干扰因素",
     title: "体检前 72 小时干扰时间轴：哪些日常行为容易让指标短暂波动？",
     boundary: "本图仅说明常见生活因素对部分检验结果的短期影响，不替代医生对持续异常结果的排查。",
     render: (detail) => <PreTestFactorsLab detail={detail} />,
   },
   "fasting-test": {
-    kicker: "互动原理图解 · 空腹准备",
     title: "空腹抽血红绿灯速查：水、饮料与日常处方药怎么处理？",
     boundary: "本图仅作常规空腹抽血科普提示，具体禁食禁水与用药安排须以开单医生及检查机构通知为准，切勿自行擅停处方药。",
     render: (detail) => <FastingTestLab detail={detail} />,
   },
   "report-history": {
-    kicker: "互动原理图解 · 历年体检建档",
     title: "只看今年 vs 串联近三年：为什么医生总问旧体检单？",
     boundary: "本图仅示意纵向趋势与个人基线的观察价值，不含真实数值刻度或干预切点。",
     render: (detail) => <ReportHistoryLab detail={detail} />,
   },
   "stairs-heart": {
-    kicker: "互动原理图解 · 运动与心跳",
     title: "爬几层楼为什么心跳加快？看懂「供氧需求 × 心肺联动」",
     boundary: "本图仅解释健康状态下的正常运动心肺生理反应，若活动后伴胸闷胸痛、头晕黑矇或久不恢复应及时就医。",
     render: (detail) => <StairsHeartLab detail={detail} />,
   },
   "white-coat-bp": {
-    kicker: "互动原理图解 · 诊室与家庭测压",
     title: "诊室一测就偏高？对比「白大衣脉冲」与「居家安静基线」",
     boundary: "本图仅说明环境紧张对单次血压读数的短期影响与规范家庭自测要点，不含高血压诊断或用药标准。",
     render: (detail) => <WhiteCoatBpLab detail={detail} />,
@@ -2033,25 +2166,14 @@ export default function IndicatorVisualLab({ detail }) {
 
   return (
     <section
-      className="indicator-vlab"
+      className="indicator-vlab diagram-card"
       id="article-visual-lab"
       aria-labelledby="indicator-vlab-title"
     >
-      <div className="vlab-head">
-        <div>
-          <span className="vlab-kicker">
-            <Activity size={13} aria-hidden="true" />
-            {spec.kicker}
-          </span>
-          <h2 id="indicator-vlab-title">{spec.title}</h2>
-        </div>
-        <span className="vlab-badge">
-          <SlidersHorizontal size={13} aria-hidden="true" />
-          互动图解
-        </span>
-      </div>
+      <DiagramLabel>互动图解</DiagramLabel>
+      <h2 className="diagram-title" id="indicator-vlab-title">{spec.title}</h2>
       {spec.render(detail)}
-      <p className="vlab-boundary">
+      <p className="vlab-boundary diagram-boundary">
         <b>图示边界：</b>{spec.boundary}
       </p>
     </section>

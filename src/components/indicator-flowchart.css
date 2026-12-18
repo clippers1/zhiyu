@@ -1,37 +1,11 @@
 /* 体检项目可视化流程图（体内原理 & 看单四步路径） */
 
-.indicator-flowchart {
-  margin-top: var(--s-6);
-  padding: 20px;
-  border: 1px solid var(--rule);
-  border-radius: 20px;
-  background: linear-gradient(180deg, #ffffff 0%, #f8fbfc 100%);
-  box-shadow: var(--shadow-sm);
-  scroll-margin-top: calc(var(--header-h) + 18px);
-}
-
 .flowchart-header {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-}
-
-.flowchart-kicker {
-  display: inline-block;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  color: var(--accent);
-}
-
-.flowchart-header h2 {
-  margin-top: 4px;
-  font-size: 18px;
-  font-weight: 700;
-  color: var(--ink);
-  line-height: 1.35;
 }
 
 .flowchart-tabs {
@@ -141,32 +115,14 @@
   place-items: center;
   width: 24px;
   height: 24px;
-  border-radius: 8px;
+  border-radius: 7px;
   font-size: 11px;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
   background: var(--surface);
-  color: var(--accent-deep);
-  border: 1px solid var(--accent-border);
+  color: var(--ink-2);
+  border: 1px solid var(--rule);
   flex-shrink: 0;
-}
-
-.flowchart-node.tone-blue .flowchart-num {
-  color: #295c84;
-  border-color: rgba(59, 118, 163, 0.32);
-  background: rgba(59, 118, 163, 0.08);
-}
-
-.flowchart-node.tone-amber .flowchart-num {
-  color: #9e5d19;
-  border-color: rgba(207, 127, 50, 0.34);
-  background: rgba(207, 127, 50, 0.09);
-}
-
-.flowchart-node.tone-coral .flowchart-num {
-  color: #a63d36;
-  border-color: rgba(207, 86, 78, 0.34);
-  background: rgba(207, 86, 78, 0.09);
 }
 
 .flowchart-node.active .flowchart-num {
@@ -257,35 +213,6 @@
   color: #ffffff;
 }
 
-.flowchart-boundary {
-  margin-top: 14px;
-  padding-top: 10px;
-  border-top: 1px solid var(--rule);
-  font-size: 12px;
-  line-height: 1.68;
-  color: var(--ink-3);
-}
-
-.flowchart-boundary b {
-  color: var(--ink-2);
-}
-
-/* Report Guide 4-step reading flowchart card */
-.guide-flowchart {
-  margin-top: var(--s-6);
-  padding: 18px 20px;
-  border: 1px solid var(--rule);
-  border-radius: 20px;
-  background: linear-gradient(180deg, #ffffff 0%, #f7fbfc 100%);
-  box-shadow: var(--shadow-sm);
-}
-
-.guide-flowchart h2 {
-  font-size: 18px;
-  font-weight: 700;
-  color: var(--ink);
-}
-
 .guide-flowchart-sub {
   margin-top: 4px;
   font-size: var(--t-13);
@@ -293,15 +220,6 @@
 }
 
 @media (max-width: 640px) {
-  .indicator-flowchart,
-  .guide-flowchart {
-    padding: 16px 14px;
-    border-radius: 16px;
-  }
-  .flowchart-header h2,
-  .guide-flowchart h2 {
-    font-size: 17px;
-  }
   .flowchart-tabs {
     width: 100%;
     display: grid;

@@ -305,67 +305,41 @@ export function CervicalScreeningLab({ detail }) {
 
   return (
     <div className="vlab-body">
-      <div className="vlab-pills" role="group" aria-label="切换 TCT 与 HPV 常见组合">
-        {CERVICAL_SCENES.map((s) => (
+      <div className="vlab-stepper" role="group" aria-label="切换 TCT 与 HPV 常见组合">
+        {CERVICAL_SCENES.map((s, idx) => (
           <button
             key={s.id}
             type="button"
             aria-pressed={sceneId === s.id}
-            className={sceneId === s.id ? "active" : ""}
+            className={`vlab-step-btn${sceneId === s.id ? " active" : ""}`}
             onClick={() => setSceneId(s.id)}
           >
-            {s.label}
+            <span className="vlab-step-num">0{idx + 1}</span>
+            <span>{s.id === "transient" ? "HPV 阳性 · TCT 正常" : s.id === "dual-neg" ? "双阴性" : "TCT 异常 / 持续阳性"}</span>
           </button>
         ))}
       </div>
 
-      <div className="vlab-canvas-card">
-        <div className="vlab-subhead">双轨互补示意：HPV 查「有没有病毒原因」，TCT 查「细胞有没有发生变化」</div>
-        <svg className="vlab-svg" viewBox="0 0 600 202" role="img" aria-label="TCT 液基细胞学与 HPV 病毒检测双轨分工示意图">
-          <rect x="0" y="0" width="600" height="202" rx="12" fill="#f7fbfb" />
-
-          {/* Left track: TCT */}
-          <rect
-            x="20"
-            y="22"
-            width="266"
-            height="108"
-            rx="14"
-            fill={tctAbn ? "#fff5f5" : "#eef8f7"}
-            stroke={tctAbn ? "#e07a73" : "#0f766e"}
-            strokeWidth="2"
-          />
-          <text x="153" y="48" textAnchor="middle" className="vlab-box-title">TCT（液基细胞学）</text>
-          <text x="153" y="70" textAnchor="middle" className="vlab-mini-tag">显微镜看脱落细胞「长相」</text>
-          <rect x="68" y="86" width="170" height="28" rx="14" fill="#ffffff" stroke={tctAbn ? "#e07a73" : "#9fd3cd"} />
-          <text x="153" y="104" textAnchor="middle" className={tctAbn ? "vlab-mini-tag warn" : "vlab-mini-tag active"}>
-            {cur.tctStatus}
-          </text>
-
-          {/* Right track: HPV */}
-          <rect
-            x="314"
-            y="22"
-            width="266"
-            height="108"
-            rx="14"
-            fill={hpvPos ? "#fff8f1" : "#eef8f7"}
-            stroke={hpvPos ? "#d97706" : "#0f766e"}
-            strokeWidth="2"
-          />
-          <text x="447" y="48" textAnchor="middle" className="vlab-box-title">HPV 检测（病毒分型）</text>
-          <text x="447" y="70" textAnchor="middle" className="vlab-mini-tag">分子查是否存在高危型病毒</text>
-          <rect x="362" y="86" width="170" height="28" rx="14" fill="#ffffff" stroke={hpvPos ? "#f0cca8" : "#9fd3cd"} />
-          <text x="447" y="104" textAnchor="middle" style={{ fontSize: "11.5px", fontWeight: 700, fill: hpvPos ? "#b45309" : "#0f766e" }}>
-            {cur.hpvStatus}
-          </text>
-
-          {/* Bottom combined takeaway */}
-          <rect x="20" y="146" width="560" height="40" rx="10" fill="#ffffff" stroke="#dce7ea" />
-          <text x="300" y="170" textAnchor="middle" className="vlab-mini-tag active">
-            联合阅读方向：{cur.outcome}
-          </text>
-        </svg>
+      <div className="vlab-compare-stage">
+        <div className="vlab-subhead">双轨互补：HPV 查「有没有病毒线索」，TCT 查「细胞有没有发生变化」</div>
+        <div className="vlab-compare-grid">
+          <div className={`vlab-compare-card ${tctAbn ? "tone-coral" : "tone-teal"}`}>
+            <span className="vlab-compare-kicker">细胞学轨道 · 显微镜看细胞形态</span>
+            <h3>TCT（液基细胞学）</h3>
+            <span className={`vlab-status-pill ${tctAbn ? "tone-coral" : "tone-teal"}`}>{cur.tctStatus}</span>
+            <p>直接观察宫颈脱落细胞是否出现形态改变，回答“细胞此刻有没有受影响”。</p>
+          </div>
+          <div className={`vlab-compare-card ${hpvPos ? "tone-amber" : "tone-teal"}`}>
+            <span className="vlab-compare-kicker">病毒学轨道 · 分子查高危型线索</span>
+            <h3>HPV 检测（病毒分型）</h3>
+            <span className={`vlab-status-pill ${hpvPos ? "tone-amber" : "tone-teal"}`}>{cur.hpvStatus}</span>
+            <p>检测是否存在高危型人乳头瘤病毒，区分一过性携带还是长期持续感染。</p>
+          </div>
+        </div>
+        <div className="vlab-takeaway-bar">
+          <b>联合阅读方向：</b>
+          <span>{cur.outcome}</span>
+        </div>
       </div>
 
       <div className="vlab-explain" aria-live="polite">
@@ -438,46 +412,39 @@ export function GynecologicUltrasoundLab({ detail }) {
 
   return (
     <div className="vlab-body">
-      <div className="vlab-pills" role="group" aria-label="选择妇科超声常见疑问">
-        {GYN_TOPICS.map((t) => (
+      <div className="vlab-stepper cols-4" role="group" aria-label="选择妇科超声常见疑问">
+        {GYN_TOPICS.map((t, idx) => (
           <button
             key={t.id}
             type="button"
             aria-pressed={topicId === t.id}
-            className={topicId === t.id ? "active" : ""}
+            className={`vlab-step-btn${topicId === t.id ? " active" : ""}`}
             onClick={() => setTopicId(t.id)}
           >
-            {t.label}
+            <span className="vlab-step-num">0{idx + 1}</span>
+            <span>{t.id === "route" ? "经腹 vs 经阴" : t.id === "cyst" ? "卵巢囊肿" : t.id === "fibroid" ? "子宫肌瘤" : "少量积液"}</span>
           </button>
         ))}
       </div>
 
-      <div className="vlab-canvas-card">
+      <div className="vlab-compare-stage">
         <div className="vlab-subhead">妇科超声高频报告词拆解（看清生理波动与需要专科随访的边界）</div>
-        <svg className="vlab-svg" viewBox="0 0 600 194" role="img" aria-label="妇科超声常见发现与生理病理区分示意图">
-          <rect x="0" y="0" width="600" height="194" rx="12" fill="#f7fbfb" />
-
-          <rect x="20" y="20" width="270" height="122" rx="14" fill="#eef8f7" stroke="#0f766e" strokeWidth="1.8" />
-          <text x="36" y="46" className="vlab-box-title" style={{ fontSize: "14px", fill: "#0f766e" }}>{cur.leftTitle}</text>
-          <foreignObject x="34" y="56" width="242" height="76">
-            <div xmlns="http://www.w3.org/1999/xhtml" style={{ fontSize: "12.5px", lineHeight: 1.6, color: "#334e55" }}>
-              {cur.leftNote}
-            </div>
-          </foreignObject>
-
-          <rect x="310" y="20" width="270" height="122" rx="14" fill="#fff8f1" stroke="#e5b887" strokeWidth="1.8" />
-          <text x="326" y="46" className="vlab-box-title" style={{ fontSize: "14px", fill: "#b45309" }}>{cur.rightTitle}</text>
-          <foreignObject x="324" y="56" width="242" height="76">
-            <div xmlns="http://www.w3.org/1999/xhtml" style={{ fontSize: "12.5px", lineHeight: 1.6, color: "#4b5563" }}>
-              {cur.rightNote}
-            </div>
-          </foreignObject>
-
-          <rect x="20" y="154" width="560" height="26" rx="8" fill="#ffffff" stroke="#dce7ea" />
-          <text x="300" y="171" textAnchor="middle" className="vlab-mini-tag active">
-            核心要点：{cur.badge} · 复查建议尽量选在月经刚干净后的同一时间窗
-          </text>
-        </svg>
+        <div className="vlab-compare-grid">
+          <div className="vlab-compare-card tone-teal">
+            <span className="vlab-compare-kicker">常见生理 / 常规视角</span>
+            <h3>{cur.leftTitle}</h3>
+            <p>{cur.leftNote}</p>
+          </div>
+          <div className="vlab-compare-card tone-amber">
+            <span className="vlab-compare-kicker">重点关注 / 随访边界</span>
+            <h3>{cur.rightTitle}</h3>
+            <p>{cur.rightNote}</p>
+          </div>
+        </div>
+        <div className="vlab-takeaway-bar">
+          <b>核心要点：</b>
+          <span>{cur.badge} · 复查建议尽量选在月经刚干净后的同一时间窗</span>
+        </div>
       </div>
 
       <div className="vlab-explain" aria-live="polite">
@@ -530,74 +497,49 @@ export function ProstateCheckLab({ detail }) {
 
   return (
     <div className="vlab-body">
-      <div className="vlab-pills" role="group" aria-label="切换前列腺检查观察角度">
-        {PROSTATE_VIEWS.map((v) => (
+      <div className="vlab-stepper" role="group" aria-label="切换前列腺检查观察角度">
+        {PROSTATE_VIEWS.map((v, idx) => (
           <button
             key={v.id}
             type="button"
             aria-pressed={viewId === v.id}
-            className={viewId === v.id ? "active" : ""}
+            className={`vlab-step-btn${viewId === v.id ? " active" : ""}`}
             onClick={() => setViewId(v.id)}
           >
-            {v.label}
+            <span className="vlab-step-num">0{idx + 1}</span>
+            <span>{v.id === "benign" ? "增生与钙化灶" : v.id === "psa-noise" ? "单次 PSA 干扰" : "超声 + PSA 组合看"}</span>
           </button>
         ))}
       </div>
 
-      <div className="vlab-canvas-card">
-        <div className="vlab-subhead">超声看「大小与形态」+ 抽血看「PSA 蛋白线索」：为什么容易受良性因素影响</div>
-        <svg className="vlab-svg" viewBox="0 0 600 202" role="img" aria-label="前列腺超声形态与血 PSA 非肿瘤干扰因素互补示意图">
-          <rect x="0" y="0" width="600" height="202" rx="12" fill="#f7fbfb" />
-
-          {/* Left: Ultrasound */}
-          <rect
-            x="20"
-            y="20"
-            width="256"
-            height="122"
-            rx="14"
-            fill={cur.highlight !== "psa" ? "#eef8f7" : "#ffffff"}
-            stroke={cur.highlight !== "psa" ? "#0f766e" : "#cfdce0"}
-            strokeWidth={cur.highlight !== "psa" ? 2.2 : 1.4}
-          />
-          <text x="148" y="46" textAnchor="middle" className="vlab-box-title">前列腺超声（形态视角）</text>
-          <text x="148" y="70" textAnchor="middle" className="vlab-mini-tag">看腺体大小、增生程度与残余尿</text>
-          <rect x="44" y="86" width="96" height="26" rx="13" fill="#ffffff" stroke="#9fd3cd" />
-          <text x="92" y="103" textAnchor="middle" className="vlab-mini-tag active">良性增生</text>
-          <rect x="152" y="86" width="100" height="26" rx="13" fill="#ffffff" stroke="#9fd3cd" />
-          <text x="202" y="103" textAnchor="middle" className="vlab-mini-tag active">常见钙化灶</text>
-
-          {/* Right: PSA */}
-          <rect
-            x="300"
-            y="20"
-            width="280"
-            height="122"
-            rx="14"
-            fill={cur.highlight !== "us" ? "#fff8f1" : "#ffffff"}
-            stroke={cur.highlight !== "us" ? "#d97706" : "#cfdce0"}
-            strokeWidth={cur.highlight !== "us" ? 2.2 : 1.4}
-          />
-          <text x="440" y="46" textAnchor="middle" className="vlab-box-title">血 PSA 检测（蛋白线索）</text>
-          <text x="440" y="68" textAnchor="middle" className="vlab-mini-tag">多种良性情况都会短暂推高 PSA：</text>
-          {[
-            { x: 316, w: 76, t: "增生 / 炎症" },
-            { x: 400, w: 80, t: "骑车 / 排精" },
-            { x: 488, w: 76, t: "近期导尿" },
-          ].map((chip) => (
-            <g key={chip.t}>
-              <rect x={chip.x} y="86" width={chip.w} height="26" rx="13" fill="#ffffff" stroke="#f0cca8" />
-              <text x={chip.x + chip.w / 2} y="103" textAnchor="middle" className="vlab-mini-tag" style={{ fill: "#b45309" }}>
-                {chip.t}
-              </text>
-            </g>
-          ))}
-
-          <rect x="20" y="156" width="560" height="30" rx="9" fill="#ffffff" stroke="#dce7ea" />
-          <text x="300" y="175" textAnchor="middle" className="vlab-mini-tag active">
-            核心判断原则：{cur.headline}
-          </text>
-        </svg>
+      <div className="vlab-compare-stage">
+        <div className="vlab-subhead">超声看「大小与形态」+ 抽血看「PSA 蛋白线索」：两者互补，均受良性因素影响</div>
+        <div className="vlab-compare-grid">
+          <div className={`vlab-compare-card ${cur.highlight !== "psa" ? "tone-teal is-focused" : "is-dimmed"}`}>
+            <span className="vlab-compare-kicker">形态视角 · 腹部 / 经直肠超声</span>
+            <h3>前列腺超声</h3>
+            <p>看腺体体积、良性增生程度、残余尿量及既往炎症留下的局部钙化灶。</p>
+            <div className="vlab-chip-list">
+              <span className="vlab-chip tone-accent">良性增生（BPH）</span>
+              <span className="vlab-chip tone-accent">常见钙化灶</span>
+              <span className="vlab-chip">残余尿</span>
+            </div>
+          </div>
+          <div className={`vlab-compare-card ${cur.highlight !== "us" ? "tone-amber is-focused" : "is-dimmed"}`}>
+            <span className="vlab-compare-kicker">蛋白线索 · 静脉抽血</span>
+            <h3>血 PSA 检测（tPSA / fPSA）</h3>
+            <p>由正常与异常前列腺细胞共同分泌，多种非肿瘤场景都会短暂把数值推高：</p>
+            <div className="vlab-chip-list">
+              <span className="vlab-chip tone-warn">增生 / 前列腺炎</span>
+              <span className="vlab-chip tone-warn">剧烈骑车 / 排精</span>
+              <span className="vlab-chip tone-warn">近期导尿 / 指检</span>
+            </div>
+          </div>
+        </div>
+        <div className="vlab-takeaway-bar">
+          <b>核心判断原则：</b>
+          <span>{cur.headline}</span>
+        </div>
       </div>
 
       <div className="vlab-explain" aria-live="polite">
@@ -806,38 +748,39 @@ export function EchoVisualLab({ detail }) {
 
   return (
     <div className="vlab-body">
-      <div className="vlab-pills" role="group" aria-label="切换心脏彩超核心概念">
-        {ECHO_MODES.map((m) => (
+      <div className="vlab-stepper" role="group" aria-label="切换心脏彩超核心概念">
+        {ECHO_MODES.map((m, idx) => (
           <button
             key={m.id}
             type="button"
             aria-pressed={modeId === m.id}
-            className={modeId === m.id ? "active" : ""}
+            className={`vlab-step-btn${modeId === m.id ? " active" : ""}`}
             onClick={() => setModeId(m.id)}
           >
-            {m.label}
+            <span className="vlab-step-num">0{idx + 1}</span>
+            <span>{m.label}</span>
           </button>
         ))}
       </div>
 
-      <div className="vlab-stage-card">
-        <svg viewBox="0 0 600 184" className="vlab-svg" role="img" aria-label={`心脏彩超概念对比：${cur.label}`}>
-          <rect x="0" y="0" width="600" height="184" rx="14" fill="#f7fafa" />
-          <rect x="20" y="20" width="268" height="114" rx="14" fill="#eef8f7" stroke="#0f766e" strokeWidth="1.8" />
-          <text x="154" y="48" textAnchor="middle" className="vlab-box-title">{cur.leftTitle}</text>
-          <text x="154" y="76" textAnchor="middle" className="vlab-mini-tag">{cur.leftNote.slice(0, 17)}</text>
-          <text x="154" y="96" textAnchor="middle" className="vlab-mini-tag">{cur.leftNote.slice(17)}</text>
-
-          <rect x="312" y="20" width="268" height="114" rx="14" fill="#ffffff" stroke="#d5e4e2" strokeWidth="1.8" />
-          <text x="446" y="48" textAnchor="middle" className="vlab-box-title">{cur.rightTitle}</text>
-          <text x="446" y="76" textAnchor="middle" className="vlab-mini-tag">{cur.rightNote.slice(0, 17)}</text>
-          <text x="446" y="96" textAnchor="middle" className="vlab-mini-tag">{cur.rightNote.slice(17)}</text>
-
-          <rect x="20" y="144" width="560" height="28" rx="8" fill="#ffffff" stroke="#dce7ea" />
-          <text x="300" y="162" textAnchor="middle" className="vlab-mini-tag active">
-            读报告提示：{cur.tag}
-          </text>
-        </svg>
+      <div className="vlab-compare-stage">
+        <div className="vlab-subhead">心脏彩超常见报告表述拆解（与心电图互为补充）</div>
+        <div className="vlab-compare-grid">
+          <div className="vlab-compare-card tone-teal">
+            <span className="vlab-compare-kicker">生理基准 / 工作原理</span>
+            <h3>{cur.leftTitle}</h3>
+            <p>{cur.leftNote}</p>
+          </div>
+          <div className="vlab-compare-card">
+            <span className="vlab-compare-kicker">体检常见表述怎么读</span>
+            <h3>{cur.rightTitle}</h3>
+            <p>{cur.rightNote}</p>
+          </div>
+        </div>
+        <div className="vlab-takeaway-bar">
+          <b>读报告提示：</b>
+          <span>{cur.tag}</span>
+        </div>
       </div>
 
       <div className="vlab-explain" aria-live="polite">
@@ -897,43 +840,45 @@ export function UrinaryUltrasoundLab({ detail }) {
   const [modeId, setModeId] = useState("cyst");
   const cur = URINARY_MODES.find((m) => m.id === modeId) || URINARY_MODES[0];
 
+  const urinaryCardTone = cur.id === "stone" ? "tone-amber" : cur.id === "hydro" ? "tone-blue" : "tone-teal";
+
   return (
     <div className="vlab-body">
-      <div className="vlab-pills" role="group" aria-label="切换泌尿系超声常见发现">
-        {URINARY_MODES.map((m) => (
+      <div className="vlab-stepper" role="group" aria-label="切换泌尿系超声常见发现">
+        {URINARY_MODES.map((m, idx) => (
           <button
             key={m.id}
             type="button"
             aria-pressed={modeId === m.id}
-            className={modeId === m.id ? "active" : ""}
+            className={`vlab-step-btn${modeId === m.id ? " active" : ""}`}
             onClick={() => setModeId(m.id)}
           >
-            {m.label}
+            <span className="vlab-step-num">0{idx + 1}</span>
+            <span>{m.label}</span>
           </button>
         ))}
       </div>
 
-      <div className="vlab-stage-card">
-        <svg viewBox="0 0 600 180" className="vlab-svg" role="img" aria-label={`泌尿系超声常见发现示意：${cur.label}`}>
-          <rect x="0" y="0" width="600" height="180" rx="14" fill="#f7fafa" />
-          <rect x="20" y="22" width="256" height="106" rx="14" fill={cur.fill} stroke={cur.tone} strokeWidth="2" />
-          <text x="148" y="54" textAnchor="middle" className="vlab-box-title">超声影像典型写法</text>
-          <text x="148" y="88" textAnchor="middle" style={{ fontSize: "13px", fontWeight: 700, fill: cur.tone }}>
-            {cur.echoFeature}
-          </text>
-
-          <line x1="282" y1="75" x2="316" y2="75" stroke={cur.tone} strokeWidth="2.2" strokeDasharray="5 4" className="vlab-dash-right" />
-
-          <rect x="324" y="22" width="256" height="106" rx="14" fill="#ffffff" stroke="#d5e4e2" strokeWidth="1.8" />
-          <text x="452" y="54" textAnchor="middle" className="vlab-box-title">临床常见思路</text>
-          <text x="452" y="84" textAnchor="middle" className="vlab-mini-tag">{cur.action.slice(0, 16)}</text>
-          <text x="452" y="104" textAnchor="middle" className="vlab-mini-tag">{cur.action.slice(16)}</text>
-
-          <rect x="20" y="140" width="560" height="28" rx="8" fill="#ffffff" stroke="#dce7ea" />
-          <text x="300" y="158" textAnchor="middle" className="vlab-mini-tag active">
-            核心要点：{cur.tag}
-          </text>
-        </svg>
+      <div className="vlab-compare-stage">
+        <div className="vlab-subhead">超声影像典型写法与临床核对思路对照</div>
+        <div className="vlab-compare-grid">
+          <div className={`vlab-compare-card ${urinaryCardTone}`}>
+            <span className="vlab-compare-kicker">超声影像典型写法</span>
+            <h3>{cur.label}</h3>
+            <span className={`vlab-status-pill ${cur.id === "stone" ? "tone-amber" : "tone-teal"}`}>
+              {cur.echoFeature}
+            </span>
+          </div>
+          <div className="vlab-compare-card">
+            <span className="vlab-compare-kicker">临床常见随访思路</span>
+            <h3>下一步怎么结合看</h3>
+            <p>{cur.action}</p>
+          </div>
+        </div>
+        <div className="vlab-takeaway-bar">
+          <b>核心要点：</b>
+          <span>{cur.tag}</span>
+        </div>
       </div>
 
       <div className="vlab-explain" aria-live="polite">
@@ -995,38 +940,39 @@ export function HcyCrpLab({ detail }) {
 
   return (
     <div className="vlab-body">
-      <div className="vlab-pills" role="group" aria-label="切换同型半胱氨酸与超敏 CRP 场景">
-        {HCY_MODES.map((m) => (
+      <div className="vlab-stepper" role="group" aria-label="切换同型半胱氨酸与超敏 CRP 场景">
+        {HCY_MODES.map((m, idx) => (
           <button
             key={m.id}
             type="button"
             aria-pressed={modeId === m.id}
-            className={modeId === m.id ? "active" : ""}
+            className={`vlab-step-btn${modeId === m.id ? " active" : ""}`}
             onClick={() => setModeId(m.id)}
           >
-            {m.label}
+            <span className="vlab-step-num">0{idx + 1}</span>
+            <span>{m.id === "hcy" ? "Hcy 代谢通路" : m.id === "crp-acute" ? "hs-CRP 急性假警报" : "平稳期整体拼图"}</span>
           </button>
         ))}
       </div>
 
-      <div className="vlab-stage-card">
-        <svg viewBox="0 0 600 184" className="vlab-svg" role="img" aria-label={`同型半胱氨酸与超敏 CRP 示意：${cur.label}`}>
-          <rect x="0" y="0" width="600" height="184" rx="14" fill="#f7fafa" />
-          <rect x="20" y="20" width="268" height="114" rx="14" fill={modeId === "crp-acute" ? "#fff8f0" : "#eef8f7"} stroke={modeId === "crp-acute" ? "#b45309" : "#0f766e"} strokeWidth="1.8" />
-          <text x="154" y="48" textAnchor="middle" className="vlab-box-title">{cur.leftTitle}</text>
-          <text x="154" y="80" textAnchor="middle" className="vlab-mini-tag">{cur.leftNote.slice(0, 16)}</text>
-          <text x="154" y="100" textAnchor="middle" className="vlab-mini-tag">{cur.leftNote.slice(16)}</text>
-
-          <rect x="312" y="20" width="268" height="114" rx="14" fill="#ffffff" stroke="#d5e4e2" strokeWidth="1.8" />
-          <text x="446" y="48" textAnchor="middle" className="vlab-box-title">{cur.rightTitle}</text>
-          <text x="446" y="80" textAnchor="middle" className="vlab-mini-tag">{cur.rightNote.slice(0, 16)}</text>
-          <text x="446" y="100" textAnchor="middle" className="vlab-mini-tag">{cur.rightNote.slice(16)}</text>
-
-          <rect x="20" y="144" width="560" height="28" rx="8" fill="#ffffff" stroke="#dce7ea" />
-          <text x="300" y="162" textAnchor="middle" className="vlab-mini-tag active">
-            核心判断：{cur.tag}
-          </text>
-        </svg>
+      <div className="vlab-compare-stage">
+        <div className="vlab-subhead">代谢与炎症补充线索拆解（不脱离血压、血脂、血糖单独下结论）</div>
+        <div className="vlab-compare-grid">
+          <div className={`vlab-compare-card ${modeId === "crp-acute" ? "tone-amber" : "tone-teal"}`}>
+            <span className="vlab-compare-kicker">{modeId === "crp-acute" ? "容易干扰读数的场景" : "生理背景 / 影响因素"}</span>
+            <h3>{cur.leftTitle}</h3>
+            <p>{cur.leftNote}</p>
+          </div>
+          <div className="vlab-compare-card">
+            <span className="vlab-compare-kicker">稳妥核对与应对</span>
+            <h3>{cur.rightTitle}</h3>
+            <p>{cur.rightNote}</p>
+          </div>
+        </div>
+        <div className="vlab-takeaway-bar">
+          <b>核心判断：</b>
+          <span>{cur.tag}</span>
+        </div>
       </div>
 
       <div className="vlab-explain" aria-live="polite">
@@ -1091,39 +1037,43 @@ const EYE_ZONES = [
 export function EyeExamLab({ detail }) {
   const [zoneId, setZoneId] = useState("iop");
   const cur = EYE_ZONES.find((z) => z.id === zoneId) || EYE_ZONES[0];
+  const leftTone = cur.id === "iop" ? "tone-amber" : cur.id === "floaters" ? "tone-blue" : "tone-teal";
 
   return (
     <div className="vlab-body">
-      <div className="vlab-pills" role="group" aria-label="切换眼科体检高频发现">
-        {EYE_ZONES.map((z) => (
+      <div className="vlab-stepper" role="group" aria-label="切换眼科体检高频发现">
+        {EYE_ZONES.map((z, idx) => (
           <button
             key={z.id}
             type="button"
             aria-pressed={zoneId === z.id}
-            className={zoneId === z.id ? "active" : ""}
+            className={`vlab-step-btn${zoneId === z.id ? " active" : ""}`}
             onClick={() => setZoneId(z.id)}
           >
-            {z.label}
+            <span className="vlab-step-num">0{idx + 1}</span>
+            <span>{z.label}</span>
           </button>
         ))}
       </div>
 
-      <div className="vlab-stage-card">
-        <svg viewBox="0 0 600 184" className="vlab-svg" role="img" aria-label={`眼科与眼底体检概念示意：${cur.label}`}>
-          <rect x="0" y="0" width="600" height="184" rx="14" fill="#f7fafa" />
-          <rect x="20" y="20" width="268" height="114" rx="14" fill={cur.fill} stroke={cur.tone} strokeWidth="1.8" />
-          <text x="154" y="48" textAnchor="middle" className="vlab-box-title">{cur.leftTitle}</text>
-          <text x="154" y="84" textAnchor="middle" className="vlab-mini-tag">{cur.leftNote}</text>
-
-          <rect x="312" y="20" width="268" height="114" rx="14" fill="#ffffff" stroke="#d5e4e2" strokeWidth="1.8" />
-          <text x="446" y="48" textAnchor="middle" className="vlab-box-title">{cur.rightTitle}</text>
-          <text x="446" y="84" textAnchor="middle" className="vlab-mini-tag">{cur.rightNote}</text>
-
-          <rect x="20" y="144" width="560" height="28" rx="8" fill="#ffffff" stroke="#dce7ea" />
-          <text x="300" y="162" textAnchor="middle" className="vlab-mini-tag active">
-            读报告提示：{cur.tag}
-          </text>
-        </svg>
+      <div className="vlab-compare-stage">
+        <div className="vlab-subhead">眼科与眼底体检高频描述拆解（初筛线索 vs 医院眼科规范核实）</div>
+        <div className="vlab-compare-grid">
+          <div className={`vlab-compare-card ${leftTone}`}>
+            <span className="vlab-compare-kicker">体检初筛常见背景</span>
+            <h3>{cur.leftTitle}</h3>
+            <p>{cur.leftNote}</p>
+          </div>
+          <div className="vlab-compare-card">
+            <span className="vlab-compare-kicker">眼科复核 / 应对方向</span>
+            <h3>{cur.rightTitle}</h3>
+            <p>{cur.rightNote}</p>
+          </div>
+        </div>
+        <div className="vlab-takeaway-bar">
+          <b>读报告提示：</b>
+          <span>{cur.tag}</span>
+        </div>
       </div>
 
       <div className="vlab-explain" aria-live="polite">

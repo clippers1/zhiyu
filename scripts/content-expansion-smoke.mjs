@@ -15,6 +15,10 @@ try {
   await page.getByRole('button', { name: '下一页', exact: true }).click();
   await expect(page.locator('.question-row')).toHaveCount(6);
   await expect(page.locator('.question-row .question-row-term b')).toHaveText(['尿酸', '甲状腺功能', '尿常规', '脂肪肝', '甲状腺结节', '肺结节']);
+  await expect(page.locator('.result-count')).toBeFocused();
+  await expect(page.locator('.result-count')).toContainText('第 7–12 项');
+  await expect(page.locator('.question-row').first()).toBeInViewport({ ratio: 1 });
+  await expect(page.locator('.pagination > span')).toHaveText('2 / 6');
   await page.getByRole('button', { name: '下一页', exact: true }).click();
   await expect(page.locator('.question-row')).toHaveCount(6);
   await expect(page.locator('.question-row .question-row-term b')).toHaveText(['心电图', '肿瘤标志物', '幽门螺杆菌', '颈动脉超声', '胆囊超声', '乳腺超声']);
@@ -27,7 +31,12 @@ try {
   await page.getByRole('button', { name: '下一页', exact: true }).click();
   await expect(page.locator('.question-row')).toHaveCount(1);
   await expect(page.locator('.question-row .question-row-term b')).toHaveText(['肺功能检查']);
+  await expect(page.locator('.result-count')).toContainText('第 31 项');
+  await page.getByRole('button', { name: '上一页', exact: true }).click();
+  await expect(page.locator('.question-row .question-row-term b').first()).toHaveText('前列腺超声与 PSA');
+  await expect(page.locator('.pagination > span')).toHaveText('5 / 6');
   await page.getByRole('button', { name: '返回首页', exact: true }).click();
+  await expect(page.locator('.question-row').first()).toBeInViewport({ ratio: 1 });
 
   const input = page.getByRole('textbox', { name: '筛选体检项目', exact: true });
   for (const [query, title] of [

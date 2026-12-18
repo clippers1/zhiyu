@@ -11,6 +11,9 @@ page.on('pageerror', error => errors.push(error.message));
 try {
   await page.goto(base, { waitUntil: 'networkidle' });
   await expect(page.locator('.home-feature')).toHaveCount(1);
+  await expect(page.locator('.header-glossary')).toHaveAttribute('href', '/glossary');
+  await expect(page.locator('.home-all')).toBeInViewport();
+  await expect(page.locator('.home-feature img')).toBeInViewport({ ratio: 1 });
   await expect(page.locator('.home-quick-pill')).toHaveCount(11);
   await expect(page.locator('.home-index:not(.home-stories) .index-row')).toHaveCount(8);
   await expect(page.locator('.home-stories .index-row')).toHaveCount(4);
@@ -29,8 +32,15 @@ try {
   await searchDialog.getByRole('textbox').fill('LDL');
   await expect(searchDialog).toContainText('血脂');
   await page.keyboard.press('Escape');
+  await expect(page.locator('.home-search-trigger')).toBeFocused();
+  await page.keyboard.press('Control+k');
+  await expect(searchDialog.getByRole('textbox')).toBeFocused();
+  await page.keyboard.press('Escape');
   await page.goto(`${base}/indicators`, { waitUntil: 'networkidle' });
   await expect(page.locator('#indicator-search')).toBeInViewport();
+  await page.locator('#indicator-search').focus();
+  await page.keyboard.press('Meta+k');
+  await expect(searchDialog).toHaveCount(0);
   await page.getByRole('textbox', { name: '筛选体检项目' }).fill('LDL');
   await expect(page.locator('.question-row').first()).toContainText('血脂');
   await page.getByRole('textbox', { name: '筛选体检项目' }).fill('');
@@ -42,6 +52,8 @@ try {
   await page.goto(base, { waitUntil: 'networkidle' });
   await page.locator('#organ-topics .body-row').filter({ hasText: '心脏' }).click();
   await expect(page.locator('.organ-information h2')).toContainText('心脏');
+  await page.goto(`${base}/organs/thyroid`, { waitUntil: 'networkidle' });
+  await expect(page.locator('.mobile-organ-tabs [aria-current]')).toBeInViewport({ ratio: 1 });
   await page.goto(base, { waitUntil: 'networkidle' });
   await expect(page.getByRole('button', { name: '1 分钟认识身体' })).toBeVisible();
   // H02 首页不再有收藏/阅读记录入口；本地记录只在文章内显式开启。

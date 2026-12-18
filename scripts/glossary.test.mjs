@@ -43,6 +43,11 @@ test("glossary filtering handles abbreviation, Chinese aliases, letter and group
   assert.ok(filterGlossary({ letter: "T" }).every((i) => i.letter === "T"));
   assert.ok(filterGlossary({ group: "cardio" }).every((i) => i.group === "cardio"));
   assert.equal(filterGlossary({ query: "完全不存在的缩写XYZ" }).length, 0);
+  for (const query of ["%", "-", "（）", "／", "😀"]) {
+    assert.deepEqual(filterGlossary({ query }), []);
+    assert.deepEqual(filterFindings({ query }), []);
+  }
+  assert.deepEqual(filterFindings({ query: "尿隐血（-）" }), []);
 });
 
 test("glossary route resolves cleanly in shared router", () => {

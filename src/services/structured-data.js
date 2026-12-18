@@ -50,7 +50,7 @@ export function buildStructuredData(page, origin) {
           "@id": `${baseOrigin}/#website`,
           url: baseOrigin,
           name: "知愈 · 让健康变得好懂",
-          description: "面向普通读者的中文健康科普与体检报告读懂知识站，提供权威溯源图文、互动图解与 3D 器官模型。",
+          description: "面向普通读者的中文健康科普与体检报告读懂知识站，提供权威溯源图文、互动图解与人体器官位置图。",
           inLanguage: "zh-CN",
           publisher: { "@id": `${baseOrigin}/#organization` },
           potentialAction: {
@@ -201,9 +201,9 @@ export function buildStructuredData(page, origin) {
   }
 
   if (pageName === "coread") {
-    // Personalized ?terms= links are private-by-context and must not emit JSON-LD.
-    const search = String(page.route?.search || "");
-    if (search.includes("terms=")) return null;
+    // Only the public directory and standalone examples have public metadata.
+    const params = new URLSearchParams(page.route?.search || "");
+    if (params.size && (params.size !== 1 || !params.get("sample"))) return null;
     return {
       "@context": "https://schema.org",
       "@graph": [

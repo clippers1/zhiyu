@@ -9,19 +9,23 @@ export default function Modal({ children, className = "", onClose }) {
     const previous = document.activeElement;
     const before = document.body.style.overflow;
     document.body.style.overflow = "hidden";
-    const frame = requestAnimationFrame(() =>
-      dialogRef.current?.querySelector("input,button,a,textarea,select")?.focus(),
-    );
+    const dialog = dialogRef.current;
+    const initialFocus = dialog.querySelector("[data-initial-focus]") || dialog.querySelector("button,input,a,textarea,select");
+    initialFocus?.focus({ preventScroll: true });
     function key(event) {
+      if (event.isComposing) return;
       if (event.key === "Escape") closeRef.current();
       if (event.key === "Tab") {
-        const items = dialogRef.current?.querySelectorAll(
-          'button:not([disabled]),a[href],input:not([disabled]),textarea:not([disabled]),select:not([disabled]),[tabindex="0"]',
-        );
-        if (!items?.length) return;
+        const items = [...dialog.querySelectorAll(
+          'button:not([disabled]),a[href],input:not([disabled]),textarea:not([disabled]),select:not([disabled]),summary,[tabindex="0"]',
+        )].filter(item => item.getClientRects().length);
+        if (!items.length) return;
         const first = items[0],
           last = items[items.length - 1];
-        if (event.shiftKey && document.activeElement === first) {
+        if (!dialog.contains(document.activeElement)) {
+          event.preventDefault();
+          (event.shiftKey ? last : first).focus();
+        } else if (event.shiftKey && document.activeElement === first) {
           event.preventDefault();
           last.focus();
         } else if (!event.shiftKey && document.activeElement === last) {
@@ -32,10 +36,9 @@ export default function Modal({ children, className = "", onClose }) {
     }
     document.addEventListener("keydown", key);
     return () => {
-      cancelAnimationFrame(frame);
       document.body.style.overflow = before;
       document.removeEventListener("keydown", key);
-      if (previous?.isConnected) previous.focus();
+      if (previous?.isConnected) previous.focus({ preventScroll: true });
     };
   }, []);
   return (

@@ -328,8 +328,8 @@
   ],
   "kind": "indicator",
   "category": "metabolism",
-  "version": 2,
-  "updatedAt": "2026-10-27",
+  "version": 3,
+  "updatedAt": "2026-12-11",
   "reviewStatus": "pending",
   "contentRisk": "foundational",
   "publicationReady": true,
@@ -433,5 +433,926 @@
     "lipids",
     "fatty-liver",
     "uric-acid"
-  ]
+  ],
+  "coReading": {
+    "schemaVersion": 1,
+    "terms": [
+      {
+        "id": "fasting-glucose-high",
+        "term": "空腹血糖偏高",
+        "topicId": "glucose",
+        "examType": "血液生化检验",
+        "organ": "血液 · 胰腺与肝脏代谢",
+        "observing": "观察至少 8 小时未摄入热量时，抽血那一刻血液里的葡萄糖水平。",
+        "aliases": [
+          "空腹血糖",
+          "FPG",
+          "GLU",
+          "空腹血糖升高",
+          "空腹血糖偏高",
+          "血糖偏高"
+        ],
+        "exactScopeNote": "仅对应报告明确写明「空腹血糖」高于本单参考区间上限的情况；不等同于餐后血糖、随机血糖，也不直接等同于糖尿病或空腹血糖受损诊断。",
+        "diagramKey": "single-fasting-glucose-high",
+        "paragraphs": [
+          "空腹血糖（FPG）测的是至少 8 小时没有进食含热量食物后、抽血当下的瞬时血糖值，用来反映身体在安静无进食状态下的基础血糖水平。",
+          "这一数字只代表采样那一刻的状态，容易受到前一天晚饭时间、是否真正空腹、睡眠不足、情绪紧张、急性生病或剧烈运动等因素的短期波动影响。"
+        ],
+        "cannotConclude": "单凭一次报告字面的“空腹血糖偏高”，不能直接确诊糖尿病、空腹血糖受损（IFG）或判断需不需要用药，也不能替代近两三个月的平均血糖表现。",
+        "doctorContext": "医生作个体判断通常还需结合原报告的具体数值与参考区间、抽血前真实空腹与作息情况、糖化血红蛋白或复查结果及个人病史，请结合原报告建议向医生咨询。",
+        "comparisonId": "glucose-window",
+        "sourceIds": [
+          "tests",
+          "glucose-test",
+          "lab-results"
+        ],
+        "questionIds": [
+          "q-glucose-diff",
+          "q-glucose-bg",
+          "q-general-past"
+        ],
+        "exactAliases": [
+          "空腹血糖升高",
+          "FPG升高",
+          "FPG偏高"
+        ]
+      },
+      {
+        "id": "hba1c-high",
+        "term": "糖化血红蛋白（HbA1c）升高",
+        "topicId": "glucose",
+        "examType": "血液生化检验",
+        "organ": "血液 · 红细胞血红蛋白",
+        "observing": "观察红细胞上附着葡萄糖的血红蛋白所占比例，反映过去约 2–3 个月的平均血糖水平。",
+        "aliases": [
+          "糖化血红蛋白",
+          "HbA1c",
+          "A1C",
+          "糖化升高",
+          "糖化血红蛋白升高",
+          "糖化偏高",
+          "平均血糖"
+        ],
+        "exactScopeNote": "对应报告中糖化血红蛋白（HbA1c / A1C）高于本单参考区间上限的表述；不反映抽血当天一顿饭或一夜的瞬时变化。",
+        "diagramKey": "single-hba1c-high",
+        "paragraphs": [
+          "血液里的葡萄糖会附着在红细胞的血红蛋白上。过去约 2–3 个月的平均血糖越高，糖化血红蛋白所占的比例通常也越高。抽血前的一顿饭一般不会明显改变这项结果。",
+          "空腹血糖只反映抽血时的情况，因此两项结果可能一项在参考区间内，另一项偏高。近期失血、贫血、输血或某些血红蛋白变异也可能影响糖化血红蛋白的读数。"
+        ],
+        "cannotConclude": "单凭一次糖化血红蛋白升高，不能自行确诊具体疾病或推断每天的血糖波动幅度，也不能排除红细胞寿命变化等检测干扰因素。",
+        "doctorContext": "医生作个体判断通常还需结合空腹或餐后血糖、血常规（了解红细胞与血红蛋白情况）、既往体检记录与个人背景综合评估，请结合原报告建议向医生咨询。",
+        "comparisonId": "glucose-window",
+        "sourceIds": [
+          "a1c",
+          "tests",
+          "lab-results"
+        ],
+        "questionIds": [
+          "q-glucose-diff",
+          "q-glucose-bg",
+          "q-general-past"
+        ],
+        "exactAliases": [
+          "糖化血红蛋白升高",
+          "HbA1c升高",
+          "HbA1c偏高",
+          "A1C升高",
+          "糖化升高",
+          "糖化偏高"
+        ]
+      }
+    ],
+    "comparisons": [
+      {
+        "id": "glucose-window",
+        "title": "空腹血糖和糖化血红蛋白各看哪段时间？",
+        "termIds": [
+          "fasting-glucose-high",
+          "hba1c-high"
+        ],
+        "diagramKey": "glucose-window",
+        "summary": "空腹血糖看抽血那一刻的血糖，糖化血红蛋白反映过去约 2–3 个月的平均血糖。两项检查覆盖的时间不同，所以可能一项在参考区间内，另一项偏高。",
+        "rows": [
+          {
+            "dimension": "观察时间窗",
+            "left": "至少 8 小时未摄入热量后，抽血那一刻的瞬时血糖。",
+            "right": "随红细胞存留记录的过去约 2–3 个月平均血糖水平。"
+          },
+          {
+            "dimension": "常见短期干扰",
+            "left": "受前晚进食时间、是否真空腹、熬夜、应激或短期生病影响较大。",
+            "right": "一般不受抽血前单餐影响，但可能受贫血、近期失血、输血或血红蛋白变异干扰。"
+          },
+          {
+            "dimension": "为什么可能一高一正常",
+            "left": "可能反映清晨或抽血前短期波动，而近两三个月整体均值尚在区间内。",
+            "right": "可能反映餐后或其他时段血糖偏高拉高了均值，而空腹这一刻刚好落在区间内。"
+          }
+        ],
+        "boundaryNote": "仅凭这两项的差别不能判断个人病情，也不能据此调整饮食或用药。",
+        "topicId": "glucose",
+        "sourceIds": [
+          "tests",
+          "a1c",
+          "glucose-test"
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "id": "q-glucose-diff",
+        "text": "如果空腹血糖与糖化血红蛋白的结果不一致，理解这种差别还需要结合哪些背景？",
+        "termIds": [
+          "fasting-glucose-high",
+          "hba1c-high"
+        ],
+        "sourceIds": [
+          "tests",
+          "glucose-test",
+          "lab-results",
+          "a1c"
+        ],
+        "requiredTermIds": [
+          "fasting-glucose-high",
+          "hba1c-high"
+        ]
+      },
+      {
+        "id": "q-glucose-bg",
+        "text": "这项检查有哪些可能影响读数的因素，需要结合哪些已有资料来理解？",
+        "termIds": [
+          "fasting-glucose-high",
+          "hba1c-high"
+        ],
+        "sourceIds": [
+          "tests",
+          "glucose-test",
+          "lab-results",
+          "a1c"
+        ]
+      },
+      {
+        "id": "q-general-past",
+        "text": "如果已有往年的检查报告，哪些记录能帮助理解这次的结果？",
+        "termIds": [
+          "fasting-glucose-high",
+          "hba1c-high"
+        ],
+        "sourceIds": [
+          "tests",
+          "glucose-test",
+          "lab-results",
+          "a1c"
+        ]
+      }
+    ],
+    "samples": [
+      {
+        "id": "glucose-window",
+        "comparisonId": "glucose-window",
+        "title": "空腹血糖与糖化血红蛋白对照图解",
+        "subtitle": "空腹血糖和糖化血红蛋白，为什么结果可能不一致？",
+        "termIds": [
+          "fasting-glucose-high",
+          "hba1c-high"
+        ],
+        "questionIds": [
+          "q-glucose-diff",
+          "q-glucose-bg"
+        ]
+      }
+    ],
+    "hints": [
+      {
+        "triggers": [
+          "血糖",
+          "血糖高",
+          "高血糖"
+        ],
+        "excludeExact": [
+          "空腹血糖偏高",
+          "糖化血红蛋白（hba1c）升高",
+          "糖化血红蛋白升高"
+        ],
+        "title": "请核对报告写的是哪种血糖项目",
+        "message": "报告中的「血糖」可能是空腹血糖、餐后血糖、随机血糖或糖化血红蛋白，不同项目时间窗不同，不能自动替代。请核对原报告后精确选择对应项。",
+        "candidateIds": [
+          "fasting-glucose-high",
+          "hba1c-high"
+        ]
+      }
+    ],
+    "materials": [
+      {
+        "id": "original-report",
+        "title": "完整原报告",
+        "detail": "带上本次完整体检报告或检查图文单，避免只转述单个结论词而缺少参考区间与附注。"
+      },
+      {
+        "id": "past-reports",
+        "title": "已有的相关既往报告",
+        "detail": "若手头有往年同项目报告或病理单，可一并带上方便医生对比变化趋势。"
+      },
+      {
+        "id": "medication-list",
+        "title": "可自行准备的常用药清单",
+        "detail": "记录目前长期服用的处方药、止痛药或补充剂名称，便于医生排除检查干扰或整体评估。"
+      }
+    ],
+    "diagrams": [
+      {
+        "id": "glucose-window",
+        "title": "时间窗对照示意：空腹血糖（瞬时快照）与糖化血红蛋白（约 2–3 个月平均）",
+        "caption": "空腹血糖看抽血那一刻的瞬时状态，糖化血红蛋白看过去约 2–3 个月的整体均值。",
+        "simplification": "图为时间尺度概念示意，横轴不按等比例绘制，也不代表任何具体血糖数值或诊断阈值。",
+        "legend": [
+          {
+            "label": "空腹血糖（FPG）",
+            "text": "至少 8 小时未进热量后的单点瞬时值，易受近期作息与饮食时间波动影响。"
+          },
+          {
+            "label": "糖化血红蛋白（HbA1c）",
+            "text": "随红细胞存活记录约 2–3 个月的平均血糖，不反映某一次进食的瞬时数字。"
+          }
+        ],
+        "svg": {
+          "tag": "svg",
+          "attrs": {
+            "viewBox": "0 0 640 236",
+            "role": "img",
+            "aria-label": "时间窗对照示意：空腹血糖（瞬时快照）与糖化血红蛋白（约 2–3 个月平均）",
+            "className": "coread-svg"
+          },
+          "children": [
+            {
+              "tag": "title",
+              "attrs": {},
+              "children": [
+                "时间窗对照示意：空腹血糖（瞬时快照）与糖化血红蛋白（约 2–3 个月平均）"
+              ]
+            },
+            {
+              "tag": "desc",
+              "attrs": {},
+              "children": [
+                "上部时间轴展示过去两到三个月由糖化血红蛋白覆盖的连续平均区间，下部展示空腹血糖仅截取抽血前至少8小时空腹的单个瞬间。"
+              ]
+            },
+            {
+              "tag": "rect",
+              "attrs": {
+                "x": "0",
+                "y": "0",
+                "width": "640",
+                "height": "236",
+                "rx": "12",
+                "fill": "#F8FAFC"
+              },
+              "children": []
+            },
+            {
+              "tag": "text",
+              "attrs": {
+                "x": "28",
+                "y": "34",
+                "fill": "#0F172A",
+                "fontSize": "14",
+                "fontWeight": "700"
+              },
+              "children": [
+                "糖化血红蛋白（HbA1c）· 约 2–3 个月平均"
+              ]
+            },
+            {
+              "tag": "rect",
+              "attrs": {
+                "x": "28",
+                "y": "46",
+                "width": "520",
+                "height": "26",
+                "rx": "13",
+                "fill": "#CCFBF1",
+                "stroke": "#0F766E",
+                "strokeWidth": "1.6"
+              },
+              "children": []
+            },
+            {
+              "tag": "path",
+              "attrs": {
+                "d": "M48 59 Q112 49 176 61 T304 56 T432 62 T528 57",
+                "fill": "none",
+                "stroke": "#0F766E",
+                "strokeWidth": "2.4",
+                "strokeLinecap": "round"
+              },
+              "children": []
+            },
+            {
+              "tag": "text",
+              "attrs": {
+                "x": "28",
+                "y": "92",
+                "fill": "#115E59",
+                "fontSize": "12",
+                "fontWeight": "600"
+              },
+              "children": [
+                "覆盖过去约 2–3 个月整体均值（短期高低波动可能被拉平）"
+              ]
+            },
+            {
+              "tag": "text",
+              "attrs": {
+                "x": "548",
+                "y": "92",
+                "textAnchor": "end",
+                "fill": "#64748B",
+                "fontSize": "11.5"
+              },
+              "children": [
+                "抽血当天"
+              ]
+            },
+            {
+              "tag": "line",
+              "attrs": {
+                "x1": "28",
+                "y1": "112",
+                "x2": "612",
+                "y2": "112",
+                "stroke": "#E2E8F0",
+                "strokeDasharray": "4 4"
+              },
+              "children": []
+            },
+            {
+              "tag": "text",
+              "attrs": {
+                "x": "28",
+                "y": "140",
+                "fill": "#0F172A",
+                "fontSize": "14",
+                "fontWeight": "700"
+              },
+              "children": [
+                "空腹血糖（FPG）· 抽血当下的瞬时快照"
+              ]
+            },
+            {
+              "tag": "line",
+              "attrs": {
+                "x1": "28",
+                "y1": "172",
+                "x2": "548",
+                "y2": "172",
+                "stroke": "#CBD5E1",
+                "strokeWidth": "2"
+              },
+              "children": []
+            },
+            {
+              "tag": "rect",
+              "attrs": {
+                "x": "462",
+                "y": "158",
+                "width": "84",
+                "height": "28",
+                "rx": "8",
+                "fill": "#FEF3C7",
+                "stroke": "#B45309",
+                "strokeWidth": "1.6"
+              },
+              "children": []
+            },
+            {
+              "tag": "circle",
+              "attrs": {
+                "cx": "548",
+                "cy": "172",
+                "r": "7",
+                "fill": "#B45309"
+              },
+              "children": []
+            },
+            {
+              "tag": "text",
+              "attrs": {
+                "x": "504",
+                "y": "176",
+                "textAnchor": "middle",
+                "fill": "#92400E",
+                "fontSize": "11.5",
+                "fontWeight": "700"
+              },
+              "children": [
+                "空腹 ≥8h"
+              ]
+            },
+            {
+              "tag": "text",
+              "attrs": {
+                "x": "562",
+                "y": "176",
+                "fill": "#B45309",
+                "fontSize": "12.5",
+                "fontWeight": "700"
+              },
+              "children": [
+                "采样点"
+              ]
+            },
+            {
+              "tag": "text",
+              "attrs": {
+                "x": "28",
+                "y": "208",
+                "fill": "#64748B",
+                "fontSize": "12"
+              },
+              "children": [
+                "仅反映安静空腹抽血那一刻，未覆盖前几周变化"
+              ]
+            }
+          ]
+        },
+        "sourceIds": [
+          "tests",
+          "glucose-test",
+          "lab-results",
+          "a1c"
+        ],
+        "panels": [
+          {
+            "title": "空腹血糖 · 单点测量",
+            "notes": [
+              "至少 8 小时未摄入热量后，抽血当下的瞬时值"
+            ],
+            "svg": {
+              "tag": "svg",
+              "attrs": {
+                "viewBox": "0 0 220 76",
+                "role": "img",
+                "aria-label": "空腹血糖 · 单点测量",
+                "className": "coread-svg"
+              },
+              "children": [
+                {
+                  "tag": "title",
+                  "attrs": {},
+                  "children": [
+                    "空腹血糖 · 单点测量"
+                  ]
+                },
+                {
+                  "tag": "line",
+                  "attrs": {
+                    "x1": 12,
+                    "y1": 38,
+                    "x2": 208,
+                    "y2": 38,
+                    "stroke": "#CBD5E1",
+                    "strokeWidth": 3
+                  },
+                  "children": []
+                },
+                {
+                  "tag": "circle",
+                  "attrs": {
+                    "cx": 190,
+                    "cy": 38,
+                    "r": 10,
+                    "fill": "#B45309"
+                  },
+                  "children": []
+                }
+              ]
+            }
+          },
+          {
+            "title": "糖化血红蛋白 · 一段时间的平均",
+            "notes": [
+              "过去约 2–3 个月的平均水平"
+            ],
+            "svg": {
+              "tag": "svg",
+              "attrs": {
+                "viewBox": "0 0 220 76",
+                "role": "img",
+                "aria-label": "糖化血红蛋白 · 一段时间的平均",
+                "className": "coread-svg"
+              },
+              "children": [
+                {
+                  "tag": "title",
+                  "attrs": {},
+                  "children": [
+                    "糖化血红蛋白 · 一段时间的平均"
+                  ]
+                },
+                {
+                  "tag": "line",
+                  "attrs": {
+                    "x1": 12,
+                    "y1": 38,
+                    "x2": 208,
+                    "y2": 38,
+                    "stroke": "#CBD5E1",
+                    "strokeWidth": 3
+                  },
+                  "children": []
+                },
+                {
+                  "tag": "rect",
+                  "attrs": {
+                    "x": 12,
+                    "y": 22,
+                    "width": 196,
+                    "height": 32,
+                    "rx": 12,
+                    "fill": "#CCFBF1",
+                    "stroke": "#0F766E",
+                    "strokeWidth": 2
+                  },
+                  "children": []
+                },
+                {
+                  "tag": "path",
+                  "attrs": {
+                    "d": "M20 38 Q45 25 70 39 T120 36 T170 40 T200 35",
+                    "fill": "none",
+                    "stroke": "#0F766E",
+                    "strokeWidth": 2
+                  },
+                  "children": []
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "single-fasting-glucose-high",
+        "title": "空腹血糖偏高：概念示意",
+        "caption": "观察至少 8 小时未摄入热量时，抽血那一刻血液里的葡萄糖水平。",
+        "simplification": "图为时间尺度概念示意，横轴不按等比例绘制，也不代表任何具体血糖数值或诊断阈值。",
+        "legend": [
+          {
+            "label": "空腹血糖（FPG）",
+            "text": "至少 8 小时未进热量后的单点瞬时值，易受近期作息与饮食时间波动影响。"
+          }
+        ],
+        "svg": {
+          "tag": "svg",
+          "attrs": {
+            "viewBox": "0 0 640 126",
+            "role": "img",
+            "aria-label": "空腹血糖偏高：概念示意",
+            "className": "coread-svg"
+          },
+          "children": [
+            {
+              "tag": "title",
+              "attrs": {},
+              "children": [
+                "空腹血糖偏高：概念示意"
+              ]
+            },
+            {
+              "tag": "desc",
+              "attrs": {},
+              "children": [
+                "观察至少 8 小时未摄入热量时，抽血那一刻血液里的葡萄糖水平。"
+              ]
+            },
+            {
+              "tag": "g",
+              "attrs": {
+                "transform": "translate(0, -112)"
+              },
+              "children": [
+                {
+                  "tag": "text",
+                  "attrs": {
+                    "x": "28",
+                    "y": "140",
+                    "fill": "#0F172A",
+                    "fontSize": "14",
+                    "fontWeight": "700"
+                  },
+                  "children": [
+                    "空腹血糖（FPG）· 抽血当下的瞬时快照"
+                  ]
+                },
+                {
+                  "tag": "line",
+                  "attrs": {
+                    "x1": "28",
+                    "y1": "172",
+                    "x2": "548",
+                    "y2": "172",
+                    "stroke": "#CBD5E1",
+                    "strokeWidth": "2"
+                  },
+                  "children": []
+                },
+                {
+                  "tag": "rect",
+                  "attrs": {
+                    "x": "462",
+                    "y": "158",
+                    "width": "84",
+                    "height": "28",
+                    "rx": "8",
+                    "fill": "#FEF3C7",
+                    "stroke": "#B45309",
+                    "strokeWidth": "1.6"
+                  },
+                  "children": []
+                },
+                {
+                  "tag": "circle",
+                  "attrs": {
+                    "cx": "548",
+                    "cy": "172",
+                    "r": "7",
+                    "fill": "#B45309"
+                  },
+                  "children": []
+                },
+                {
+                  "tag": "text",
+                  "attrs": {
+                    "x": "504",
+                    "y": "176",
+                    "textAnchor": "middle",
+                    "fill": "#92400E",
+                    "fontSize": "11.5",
+                    "fontWeight": "700"
+                  },
+                  "children": [
+                    "空腹 ≥8h"
+                  ]
+                },
+                {
+                  "tag": "text",
+                  "attrs": {
+                    "x": "562",
+                    "y": "176",
+                    "fill": "#B45309",
+                    "fontSize": "12.5",
+                    "fontWeight": "700"
+                  },
+                  "children": [
+                    "采样点"
+                  ]
+                },
+                {
+                  "tag": "text",
+                  "attrs": {
+                    "x": "28",
+                    "y": "208",
+                    "fill": "#64748B",
+                    "fontSize": "12"
+                  },
+                  "children": [
+                    "仅反映安静空腹抽血那一刻，未覆盖前几周变化"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "sourceIds": [
+          "tests",
+          "glucose-test",
+          "lab-results"
+        ],
+        "panels": [
+          {
+            "title": "空腹血糖 · 单点测量",
+            "notes": [
+              "至少 8 小时未摄入热量后，抽血当下的瞬时值"
+            ],
+            "svg": {
+              "tag": "svg",
+              "attrs": {
+                "viewBox": "0 0 220 76",
+                "role": "img",
+                "aria-label": "空腹血糖 · 单点测量",
+                "className": "coread-svg"
+              },
+              "children": [
+                {
+                  "tag": "title",
+                  "attrs": {},
+                  "children": [
+                    "空腹血糖 · 单点测量"
+                  ]
+                },
+                {
+                  "tag": "line",
+                  "attrs": {
+                    "x1": 12,
+                    "y1": 38,
+                    "x2": 208,
+                    "y2": 38,
+                    "stroke": "#CBD5E1",
+                    "strokeWidth": 3
+                  },
+                  "children": []
+                },
+                {
+                  "tag": "circle",
+                  "attrs": {
+                    "cx": 190,
+                    "cy": 38,
+                    "r": 10,
+                    "fill": "#B45309"
+                  },
+                  "children": []
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "single-hba1c-high",
+        "title": "糖化血红蛋白（HbA1c）升高：概念示意",
+        "caption": "观察红细胞上附着葡萄糖的血红蛋白所占比例，反映过去约 2–3 个月的平均血糖水平。",
+        "simplification": "图为时间尺度概念示意，横轴不按等比例绘制，也不代表任何具体血糖数值或诊断阈值。",
+        "legend": [
+          {
+            "label": "糖化血红蛋白（HbA1c）",
+            "text": "随红细胞存活记录约 2–3 个月的平均血糖，不反映某一次进食的瞬时数字。"
+          }
+        ],
+        "svg": {
+          "tag": "svg",
+          "attrs": {
+            "viewBox": "0 0 640 126",
+            "role": "img",
+            "aria-label": "糖化血红蛋白（HbA1c）升高：概念示意",
+            "className": "coread-svg"
+          },
+          "children": [
+            {
+              "tag": "title",
+              "attrs": {},
+              "children": [
+                "糖化血红蛋白（HbA1c）升高：概念示意"
+              ]
+            },
+            {
+              "tag": "desc",
+              "attrs": {},
+              "children": [
+                "观察红细胞上附着葡萄糖的血红蛋白所占比例，反映过去约 2–3 个月的平均血糖水平。"
+              ]
+            },
+            {
+              "tag": "g",
+              "attrs": {
+                "transform": "translate(0, 0)"
+              },
+              "children": [
+                {
+                  "tag": "text",
+                  "attrs": {
+                    "x": "28",
+                    "y": "34",
+                    "fill": "#0F172A",
+                    "fontSize": "14",
+                    "fontWeight": "700"
+                  },
+                  "children": [
+                    "糖化血红蛋白（HbA1c）· 约 2–3 个月平均"
+                  ]
+                },
+                {
+                  "tag": "rect",
+                  "attrs": {
+                    "x": "28",
+                    "y": "46",
+                    "width": "520",
+                    "height": "26",
+                    "rx": "13",
+                    "fill": "#CCFBF1",
+                    "stroke": "#0F766E",
+                    "strokeWidth": "1.6"
+                  },
+                  "children": []
+                },
+                {
+                  "tag": "path",
+                  "attrs": {
+                    "d": "M48 59 Q112 49 176 61 T304 56 T432 62 T528 57",
+                    "fill": "none",
+                    "stroke": "#0F766E",
+                    "strokeWidth": "2.4",
+                    "strokeLinecap": "round"
+                  },
+                  "children": []
+                },
+                {
+                  "tag": "text",
+                  "attrs": {
+                    "x": "28",
+                    "y": "92",
+                    "fill": "#115E59",
+                    "fontSize": "12",
+                    "fontWeight": "600"
+                  },
+                  "children": [
+                    "覆盖过去约 2–3 个月整体均值（短期高低波动可能被拉平）"
+                  ]
+                },
+                {
+                  "tag": "text",
+                  "attrs": {
+                    "x": "548",
+                    "y": "92",
+                    "textAnchor": "end",
+                    "fill": "#64748B",
+                    "fontSize": "11.5"
+                  },
+                  "children": [
+                    "抽血当天"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "sourceIds": [
+          "a1c",
+          "tests",
+          "lab-results"
+        ],
+        "panels": [
+          {
+            "title": "糖化血红蛋白 · 一段时间的平均",
+            "notes": [
+              "过去约 2–3 个月的平均水平"
+            ],
+            "svg": {
+              "tag": "svg",
+              "attrs": {
+                "viewBox": "0 0 220 76",
+                "role": "img",
+                "aria-label": "糖化血红蛋白 · 一段时间的平均",
+                "className": "coread-svg"
+              },
+              "children": [
+                {
+                  "tag": "title",
+                  "attrs": {},
+                  "children": [
+                    "糖化血红蛋白 · 一段时间的平均"
+                  ]
+                },
+                {
+                  "tag": "line",
+                  "attrs": {
+                    "x1": 12,
+                    "y1": 38,
+                    "x2": 208,
+                    "y2": 38,
+                    "stroke": "#CBD5E1",
+                    "strokeWidth": 3
+                  },
+                  "children": []
+                },
+                {
+                  "tag": "rect",
+                  "attrs": {
+                    "x": 12,
+                    "y": 22,
+                    "width": 196,
+                    "height": 32,
+                    "rx": 12,
+                    "fill": "#CCFBF1",
+                    "stroke": "#0F766E",
+                    "strokeWidth": 2
+                  },
+                  "children": []
+                },
+                {
+                  "tag": "path",
+                  "attrs": {
+                    "d": "M20 38 Q45 25 70 39 T120 36 T170 40 T200 35",
+                    "fill": "none",
+                    "stroke": "#0F766E",
+                    "strokeWidth": 2
+                  },
+                  "children": []
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  }
 }

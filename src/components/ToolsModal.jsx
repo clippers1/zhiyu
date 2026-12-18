@@ -18,6 +18,7 @@ export default function ToolsModal({ reading, onClose }) {
         <button
           className="tools-switch"
           role="switch"
+          aria-label="大字号阅读"
           aria-checked={reading.large}
           disabled={!reading.ready}
           onClick={reading.toggleSize}

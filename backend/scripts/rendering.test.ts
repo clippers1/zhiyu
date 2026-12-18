@@ -22,7 +22,7 @@ try {
   const publication: any = (await payload.find({ collection: 'publications', where: { key: { equals: 'demo:indicator:glucose' } }, depth: 0, limit: 1 })).docs[0];
   assert.ok(admin && article && publication, 'Seed demo content before rendering tests');
   const previousRelease = publication.release;
-  const previousDescription = article.description;
+  const previousAnswer = article.questionAnswer;
   const previousTitle = article.title;
   const previousSubtitle = article.subtitle;
   try {
@@ -42,6 +42,20 @@ try {
     const glossary = await buildPage('/glossary');
     assert.ok(glossary);
     assert.ok(glossary?.preloaded['list:[{"kind":"indicator","limit":48}]']);
+    const sharePath = '/coread?terms=fasting-glucose-high';
+    const samplePath = '/coread?sample=glucose-window';
+    if (initial?.detail?.coReading) {
+      const share = await buildPage('/coread', { search: '?terms=fasting-glucose-high' });
+      assert.equal(pageMetadata(share).title, '体检词共读 · 知愈');
+      assert.equal(share?.preloaded['get:["indicator","glucose"]'].releaseID, previousRelease);
+      if (base) {
+        const { html } = await request(sharePath);
+        assert.match(html, /<title>体检词共读 · 知愈<\/title>/);
+        assert.match(html, /data-term-id="fasting-glucose-high"/);
+        assert.match(html, /class="coread-boundary-box"/);
+        assert.match((await request(samplePath)).html, /data-comparison-id="glucose-window"/);
+      }
+    }
     const queryLibrary = await buildPage('/indicators', { query: 'LDL' });
     assert.ok(queryLibrary);
     assert.equal((queryLibrary?.route as any).query, 'LDL');
@@ -69,7 +83,9 @@ try {
     assert.ok(!(await sitemapXML()).includes('<url>'));
     passed('published-only bootstrap, demo noindex, empty demo sitemap and private saved-page shell');
 
-    await payload.update({ collection: 'articles', id: article.id, req: await req(), data: { title: 'SSR_SYNTHETIC_TITLE', subtitle: 'SSR_SYNTHETIC_SUMMARY', description: 'SSR_SYNTHETIC_BODY <script>not executable</script>' } });
+    // The long-form reader renders the published answer and sections. Its
+    // catalog description is not a paragraph in the article.
+    await payload.update({ collection: 'articles', id: article.id, req: await req(), data: { title: 'SSR_SYNTHETIC_TITLE', subtitle: 'SSR_SYNTHETIC_SUMMARY', questionAnswer: 'SSR_SYNTHETIC_BODY <script>not executable</script>' } });
     assert.equal((await buildPage('/article/glucose'))?.detail.title, previousTitle, 'Draft edits must not change public metadata');
     const release: any = await payload.create({ collection: 'releases', req: await req(), data: { article: article.id, channel: 'demo' } });
     await payload.update({ collection: 'publications', id: publication.id, req: await req(), data: { release: release.id, reason: 'Isolated SSR synthetic publication test' } });
@@ -85,7 +101,7 @@ try {
       assert.equal(response.status, 200); assert.match(response.headers.get('cache-control') || '', /no-store/);
       assert.match(html, /<title>SSR_SYNTHETIC_TITLE/);
       assert.match(html, /<meta property="og:title" content="SSR_SYNTHETIC_TITLE/);
-      assert.match(html, /SSR_SYNTHETIC_BODY &lt;script&gt;not executable&lt;\/script&gt;/);
+      assert.match(html, /id="article-answer">SSR_SYNTHETIC_BODY &lt;script&gt;not executable&lt;\/script&gt;<\/p>/);
       assert.ok(!html.includes('<script>not executable</script>'));
     }
     passed('draft isolation and publication synchronize body, title, metadata and escaped HTML');
@@ -106,6 +122,11 @@ try {
         assert.ok(!html.includes('认识血糖'));
       }
       assert.equal((await request('/api/demo/content/indicator/glucose')).response.status, 404);
+      for (const path of [sharePath, samplePath]) {
+        const { html } = await request(path);
+        assert.match(html, /class="coread-integrity-alert"/);
+        assert.doesNotMatch(html, /data-term-id="fasting-glucose-high"|data-comparison-id="glucose-window"/);
+      }
       assert.ok(!(await request('/')).html.includes('href="/article/glucose"'));
       assert.ok(!(await request('/')).html.includes('href="/topics/glucose"'));
     }
@@ -159,7 +180,7 @@ try {
     assert.equal((pageMetadata(await buildPage('/guide')).robots as any).index, true);
     passed('official channel does not render or index demo knowledge');
   } finally {
-    await payload.update({ collection: 'articles', id: article.id, req: await req(), data: { title: previousTitle, subtitle: previousSubtitle, description: previousDescription } });
+    await payload.update({ collection: 'articles', id: article.id, req: await req(), data: { title: previousTitle, subtitle: previousSubtitle, questionAnswer: previousAnswer } });
     await payload.update({ collection: 'publications', id: publication.id, req: await req(), data: { release: previousRelease, withdrawn: false, reason: 'Restore isolated SSR fixture' } });
   }
   console.log(`${checks} server-rendering groups passed${base ? ' including actual HTTP responses' : ''}.`);

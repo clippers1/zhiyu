@@ -1,6 +1,8 @@
 import React from "react";
 import { RouteLink } from "./RouteLink";
+import ArticleDiagramLink from "./ArticleDiagramLink";
 import {
+  ArrowLeft,
   ArrowRight,
   ExternalLink,
   RefreshCw,
@@ -111,32 +113,36 @@ export function NextEntry({ item, onOpen }) {
   );
 }
 
-export function QuestionRow({ item, onOpen }) {
+export function QuestionRow({ item, onOpen, topicOnly = false, showDiagram = true, term, needle }) {
   const thumb = item.leadFigure?.src;
   return (
-    <RouteLink page="article" id={item.id}
-      className={`question-row${thumb ? " has-thumb" : ""}`}
-      onNavigate={() => onOpen(item.id)}
-    >
-      <span className="question-number" aria-hidden="true">{item.number || "—"}</span>
-      <span className="question-row-main">
-        <h3>{item.question || `认识${item.title}`}</h3>
-        <span className="question-row-term"><b>{item.title}</b>{item.english && <small>{item.english}</small>}</span>
-        <p>{item.questionAnswer || item.subtitle}</p>
-        {item.match && <span className="search-match">匹配：{item.match}</span>}
-      </span>
-      <span className="question-row-meta">
-        {thumb && (
-          <span className="question-row-thumb" aria-hidden="true">
-            <img src={thumb} alt="" width={item.leadFigure.width || 960} height={item.leadFigure.height || 640} loading="lazy" decoding="async" />
-          </span>
-        )}
-        <span className="question-row-meta-line">
-          {contentTrust(item).short} · {item.referenceCount} 份来源
-          <ArrowRight size={16} aria-hidden="true" />
+    <div className="question-card">
+      <RouteLink page="article" id={item.id}
+        className={`question-row${thumb ? " has-thumb" : ""}`}
+        onNavigate={() => onOpen(item.id)}
+      >
+        <span className="question-row-main">
+          <span className="question-row-term"><b>{item.title}</b>{item.english && <small>{item.english}</small>}</span>
+          {topicOnly ? <p>查看相关检查的说明和适用范围</p> : <>
+            <h3>{item.question || `认识${item.title}`}</h3>
+            <p>{item.questionAnswer || item.subtitle}</p>
+          </>}
+          {item.match && <span className="search-match">匹配：{item.match}</span>}
         </span>
-      </span>
-    </RouteLink>
+        <span className="question-row-meta">
+          {thumb && (
+            <span className="question-row-thumb" aria-hidden="true">
+              <img src={thumb} alt="" width={item.leadFigure.width || 960} height={item.leadFigure.height || 640} loading="lazy" decoding="async" />
+            </span>
+          )}
+          <span className="question-row-meta-line">
+            {contentTrust(item).short} · {item.referenceCount} 份来源
+            <ArrowRight size={16} aria-hidden="true" />
+          </span>
+        </span>
+      </RouteLink>
+      {!topicOnly && showDiagram && <ArticleDiagramLink item={item} term={term} needle={needle} onOpen={onOpen} />}
+    </div>
   );
 }
 
@@ -161,19 +167,33 @@ export function LoadState({ loading, error, retry }) {
   return null;
 }
 
-export function Pagination({ cursor, nextCursor, onChange }) {
-  const hasPrevious = cursor !== "0";
-  if (!hasPrevious && !nextCursor) return null;
+export const RESULTS_PER_PAGE = 6;
+
+export function Pagination({ cursor, nextCursor, total, onChange }) {
+  const offset = Number(cursor);
+  if (!offset && !nextCursor) return null;
+  const page = Math.floor(offset / RESULTS_PER_PAGE) + 1;
+  const pages = Math.ceil(total / RESULTS_PER_PAGE);
   return (
-    <div className="pagination">
-      <button disabled={!hasPrevious} onClick={() => onChange("0")}>
-        返回首页
+    <nav className="pagination" aria-label="结果分页">
+      {page > 1 && (
+        <button className="pagination-first" aria-label="返回首页" onClick={() => onChange("0")}>
+          首页
+        </button>
+      )}
+      <button
+        aria-label="上一页"
+        disabled={page === 1}
+        onClick={() => onChange(String(offset - RESULTS_PER_PAGE))}
+      >
+        <ArrowLeft size={15} aria-hidden="true" />
+        <span>上一页</span>
       </button>
-      <span>每页最多 6 条，按页阅读</span>
-      <button disabled={!nextCursor} onClick={() => onChange(nextCursor)}>
-        下一页 <ArrowRight size={15} />
+      <span aria-live="polite">{page} / {pages}</span>
+      <button aria-label="下一页" disabled={!nextCursor} onClick={() => onChange(nextCursor)}>
+        <span>下一页</span> <ArrowRight size={15} aria-hidden="true" />
       </button>
-    </div>
+    </nav>
   );
 }
 

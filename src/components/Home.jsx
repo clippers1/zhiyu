@@ -5,28 +5,30 @@ import {
   BodyRow,
   IndexRow,
   LoadState,
-  RunHead,
   SectionHead,
 } from "./ContentUI";
 import { RouteLink } from "./RouteLink";
+import ArticleDiagramLink from "./ArticleDiagramLink";
 import { contentTrust } from "../services/content-status";
+import { listedCoReadingSamples } from "../services/co-reading";
+import ComparisonLink from "./ComparisonLink";
 import { selectDiscovery } from "../services/discovery";
 import { resolvePersonas } from "../services/personas";
 
 const QUICK_TOPICS = [
-  { id: "liver-function", label: "ALT · 肝功" },
-  { id: "glucose", label: "HbA1c · 血糖" },
+  { id: "glucose", label: "血糖" },
+  { id: "liver-function", label: "肝功能" },
+  { id: "lung-nodule", label: "肺结节" },
   { id: "thyroid-function", label: "TSH · 甲功" },
   { id: "fatty-liver", label: "脂肪肝" },
   { id: "thyroid-nodule", label: "甲状腺结节" },
-  { id: "lung-nodule", label: "肺结节" },
   { id: "ecg", label: "心电图" },
   { id: "tumor-markers", label: "肿瘤标志物" },
   { id: "h-pylori", label: "幽门螺杆菌" },
   { id: "carotid-ultrasound", label: "颈动脉斑块" },
 ];
 
-export default function Home({ go, onOpen, onOrgan, onSearch, setTour }) {
+export default function Home({ go, onOpen, onOrgan, onSearch, onCoRead, setTour }) {
   const [showAllStories, setShowAllStories] = useState(false);
   const state = useContent("list", [{ kind: "indicator", limit: 48 }]);
   const organState = useContent("list", [{ kind: "organ", limit: 48 }]);
@@ -40,6 +42,7 @@ export default function Home({ go, onOpen, onOrgan, onSearch, setTour }) {
     totalIndicators,
     totalOrgans,
   } = selectDiscovery(state.data?.items, organState.data?.items, storyState.data?.items);
+  const samples = listedCoReadingSamples(state.data?.items);
   const trust = feature ? contentTrust(feature) : null;
   const availableIds = new Set((state.data?.items || []).map((item) => item.id));
   const quickLinks = QUICK_TOPICS.filter((item) => availableIds.has(item.id));
@@ -52,33 +55,28 @@ export default function Home({ go, onOpen, onOrgan, onSearch, setTour }) {
     <div className="home-content">
       <div className="home-layout">
         <div className="home-main">
-          <RunHead><b>读体检单</b> / 从一张单子读起</RunHead>
-          <h1 className="statement home-statement">从一张体检单读起。</h1>
-          <p className="lede home-lede">
-            {totalIndicators > 0
-              ? `${totalIndicators} 个常见项目，讲清它能说明什么，以及不能说明什么。`
-              : "从一个常见项目开始，讲清它依据什么、能说明什么，以及不能说明什么。"}
-          </p>
+          <div className="home-heading">
+            <h1 className="statement home-statement">从一张体检单读起</h1>
+            <RouteLink page="guide" className="home-report-guide" onNavigate={() => go("guide")}>
+              单子怎么读 <ArrowRight size={15} aria-hidden="true" />
+            </RouteLink>
+          </div>
           <a
             href="/indicators#indicator-search"
             className="home-search-trigger"
+            aria-haspopup="dialog"
             onClick={(event) => {
-              if (!onSearch) return;
+              if (!onSearch || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
               event.preventDefault();
               onSearch();
             }}
           >
-            <Search size={17} aria-hidden="true" />
-            <span>搜索项目名称、缩写（如 MCV、GGT、LVEF）或你的问题</span>
+            <Search size={19} aria-hidden="true" />
+            <span>搜报告原词、缩写或问题</span>
+            <b>搜索</b>
           </a>
-          <RouteLink page="guide" className="home-report-guide" onNavigate={() => go("guide")}>
-            <b>单子怎么读</b>
-            <span>先认清报告单的四列</span>
-            <ArrowRight size={15} aria-hidden="true" />
-          </RouteLink>
-          {quickLinks.length > 0 && (
+          {totalIndicators > 0 && (
             <nav className="home-quick-links" aria-label="高频报告速查">
-              <span className="home-quick-label">常见缩写与高频发现</span>
               <div className="home-quick-pills">
                 {quickLinks.map((item) => (
                   <RouteLink
@@ -91,62 +89,70 @@ export default function Home({ go, onOpen, onOrgan, onSearch, setTour }) {
                     {item.label}
                   </RouteLink>
                 ))}
-                <RouteLink
-                  page="glossary"
-                  className="home-quick-pill"
-                  onNavigate={() => go("glossary")}
-                >
-                  缩写与结论词速查 →
-                </RouteLink>
               </div>
+              <RouteLink page="indicators" className="home-quick-pill home-all" onNavigate={() => go("indicators")}>
+                全部项目 <ArrowRight size={15} aria-hidden="true" />
+              </RouteLink>
             </nav>
           )}
 
+          <LoadState {...state} />
           {feature && (
-            <RouteLink
-              page="article"
-              id={feature.id}
-              className="home-feature"
-              onNavigate={() => onOpen(feature.id)}
-            >
-              <span className="feature-kicker">
-                <span className="feature-no">{feature.number || "—"}</span>
-                {feature.english && <span className="feature-term">{feature.english}</span>}
-              </span>
-              <span className="feature-title">
-                {feature.question || `认识${feature.title}`}
-              </span>
-              {feature.questionAnswer && (
+            <div className="feature-block">
+              <RouteLink
+                page="article"
+                id={feature.id}
+                className="home-feature"
+                onNavigate={() => onOpen(feature.id)}
+              >
+                <span className="feature-kicker">{feature.leadFigure?.src ? "体检图解" : "体检专题"}</span>
+                <span className="feature-title">
+                  {feature.question || `认识${feature.title}`}
+                </span>
+                {feature.leadFigure?.src && (
+                  <span className="feature-figure">
+                    <img
+                      src={feature.leadFigure.src}
+                      alt={feature.leadFigure.alt || feature.leadFigure.caption || feature.title}
+                      width={feature.leadFigure.width || undefined}
+                      height={feature.leadFigure.height || undefined}
+                      decoding="async"
+                      fetchPriority="high"
+                    />
+                  </span>
+                )}
                 <span className="feature-sub">{feature.questionAnswer}</span>
-              )}
-              {feature.leadFigure?.src && (
-                <span className="feature-figure">
-                  <img
-                    src={feature.leadFigure.src}
-                    alt={feature.leadFigure.alt || feature.leadFigure.caption || feature.title}
-                    width={feature.leadFigure.width || undefined}
-                    height={feature.leadFigure.height || undefined}
-                    decoding="async"
-                  />
+                <span className="feature-actions">
+                  <span className="feature-read">
+                    阅读完整专题 <ArrowRight size={16} aria-hidden="true" />
+                  </span>
+                  {feature.leadFigure?.src && (
+                    <span className="feature-credit">
+                      {feature.leadFigure.attribution?.kind === "ai-generated"
+                        ? `${feature.leadFigure.attribution.name}${feature.leadFigure.attribution.model ? ` · ${feature.leadFigure.attribution.model}` : ""}`
+                        : "知愈自制示意图"}
+                    </span>
+                  )}
                 </span>
-              )}
-              {feature.leadFigure?.src && feature.leadFigure?.caption && (
-                <span className="feature-figure-caption">
-                  {feature.leadFigure.caption}
-                  <i>
-                    {feature.leadFigure.attribution?.kind === "ai-generated"
-                      ? `${feature.leadFigure.attribution.name}${feature.leadFigure.attribution.model ? ` · ${feature.leadFigure.attribution.model}` : ""}`
-                      : "知愈自制示意图"}
-                  </i>
-                </span>
-              )}
-              <span className="feature-read">
-                读这一篇 <ArrowRight size={16} aria-hidden="true" />
-              </span>
-            </RouteLink>
+              </RouteLink>
+              <ArticleDiagramLink item={feature} onOpen={onOpen} />
+            </div>
           )}
           {state.data && !feature && (
             <p className="home-empty">目前没有可阅读的问题，可到体检项目目录查看已开放的内容。</p>
+          )}
+
+          {samples.length > 0 && (
+            <section className="home-comparisons" aria-labelledby="home-comparisons-title">
+              <SectionHead
+                id="home-comparisons-title"
+                title="易混的词，对照看"
+                action={<RouteLink page="coread" onNavigate={() => go("coread")}>
+                  整理给家人 <ArrowRight size={15} aria-hidden="true" />
+                </RouteLink>}
+              />
+              {samples.map(sample => <ComparisonLink key={sample.id} sample={sample} onNavigate={onCoRead} />)}
+            </section>
           )}
 
           {personas.length > 0 && (
@@ -156,11 +162,10 @@ export default function Home({ go, onOpen, onOrgan, onSearch, setTour }) {
                 title="按人群读体检单"
                 action={(
                   <RouteLink page="topics" onNavigate={() => go("topics")}>
-                    全部 {personas.length} 个专场总览 <ArrowRight size={15} aria-hidden="true" />
+                    全部专场 <ArrowRight size={15} aria-hidden="true" />
                   </RouteLink>
                 )}
               />
-              <p className="home-personas-sub">按年龄和体检场景一步直达完整指南（含互动图解、避坑要点与配套指标）。</p>
               <div className="home-personas-grid">
                 {personas.map((persona) => (
                   <RouteLink
@@ -187,7 +192,7 @@ export default function Home({ go, onOpen, onOrgan, onSearch, setTour }) {
                       <b>{persona.shortTitle}</b>
                       <span className="home-persona-hook">{persona.hook}</span>
                       <span className="home-persona-go">
-                        直接读专场指南 · 配套 {persona.companions.length} 个项目
+                        专场指南 · {persona.companions.length} 个项目
                         <ArrowRight size={13} aria-hidden="true" />
                       </span>
                     </span>
@@ -225,13 +230,15 @@ export default function Home({ go, onOpen, onOrgan, onSearch, setTour }) {
                   <button
                     type="button"
                     className="stories-toggle"
+                    aria-expanded={showAllStories}
+                    aria-controls="home-story-list"
                     onClick={() => setShowAllStories(v => !v)}
                   >
                     {showAllStories ? "收起部分" : `全部 ${stories.length} 篇`}
                   </button>
                 )}
               />
-              <div className="index-list">
+              <div id="home-story-list" className="index-list">
                 {(showAllStories ? stories : stories.slice(0, 4)).map((item) => (
                   <IndexRow key={item.id} item={item} onOpen={onOpen} />
                 ))}

@@ -1,23 +1,14 @@
 // Shared PBR frosted-medical-glass materials, Fresnel silhouette shell shader,
-// luminous medical studio lighting, soft contact shadow and particle-flow helpers.
+// luminous medical studio lighting, and soft contact shadow.
 
 export const PALETTE = {
-  bg: 0xeef5f7,
-  teal: 0x0f766e,
   tealDeep: 0x0b5550,
   tealLight: 0x2fb3a7,
-  mint: 0x6ec9bf,
   venous: 0x3b76a3,
-  venousBright: 0x5ba3d9,
   arterial: 0xcf564e,
-  arterialBright: 0xe8736a,
   coral: 0xd97365,
   liver: 0xb9624c,
-  amber: 0xcf7f32,
   gold: 0xd99e44,
-  ivory: 0xe9eef1,
-  slate: 0x647a88,
-  glassShell: 0xc9dce3,
 };
 
 function createSoftShadowTexture(THREE) {
@@ -201,27 +192,6 @@ export function makeOrganMaterial(THREE, color, options = {}) {
   return mat;
 }
 
-export function makeGlass(THREE, color, options = {}) {
-  return new THREE.MeshPhysicalMaterial({
-    color,
-    roughness: options.roughness ?? 0.24,
-    metalness: options.metalness ?? 0.02,
-    transmission: options.transmission ?? 0.35,
-    thickness: options.thickness ?? 0.75,
-    ior: options.ior ?? 1.42,
-    clearcoat: options.clearcoat ?? 0.8,
-    clearcoatRoughness: options.clearcoatRoughness ?? 0.15,
-    sheen: options.sheen ?? 0.3,
-    sheenColor: new THREE.Color(0xffffff),
-    transparent: true,
-    opacity: options.opacity ?? 0.86,
-    emissive: new THREE.Color(options.emissive ?? color),
-    emissiveIntensity: options.emissiveIntensity ?? 0.07,
-    side: options.side ?? THREE.FrontSide,
-    depthWrite: options.depthWrite ?? true,
-  });
-}
-
 export function makeCeramic(THREE, color, options = {}) {
   return new THREE.MeshPhysicalMaterial({
     color,
@@ -236,85 +206,6 @@ export function makeCeramic(THREE, color, options = {}) {
     side: options.side ?? THREE.FrontSide,
     depthWrite: options.depthWrite ?? true,
   });
-}
-
-export function makeGlow(THREE, color, opacity = 0.95) {
-  return new THREE.MeshStandardMaterial({
-    color,
-    emissive: new THREE.Color(color),
-    emissiveIntensity: 0.72,
-    roughness: 0.18,
-    metalness: 0.05,
-    transparent: opacity < 1,
-    opacity,
-  });
-}
-
-export function createCurveFlow(THREE, points, {
-  radius = 0.058,
-  tubeColor = PALETTE.teal,
-  particleColor = PALETTE.tealLight,
-  particleCount = 10,
-  particleRadius = 0.055,
-  speed = 0.26,
-  closed = false,
-} = {}) {
-  const curve = new THREE.CatmullRomCurve3(
-    points.map((p) => (Array.isArray(p) ? new THREE.Vector3(...p) : p)),
-    closed,
-  );
-  const group = new THREE.Group();
-  const tubeGeo = new THREE.TubeGeometry(curve, 56, radius, 14, closed);
-  const tubeMat = new THREE.MeshPhysicalMaterial({
-    color: tubeColor,
-    roughness: 0.24,
-    metalness: 0.02,
-    clearcoat: 0.72,
-    transparent: true,
-    opacity: 0.26,
-    emissive: new THREE.Color(tubeColor),
-    emissiveIntensity: 0.12,
-    depthWrite: false,
-  });
-  const tubeMesh = new THREE.Mesh(tubeGeo, tubeMat);
-  group.add(tubeMesh);
-
-  const sphereGeo = new THREE.SphereGeometry(particleRadius, 14, 12);
-  const sphereMat = makeGlow(THREE, particleColor, 0.96);
-  const particles = [];
-  for (let i = 0; i < particleCount; i++) {
-    const mesh = new THREE.Mesh(sphereGeo, sphereMat);
-    const offset = i / particleCount;
-    const pos = curve.getPointAt(offset);
-    mesh.position.copy(pos);
-    group.add(mesh);
-    particles.push({ mesh, offset });
-  }
-
-  let phase = 0;
-  let active = false;
-
-  return {
-    group,
-    curve,
-    setActive(isActive) {
-      active = Boolean(isActive);
-      tubeMat.opacity = active ? 0.62 : 0.14;
-      tubeMat.emissiveIntensity = active ? 0.42 : 0.04;
-      sphereMat.emissiveIntensity = active ? 1.05 : 0.18;
-      sphereMat.opacity = active ? 1 : 0.28;
-    },
-    tick(dt, reducedMotion = false) {
-      const rate = active ? speed : speed * 0.3;
-      if (!reducedMotion) phase = (phase + dt * rate) % 1;
-      for (let i = 0; i < particles.length; i++) {
-        const t = (particles[i].offset + phase) % 1;
-        curve.getPointAt(t, particles[i].mesh.position);
-        const s = active ? 1.16 : 0.68;
-        particles[i].mesh.scale.setScalar(s);
-      }
-    },
-  };
 }
 
 export function tagPickable(object, partId) {

@@ -19,6 +19,7 @@
     "test:glossary": "node --test scripts/glossary.test.mjs",
     "test:seo": "node --test scripts/structured-data.test.mjs",
     "test:coread": "node --test scripts/co-reading.test.mjs",
+    "test:coread-ui": "node scripts/co-reading-smoke.mjs && node scripts/co-reading-business-smoke.mjs",
     "test:learning": "node scripts/visual-learning-smoke.mjs",
     "test:expansion": "node scripts/content-expansion-smoke.mjs",
     "test:figure": "node scripts/figure-smoke.mjs",
@@ -26,6 +27,7 @@
     "test:report-data": "node --test scripts/report-guide.test.mjs",
     "test:ui": "node scripts/smoke.mjs",
     "test:3d": "node scripts/three-smoke.mjs",
+    "test:diagrams": "node scripts/diagram-smoke.mjs",
     "test:image-service": "node --test scripts/image-service.test.mjs",
     "image:gen": "node scripts/image-gen.mjs",
     "media:gen": "node scripts/generate-media.mjs"

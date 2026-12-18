@@ -7,6 +7,7 @@ import "./report-panel-table.css";
 
 function normalize(text) {
   return String(text || "")
+    .normalize("NFKC")
     .toLowerCase()
     .replace(/[\s\-_()（）/·]+/g, "");
 }
@@ -28,13 +29,16 @@ export default function ReportPanelTable({ detail, isStory = false, publishedIds
     if (!metrics.length || typeof window === "undefined") return undefined;
     const focusHashMetric = () => {
       const idx = findMetricIndexForHash(metrics, window.location.hash);
-      if (idx < 0) return;
+      if (idx < 0) {
+        setHighlightedIdx(-1);
+        return;
+      }
       setFilter("");
       setHighlightedIdx(idx);
       const targetId = anchorIds[idx];
       requestAnimationFrame(() => {
         const el = document.getElementById(targetId);
-        if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+        if (el) el.scrollIntoView({ block: "center" });
       });
     };
     focusHashMetric();

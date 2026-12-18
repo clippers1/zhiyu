@@ -11,7 +11,7 @@
 .three-stage-viewport {
   position: relative;
   width: 100%;
-  height: 380px;
+  height: clamp(240px, 35dvh, 320px);
   touch-action: none;
   background: radial-gradient(ellipse at 50% 40%, rgba(255, 255, 255, 0.92) 0%, rgba(235, 244, 247, 0.72) 55%, rgba(212, 228, 235, 0.82) 100%);
 }
@@ -33,9 +33,8 @@
   align-items: center;
   gap: 8px;
   transform: translate(-5px, -50%);
-  will-change: left, top, opacity;
-  transition: opacity 0.2s ease;
 }
+.three-pin[hidden] { display: none; }
 .three-pin[data-side="left"] {
   flex-direction: row-reverse;
   transform: translate(calc(-100% + 5px), -50%);
@@ -63,9 +62,7 @@
   box-shadow: 0 0 0 3px rgba(207, 127, 50, 0.24), 0 2px 6px rgba(15, 50, 60, 0.2);
 }
 .three-pin-card {
-  display: inline-flex;
-  flex-direction: column;
-  padding: 5px 10px;
+  padding: 6px 10px;
   border-radius: 10px;
   background: rgba(255, 255, 255, 0.94);
   border: 1px solid rgba(15, 118, 110, 0.24);
@@ -74,16 +71,8 @@
   -webkit-backdrop-filter: blur(8px);
   line-height: 1.3;
   white-space: nowrap;
-}
-.three-pin-card b {
-  font-size: 12px;
-  font-weight: 700;
+  font-size: 13px;
   color: var(--ink);
-}
-.three-pin-card small {
-  margin-top: 1px;
-  font-size: 11px;
-  color: var(--ink-3);
 }
 .three-stage-attribution {
   margin: 0;
@@ -131,69 +120,35 @@
 @keyframes three-spin {
   to { transform: rotate(360deg); }
 }
-.three-stage-badge {
-  position: absolute;
-  top: 12px;
-  left: 12px;
-  padding: 4px 10px;
-  border-radius: var(--r-pill);
-  background: rgba(255, 255, 255, 0.88);
-  border: 1px solid var(--rule);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  color: var(--accent);
-  pointer-events: none;
-}
-.three-stage-reset {
-  position: absolute;
-  top: 10px;
-  right: 10px;
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  min-height: 34px;
-  padding: 0 11px;
-  border: 1px solid var(--rule);
-  border-radius: var(--r-pill);
-  background: rgba(255, 255, 255, 0.9);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  color: var(--ink-2);
-  font-size: 12px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: border-color 0.16s ease, color 0.16s ease;
-}
-.three-stage-reset:hover {
-  border-color: var(--accent);
-  color: var(--accent-deep);
-}
-.three-stage-extra {
-  position: absolute;
-  left: 12px;
-  right: 12px;
-  bottom: 38px;
+.three-stage-tools {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 6px;
-  pointer-events: none;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 10px;
+  border-top: 1px solid var(--rule);
+  background: var(--paper);
+  font-size: 12px;
 }
-.three-stage-extra > * {
-  pointer-events: auto;
+.three-stage-badge {
+  min-width: 44px;
+  font-weight: 700;
+  text-align: center;
+  color: var(--accent);
 }
 .three-stage-hint {
-  margin: 0;
-  padding: 8px 14px;
-  border-top: 1px solid var(--rule);
-  background: rgba(255, 255, 255, 0.85);
-  font-size: 12px;
-  line-height: 1.5;
   color: var(--ink-3);
-  text-align: center;
+}
+.three-stage-reset {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 42px;
+  padding: 0 6px;
+  color: var(--ink-2);
+  font-weight: 600;
+}
+.three-stage-reset:hover {
+  color: var(--accent-deep);
 }
 .three-stage-fallback {
   padding: 18px;
@@ -204,237 +159,138 @@
   color: var(--ink-2);
 }
 
-/* 2D / 3D 视图切换器 */
-.learning-mode-bar {
+.body-map-entry {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  margin-top: var(--s-4);
+  gap: 8px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--rule);
 }
-.view-segmented {
-  display: inline-flex;
-  padding: 3px;
-  border: 1px solid var(--rule);
-  border-radius: var(--r-pill);
-  background: var(--surface);
-  gap: 2px;
+.body-map-entry > svg {
+  flex: none;
+  color: var(--accent);
 }
-.view-segmented button {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  min-height: 36px;
-  padding: 0 14px;
-  border-radius: var(--r-pill);
-  font-size: 13px;
-  font-weight: 600;
+.body-map-entry > p {
+  flex: 1;
   color: var(--ink-2);
-  transition: background 0.16s ease, color 0.16s ease;
-}
-.view-segmented button.active {
-  background: var(--accent);
-  color: #fff;
-}
-.view-segmented button:not(.active):hover {
-  color: var(--ink);
-}
-
-/* 3D 人体导航卡片（器官页 & 导览弹窗） */
-.body-map-section {
-  margin-top: var(--s-6);
-  padding: 20px;
-  border: 1px solid var(--rule);
-  border-radius: 20px;
-  background: var(--card);
-  box-shadow: var(--shadow-sm);
-}
-.body-map-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-}
-.body-map-head h2 {
-  font-size: 18px;
-  font-weight: 700;
-  color: var(--ink);
-}
-.body-map-head p {
-  margin-top: 4px;
-  font-size: var(--t-13);
-  color: var(--ink-3);
+  font-size: 14px;
+  line-height: 1.55;
+  text-wrap: pretty;
 }
 .body-map-toggle {
+  flex: none;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  min-height: 38px;
-  padding: 0 14px;
+  gap: 5px;
+  min-height: 42px;
+  padding: 0 12px;
   border: 1px solid var(--accent-border);
   border-radius: var(--r-pill);
   background: var(--accent-wash);
   color: var(--accent-deep);
   font-size: 13px;
   font-weight: 600;
-  cursor: pointer;
 }
 .body-map-toggle:hover {
-  background: var(--accent);
   border-color: var(--accent);
-  color: #fff;
+}
+.modal.body-map-modal {
+  width: min(840px, 100%);
+  min-width: 0;
+  max-height: calc(94dvh - env(safe-area-inset-bottom, 0px));
+}
+.modal.body-map-modal h2 {
+  margin: 0 36px 16px 0;
+  font-size: 20px;
 }
 .body-map-grid {
-  margin-top: var(--s-4);
   display: grid;
-  gap: var(--s-4);
-}
-.body-map-stage .three-stage-viewport {
-  height: 340px;
-}
-.body-map-info {
-  padding: 16px 18px;
-  border: 1px solid var(--rule);
-  border-radius: var(--r-card);
-  background: var(--surface);
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
+  gap: 16px;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
 }
 .body-map-pills {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 6px;
 }
 .body-map-pills button {
-  min-height: 34px;
-  padding: 0 12px;
+  min-height: 42px;
   border: 1px solid var(--rule);
   border-radius: var(--r-pill);
-  background: var(--card);
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 600;
   color: var(--ink-2);
-  cursor: pointer;
 }
-.body-map-pills button.active {
+.body-map-pills button:hover {
+  border-color: var(--accent);
+}
+.body-map-pills button[aria-pressed="true"] {
   border-color: var(--accent);
   background: var(--accent);
   color: #fff;
 }
 .body-map-info h3 {
+  margin-top: 14px;
   font-size: 18px;
-  font-weight: 700;
-  color: var(--ink);
 }
 .body-map-info p {
-  font-size: 14px;
-  line-height: 1.72;
+  font-size: 15px;
+  line-height: 1.7;
   color: var(--ink-2);
 }
-.body-map-connection {
-  font-size: 12px;
+.body-map-info .body-map-region {
+  color: var(--accent-deep);
   font-weight: 600;
-  color: var(--accent);
+  margin-bottom: 4px;
 }
-.tour-3d-wrap {
-  margin: 14px 0;
+.body-map-info .body-map-connection {
+  margin-top: 8px;
+  font-size: 14px;
 }
-.tour-3d-wrap .three-stage-viewport {
-  height: 240px;
-}
-
-/* 文章页 3D 概念切片观察盒 */
-.concept-3d-box {
-  margin-top: var(--s-6);
-  padding: 18px 20px;
-  border: 1px solid var(--accent-border);
-  border-radius: 20px;
-  background: var(--card);
-  box-shadow: var(--shadow-sm);
-}
-.concept-3d-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-}
-.concept-3d-kicker {
-  display: inline-block;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  color: var(--accent);
-}
-.concept-3d-head h3 {
-  margin-top: 4px;
-  font-size: 17px;
-  font-weight: 700;
-  color: var(--ink);
-}
-.concept-3d-head p {
-  margin-top: 4px;
-  font-size: var(--t-13);
-  line-height: 1.65;
-  color: var(--ink-2);
-}
-.concept-3d-stage {
-  margin-top: 14px;
-}
-.concept-3d-stage .three-stage-viewport {
-  height: 320px;
-}
-.concept-3d-modes {
+.body-map-note {
   margin-top: 12px;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-.concept-3d-modes button {
-  min-height: 38px;
-  padding: 0 14px;
-  border: 1px solid var(--rule);
-  border-radius: var(--r-pill);
-  background: var(--surface);
-  color: var(--ink-2);
+  padding-top: 12px;
+  border-top: 1px solid var(--rule);
   font-size: 13px;
-  font-weight: 600;
-  cursor: pointer;
-}
-.concept-3d-modes button.active {
-  border-color: var(--accent);
-  background: var(--accent);
-  color: #fff;
-}
-.concept-3d-caption {
-  margin-top: 10px;
-  padding: 12px 14px;
-  border-radius: var(--r-input);
-  background: var(--surface);
-  font-size: 14px;
-  line-height: 1.72;
-  color: var(--ink-2);
-}
-.concept-3d-caption b {
-  color: var(--ink);
-}
-.concept-3d-note {
-  margin-top: 10px;
-  font-size: 12px;
-  line-height: 1.68;
+  line-height: 1.65;
   color: var(--ink-3);
 }
-
-@media (min-width: 820px) {
+.reading-large .body-map-entry > p,
+.reading-large .body-map-info p {
+  font-size: 18px;
+}
+@media (max-width: 719px) {
+  .modal.body-map-modal {
+    padding-top: 16px;
+  }
+  .modal.body-map-modal:has(.three-stage) {
+    height: min(94dvh, 840px);
+  }
+  .body-map-info h3,
+  .body-map-info .body-map-region {
+    display: inline;
+    margin-right: 8px;
+  }
+  .body-map-pills {
+    margin-bottom: 10px;
+  }
+  .body-map-note {
+    margin-top: 4px;
+    padding-top: 8px;
+  }
+}
+@media (min-width: 720px) {
   .body-map-grid {
-    grid-template-columns: minmax(0, 1.25fr) minmax(240px, 0.9fr);
-    align-items: start;
+    grid-template-columns: minmax(0, 1.25fr) minmax(260px, 1fr);
+    gap: 24px;
+  }
+  .body-map-info {
+    padding-top: 20px;
   }
   .three-stage-viewport {
-    height: 400px;
+    height: clamp(280px, 48dvh, 400px);
   }
 }
 @media (prefers-reduced-motion: reduce) {

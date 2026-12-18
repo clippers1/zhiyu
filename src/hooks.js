@@ -97,6 +97,12 @@ export function useRoute(initialRoute, serverRendered = false) {
     const cleanSearch = search ? (search.startsWith("?") ? search : `?${search}`) : "";
     const cleanHash = hash ? (hash.startsWith("#") ? hash : `#${hash}`) : "";
     const target = `${path}${cleanSearch}${cleanHash}`;
+    // The article is already mounted. pushState alone would only change
+    // the URL, so let the browser follow (or revisit) the section.
+    if (page === "article" && cleanHash.startsWith("#article-") && window.location.pathname === path) {
+      window.location.assign(target);
+      return;
+    }
     if (window.location.pathname === path && window.location.search === cleanSearch && window.location.hash === cleanHash) return;
     if (serverRendered) { window.location.assign(target); return; }
     window.history.pushState({ zhiyu: true }, "", target);

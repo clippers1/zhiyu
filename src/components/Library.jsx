@@ -1,19 +1,25 @@
-import React, { useEffect, useMemo, useState } from "react";
-import { ArrowRight, Search } from "lucide-react";
+import React, { useEffect, useRef, useState } from "react";
+import { ArrowRight } from "lucide-react";
 import { useContent } from "../hooks";
-import { IndexRow, LoadState, Pagination, QuestionRow, RunHead } from "./ContentUI";
+import { IndexRow, LoadState, Pagination, QuestionRow, RESULTS_PER_PAGE } from "./ContentUI";
 import { RouteLink } from "./RouteLink";
 import { useSearchInput } from "../useSearchInput";
 import SearchSuggestions from "./SearchSuggestions";
 import ReportTermMatches from "./ReportTermMatches";
-import { searchReportTerms } from "../services/unified-search";
+import { hasNonPositiveResult } from "../services/search-intent";
+import { namedTopic, topicSearch } from "../services/search";
+import { useReportSearch } from "../useReportSearch";
+import SearchField from "./SearchField";
+import CoReadingMatches from "./CoReadingMatches";
 
 // 体检项目：搜索置顶，支持 /indicators?q=... 深链与刷新保留；
 // 输入报告原词时优先给出缩写、结论词、多义词提示与子项目直达，并同步匹配项目专题与日常长文。
-export default function Library({ initialQuery = "", onOpen }) {
+export default function Library({ initialQuery = "", onOpen, onCoRead }) {
   const { query, setQuery, effective, pending, inputProps } = useSearchInput(initialQuery);
   const [category, setCategory] = useState("");
   const [cursor, setCursor] = useState("0");
+  const resultCount = useRef(null);
+  const paging = useRef(false);
 
   useEffect(() => {
     if (typeof window === "undefined") return;
@@ -35,20 +41,21 @@ export default function Library({ initialQuery = "", onOpen }) {
       query: effective,
       category,
       cursor,
-      limit: 6,
+      limit: RESULTS_PER_PAGE,
     },
   ]);
-  const publishedState = useContent("list", [{ kind: "indicator", limit: 48 }]);
-  const catalogState = publishedState.error
-    ? "error"
-    : publishedState.data?.items
-      ? "ready"
-      : "loading";
-  const publishedIds = useMemo(() => {
-    if (!publishedState.data?.items) return null;
-    return new Set(publishedState.data.items.map((item) => item.id));
-  }, [publishedState.data]);
-
+  const report = useReportSearch(pending ? "" : effective);
+  const { catalog, catalogState, direct, diagramTerm } = report;
+  // Filtering or paging hides the standalone definition but should never
+  // change the destination of an article's diagram link.
+  const showLead = !category && cursor === "0";
+  const hasDefinition = showLead && report.hasDefinition;
+  const related = showLead ? report.related : [];
+  const coRead = showLead ? report.coRead : null;
+  const exactReading = showLead && report.exactReading;
+  const topicOnly = Boolean(direct.ambiguous.length || hasNonPositiveResult(effective));
+  const { needle } = topicSearch(effective);
+  const topic = namedTopic(catalog.data?.items, needle);
   const crossStorySearch = Boolean(effective.trim() && !category);
   const storyState = useContent("list", [
     crossStorySearch
@@ -56,46 +63,67 @@ export default function Library({ initialQuery = "", onOpen }) {
       : { kind: "story", ids: [], limit: 6 },
   ]);
   const data = pending ? null : state.data;
+  const start = Number(cursor) + 1;
   const matchedStories = !pending && crossStorySearch ? (storyState.data?.items || []) : [];
 
-  const termMatches = useMemo(() => {
-    if (pending || !effective.trim() || category) return { ambiguous: [], terms: [] };
-    return searchReportTerms(effective, { publishedIds, catalogState, limit: 4 });
-  }, [effective, pending, category, publishedIds, catalogState]);
-  const hasTermMatches = termMatches.ambiguous.length > 0 || termMatches.terms.length > 0;
+  // Wait for the new page to render before repositioning. Typing or changing
+  // filters should keep the reader at the controls instead.
+  useEffect(() => {
+    if (!paging.current || !data) return;
+    paging.current = false;
+    resultCount.current?.focus({ preventScroll: true });
+    resultCount.current?.scrollIntoView({ block: "start" });
+  }, [data]);
+
+  const termProps = {
+    catalogState,
+    onOpen,
+    onRetryCatalog: () => {
+      catalog.retry();
+      if (state.error) state.retry();
+    },
+  };
+  const relatedTerms = related.length > 0 && (
+    <ReportTermMatches matches={{ terms: related }} {...termProps} />
+  );
+  const reading = coRead && <CoReadingMatches result={coRead} onNavigate={onCoRead} />;
+  const hasRelatedReading = Boolean(coRead && !exactReading);
+  const extraContent = related.length > 0 || hasRelatedReading;
 
   function filter(setter, value) {
+    paging.current = false;
     setter(value);
     setCursor("0");
   }
   return (
     <>
       <header className="library-head">
-        <RunHead><b>体检项目</b> / 索引</RunHead>
-        <h1 className="statement library-title">读懂数字背后的身体语言。</h1>
+        <h1 className="statement">体检项目</h1>
+        <RouteLink page="glossary" className="text-link">
+          查词典 <ArrowRight size={15} aria-hidden="true" />
+        </RouteLink>
       </header>
       <section className="library-controls" aria-labelledby="library-title-label">
         <h2 id="library-title-label" className="visually-hidden">查找体检项目</h2>
-        <label className="library-search">
-          <Search size={18} aria-hidden="true" />
-          <input
-            {...inputProps}
-            id="indicator-search"
-            value={query}
-            onChange={(e) => filter(setQuery, e.target.value)}
-            placeholder="搜索项目名称、缩写（如 MCV、PCT）或结论词（如 钙化灶）"
-            aria-label="筛选体检项目"
-          />
-        </label>
+        <SearchField
+          {...inputProps}
+          id="indicator-search"
+          value={query}
+          onChange={value => filter(setQuery, value)}
+          placeholder="搜项目或提问，如尿酸高怎么办"
+          aria-label="筛选体检项目"
+        />
         <div className="category-filters" aria-label="按分类筛选">
           <button
+            aria-pressed={!category}
             className={!category ? "active" : ""}
             onClick={() => filter(setCategory, "")}
           >
             全部项目
           </button>
-          {(data?.categories || []).map((c) => (
+          {(catalog.data?.categories || data?.categories || []).map((c) => (
             <button
+              aria-pressed={category === c.id}
               className={category === c.id ? "active" : ""}
               key={c.id}
               onClick={() => filter(setCategory, c.id)}
@@ -104,51 +132,45 @@ export default function Library({ initialQuery = "", onOpen }) {
             </button>
           ))}
         </div>
-        <p className="library-help">可用项目名、英文缩写、报告结论词或日常说法查找；这里不判断个人检查结果。</p>
-        <div className="glossary-entry-banner">
-          <p>
-            <b>报告单上只印了英文字母？</b>如 ALT、eGFR、TSH、HbA1c、TI-RADS、BI-RADS，可用 A–Z 词典 3 秒定位。
-          </p>
-          <RouteLink page="glossary">
-            A–Z 缩写速查 <ArrowRight size={14} aria-hidden="true" />
-          </RouteLink>
-        </div>
+        <p className="library-help">这里解释检查项目的含义，不判断个人检查结果。</p>
       </section>
       {pending ? <p className="search-hint" role="status">输入完成后查找…</p> : <LoadState {...state} />}
-      {!pending && !data && hasTermMatches && (
-        <ReportTermMatches
-          matches={termMatches}
-          catalogState={catalogState}
-          onRetryCatalog={() => {
-            publishedState.retry();
-            state.retry();
-          }}
-          onOpen={onOpen}
-        />
-      )}
+      {hasDefinition && <ReportTermMatches matches={direct} {...termProps} />}
+      {exactReading && reading}
+      {extraContent && (data?.total || hasDefinition || exactReading ? (
+        <details className="search-more" key={effective}>
+          <summary>{hasRelatedReading ? "相关词条与共读图解" : `相关词条释义（${related.length}）`}</summary>
+          {!exactReading && reading}
+          {relatedTerms}
+        </details>
+      ) : <>{reading}{relatedTerms}</>)}
       {data && (
         <>
-          {hasTermMatches && (
-            <ReportTermMatches
-              matches={termMatches}
-              catalogState={catalogState}
-              onRetryCatalog={publishedState.retry}
-              onOpen={onOpen}
-            />
+          {data.total > 0 && (
+            <>
+              <div className="result-count" role="status" ref={resultCount} tabIndex={-1}>
+                找到 {data.total} 个项目专题
+                {data.total > RESULTS_PER_PAGE && (
+                  <small>第 {data.items.length === 1 ? start : `${start}–${start + data.items.length - 1}`} 项</small>
+                )}
+              </div>
+              <div className="question-list">
+                {data.items.map((item) => (
+                  <QuestionRow key={item.id} item={item} onOpen={onOpen} topicOnly={topicOnly}
+                    showDiagram={!report.coRead?.sample && (!topic || topic.id === item.id)}
+                    term={diagramTerm} needle={needle} />
+                ))}
+              </div>
+            </>
           )}
-          <div className="result-count">
-            找到 {data.total} 个项目专题
-            <span>按问题慢慢了解，不必一次记住</span>
-          </div>
-          <div className="question-list">
-            {data.items.map((item) => (
-              <QuestionRow key={item.id} item={item} onOpen={onOpen} />
-            ))}
-          </div>
           <Pagination
             cursor={cursor}
             nextCursor={data.nextCursor}
-            onChange={setCursor}
+            total={data.total}
+            onChange={next => {
+              paging.current = true;
+              setCursor(next);
+            }}
           />
           {matchedStories.length > 0 && (
             <section className="library-stories" aria-labelledby="library-stories-title">
@@ -162,14 +184,10 @@ export default function Library({ initialQuery = "", onOpen }) {
               </div>
             </section>
           )}
-          {data.total === 0 && matchedStories.length === 0 && (
+          {data.total === 0 && matchedStories.length === 0 && !hasDefinition && !related.length && !coRead && (
             <section className="empty-state">
               <h2>没有匹配的项目</h2>
-              <p>
-                {hasTermMatches
-                  ? "上方已列出对应的报告原词释义；当前筛选下暂未匹配到独立项目专题。"
-                  : "站内暂未覆盖该词条，可换一个常用词或检查缩写；没有匹配结果不代表健康状况异常或正常。"}
-              </p>
+              <p>试试常用名称或检查缩写。没有匹配结果不代表健康状况异常或正常。</p>
               {query && category && (
                 <button className="clear-category" onClick={() => filter(setCategory, "")}>
                   保留关键词，清除分类限制

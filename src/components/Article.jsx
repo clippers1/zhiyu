@@ -31,13 +31,17 @@ import { REPORT_ROWS } from "../services/report-guide";
 import FeedbackBox from "./FeedbackBox";
 import IndicatorFlowchart from "./IndicatorFlowchart";
 import IndicatorVisualLab, { hasIndicatorVisualLab } from "./IndicatorVisualLab";
-import ConceptSlice3D from "./three/ConceptSlice3D";
+import ReportComparison from "./ReportComparison";
+import { articleComparisons } from "../services/report-comparisons";
 import InlineGlossaryText from "./InlineGlossaryText";
 import { personaByStoryId, resolvePersonas } from "../services/personas";
 import FigureLightbox from "./FigureLightbox";
 import ReportPanelTable from "./ReportPanelTable";
 import VisitPrepNote from "./VisitPrepNote";
 import ArticleCoReadingEntry from "./ArticleCoReadingEntry";
+import ComparisonLink from "./ComparisonLink";
+import { publishedCoReading } from "../services/co-reading";
+import { visitPrepFor } from "../services/visit-prep";
 
 function FigureBlock({ figure, id = "article-figure", onZoom }) {
   const [imageFailed, setImageFailed] = useState(false);
@@ -164,22 +168,27 @@ function SectionBody({ section, content, first, publishedIds, onOpen }) {
   ));
 }
 
-function LongForm({ detail, figures, publishedIds, onZoom, onOpen }) {
+function LongForm({ detail, figures, publishedIds, onZoom, onOpen, diagrams }) {
   return detail.sections.map((section, index) => (
-    <section className="article-section" key={section.title}>
-      <h2 id={index === 0 ? "article-overview" : `article-section-${index + 1}`}>
-        <i>{SECTION_NUMBERS[index] || index + 1}</i>
-        {section.title}
-      </h2>
-      <SectionBody section={section} content={detail} first={index === 0} publishedIds={publishedIds} onOpen={onOpen} />
-      {section.figure && figures.byKey.get(section.figure) && (
-        <FigureBlock
-          figure={figures.byKey.get(section.figure)}
-          id={`article-figure-${section.figure}`}
-          onZoom={onZoom}
-        />
-      )}
-    </section>
+    <React.Fragment key={section.title}>
+      <section className="article-section">
+        <h2 id={index === 0 ? "article-overview" : `article-section-${index + 1}`}>
+          <i>{SECTION_NUMBERS[index] || index + 1}</i>
+          {section.title}
+        </h2>
+        <SectionBody section={section} content={detail} first={index === 0} publishedIds={publishedIds} onOpen={onOpen} />
+        {section.figure && figures.byKey.get(section.figure) && (
+          <FigureBlock
+            figure={figures.byKey.get(section.figure)}
+            id={`article-figure-${section.figure}`}
+            onZoom={onZoom}
+          />
+        )}
+      </section>
+      {diagrams.filter(spec => spec.sectionIndex === index).map(spec => (
+        <ReportComparison key={spec.anchor} spec={spec} detail={detail} onZoom={onZoom} />
+      ))}
+    </React.Fragment>
   ));
 }
 
@@ -210,13 +219,16 @@ export default function Article({
   const relatedIndicatorsState = useContent("list", [{ kind: "indicator", ids: detail?.related || [], limit: 48 }]);
   const next = nextIndicator(catalog.data?.items, id, isStory ? "story" : "indicator");
   const figures = attachFigures(detail);
-  const questions = longForm && detail?.faq?.length ? detail.faq : guide?.questions || [];
+  const questions = guide?.questions || [];
   const [shareMessage, setShareMessage] = useState("");
   const [showLink, setShowLink] = useState(false);
-  const [progress, setProgress] = useState(0);
+  const progressRef = useRef(null);
+  const [activeSection, setActiveSection] = useState("");
   const [tocOpen, setTocOpen] = useState(false);
   const [lightboxFigure, setLightboxFigure] = useState(null);
   const tocDrawerRef = useRef(null);
+  const tocToggleRef = useRef(null);
+  const tocRef = useRef(null);
   const entryFigure = !longForm && detail?.figure ? {
     ...detail.figure,
     references: detail.references,
@@ -235,21 +247,29 @@ export default function Article({
     ? resolvedPersonas.filter((p) => p.id !== activePersonaHub.id)
     : [];
 
+  const coReading = detail?.kind === "indicator" ? publishedCoReading(detail) : null;
+  const hasCoReading = Boolean(coReading?.terms.length);
+  const diagrams = articleComparisons(detail);
+  const openingDiagrams = diagrams.filter(spec => spec.sectionIndex < 0);
+  const showComparison = diagrams.some(spec => spec.anchor === "article-comparison");
+  const diagramLink = spec => ({ href: `#${spec.anchor}`, label: spec.section ? spec.title : spec.label, highlight: true });
   const tocItems = detail ? [
-    { href: "#article-overview", label: "它是什么" },
-    ...(hasReportRows ? [{ href: "#article-report-rows", label: "单子上的位置" }] : []),
-    ...(figures.firstAnchor ? [{ href: `#${figures.firstAnchor}`, label: "图解" }] : []),
+    ...(detail.tip ? [{ href: "#article-reminder", label: "不能说明什么" }] : []),
+    ...(hasReportRows ? [{ href: "#article-report-rows", label: "报告原词速查" }] : []),
+    ...openingDiagrams.map(diagramLink),
+    ...(figures.firstAnchor ? [{ href: `#${figures.firstAnchor}`, label: "专题插图" }] : []),
     ...(detail.metrics?.length ? [{ href: "#article-metrics", label: "常见子项目", highlight: detail.metrics.length >= 6 }] : []),
     ...(!isOrgan && hasIndicatorVisualLab(id)
-      ? [{ href: "#article-visual-lab", label: isStory ? "互动原理图解" : "专项交互图解", highlight: true }]
+      ? [{ href: "#article-visual-lab", label: "互动图解", highlight: true }]
       : []),
     ...(longForm
-      ? detail.sections.slice(1).map((section, index) => ({
-          href: `#article-section-${index + 2}`,
-          label: section.short || section.title,
-        }))
-      : []),
-    ...(!isStory && detail.chain?.length >= 3 ? [{ href: "#article-flowchart", label: "看单流程图" }] : []),
+      ? detail.sections.flatMap((section, index) => [
+          index === 0 ? { href: "#article-overview", label: "它是什么" }
+            : { href: `#article-section-${index + 1}`, label: section.short || section.title },
+          ...diagrams.filter(spec => spec.sectionIndex === index).map(diagramLink),
+        ])
+      : [{ href: "#article-overview", label: "它是什么" }]),
+    ...(longForm && detail.kind === "indicator" && detail.chain?.length >= 3 ? [{ href: "#article-flowchart", label: "看单流程图" }] : []),
     ...(questions.length > 0
       ? [{ href: "#article-questions", label: longForm && detail.faq?.length ? "常见问题" : "术语问答" }]
       : []),
@@ -257,8 +277,8 @@ export default function Article({
       ? [{ href: "#article-persona-companions", label: "本专场配套项目", highlight: true }]
       : []),
     ...(!longForm && detail.chain?.length > 0 ? [{ href: "#article-process", label: "理解过程" }] : []),
-    ...(detail.tip ? [{ href: "#article-reminder", label: "不能说明什么" }] : []),
-    ...(!isStory && !isOrgan ? [{ href: "#article-visit-prep", label: "复诊实用贴士" }] : []),
+    ...(hasCoReading ? [{ href: "#article-coread-entry", label: "体检词共读", highlight: true }] : []),
+    ...(detail.kind === "indicator" && visitPrepFor(id) ? [{ href: "#article-visit-prep", label: "复诊实用贴士" }] : []),
     { href: "#article-source-panel", label: "核对来源" },
   ] : [];
 
@@ -267,19 +287,50 @@ export default function Article({
     setLightboxFigure(null);
   }, [id]);
 
+  // On a direct link the article (and its related content) may mount after
+  // the browser has already tried to follow the fragment. Metric cards handle
+  // their own centering in ReportPanelTable.
+  const fragmentReady = detail && !relatedIndicatorsState.loading && !relatedState.loading
+    && !catalog.loading && !indicatorCatalog.loading;
   useEffect(() => {
-    if (detail && window.location.hash === "#article-source-panel") {
-      document.getElementById("article-source-panel")?.scrollIntoView();
-    }
-  }, [detail]);
+    if (!fragmentReady || !window.location.hash.startsWith("#article-")) return;
+    // Bookmarks created before the slices were replaced still reach the comparison.
+    const anchor = window.location.hash === "#article-concept-3d" && showComparison
+      ? "article-comparison" : window.location.hash.slice(1);
+    document.getElementById(anchor)?.scrollIntoView({ block: "start" });
+  }, [fragmentReady, id, showComparison]);
 
   useEffect(() => {
     let rafId = 0;
+    const sections = Array.from(tocRef.current?.querySelectorAll("a[href]") || [], link =>
+      document.getElementById(link.hash.slice(1))
+    ).filter(Boolean);
     const updateProgress = () => {
       rafId = 0;
+      if (!progressRef.current) return;
       const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
       const pct = Math.min(100, Math.max(0, (window.scrollY / maxScroll) * 100));
-      setProgress(pct);
+      // Keep the entire article and its interactive figures out of scroll updates.
+      progressRef.current.style.transform = `scaleX(${pct / 100})`;
+      const threshold = Math.max(100, Math.min(window.innerHeight * 0.3, 180));
+      let active = null;
+      let closest = -Infinity;
+      for (const section of sections) {
+        const top = section.getBoundingClientRect().top;
+        if (top <= threshold && top > closest) {
+          active = section;
+          closest = top;
+        }
+      }
+      const metric = document.querySelector(".report-panel-card.highlighted");
+      if (metric) {
+        const { top, bottom } = metric.getBoundingClientRect();
+        const center = (window.innerHeight + parseFloat(getComputedStyle(metric).scrollMarginTop)) / 2;
+        if (top <= center && bottom >= center) {
+          active = metric.closest("#article-metrics");
+        }
+      }
+      setActiveSection(active ? `#${active.id}` : "");
     };
     const onScroll = () => {
       if (!rafId) rafId = window.requestAnimationFrame(updateProgress);
@@ -292,15 +343,34 @@ export default function Article({
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
     };
-  }, [id, detail]);
+  }, [id, detail, activePersonaHub?.id]);
+
+  useEffect(() => {
+    const toc = tocRef.current;
+    const current = toc?.querySelector("a[aria-current]");
+    if (!current || toc.scrollHeight <= toc.clientHeight) return;
+    const item = current.getBoundingClientRect();
+    const rail = toc.getBoundingClientRect();
+    if (item.top < rail.top) toc.scrollTop += item.top - rail.top;
+    if (item.bottom > rail.bottom) toc.scrollTop += item.bottom - rail.bottom;
+  }, [activeSection]);
+
+  function closeToc() {
+    setTocOpen(false);
+    tocToggleRef.current?.focus({ preventScroll: true });
+  }
 
   useEffect(() => {
     if (!tocOpen) return undefined;
+    const drawer = tocDrawerRef.current;
+    const current = drawer?.querySelector("a[aria-current]") || drawer?.querySelector("a");
+    current?.focus({ preventScroll: true });
+    if (current) drawer.scrollTop = current.offsetTop - drawer.clientHeight / 2;
     const onKeyDown = (event) => {
-      if (event.key === "Escape") setTocOpen(false);
+      if (event.key === "Escape") closeToc();
     };
     const onPointerDown = (event) => {
-      if (tocDrawerRef.current && !tocDrawerRef.current.contains(event.target)) {
+      if (!tocToggleRef.current?.contains(event.target) && !tocDrawerRef.current?.contains(event.target)) {
         setTocOpen(false);
       }
     };
@@ -334,7 +404,7 @@ export default function Article({
   return (
     <div className="article-reader">
       <div className="reading-progress-track" aria-hidden="true">
-        <div className="reading-progress-bar" style={{ width: `${progress.toFixed(1)}%` }} />
+        <div className="reading-progress-bar" ref={progressRef} />
       </div>
       <div className="reading-bar">
         <div className="reading-bar-left">
@@ -350,12 +420,13 @@ export default function Article({
           {detail && tocItems.length > 0 && (
             <button
               type="button"
+              ref={tocToggleRef}
               onClick={() => setTocOpen((prev) => !prev)}
               aria-label="章节目录"
               aria-expanded={tocOpen}
               aria-controls="article-toc-drawer"
             >
-              <List size={18} />
+              <List size={18} /> 目录
             </button>
           )}
           <button onClick={onTools} aria-label="偏好设置" aria-haspopup="dialog">
@@ -375,12 +446,12 @@ export default function Article({
           aria-label="章节快速跳转"
         >
           <div className="reading-toc-drawer-head">
-            <span>本章快速跳转</span>
+            <span>文章目录</span>
             <button
               type="button"
               className="reading-toc-drawer-close"
               aria-label="关闭章节目录"
-              onClick={() => setTocOpen(false)}
+              onClick={closeToc}
             >
               <X size={15} aria-hidden="true" />
             </button>
@@ -390,6 +461,7 @@ export default function Article({
               <a
                 key={item.href}
                 href={item.href}
+                aria-current={activeSection === item.href ? "location" : undefined}
                 className={item.highlight ? "highlight" : undefined}
                 onClick={() => setTocOpen(false)}
               >
@@ -426,39 +498,43 @@ export default function Article({
                 <Citation ids={detail.tipSourceIds} references={detail.references} prefix="article-source" />
               </Caveat>
             )}
-            {hasReportRows && <ReportRowStrip id={id} go={go} />}
+            {hasReportRows && <ReportRowStrip id={id} go={go} metrics={longForm ? detail.metrics : undefined} />}
           </header>
+          {openingDiagrams.map(spec => (
+            <ReportComparison key={spec.anchor} spec={spec} detail={detail} onZoom={setLightboxFigure} />
+          ))}
+          {hasCoReading && (
+            <nav className="article-coread-shortcuts" aria-label="对照图解与家人共读">
+              {coReading.samples.map(sample => (
+                <ComparisonLink key={sample.id} sample={sample} showLabel
+                  showDetails={openingDiagrams.some(spec => !spec.section) && coReading.samples.length === 1}
+                  onNavigate={path => go("coread", "", "", path.split("?")[1])} />
+              ))}
+              <a href="#article-coread-entry" className="text-link">
+                选报告原词，发给家人 <ArrowRight size={15} aria-hidden="true" />
+              </a>
+            </nav>
+          )}
           {entryFigure && <FigureBlock key={detail.id} figure={entryFigure} onZoom={setLightboxFigure} />}
           {figures.opening && <FigureBlock key={`${detail.id}-opening`} figure={figures.opening} onZoom={setLightboxFigure} />}
           {longForm && Boolean(detail.metrics?.length) && (
             <ReportPanelTable detail={detail} isStory={isStory} publishedIds={publishedIndicatorIds} onOpen={onOpen} />
           )}
           {!isOrgan && <IndicatorVisualLab detail={detail} />}
-          {!isStory && <ConceptSlice3D id={id} />}
-          <nav className="reading-toc" aria-label="文章目录">
-            <span>深入阅读</span>
-            <a href="#article-overview">它是什么</a>
-            {hasReportRows && <a href="#article-report-rows">单子上的位置</a>}
-            {figures.firstAnchor && <a href={`#${figures.firstAnchor}`}>图解</a>}
-            {Boolean(detail.metrics?.length) && <a href="#article-metrics">常见子项目</a>}
-            {!isOrgan && hasIndicatorVisualLab(id) && (
-              <a href="#article-visual-lab">{isStory ? "互动原理图解" : "专项交互图解"}</a>
-            )}
-            {longForm && detail.sections.slice(1).map((section, index) => (
-              <a key={section.title} href={`#article-section-${index + 2}`}>{section.short || section.title}</a>
-            ))}
-            {!isStory && detail.chain?.length >= 3 && <a href="#article-flowchart">看单流程图</a>}
-            {questions.length > 0 && <a href="#article-questions">{longForm && detail.faq?.length ? "常见问题" : "术语问答"}</a>}
-            {activePersonaHub?.companions?.length > 0 && <a href="#article-persona-companions">本专场配套项目</a>}
-            {!longForm && detail.chain?.length > 0 && <a href="#article-process">理解过程</a>}
-            {detail.tip && <a href="#article-reminder">不能说明什么</a>}
-            {!isStory && !isOrgan && <a href="#article-visit-prep">复诊实用贴士</a>}
-            <a href="#article-source-panel">核对来源</a>
-          </nav>
+          <div className="reading-toc-rail">
+            <nav ref={tocRef} className="reading-toc" aria-label="文章目录">
+              <span>文章目录</span>
+              {tocItems.map(item => (
+                <a key={item.href} href={item.href} aria-current={activeSection === item.href ? "location" : undefined}>
+                  {item.label}
+                </a>
+              ))}
+            </nav>
+          </div>
           <div className="detail-body">
             {longForm ? (
               <>
-                <LongForm detail={detail} figures={figures} publishedIds={publishedIndicatorIds} onZoom={setLightboxFigure} onOpen={onOpen} />
+                <LongForm detail={detail} diagrams={diagrams} figures={figures} publishedIds={publishedIndicatorIds} onZoom={setLightboxFigure} onOpen={onOpen} />
                 {!isStory && (
                   <IndicatorFlowchart
                     detail={detail}
@@ -625,7 +701,7 @@ export default function Article({
             )}
             {!isStory && !isOrgan && (
               <>
-                <ArticleCoReadingEntry topicId={detail.id} go={go} />
+                <ArticleCoReadingEntry topic={detail} go={go} />
                 <VisitPrepNote detail={detail} />
               </>
             )}

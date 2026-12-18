@@ -1,4 +1,4 @@
-import { normalizeSearch, searchRank, searchSuggestions, matchLabels } from "./search.js";
+import { topicSearch, searchRank, searchSuggestions, matchLabels } from "./search.js";
 const PAGE_LIMIT = 48;
 export function selectPage(
   catalog,
@@ -14,7 +14,7 @@ export function selectPage(
 ) {
   const size = Math.min(PAGE_LIMIT, Math.max(1, Number(limit) || 6));
   const offset = Math.max(0, Number.parseInt(cursor, 10) || 0);
-  const needle = normalizeSearch(query);
+  const { raw, needle, expanded, test } = topicSearch(query);
   const searching = Boolean(query.trim());
   const candidates = catalog.items.filter(
     (item) =>
@@ -23,10 +23,16 @@ export function selectPage(
       (!ids || ids.includes(item.id)) &&
       (!featured || item.featured),
   );
-  const filtered = searching ? candidates.map((item, index) => ({ item, index, rank: searchRank(item, needle) }))
+  const filtered = searching ? candidates.map((item, index) => {
+    const rank = searchRank(item, needle, test?.articleId);
+    // Also keep original full-text hits, including aliases entered by editors.
+    const original = expanded && needle ? searchRank(item, raw) : -1;
+    if (original >= 0 && (rank < 0 || original <= rank)) return { item, index, rank: original, match: matchLabels[original] };
+    return { item, index, rank, match: expanded ? "相关主题" : matchLabels[rank] };
+  })
     .filter(result => result.rank >= 0)
     .sort((a, b) => a.rank - b.rank || a.index - b.index)
-    .map(({ item, rank }) => ({ ...item, match: matchLabels[rank] })) : candidates;
+    .map(({ item, match }) => ({ ...item, match })) : candidates;
   const availableCategories = new Set(
     catalog.items
       .filter((item) => !kind || item.kind === kind)

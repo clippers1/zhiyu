@@ -286,8 +286,8 @@
   ],
   "kind": "indicator",
   "category": "digestive",
-  "version": 1,
-  "updatedAt": "2026-11-25",
+  "version": 2,
+  "updatedAt": "2026-12-11",
   "reviewStatus": "pending",
   "contentRisk": "foundational",
   "publicationReady": true,
@@ -350,5 +350,395 @@
   "tipSourceIds": [
     "fobt",
     "guaiac"
-  ]
+  ],
+  "coReading": {
+    "schemaVersion": 1,
+    "terms": [
+      {
+        "id": "fobt-positive",
+        "term": "便潜血阳性",
+        "topicId": "stool-fobt",
+        "examType": "粪便化验",
+        "organ": "消化道（采样线索）",
+        "observing": "在肉眼看不出红色的粪便样本里，检测到极微量的血液成分信号。",
+        "aliases": [
+          "便潜血阳性",
+          "大便潜血阳性",
+          "粪便隐血阳性",
+          "便隐血阳性",
+          "FOBT阳性",
+          "FIT阳性",
+          "大便隐血阳性",
+          "粪便潜血阳性"
+        ],
+        "exactScopeNote": "仅表示本次样本检出微量血液信号；不同检测方法（免疫法 FIT 与化学法 gFOBT）的干扰因素不同，需核对原报告方法说明。",
+        "diagramKey": "fobt-method",
+        "paragraphs": [
+          "「潜血」（又称隐血）指混在粪便中、量少到肉眼看不见的血液成分。便潜血阳性说明这份样本触发了血液信号检测，但化验本身既不能指出血液来自消化道哪一段，也不能区分背后是什么原因。",
+          "常见检测分为两类：免疫化学法（FIT）专门识别人类血红蛋白，一般不受饮食里的动物血或红肉干扰；传统化学法（gFOBT）通过血红素化学显色，可能受到红肉、动物血、部分蔬菜或药物影响。不同原因（如痔疮、消化道黏膜炎症、息肉或其他病变）都可能引起阳性。"
+        ],
+        "cannotConclude": "单凭「便潜血阳性」既不能直接确诊某一种具体疾病（例如肿瘤），也绝不能因为“不能确诊”而自行当作无需处理或简单归咎于痔疮而忽略进一步核实。",
+        "doctorContext": "医生作个体判断通常还需核对本次采用的是免疫法还是化学法、采样前饮食/经期/用药情况、血常规以及个人年龄与病史，请务必结合原报告建议向医生咨询后续评估方式。",
+        "comparisonId": null,
+        "sourceIds": [
+          "fobt",
+          "guaiac",
+          "crc-screen"
+        ],
+        "questionIds": [
+          "q-fobt-method",
+          "q-fobt-factors",
+          "q-general-past"
+        ],
+        "exactAliases": [
+          "大便潜血阳性",
+          "粪便隐血阳性",
+          "便隐血阳性",
+          "FOBT阳性",
+          "FIT阳性",
+          "大便隐血阳性",
+          "粪便潜血阳性"
+        ]
+      }
+    ],
+    "comparisons": [],
+    "questions": [
+      {
+        "id": "q-fobt-method",
+        "text": "这次便潜血阳性采用的是免疫法还是化学法，后续应怎样评估，原报告有没有明确安排？",
+        "termIds": [
+          "fobt-positive"
+        ],
+        "sourceIds": [
+          "fobt",
+          "guaiac",
+          "crc-screen"
+        ]
+      },
+      {
+        "id": "q-fobt-factors",
+        "text": "结合我采样前的饮食、用药和病史，医生建议下一步怎样核实出血来源？",
+        "termIds": [
+          "fobt-positive"
+        ],
+        "sourceIds": [
+          "fobt",
+          "guaiac",
+          "crc-screen"
+        ]
+      },
+      {
+        "id": "q-general-past",
+        "text": "如果已有往年的检查报告，哪些记录能帮助理解这次的结果？",
+        "termIds": [
+          "fobt-positive"
+        ],
+        "sourceIds": [
+          "fobt",
+          "guaiac",
+          "crc-screen"
+        ]
+      }
+    ],
+    "samples": [],
+    "hints": [],
+    "materials": [
+      {
+        "id": "original-report",
+        "title": "完整原报告",
+        "detail": "带上本次完整体检报告或检查图文单，避免只转述单个结论词而缺少参考区间与附注。"
+      },
+      {
+        "id": "past-reports",
+        "title": "已有的相关既往报告",
+        "detail": "若手头有往年同项目报告或病理单，可一并带上方便医生对比变化趋势。"
+      },
+      {
+        "id": "medication-list",
+        "title": "可自行准备的常用药清单",
+        "detail": "记录目前长期服用的处方药、止痛药或补充剂名称，便于医生排除检查干扰或整体评估。"
+      }
+    ],
+    "diagrams": [
+      {
+        "id": "fobt-method",
+        "title": "便潜血检测方法对比示意：免疫化学法（FIT）与传统化学法（gFOBT）",
+        "caption": "两种方法都在捕捉肉眼不可见的微量血液信号，但抗饮食干扰能力不同，且均不能直接定位病因。",
+        "simplification": "图为检验原理概念对比，省略具体试剂条带与化学反应细节，不用于判断个人出血来源。",
+        "legend": [
+          {
+            "label": "免疫化学法（FIT）",
+            "text": "专一识别人血红蛋白结构，一般不受红肉或动物血饮食干扰。"
+          },
+          {
+            "label": "传统化学法（gFOBT）",
+            "text": "对血红素显色，可能受红肉、动物血、部分蔬菜或药物干扰，需看机构采前说明。"
+          }
+        ],
+        "svg": {
+          "tag": "svg",
+          "attrs": {
+            "viewBox": "0 0 640 220",
+            "role": "img",
+            "aria-label": "便潜血检测方法对比示意：免疫化学法（FIT）与传统化学法（gFOBT）",
+            "className": "coread-svg"
+          },
+          "children": [
+            {
+              "tag": "title",
+              "attrs": {},
+              "children": [
+                "便潜血检测方法对比示意：免疫化学法（FIT）与传统化学法（gFOBT）"
+              ]
+            },
+            {
+              "tag": "desc",
+              "attrs": {},
+              "children": [
+                "对比免疫化学法FIT专一识别人类血红蛋白与传统化学法gFOBT受食物血红素干扰的区别，并注明两者都只捕捉微量出血信号、无法直接定性病因。"
+              ]
+            },
+            {
+              "tag": "rect",
+              "attrs": {
+                "x": "0",
+                "y": "0",
+                "width": "640",
+                "height": "220",
+                "rx": "12",
+                "fill": "#F8FAFC"
+              },
+              "children": []
+            },
+            {
+              "tag": "g",
+              "attrs": {
+                "transform": "translate(24, 18)"
+              },
+              "children": [
+                {
+                  "tag": "rect",
+                  "attrs": {
+                    "x": "0",
+                    "y": "0",
+                    "width": "284",
+                    "height": "132",
+                    "rx": "10",
+                    "fill": "#FFFFFF",
+                    "stroke": "#0F766E",
+                    "strokeWidth": "1.5"
+                  },
+                  "children": []
+                },
+                {
+                  "tag": "text",
+                  "attrs": {
+                    "x": "142",
+                    "y": "26",
+                    "textAnchor": "middle",
+                    "fill": "#0F766E",
+                    "fontSize": "13.5",
+                    "fontWeight": "700"
+                  },
+                  "children": [
+                    "免疫化学法（FIT）"
+                  ]
+                },
+                {
+                  "tag": "rect",
+                  "attrs": {
+                    "x": "22",
+                    "y": "42",
+                    "width": "240",
+                    "height": "30",
+                    "rx": "6",
+                    "fill": "#F0FDFA"
+                  },
+                  "children": []
+                },
+                {
+                  "tag": "text",
+                  "attrs": {
+                    "x": "142",
+                    "y": "61",
+                    "textAnchor": "middle",
+                    "fill": "#115E59",
+                    "fontSize": "12",
+                    "fontWeight": "600"
+                  },
+                  "children": [
+                    "专一识别：人类血红蛋白"
+                  ]
+                },
+                {
+                  "tag": "text",
+                  "attrs": {
+                    "x": "142",
+                    "y": "96",
+                    "textAnchor": "middle",
+                    "fill": "#0F172A",
+                    "fontSize": "11.5"
+                  },
+                  "children": [
+                    "一般不受红肉、动物血饮食干扰"
+                  ]
+                },
+                {
+                  "tag": "text",
+                  "attrs": {
+                    "x": "142",
+                    "y": "116",
+                    "textAnchor": "middle",
+                    "fill": "#64748B",
+                    "fontSize": "11.5"
+                  },
+                  "children": [
+                    "更侧重捕捉下消化道微量出血信号"
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "g",
+              "attrs": {
+                "transform": "translate(332, 18)"
+              },
+              "children": [
+                {
+                  "tag": "rect",
+                  "attrs": {
+                    "x": "0",
+                    "y": "0",
+                    "width": "284",
+                    "height": "132",
+                    "rx": "10",
+                    "fill": "#FFFFFF",
+                    "stroke": "#B45309",
+                    "strokeWidth": "1.5"
+                  },
+                  "children": []
+                },
+                {
+                  "tag": "text",
+                  "attrs": {
+                    "x": "142",
+                    "y": "26",
+                    "textAnchor": "middle",
+                    "fill": "#B45309",
+                    "fontSize": "13.5",
+                    "fontWeight": "700"
+                  },
+                  "children": [
+                    "传统化学法（gFOBT）"
+                  ]
+                },
+                {
+                  "tag": "rect",
+                  "attrs": {
+                    "x": "22",
+                    "y": "42",
+                    "width": "240",
+                    "height": "30",
+                    "rx": "6",
+                    "fill": "#FFFBEB"
+                  },
+                  "children": []
+                },
+                {
+                  "tag": "text",
+                  "attrs": {
+                    "x": "142",
+                    "y": "61",
+                    "textAnchor": "middle",
+                    "fill": "#92400E",
+                    "fontSize": "12",
+                    "fontWeight": "600"
+                  },
+                  "children": [
+                    "显色对象：血红素过氧化物活性"
+                  ]
+                },
+                {
+                  "tag": "text",
+                  "attrs": {
+                    "x": "142",
+                    "y": "96",
+                    "textAnchor": "middle",
+                    "fill": "#0F172A",
+                    "fontSize": "11.5"
+                  },
+                  "children": [
+                    "易受红肉、动物血、部分药物影响"
+                  ]
+                },
+                {
+                  "tag": "text",
+                  "attrs": {
+                    "x": "142",
+                    "y": "116",
+                    "textAnchor": "middle",
+                    "fill": "#64748B",
+                    "fontSize": "11.5"
+                  },
+                  "children": [
+                    "需核对本机构采前饮食与忌口提示"
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "rect",
+              "attrs": {
+                "x": "24",
+                "y": "164",
+                "width": "592",
+                "height": "40",
+                "rx": "8",
+                "fill": "#FFFFFF",
+                "stroke": "#CBD5E1"
+              },
+              "children": []
+            },
+            {
+              "tag": "text",
+              "attrs": {
+                "x": "320",
+                "y": "188",
+                "textAnchor": "middle",
+                "fill": "#0F172A",
+                "fontSize": "12.5",
+                "fontWeight": "600"
+              },
+              "children": [
+                "共同边界：阳性 = 检出微量血液信号 ≠ 定位出血部位或确诊某病，也不应自行忽略"
+              ]
+            }
+          ]
+        },
+        "sourceIds": [
+          "fobt",
+          "guaiac",
+          "crc-screen"
+        ],
+        "panels": [
+          {
+            "title": "免疫化学法（FIT）",
+            "notes": [
+              "专一识别：人类血红蛋白",
+              "一般不受红肉、动物血饮食干扰",
+              "更侧重捕捉下消化道微量出血信号"
+            ]
+          },
+          {
+            "title": "传统化学法（gFOBT）",
+            "notes": [
+              "显色对象：血红素过氧化物活性",
+              "易受红肉、动物血、部分药物影响",
+              "需核对本机构采前饮食与忌口提示"
+            ]
+          }
+        ]
+      }
+    ]
+  }
 }

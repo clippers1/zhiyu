@@ -88,17 +88,19 @@
   color: var(--ink);
 }
 .detail-answer {
-  margin-top: 16px;
-  padding: 16px 18px;
-  border: 1px solid var(--accent-border);
-  border-radius: var(--r-card);
-  background: var(--accent-wash);
+  margin-top: 14px;
+  padding-left: 14px;
+  border-left: 3px solid var(--accent);
   font-size: 16px;
   line-height: 1.78;
   color: var(--ink);
 }
 .article-head .caveat {
   margin-top: 14px;
+}
+.article-head [id],
+.article-reader .article-figure {
+  scroll-margin-top: calc(var(--header-h) + 18px);
 }
 
 /* ---------- figure ---------- */
@@ -238,10 +240,61 @@
   color: var(--ink-2);
   transition: all 0.15s ease;
 }
-.reading-toc a:hover {
+.reading-toc a:hover,
+.reading-toc a[aria-current],
+.reading-toc-drawer-list a[aria-current] {
   border-color: var(--accent);
   background: var(--accent-wash);
   color: var(--accent-deep);
+}
+.reading-toc a[aria-current],
+.reading-toc-drawer-list a[aria-current] {
+  font-weight: 700;
+}
+@media (min-width: 1100px) {
+  .article-reader {
+    max-width: 1056px;
+  }
+  .article-reader > article {
+    position: relative;
+    padding-right: 296px;
+  }
+  .article-reader .reading-bar {
+    margin: 0;
+    padding: 0;
+  }
+  .reading-toc-rail {
+    position: absolute;
+    inset: 32px 0 0 auto;
+    width: 242px;
+  }
+  .reading-toc-rail .reading-toc {
+    position: sticky;
+    top: calc(var(--header-h) + 24px);
+    max-height: calc(100dvh - var(--header-h) - 48px);
+    overflow-y: auto;
+    display: grid;
+    gap: 2px;
+    padding: 0 0 0 16px;
+    margin: 0;
+    border: 0;
+    border-left: 1px solid var(--rule);
+    border-radius: 0;
+    background: none;
+  }
+  .reading-toc-rail .reading-toc > span {
+    padding: 6px 10px;
+    font-size: 15px;
+    color: var(--ink);
+  }
+  .reading-toc-rail .reading-toc a {
+    padding: 6px 10px;
+    border: 0;
+    border-radius: 8px;
+    font-size: 14px;
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+  }
 }
 
 /* ---------- body ---------- */
@@ -263,9 +316,7 @@
   line-height: 1.4;
   color: var(--ink);
 }
-.detail-body .source-heading h2,
-.detail-body .vlab-head h2,
-.detail-body .flowchart-header h2 {
+.detail-body .source-heading h2 {
   margin-top: 0;
   padding-top: 0;
   border-top: 0;
@@ -566,8 +617,13 @@
     line-height: 1.36;
   }
   .detail-answer {
-    padding: 14px 15px;
-    font-size: 15px;
+    font-size: 16px;
+  }
+  .article-reader .article-figure,
+  .article-reader .article-figure-stage {
+    padding: 0;
+    border: 0;
+    box-shadow: none;
   }
   .article-figure {
     margin-top: var(--s-4);
@@ -1061,5 +1117,64 @@
   .feedback-lookup-row input,
   .feedback-form textarea {
     font-size: 16px;
+  }
+}
+
+/* Shared framing for article visuals, the report guide and organ walkthroughs. */
+.diagram-card {
+  margin-top: var(--s-6);
+  padding: 20px;
+  border: 1px solid var(--rule);
+  border-radius: 20px;
+  background: var(--paper);
+  box-shadow: var(--shadow-sm);
+  scroll-margin-top: calc(var(--header-h) + 18px);
+}
+.diagram-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.6;
+}
+.diagram-card .diagram-title {
+  display: block;
+  margin-top: 6px;
+  padding: 0;
+  border: none;
+  color: var(--ink);
+  font-size: 19px;
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+.diagram-boundary {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--rule);
+  font-size: 13px;
+  line-height: 1.68;
+  color: var(--ink-3);
+}
+.diagram-boundary b {
+  color: var(--ink-2);
+}
+.reading-large .diagram-boundary {
+  font-size: 16px;
+}
+.reading-large .diagram-label {
+  font-size: 15px;
+}
+.reading-large .diagram-card .diagram-title {
+  font-size: 21px;
+}
+@media (max-width: 640px) {
+  .diagram-card {
+    padding: 16px 14px;
+    border-radius: var(--r-card);
+  }
+  .diagram-card .diagram-title {
+    font-size: 17px;
   }
 }

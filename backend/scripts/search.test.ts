@@ -20,7 +20,7 @@ try {
   const publications = await payload.find({ collection: 'publications', depth: 0, overrideAccess: true, limit: 200,
     where: { and: [{ channel: { equals: 'demo' } }, { withdrawn: { equals: false } }] }, sort: 'id' });
   const catalog = { items: publications.docs.map(doc => doc.summary), categories: [] };
-  for (const query of ['血糖', '高压', 'blood glucose', 'ＬＤＬ－Ｃ', 'l d l c', 'ＨｂＡ１ｃ', 'glcuose', '%', '_', '---', '😀', "' OR 1=1 --", '无此内容']) {
+  for (const query of ['血糖', '血糖正常为什么糖化高', '内中膜增厚和斑块有什么区别', '体检前能喝水吗', 'ALT偏高', '谷丙转氨酶偏高', '血红蛋白偏低', '肺结节严重吗', 'OB弱阳性', '高压', 'blood glucose', 'ＬＤＬ－Ｃ', 'l d l c', 'ＨｂＡ１ｃ', 'glcuose', '%', '_', '---', '😀', "' OR 1=1 --", '无此内容']) {
     for (const options of [{ query }, { query, kind: 'indicator', limit: 1, cursor: '1' }, { query, ids: [] }, { query, category: 'circulation' }]) {
       const { response, data } = await api(options);
       const expected = selectPage(catalog, options);

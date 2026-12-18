@@ -1,5 +1,7 @@
 import { createHash } from 'node:crypto';
 import { APIError, type PayloadRequest } from 'payload';
+import { validateCoReadingContent, coReadingDiscovery } from '../reader/services/co-reading-content.js';
+import { articleComparisons, diagramDiscovery, diagramSearchText } from '../reader/services/report-comparisons.js';
 
 export const relationID = (value: any): number => Number(typeof value === 'object' ? value?.id : value);
 export const hasRole = (user: any, ...roles: string[]) => Boolean(user?.roles?.some((r: string) => roles.includes(r)));
@@ -165,6 +167,11 @@ export async function snapshotArticle(req: PayloadRequest, articleID: number) {
   });
   const long = longForm(article, new Set(references.map((reference: any) => reference.id)));
   const figures = figuresBlock(article.figures, new Set(references.map((reference: any) => reference.id)));
+  let coReading = null;
+  try {
+    coReading = validateCoReadingContent(article.coReading, article.slug, references);
+    if (coReading && article.kind !== 'indicator') fail('共读内容只能绑定指标专题。');
+  } catch (error) { fail(error instanceof Error ? error.message : '共读内容无效。'); }
   const common = {
     id: article.slug, kind: article.kind, category: article.category,
     version: 1, updatedAt: isoDate(article.updatedAt), reviewStatus: 'pending', references,
@@ -179,7 +186,7 @@ export async function snapshotArticle(req: PayloadRequest, articleID: number) {
     sections: long.sections, faq: long.faq,
     ...(figures.length ? { figures } : {}),
   };
-  const body = article.kind === 'indicator' ? {
+  const content = article.kind === 'indicator' ? {
     ...common, ...articleFields,
     desc: article.description, descriptionSourceIds: splitKeys(article.descriptionSourceKeys),
     metrics: (article.metrics || []).map((m: any) => ({ name: m.name, text: m.text, sourceIds: splitKeys(m.sourceKeys) })),
@@ -189,6 +196,7 @@ export async function snapshotArticle(req: PayloadRequest, articleID: number) {
     relatedOrgans: (article.relatedOrgans || []).map((r: any) => ({ id: r.slug, title: r.title })),
     related: (article.relatedIndicators || []).map((r: any) => r.slug),
     figure: figureBlock(article.figure, new Set(references.map((reference: any) => reference.id))),
+    ...(coReading ? { coReading } : {}),
   } : article.kind === 'story' ? {
     ...common, ...articleFields,
     desc: article.description, descriptionSourceIds: splitKeys(article.descriptionSourceKeys),
@@ -203,6 +211,10 @@ export async function snapshotArticle(req: PayloadRequest, articleID: number) {
     ...(long.sections ? { sections: long.sections } : {}),
     learning: visualLearning(article.learning, new Set(references.map((reference: any) => reference.id))),
   };
+  // Freeze captions, boundaries and citations with the reviewed article.
+  const reportDiagrams = articleComparisons(content);
+  const body = reportDiagrams.length ? { ...content, reportDiagrams: structuredClone(reportDiagrams) } : content;
+  const diagrams = diagramDiscovery(body);
   const summary = {
     id: article.slug, kind: article.kind, title: article.title, subtitle: article.subtitle,
     question: article.kind === 'organ' ? '' : (article.question || ''),
@@ -234,10 +246,13 @@ export async function snapshotArticle(req: PayloadRequest, articleID: number) {
       };
     })(),
     referenceCount: references.length, sourceLabel: references[0]?.publisher || '',
+    ...coReadingDiscovery(coReading),
+    ...diagrams,
     searchText: [article.title, article.subtitle, article.question || '', article.aliases || '', article.description,
       ...(article.metrics || []).map((m: any) => `${m.name} ${m.text}`),
       ...(long.sections || []).flatMap((section: any) => [section.title, ...section.paragraphs.map((paragraph: any) => paragraph.text)]),
-      ...(long.faq || []).flatMap((item: any) => [item.question, item.answer])].join(' '),
+      ...(long.faq || []).flatMap((item: any) => [item.question, item.answer]),
+      ...diagramSearchText(diagrams)].join(' '),
   };
   // Last-modified time is operational metadata, not part of medical approval.
   const { updatedAt, ...medicalBody } = body;

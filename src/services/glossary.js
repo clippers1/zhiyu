@@ -1,3 +1,5 @@
+import { hasNonPositiveResult } from "./search-intent.js";
+
 // 体检单常见英文缩写 A–Z 速查表（参考 MedlinePlus / Testing.com 缩写索引体验）。
 // 仅解释缩写全称与观察方向，严格不包含任何参考数值、诊断阈值或用药建议；
 // 关联专题链接在前端/SSR 展示时按当前频道公开目录实时过滤，避免指向已撤回内容。
@@ -11,6 +13,24 @@ export const GLOSSARY_META = {
 // 体检与检验单上常见的多义缩写：同一字母组合在不同检查单中含义完全不同，
 // 搜索时必须提示读者按所属检验单/科室语境区分，不能只按字符串给出唯一含义。
 export const AMBIGUOUS_GLOSSARY_TERMS = [
+  {
+    code: "OB",
+    aliases: ["OB阳性", "OB阴性", "OB弱阳性"],
+    prompt: "先看 OB 写在尿常规还是粪便检查单上，两项检查的样本不同。",
+    contexts: [
+      { context: "尿常规", zh: "尿潜血 / 隐血", summary: "请核对尿液检查中的 BLD 或 OB 一行。", articleId: "urinalysis", metricAnchor: "#metric-bld" },
+      { context: "粪便检查", zh: "便潜血 / 隐血", summary: "请核对粪便检查中的项目名和检测方法。", articleId: "stool-fobt", metricAnchor: "" },
+    ],
+  },
+  {
+    code: "GLU",
+    aliases: ["GLU阳性", "GLU阴性"],
+    prompt: "请核对 GLU 所在的检查单。仅凭缩写无法确定样本和空腹状态。",
+    contexts: [
+      { context: "血液检查", zh: "血糖", summary: "回看项目名是否标明空腹、餐后或随机。", articleId: "glucose", metricAnchor: "" },
+      { context: "尿常规", zh: "尿糖", summary: "请查看尿常规中的尿糖一行。", articleId: "urinalysis", metricAnchor: "#metric-glu" },
+    ],
+  },
   {
     code: "PCT",
     aliases: ["pct", "血小板压积", "降钙素原"],
@@ -1477,8 +1497,16 @@ export const FINDING_ITEMS = [
   },
 ];
 
+function glossaryQuery(query) {
+  const raw = String(query ?? "").normalize("NFKC").trim().toLowerCase();
+  if (raw && !/[a-z0-9\u4e00-\u9fff]/.test(raw)) return null;
+  return raw.replace(/[\s\-_/()]+/g, "");
+}
+
 export function filterFindings({ query = "", group = "all" } = {}) {
-  const q = String(query || "").trim().toLowerCase().replace(/[\s\-_/（）()]+/g, "");
+  if (hasNonPositiveResult(query)) return [];
+  const q = glossaryQuery(query);
+  if (q === null) return [];
   return FINDING_ITEMS.filter((item) => {
     if (group && group !== "all" && item.group !== group) return false;
     if (!q) return true;
@@ -1490,7 +1518,8 @@ export function filterFindings({ query = "", group = "all" } = {}) {
 }
 
 export function filterGlossary({ query = "", letter = "", group = "all" } = {}) {
-  const q = String(query || "").trim().toLowerCase().replace(/[\s\-_/（）()]+/g, "");
+  const q = glossaryQuery(query);
+  if (q === null) return [];
   const matched = GLOSSARY_ITEMS.filter((item) => {
     if (group && group !== "all" && item.group !== group) return false;
     if (letter && item.letter !== letter) return false;

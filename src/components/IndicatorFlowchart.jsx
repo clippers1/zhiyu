@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import DiagramLabel from "./DiagramLabel";
 import { ArrowRight, GitBranch, ClipboardList } from "lucide-react";
 import { Citation } from "./ContentUI";
 import { RouteLink } from "./RouteLink";
@@ -6,10 +7,10 @@ import { REPORT_ROWS } from "../services/report-guide";
 import "./indicator-flowchart.css";
 
 const MECHANISM_STAGES = [
-  { tag: "起点 / 触发", tone: "teal" },
-  { tag: "体内变化 / 成像", tone: "blue" },
-  { tag: "化验 / 影像呈现", tone: "amber" },
-  { tag: "综合解读视角", tone: "coral" },
+  { tag: "起点 / 触发" },
+  { tag: "体内变化 / 成像" },
+  { tag: "化验 / 影像呈现" },
+  { tag: "综合解读视角" },
 ];
 
 export default function IndicatorFlowchart({ detail, relatedIndicators = [], go, onOpen }) {
@@ -29,7 +30,6 @@ export default function IndicatorFlowchart({ detail, relatedIndicators = [], go,
       num: "01",
       title: "在单子上认出这一项",
       tag: "定位栏目",
-      tone: "teal",
       summary: reportRow
         ? `报告单常见写法：${reportRow.rows.join("、")}。不同医院缩写略有差异，先核对全称与单位。`
         : `先在检验单或影像报告中找到「${detail.title}」对应的完整项目名、结果与单位。`,
@@ -38,7 +38,6 @@ export default function IndicatorFlowchart({ detail, relatedIndicators = [], go,
       num: "02",
       title: "先核对检查条件与干扰",
       tag: "排除干扰",
-      tone: "blue",
       summary: detail.tip || "单次数值容易受空腹时长、近期作息、用药或临时状态影响，不凭单行箭头急着下结论。",
       sourceIds: detail.tipSourceIds,
     },
@@ -46,7 +45,6 @@ export default function IndicatorFlowchart({ detail, relatedIndicators = [], go,
       num: "03",
       title: "组内分工与相邻项对照",
       tag: "横向联动",
-      tone: "amber",
       summary: metricNames.length
         ? `本组常一起看：${metricNames.join(" / ")}${relatedIndicators.length ? `；报告单上也常和${relatedIndicators.slice(0, 3).map((x) => x.title).join("、")}横向对照。` : "。"}`
         : "把同一系统的多项指标和伴随检查放在一起看，比盯单个数字更有背景意义。",
@@ -55,7 +53,6 @@ export default function IndicatorFlowchart({ detail, relatedIndicators = [], go,
       num: "04",
       title: "对比往年趋势并问医生",
       tag: "长期视角",
-      tone: "coral",
       summary: "翻出近 1–3 年旧报告观察是长期稳定还是近期突变；若有明显异常、持续变化或伴随不适，携带完整原件咨询医生。",
     },
   ];
@@ -64,14 +61,14 @@ export default function IndicatorFlowchart({ detail, relatedIndicators = [], go,
 
   return (
     <section
-      className="indicator-flowchart"
+      className="indicator-flowchart diagram-card"
       id="article-flowchart"
       aria-labelledby="indicator-flowchart-title"
     >
       <div className="flowchart-header">
         <div>
-          <span className="flowchart-kicker">可视化流程图 · 一图看懂</span>
-          <h2 id="indicator-flowchart-title">{detail.title}：原理与看单流程</h2>
+          <DiagramLabel>看单流程图</DiagramLabel>
+          <h2 className="diagram-title" id="indicator-flowchart-title">{detail.title}的检查原理与看单步骤</h2>
         </div>
         <div className="flowchart-tabs" role="tablist" aria-label="切换流程图视角">
           <button
@@ -99,55 +96,41 @@ export default function IndicatorFlowchart({ detail, relatedIndicators = [], go,
 
       {tab === "mechanism" ? (
         <div className="flowchart-panel" role="tabpanel">
-          {/* Crisp SVG visual connector bar for desktop */}
+          {/* Restrained monochrome teal progression rail for desktop */}
           <svg
             className="flowchart-rail-svg"
-            viewBox="0 0 800 36"
+            viewBox="0 0 800 30"
             preserveAspectRatio="none"
             aria-hidden="true"
           >
-            <defs>
-              <linearGradient id="fc-grad" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stopColor="#0f766e" />
-                <stop offset="38%" stopColor="#3b76a3" />
-                <stop offset="70%" stopColor="#cf7f32" />
-                <stop offset="100%" stopColor="#cf564e" />
-              </linearGradient>
-            </defs>
-            <line x1="90" y1="18" x2="710" y2="18" stroke="#d5e4e8" strokeWidth="3" strokeLinecap="round" />
+            <line x1="90" y1="15" x2="710" y2="15" stroke="#e2e8f0" strokeWidth="2.4" strokeLinecap="round" />
             <line
               x1="90"
-              y1="18"
-              x2="710"
-              y2="18"
-              stroke="url(#fc-grad)"
-              strokeWidth="3"
-              strokeDasharray="8 6"
+              y1="15"
+              x2={[90, 297, 503, 710][Math.min(activeStep, steps.length - 1)]}
+              y2="15"
+              stroke="#0f766e"
+              strokeWidth="2.6"
               strokeLinecap="round"
-              className="flowchart-rail-animated"
             />
-            {[90, 297, 503, 710].slice(0, steps.length).map((cx, i) => (
-              <g key={cx}>
-                <circle
-                  cx={cx}
-                  cy="18"
-                  r={activeStep === i ? 9 : 6}
-                  fill={activeStep === i ? "#0f766e" : "#ffffff"}
-                  stroke="#0f766e"
-                  strokeWidth="2.5"
-                />
-                {i < steps.length - 1 && (
-                  <path
-                    d={`M${cx + 94} 13 L${cx + 105} 18 L${cx + 94} 23`}
-                    fill="none"
-                    stroke="#0f766e"
+            {[90, 297, 503, 710].slice(0, steps.length).map((cx, i) => {
+              const reached = i <= activeStep;
+              return (
+                <g key={cx}>
+                  <circle
+                    cx={cx}
+                    cy="15"
+                    r={activeStep === i ? 7.5 : 5}
+                    fill={reached ? "#0f766e" : "#ffffff"}
+                    stroke={reached ? "#0f766e" : "#cbd5e1"}
                     strokeWidth="2.2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
                   />
-                )}
-              </g>
-            ))}
+                  {activeStep === i && (
+                    <circle cx={cx} cy="15" r="12" fill="none" stroke="#0f766e" strokeOpacity="0.22" strokeWidth="2" />
+                  )}
+                </g>
+              );
+            })}
           </svg>
 
           <ol className="flowchart-grid">
@@ -155,7 +138,7 @@ export default function IndicatorFlowchart({ detail, relatedIndicators = [], go,
               const stage = MECHANISM_STAGES[i] || MECHANISM_STAGES[MECHANISM_STAGES.length - 1];
               const isSelected = activeStep === i;
               return (
-                <li key={text} className={`flowchart-node tone-${stage.tone}${isSelected ? " active" : ""}`}>
+                <li key={text} className={`flowchart-node${isSelected ? " active" : ""}`}>
                   <button
                     type="button"
                     className="flowchart-node-btn"
@@ -197,50 +180,44 @@ export default function IndicatorFlowchart({ detail, relatedIndicators = [], go,
         <div className="flowchart-panel" role="tabpanel">
           <svg
             className="flowchart-rail-svg"
-            viewBox="0 0 800 36"
+            viewBox="0 0 800 30"
             preserveAspectRatio="none"
             aria-hidden="true"
           >
-            <line x1="90" y1="18" x2="710" y2="18" stroke="#d5e4e8" strokeWidth="3" strokeLinecap="round" />
+            <line x1="90" y1="15" x2="710" y2="15" stroke="#e2e8f0" strokeWidth="2.4" strokeLinecap="round" />
             <line
               x1="90"
-              y1="18"
-              x2="710"
-              y2="18"
+              y1="15"
+              x2={[90, 297, 503, 710][Math.min(activeStep, 3)]}
+              y2="15"
               stroke="#0f766e"
-              strokeWidth="3"
-              strokeDasharray="8 6"
+              strokeWidth="2.6"
               strokeLinecap="round"
-              className="flowchart-rail-animated"
             />
-            {[90, 297, 503, 710].map((cx, i) => (
-              <g key={cx}>
-                <circle
-                  cx={cx}
-                  cy="18"
-                  r={activeStep === i ? 9 : 6}
-                  fill={activeStep === i ? "#0f766e" : "#ffffff"}
-                  stroke="#0f766e"
-                  strokeWidth="2.5"
-                />
-                {i < 3 && (
-                  <path
-                    d={`M${cx + 94} 13 L${cx + 105} 18 L${cx + 94} 23`}
-                    fill="none"
-                    stroke="#0f766e"
+            {[90, 297, 503, 710].map((cx, i) => {
+              const reached = i <= activeStep;
+              return (
+                <g key={cx}>
+                  <circle
+                    cx={cx}
+                    cy="15"
+                    r={activeStep === i ? 7.5 : 5}
+                    fill={reached ? "#0f766e" : "#ffffff"}
+                    stroke={reached ? "#0f766e" : "#cbd5e1"}
                     strokeWidth="2.2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
                   />
-                )}
-              </g>
-            ))}
+                  {activeStep === i && (
+                    <circle cx={cx} cy="15" r="12" fill="none" stroke="#0f766e" strokeOpacity="0.22" strokeWidth="2" />
+                  )}
+                </g>
+              );
+            })}
           </svg>
           <ol className="flowchart-grid">
             {readingSteps.map((step, i) => {
               const isSelected = activeStep === i;
               return (
-                <li key={step.num} className={`flowchart-node tone-${step.tone}${isSelected ? " active" : ""}`}>
+                <li key={step.num} className={`flowchart-node${isSelected ? " active" : ""}`}>
                   <button
                     type="button"
                     className="flowchart-node-btn"
@@ -302,7 +279,7 @@ export default function IndicatorFlowchart({ detail, relatedIndicators = [], go,
         </div>
       )}
 
-      <p className="flowchart-boundary">
+      <p className="flowchart-boundary diagram-boundary">
         <b>图示边界：</b>本流程图用于梳理「{detail.title}」的科普机制与阅读体检报告的常规顺序，不含具体数值诊断分界或个体化诊疗决策，异常结果请以医生面对面评估为准。
       </p>
     </section>
